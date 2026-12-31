@@ -4,6 +4,7 @@
 #include "core/clean_exit.h"
 #include "core/paddle_sequence.h"
 #include "qwen2vl_ocr.h"
+#include "waraqa_ocr.h"
 #include "gguf.h"
 
 #include <algorithm>
@@ -167,6 +168,115 @@ struct sample {
         crispembed_paddle_request_free(req);
     }
 };
+
+// Synthetic Waraqa GGUF: tiny channel widths, same stem/encoder/head graph.
+// The zero weight path leaves the head bias as the only signal (class 1 "ا"
+// wins at every timestep; CTC collapses repeats to one character).
+void waraqa_fixture(const char * path) {
+    constexpr int c0 = 4, c1 = 4, c2 = 4, c3 = 4, H = 8, FFN = 16;
+    ggml_context * g = ggml_init({ 16u << 20, nullptr, false });
+    gguf_context * f = gguf_init_empty();
+    gguf_set_val_str(f, "general.architecture", "waraqa");
+    gguf_set_val_str(f, "general.name", "Waraqa synthetic graph check");
+    gguf_set_val_u32(f, "waraqa.format_version", 1);
+    gguf_set_val_str(f, "waraqa.version", "synthetic");
+    gguf_set_val_u32(f, "waraqa.line_height", 64);
+    gguf_set_val_u32(f, "waraqa.max_width", 2048);
+    gguf_set_val_u32(f, "waraqa.num_classes", 3);
+    const char * alphabet[] = { "\xd8\xa7", "\xd8\xa8" }; // ا ب
+    gguf_set_arr_str(f, "waraqa.alphabet", alphabet, 2);
+    gguf_set_val_u32(f, "waraqa.hidden_size", H);
+    gguf_set_val_u32(f, "waraqa.proj_in", c3 * 8);
+    gguf_set_val_u32(f, "waraqa.ffn_size", FFN);
+    gguf_set_val_u32(f, "waraqa.num_layers", 1);
+    gguf_set_val_u32(f, "waraqa.num_heads", 1);
+    gguf_set_val_u32(f, "waraqa.stem_channels", 4);
+    gguf_set_val_u32(f, "waraqa.stem.c0", c0);
+    gguf_set_val_u32(f, "waraqa.stem.c1", c1);
+    gguf_set_val_u32(f, "waraqa.stem.c2", c2);
+    gguf_set_val_u32(f, "waraqa.stem.c3", c3);
+    auto tensor4 = [&](const char * name, int ne0, int ne1, int ne2, int ne3) {
+        auto * t = ggml_new_tensor_4d(g, GGML_TYPE_F32, ne0, ne1, ne2, ne3);
+        ggml_set_name(t, name);
+        std::fill_n(static_cast<float *>(t->data), (size_t)ne0 * ne1 * ne2 * ne3, 0.f);
+        gguf_add_tensor(f, t);
+        return t;
+    };
+    auto tensor2 = [&](const char * name, int ne0, int ne1) { return tensor4(name, ne0, ne1, 1, 1); };
+    auto tensor1 = [&](const char * name, int ne0) { return tensor4(name, ne0, 1, 1, 1); };
+    auto conv = [&](const char * base, int in, int out) {
+        tensor4((std::string(base) + ".weight").c_str(), 3, 3, in, out);
+        tensor1((std::string(base) + ".bias").c_str(), out);
+    };
+    conv("stem.0", 1, c0);
+    conv("stem.1", c0, c1);
+    conv("stem.2", c1, c2);
+    conv("stem.3.a", c2, c2);
+    conv("stem.3.b", c2, c2);
+    conv("stem.4", c2, c3);
+    conv("stem.5.a", c3, c3);
+    conv("stem.5.b", c3, c3);
+    tensor2("proj.weight", c3 * 8, H);
+    tensor1("proj.bias", H);
+    for (int k = 0; k < 9; ++k) tensor1(("pos.weight." + std::to_string(k)).c_str(), H);
+    tensor1("pos.bias", H);
+    auto norm = [&](const char * name) {
+        auto * w = tensor1((std::string(name) + ".weight").c_str(), H);
+        std::fill_n(static_cast<float *>(w->data), H, 1.f);
+        tensor1((std::string(name) + ".bias").c_str(), H);
+    };
+    norm("enc.blk.0.norm1");
+    tensor2("enc.blk.0.attn.qkv.weight", H, 3 * H);
+    tensor1("enc.blk.0.attn.qkv.bias", 3 * H);
+    tensor2("enc.blk.0.attn.out.weight", H, H);
+    tensor1("enc.blk.0.attn.out.bias", H);
+    norm("enc.blk.0.norm2");
+    tensor2("enc.blk.0.ffn.up.weight", H, FFN);
+    tensor1("enc.blk.0.ffn.up.bias", FFN);
+    tensor2("enc.blk.0.ffn.down.weight", FFN, H);
+    tensor1("enc.blk.0.ffn.down.bias", H);
+    norm("enc.norm");
+    tensor2("head.weight", H, 3);
+    auto * head_bias = tensor1("head.bias", 3);
+    static_cast<float *>(head_bias->data)[1] = 2.f;
+    const bool ok = gguf_write_to_file(f, path, false);
+    gguf_free(f);
+    ggml_free(g);
+    require(ok, "writing synthetic Waraqa GGUF");
+}
+
+void exercise_waraqa() {
+    fixture_file file;
+    waraqa_fixture(file.path.c_str());
+    waraqa_ocr_context * ctx = waraqa_ocr_init(file.path.c_str(), 1);
+    require(ctx, "loading synthetic Waraqa GGUF");
+    require(waraqa_ocr_line_height(ctx) == 64 && waraqa_ocr_max_width(ctx) == 2048 && waraqa_ocr_num_classes(ctx) == 3,
+            "Waraqa metadata");
+    // Two widths exercise the width-keyed graph rebuild and the CTC collapse.
+    for (int w : { 16, 24 }) {
+        std::vector<uint8_t> gray((size_t)w * 64, 200);
+        int n = 0;
+        const char * text = waraqa_ocr_recognize_gray(ctx, gray.data(), w, 64, &n);
+        require(text && std::string(text) == "\xd8\xa7", "Waraqa CTC single-character output");
+        require(n == 2, "Waraqa UTF-8 byte length");
+        require(waraqa_ocr_last_confidence(ctx) > 0.0f, "Waraqa confidence");
+        require(std::string(waraqa_ocr_last_visual(ctx)) == "\xd8\xa7", "Waraqa visual text");
+        int steps = 0, classes = 0;
+        const float * logits = waraqa_ocr_last_logits(ctx, &steps, &classes);
+        require(logits && steps == (w + 3) / 4 && classes == 3, "Waraqa logits shape");
+    }
+    // RGB input path (uniform grey keeps the same result).
+    std::vector<uint8_t> rgb(32 * 64 * 3, 200);
+    int n = 0;
+    const char * text = waraqa_ocr_recognize(ctx, rgb.data(), 32, 64, 3, &n);
+    require(text && std::string(text) == "\xd8\xa7", "Waraqa RGB recognize");
+    require(std::string(waraqa_ocr_logical_from_visual(
+                "\xd8\xa9\xd9\x8a\xd8\xa8\xd8\xb1\xd8\xb9 \xd8\xa9\xd9\x8a\xd8\xaf\xd8\xac\xd8\xa8\xd8\xa3")) ==
+                "\xd8\xa3\xd8\xa8\xd8\xac\xd8\xaf\xd9\x8a\xd8\xa9 \xd8\xb9\xd8\xb1\xd8\xa8\xd9\x8a\xd8\xa9",
+            "Waraqa visual-to-logical Arabic order");
+    require(std::string(waraqa_ocr_logical_from_visual("abc123")) == "abc123", "Waraqa LTR unchanged");
+    waraqa_ocr_free(ctx);
+}
 
 void verify_placement(crispembed_paddle_batch * batch, uint64_t groups, uint64_t steps) {
     auto placement = crispembed_paddle_batch_placement_v1(batch);
@@ -751,6 +861,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         require(!qwen2vl_ocr::paddle_software_device("NVIDIA T4"), "hardware renderer classification");
         exercise(false);
         exercise(true);
+        exercise_waraqa();
         exercise_capacity();
         exercise_priority();
         exercise_admission();

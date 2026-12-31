@@ -3232,6 +3232,8 @@ pub const OCR_ENGINE_MINERU25_PRO: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_M
 pub const OCR_ENGINE_OXR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_OXR;
 /// Lector Latin print, fixed page prompt. Supply a local GGUF in model_a.
 pub const OCR_ENGINE_LECTOR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_LECTOR;
+/// Waraqa v1 Arabic line OCR (`CRISPEMBED_WARAQA_OCR=1`).
+pub const OCR_ENGINE_WARAQA: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_WARAQA;
 /// One past the highest stage selector this binding knows.
 pub const OCR_ENGINE_COUNT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_COUNT;
 

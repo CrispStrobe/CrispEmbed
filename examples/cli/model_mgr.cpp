@@ -1685,6 +1685,11 @@ static const ModelEntry k_registry[] = {
       "https://github.com/JaidedAI/EasyOCR" },
     { "easyocr-latin-g2", "easyocr-latin-g2-f16.gguf", "", "EasyOCR Latin Gen2 CRNN recognizer (local conversion)",
       "16 MB", "apache-2.0", "https://github.com/JaidedAI/EasyOCR" },
+    // Waraqa v1 Arabic printed-line CTC recognizer: local conversion via
+    // models/convert-waraqa-to-gguf.py; no published GGUF yet, so this entry
+    // names the artifact for --ocr-rec resolution without promising a download.
+    { "waraqa-v1", "waraqa-v1-f32.gguf", "", "Waraqa v1 Arabic printed-line CTC recognizer (11.78M, local conversion)",
+      "47 MB", "apache-2.0", "https://github.com/ieasybooks/waraqa" },
     // PP-LCNet text-line orientation: PaddlePaddle/PP-LCNet_x1_0_textline_ori
     // @cd237a44 via models/convert-pplcnet-orientation-to-gguf.py, checked
     // against Paddle's predictor by tools/ci-heavy/pplcnet_orientation.sh.

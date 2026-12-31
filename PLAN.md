@@ -51,6 +51,7 @@ Record the commit tested in the receipt even if the branch moves.
 | QNT-01 dot leaders | Active | `audit/ocr-qwen3vl-20261222` at `1d02d7aec` | `qwen3vl/20261222/leaders/` | Upstream attribution | 2026-12-22 21:54 UTC. Compare both loop pages and one receipt in original Transformers with the same pixels, prompts and token budgets. Record the first divergent token and repeated-dot behavior. No production changes. |
 | FIX-01 FireRed | Active | `audit/ocr-firered-holdout-20261222` at `d76f567c6` | `firered/20261222/realpages/` | Private CPU | 2026-12-22 21:48 UTC. Freeze independent scans and handwritten samples with labels. Measure upstream and corrected Q8/F16 against truth and each other with matched budgets. |
 | MIN-2604 | Conditional, unstarted | `feat/mineru2604-decoder-attribution-20261219`, verify base | `docs/qwen2vl-q4k-recipes.md` and new `tests/results/qwen2vl-q4k/` receipts | Respect existing reservation | Confirm ownership before dispatch |
+| WARAQA-01 | PR open ([#443](https://github.com/CrispStrobe/CrispEmbed/pull/443)) | `feat/waraqa-ocr-20261231` from `0f8f2546a` | `models/convert-waraqa-to-gguf.py`, `src/waraqa_ocr.{h,cpp}`, `tools/dump_waraqa_reference.py`, `tools/render_waraqa_lines.py`, `tests/test_waraqa{,_diff}.cpp`, `tests/test_waraqa.py`, `tests/results/waraqa/20261231/`, `tests/test_paddle_sequence.cpp` (`exercise_waraqa`), engine 28 wiring in `src/crispembed.{h,cpp}`, `src/ocr_orchestrator.{h,cpp}`, CLI/server/`model_mgr`, Rust/Python/Dart constants, `docs/waraqa-ocr.md`, `docs/environment-variables.md` | Local CPU conversion, 53-stage crispembed-diff parity and synthetic GGUF; crispembed-quantize sweep in `tests/results/waraqa/20261231/quant-sweep.json` | 2026-12-31 UTC. Keep the gate `CRISPEMBED_WARAQA_OCR` default-off. Next: publish F16/Q6 GGUF with hash, measure Arabic print CER on real scans against Tesseract-LSTM `ara` and Qari 2B (4-bit publication needs its own CER gate). |
 
 At a checkpoint update only your claim. Move finished evidence to HISTORY,
 remove the claim and retire the completed scope. Leave any unresolved work
@@ -264,6 +265,14 @@ apply to every lane. Claim one ID in the state column before starting.
 
 Not planned: seq2seq or general language models as the engine, ONNX Runtime in
 an app, training on Tashkeela, predicted cantillation or recitation marks.
+
+## Waraqa Arabic printed-line OCR — 31 December 2026
+
+Small permissive line reader for printed Arabic (`ieasybooks-org/waraqa`, Apache-2.0, 11.78M params), for CrispFolio and CrispEmbed. Same eligibility rule as the HTR lanes.
+
+| ID | State | Bounded scope | Files | Exit evidence |
+|---|---|---|---|---|
+| WARAQA-01 | PR open ([#443](https://github.com/CrispStrobe/CrispEmbed/pull/443)) | Waraqa v1 CTC line recognizer: ONNX->GGUF converter (F32/F16, alphabet/line_height/max_width metadata, folded BatchNorm), native runtime mirroring upstream preprocessing (OpenCV-compatible INTER_CUBIC/INTER_AREA resize to height 64, `1 - gray/255`, 16 blank pad columns, max width 2048) and greedy CTC + logical reading order, engine 28 `--ocr-engine waraqa` behind `CRISPEMBED_WARAQA_OCR=1`, unified `-m` model path, additive C API, CLI/server/model registry, Rust/Python/Dart constants. | `models/convert-waraqa-to-gguf.py`, `src/waraqa_ocr.{h,cpp}`, `tools/dump_waraqa_reference.py`, `tools/render_waraqa_lines.py`, `src/crispembed.{h,cpp}`, `src/ocr_orchestrator.{h,cpp}`, `examples/cli/main.cpp`, `examples/cli/model_mgr.cpp`, `examples/server/server.cpp`, `tests/test_waraqa{,_diff}.cpp`, `tests/test_waraqa.py`, `tests/test_paddle_sequence.cpp`, `tests/results/waraqa/20261231/`, `docs/waraqa-ocr.md`, `docs/environment-variables.md` | Synthetic GGUF contract cases pass in `test-paddle-sequence`; step-by-step ONNX parity via `tools/dump_waraqa_reference.py` + `test-waraqa-diff` (53 stages; F32 all cos_min 1.0000000, logits max_abs 3.1e-5, text equal, 0/65 argmax mismatches; F16 also PASS) on the Qari comparison fixture; crispembed-quantize sweep on 9 lines in `tests/results/waraqa/20261231/quant-sweep.json` (`q6_k` 12.3 MB 0/844 argmax mismatches, `q8_0` 1/844, 4-bit 9-11/844 with stage rows below 0.999); `test-waraqa` prints text, visual order and timing; `tests/test_waraqa.py` wiring checks pass. |
 
 ## Medieval manuscript HTR — 25 December 2026
 

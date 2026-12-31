@@ -4439,6 +4439,8 @@ OCR_ENGINE_MINICPM_OCR = 23
 OCR_ENGINE_MINERU25_PRO = 25
 OCR_ENGINE_OXR = 26
 OCR_ENGINE_LECTOR = 27
+# Waraqa v1 Arabic printed-line CTC recognizer needs CRISPEMBED_WARAQA_OCR=1.
+OCR_ENGINE_WARAQA = 28
 
 
 class _CrispOcrStage(ctypes.Structure):

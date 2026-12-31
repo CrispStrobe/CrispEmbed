@@ -209,6 +209,18 @@ bounded thresholds and output fields are in [the Marker guide](marker.md#optiona
 
 See [the inference spec](unlimited-ocr2-inference-spec.md).
 
+### Waraqa Arabic line OCR (`waraqa-v1`; orchestrator engine 28)
+
+Waraqa v1 (`ieasybooks-org/waraqa`, Apache-2.0, 11.78M parameters) reads one printed
+Arabic text line with a CTC transformer and returns logical reading order. Convert
+it with `python3 models/convert-waraqa-to-gguf.py --onnx v1.onnx --output waraqa-v1-f16.gguf --fp16`
+(add `--parity-image line.png --crispembed build/crispembed` to compare with ONNX).
+The stage is opt-in: `CRISPEMBED_WARAQA_OCR=1` is required for `--ocr-engine waraqa`
+and server engine 28 with a line GGUF in `--ocr-rec`; the line recognizer also loads
+through the unified `-m waraqa-v1-f16.gguf` OCR model path by its GGUF architecture.
+`CRISPEMBED_WARAQA_BENCH=1` prints preprocess/graph/decode timings to stderr.
+See [docs/waraqa-ocr.md](waraqa-ocr.md).
+
 ### MiniCPM-OCR (`minicpm-ocr`, `minicpm-ocr-q8`; orchestrator engine 23)
 
 `--ocr-engine minicpm-ocr` without a model resolves the published `minicpm-ocr`
@@ -576,7 +588,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-605 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+607 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1440,6 +1452,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_TESSERACT_SEG_GUTTER_BALANCE` | on | off | bool | default-off experimental / opt-in | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_TESSERACT_SEG_ROUTER` | value | unset | string | tuning / config | `src/ocr_orchestrator.cpp` | CRISPEMBED_TESSERACT_SEG_ROUTER=0 restores the dbnet-first default. Value-parsed (the UOCR =0 lesson). |
 | `CRISPEMBED_TESSERACT_WORKERS` | value | unset | int | tuning / config | `src/ocr_orchestrator.cpp` |  |
+| `CRISPEMBED_WARAQA_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` | (model_b). Waraqa recognizes one cropped printed line; each detected region is cropped (RGB) and recognized in turn. |
 
 ### ocr_pipeline
 
@@ -1896,6 +1909,12 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_VIT_EMBED_BENCH` | on | off | bool | debug | `src/vit_embed.cpp` |  |
+
+### waraqa_ocr
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_WARAQA_BENCH` | on | off | bool | debug | `src/waraqa_ocr.cpp` |  |
 
 ### wasm_matmul
 

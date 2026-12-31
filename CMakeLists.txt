@@ -367,6 +367,7 @@ list(APPEND CRISPEMBED_SOURCES src/ppocrv6_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/ppocrv6_det.cpp)
 list(APPEND CRISPEMBED_SOURCES src/pplcnet_orientation.cpp)
 list(APPEND CRISPEMBED_SOURCES src/easyocr_ocr.cpp)
+list(APPEND CRISPEMBED_SOURCES src/waraqa_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/easyocr_layout.cpp)
 list(APPEND CRISPEMBED_SOURCES src/easyocr_pipeline.cpp)
 list(APPEND CRISPEMBED_SOURCES src/easyocr_postprocess.cpp)
@@ -409,6 +410,8 @@ list(APPEND CRISPEMBED_SOURCES src/oxr_document.cpp src/oxr_document_text.cpp sr
 # OpenCV-exact float accumulation: no FMA contraction (x86-64 SSE baseline wheels).
 if(NOT MSVC)
     set_source_files_properties(src/cv_compat.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+    # Waraqa embeds the same OpenCV uint8 cubic/area resize arithmetic.
+    set_source_files_properties(src/waraqa_ocr.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
 endif()
 list(APPEND CRISPEMBED_SOURCES src/internvl2_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/gliner_ner.cpp)
@@ -704,6 +707,14 @@ target_link_libraries(test-parseq PRIVATE crispembed)
 add_executable(test-easyocr tests/test_easyocr.cpp)
 target_include_directories(test-easyocr PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-easyocr PRIVATE crispembed)
+
+add_executable(test-waraqa tests/test_waraqa.cpp)
+target_include_directories(test-waraqa PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-waraqa PRIVATE crispembed)
+
+add_executable(test-waraqa-diff tests/test_waraqa_diff.cpp)
+target_include_directories(test-waraqa-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-waraqa-diff PRIVATE crispembed)
 
 add_executable(test-easyocr-diff tests/test_easyocr_diff.cpp)
 target_include_directories(test-easyocr-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)

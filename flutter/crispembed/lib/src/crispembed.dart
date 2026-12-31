@@ -4200,6 +4200,9 @@ const int crispOcrEngineOxr = 26;
 /// Historical Latin print. Supply a local page GGUF and no custom prompt.
 const int crispOcrEngineLector = 27;
 
+/// Waraqa v1 Arabic printed-line CTC (CRISPEMBED_WARAQA_OCR=1, DBNet + line GGUF).
+const int crispOcrEngineWaraqa = 28;
+
 /// Stage selection for the native explicit builder (cleanup disabled).
 class CrispOcrStageSpec {
   final int engine, sourceType, maxTokens, minChars;
