@@ -158,6 +158,12 @@ Name evidence raises the PUD candidate ceiling to 90.94%. Promoting all accepted
 
 The two-stage selector reaches 94.94% on PADT and 79.26% on PUD, gaining 36 and 15 correct tags over the released Q8. It adds three and two tags over the archived splitter chooser. [Paired scores and raw spans](docs/validation/nlp/arabic-dual-pos/README.md)
 
+Permissive decimal and closed-class spelling evidence adds two more PADT tags and six tags on the independent modern Al-Ansari passages. PUD stays at 16,445 of 20,747. The subsequent neighboring-word and strict splitter gates abstain after calibration. [Lexical results](docs/validation/nlp/arabic-lexical-pos/README.md) · [Neighboring-word results](docs/validation/nlp/arabic-context-prior/README.md)
+
+Restricting the name model to common nouns and adjectives still breaks tags on the modern calibration replay. The QCRI dialect word prior makes no correct repairs on calibration. Both gates abstain. [Guarded names](docs/validation/nlp/arabic-name-repair/README.md) · [QCRI prior](docs/validation/nlp/arabic-dialect-prior/README.md)
+
+The MAQAM selector gains up to 85 tags in Qurʾanic development. At its strictest tested logit cutoff it gains 63 there and loses 53 on the modern replay, with losses on both Hindawi folds. Its joint gate abstains. [MAQAM fit and transfer results](docs/validation/nlp/arabic-maqam-pos/README.md)
+
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
 On 8,560 pointed targets from 22 reserved surahs, [coarse agreement](docs/validation/nlp/arabic-tafsir/README.md) rises from 20.30% to 77.10% with the mixed export. PADT and PUD fall by 0.22 and 0.20 points. F16 POS linear weights reduce the maximum observed precision-panel logit error from 0.4345 to 0.0272 and match all five native and WASM text fixtures. The word and character tables retain their original quantized storage.

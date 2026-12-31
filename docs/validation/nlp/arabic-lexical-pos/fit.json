@@ -1,0 +1,556 @@
+{
+  "inputs": {
+    "native": {
+      "split_control": "75debbbccb83e80cff91f002a8589d55e1277df91aaaa24f01c4c4b6a67282a0",
+      "archived_weights_reproduced": true,
+      "earlier_evidence": "b45f9a7e5bc8f58ddc816243dc7b42656cf1ef7dfbf15e3e27e73050bf6670da",
+      "model_sha256": {
+        "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+        "ordinary": "a0ad4af0aa99f45846ca1add7db2a6a7858c419d03ce603e386704945229cac8",
+        "affix": "7dbd23c1309f39fd032c06bd3411902b3ac9d6baf6e7aa709bbb062f21dcf36e",
+        "contextual": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9",
+        "cautious": "865473493d782cbebfa854759b8c0ec77f4089952d48d75549b55cf81861c436",
+        "strict": "46e8170ecb6f59b0e6b6fd8242c02876224ceff941d810473b3d95a75a4cf108"
+      },
+      "corpus": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+      "scorer": "4d134b670f97e1e23fd4d45622d6d9661d9ccfd7958c8baa1b90f2cb4e74b7d4",
+      "binary": "cad5e619bff31ceee834a9467f004ce767e39f5ed981006c16f637166366989f"
+    },
+    "baseline_fit": "391ea590e04fdaa426709d09f00ecda42c350ba8e8773213d5a916549135a0d4",
+    "baseline_scores": "70e02c54ebb5af533ab866745857243f6a11ccde3e19173b4d818efa0cf96091",
+    "dual_evaluator": "4d134b670f97e1e23fd4d45622d6d9661d9ccfd7958c8baa1b90f2cb4e74b7d4",
+    "scorer": "e2c31392aba2400158841542b8b263a1cca87dca3c786a10163f71e244e31906"
+  },
+  "lexical_evidence": "97e5b931d5fe2d40281ebefbfc16c1a60b95e6a26415e7b341f62f44f9f86062",
+  "coverage": {
+    "eligible_train": {
+      "literary": 336941,
+      "modern": 607919
+    },
+    "omitted_calibration_rows": 591,
+    "entries": {
+      "decimal": 1,
+      "lexical": 167
+    }
+  },
+  "calibration_screens": {
+    "hindawi-hallberg-38039429": {
+      "retained": 1209,
+      "excluded": 2
+    },
+    "hindawi-hallberg-97086179": {
+      "retained": 1377,
+      "excluded": 3
+    }
+  },
+  "fits": {
+    "decimal": {
+      "floor": 0.9,
+      "votes": 0
+    },
+    "lexical": {
+      "floor": 0.9,
+      "votes": 2
+    }
+  },
+  "curves": {
+    "hindawi-hallberg-38039429": {
+      "decimal": [
+        {
+          "floor": 0.9,
+          "votes": 0,
+          "fixed": 2,
+          "broken": 1,
+          "changes": 4,
+          "net": 1
+        },
+        {
+          "floor": 0.9,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 1,
+          "changes": 2,
+          "net": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        }
+      ],
+      "lexical": [
+        {
+          "floor": 0.9,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.9,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        }
+      ]
+    },
+    "hindawi-hallberg-97086179": {
+      "decimal": [
+        {
+          "floor": 0.9,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.9,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        }
+      ],
+      "lexical": [
+        {
+          "floor": 0.9,
+          "votes": 1,
+          "fixed": 2,
+          "broken": 1,
+          "changes": 3,
+          "net": 1
+        },
+        {
+          "floor": 0.9,
+          "votes": 2,
+          "fixed": 1,
+          "broken": 0,
+          "changes": 1,
+          "net": 1
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 2,
+          "broken": 0,
+          "changes": 2,
+          "net": 2
+        },
+        {
+          "floor": 0.95,
+          "votes": 2,
+          "fixed": 1,
+          "broken": 0,
+          "changes": 1,
+          "net": 1
+        },
+        {
+          "floor": 0.98,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 0,
+          "changes": 1,
+          "net": 1
+        },
+        {
+          "floor": 0.98,
+          "votes": 2,
+          "fixed": 1,
+          "broken": 0,
+          "changes": 1,
+          "net": 1
+        },
+        {
+          "floor": 0.995,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        }
+      ]
+    },
+    "modern-iahlt-replay": {
+      "decimal": [
+        {
+          "floor": 0.9,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.9,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        }
+      ],
+      "lexical": [
+        {
+          "floor": 0.9,
+          "votes": 1,
+          "fixed": 4,
+          "broken": 0,
+          "changes": 4,
+          "net": 4
+        },
+        {
+          "floor": 0.9,
+          "votes": 2,
+          "fixed": 4,
+          "broken": 0,
+          "changes": 4,
+          "net": 4
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 0.995,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changes": 0,
+          "net": 0
+        }
+      ]
+    }
+  }
+}
