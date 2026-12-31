@@ -273,6 +273,30 @@ inline void nominal(const std::vector<Token> & ts, size_t begin, size_t end, std
     }
 }
 
+// After a confirmed preposition, require a complete two- or three-noun
+// iḍāfa. Each head must have an explicit construct analysis and the final
+// dependent must carry the article. Never apply a partial chain.
+inline bool governed_chain(const std::vector<Token> & ts, size_t i, size_t end, std::vector<Choice> & out) {
+    int indices[3];
+    for (size_t j = i; j < end && j - i < 3; ++j) {
+        const auto & t = ts[j];
+        const auto & b = base(t);
+        const bool last = t.text.find("ال") == 0;
+        if (out[j].index >= 0 || t.pos != "NOUN" || field(b, "pos") != "noun" || field(b, "enc0") != "0" ||
+            field(b, "prc0") != (last ? "Al_det" : "0") || field(b, "stt") != (last ? "d" : "i") ||
+            field(b, "cas") != "n")
+            return false;
+        int n = genitive(t, true);
+        if (n < 0 || field(t.analyses[n], "stt") != (last ? "d" : "c")) return false;
+        indices[j - i] = n;
+        if (last) {
+            for (size_t k = i; k <= j; ++k) out[k] = { indices[k - i], "prepositional-construct" };
+            return true;
+        }
+    }
+    return false;
+}
+
 // UPOS is optional. With no tag, replay of offline CAMeL packs is unchanged.
 inline void tagged(const std::vector<Token> & ts, size_t begin, size_t end, std::vector<Choice> & out,
                    const std::map<S, S> & preps) {
@@ -330,6 +354,7 @@ inline void tagged(const std::vector<Token> & ts, size_t begin, size_t end, std:
             field(base(p), "diac") != it->second || out[i - 1].index >= 0)
             continue;
         const bool definite = w.find("ال") == 0;
+        if (!definite && governed_chain(ts, i, end, out)) continue;
         if (!definite && i + 1 < end && !one(ts[i + 1].pos, { "VERB", "AUX" })) continue;
         if (!ends(field(base(t), "diac"), definite ? "ُ" : "ٌ")) continue;
         put(genitive(t, definite), "prepositional-case");

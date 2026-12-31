@@ -108,5 +108,16 @@ int main() {
             R"([{"text":"بها","upos":"PRON","analyses":[{"pos":"verb","diac":"بَهَا"},{"pos":"prep","diac":"بِهَا"}]}])") !=
         R"([[1,"attached-preposition"]])")
         return 30;
+    const S head =
+        R"({"text":"باب","upos":"NOUN","analyses":[{"pos":"noun","lex":"بَاب","cas":"n","diac":"بَابٌ","prc0":"0","enc0":"0","stt":"i"},{"pos":"noun","lex":"بَاب","cas":"g","diac":"بَابِ","stt":"c"}]},)";
+    const S house =
+        R"({"text":"البيت","upos":"NOUN","analyses":[{"pos":"noun","lex":"بَيْت","cas":"n","diac":"البَيْتُ","prc0":"Al_det","enc0":"0","stt":"d"},{"pos":"noun","lex":"بَيْت","cas":"g","diac":"البَيْتِ","stt":"d"}]})";
+    if (rank_json(in + head + house + "]") !=
+        R"([[-1,""],[1,"prepositional-construct"],[1,"prepositional-construct"]])")
+        return 31;
+    if (rank_json(in + head + head + house + "]") !=
+        R"([[-1,""],[1,"prepositional-construct"],[1,"prepositional-construct"],[1,"prepositional-construct"]])")
+        return 32;
+    if (rank_json(in + head + garden + "]") != R"([[-1,""],[-1,""],[-1,""]])") return 33;
     return 0;
 }
