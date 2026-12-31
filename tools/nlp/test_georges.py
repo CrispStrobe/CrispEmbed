@@ -1,17 +1,115 @@
 """Small deterministic tests of the Georges-specific pipeline."""
 
 import json
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
 
 import numpy as np
-from georges import context, evaluate, load_predictor, records, rank
+
+from georges import (
+    compatible_ids,
+    context,
+    evaluate,
+    load_predictor,
+    rank,
+    records,
+    supported_frame,
+)
 from georges_align import compare, compatible
+from georges_eval import cases
+from georges_review import queue
 
 
 class GeorgesTest(unittest.TestCase):
+    def test_paradigms_follow_articles_not_surface_spelling(self):
+        with TemporaryDirectory() as d:
+            data = Path(d) / "data.jsonl"
+            forms = Path(d) / "forms"
+
+            def entry(grammar, word):
+                return dict(
+                    lemma="lego",
+                    pos="VERB",
+                    grammar=grammar,
+                    source="page/1",
+                    senses=[
+                        dict(
+                            id=word,
+                            definition="test",
+                            citations=[word + " aliquid bonum"],
+                            reviewed=True,
+                        )
+                    ],
+                )
+
+            data.write_text(
+                "\n".join(
+                    json.dumps(a)
+                    for a in [
+                        entry("avi, atum, are", "legat"),
+                        entry("lēgi, lectum, ĕre", "legit"),
+                    ]
+                )
+            )
+            forms.write_text(
+                "\n".join(
+                    json.dumps(["lego", "VERB", word, citation])
+                    for word, citation in [
+                        ("legō", "legere"),
+                        ("legō", "legare"),
+                        ("legit", "legere"),
+                        ("legāvit", "legare"),
+                    ]
+                )
+            )
+            rows = records(data, forms_path=forms)
+            self.assertEqual(compatible_ids(rows, [0, 1], "legit"), [1])
+            self.assertEqual(compatible_ids(rows, [0, 1], "legavit"), [0])
+            self.assertEqual(compatible_ids(rows, [0, 1], "lego"), [0, 1])
+            self.assertEqual(compatible_ids(rows, [0, 1], "unknown"), [0, 1])
+            self.assertEqual(compatible_ids(records(data), [0, 1], "legit"), [0, 1])
+
+    def test_construction_guard_uses_only_training_rows(self):
+        rows = [
+            dict(id="sense", pos="VERB", ctx=(w, "amat", ""))
+            for w in ["sedere", "ire", "legere", "pacem"]
+        ]
+        rows[0]["infinitives"] = ["sedere", "ire", "legere"]
+        self.assertFalse(supported_frame(rows, [0, 1, 2], rows[0], rows[3]["ctx"]))
+        self.assertTrue(supported_frame(rows, [0, 1, 2], rows[0], ("", "amat", "ire")))
+        self.assertTrue(supported_frame(rows, [0, 1, 2, 3], rows[0], rows[3]["ctx"]))
+
+    def test_reject_reused_quotation(self):
+        with TemporaryDirectory() as d:
+            p = Path(d) / "data.tsv"
+            p.write_text("lux\tNOUN\t1-2.1\tLux\tLux venit!")
+            with self.assertRaisesRegex(ValueError, "Overlapping"):
+                list(cases(p, [dict(lemma="lux", pos="NOUN", group="luxuenit")]))
+
+    def test_review_only_for_new_independently_supported_pairs(self):
+        def row(sense, word):
+            return dict(
+                id=sense,
+                lemma="demo",
+                pos="VERB",
+                group=word,
+                reviewed=False,
+                definition="test",
+                ctx=[word, "demo", ""],
+                url="source",
+            )
+
+        original = [row("a", "i"), row("a", "ii"), row("b", "iii")]
+        self.assertFalse(list(queue(original, original + [row("b", "iii")])))
+        expanded = original + [row("b", "iv")]
+        (candidate,) = queue(original, expanded)
+        self.assertEqual(candidate["status"], "needs_scan_review")
+        self.assertEqual(len(candidate["senses"]), 2)
+        self.assertFalse(list(queue(expanded, expanded)))
+        self.assertFalse(list(queue([], [dict(r, reviewed=True) for r in expanded])))
+
     def test_fragment_requires_label_and_conjugation(self):
         entry = dict(lemma="laudo", pos="VERB", grammar="avi, atum, are")
         self.assertIsNone(context(entry, "militem", "candidate"))

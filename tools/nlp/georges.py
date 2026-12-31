@@ -92,16 +92,22 @@ def context(entry, citation, mode, inflections=()):
 
 def morphology(path):
     forms = defaultdict(set)
+    paradigms = defaultdict(lambda: defaultdict(set))
     if path:
         with path.open(encoding="utf8") as f:
             for line in f:
-                lemma, pos, word = json.loads(line)
+                lemma, pos, word, *citation = json.loads(line)
+                if citation:
+                    paradigms[normalize(lemma), pos][normalize(citation[0])].add(
+                        normalize(word)
+                    )
+                    continue
                 forms[normalize(lemma), pos].add(normalize(word))
-    return forms
+    return forms, paradigms
 
 
 def records(path, include_ocr=False, forms_path=None):
-    forms = morphology(forms_path)
+    forms, paradigms = morphology(forms_path)
     seen = defaultdict(dict)
     with path.open(encoding="utf8") as source:
         for line in source:
@@ -111,6 +117,10 @@ def records(path, include_ocr=False, forms_path=None):
             page = entry["source"].split("/")[-1]
             if not page.isdigit():
                 raise ValueError("Missing page identifier")
+            paradigm = paradigms[normalize(entry["lemma"]), entry["pos"]]
+            ending = normalize(entry.get("grammar", "").split(",")[-1])
+            matches = [c for c in paradigm if len(ending) >= 3 and c.endswith(ending)]
+            infinitive = matches[0] if len(matches) == 1 else ""
             for s in entry["senses"]:
                 reviewed = s.get("reviewed") is True
                 if not reviewed and not include_ocr:
@@ -139,8 +149,17 @@ def records(path, include_ocr=False, forms_path=None):
                         url="https://www.e-rara.ch/zut/content/pageview/" + page,
                         ctx=clean(ctx),
                         group=key[2],
+                        infinitive=infinitive,
                     )
-    return [next(iter(v.values())) for v in seen.values() if len(v) == 1]
+    rows = [next(iter(v.values())) for v in seen.values() if len(v) == 1]
+    if rows and forms["", "INF"]:
+        rows[0]["infinitives"] = sorted(forms["", "INF"])
+    for key, ids in inventory(rows).items():
+        if paradigms[key]:
+            rows[ids[0]]["forms"] = {
+                c: sorted(words) for c, words in paradigms[key].items()
+            }
+    return rows
 
 
 def train(path, root, out, include_ocr=False, forms_path=None):
@@ -200,12 +219,41 @@ def inventory(rows):
     return by_key
 
 
-def evaluate(rows, vectors):
+def compatible_ids(rows, ids, word):
+    """Filter only fully identified article groups with an attested paradigm."""
+    if not ids:
+        return ids
+    forms = rows[ids[0]].get("forms")
+    if not forms or any(not rows[i].get("infinitive") for i in ids):
+        return ids
+    candidates = {c for c, words in forms.items() if normalize(word) in words}
+    if not candidates:
+        return ids
+    return [i for i in ids if rows[i]["infinitive"] in candidates]
+
+
+def supported_frame(rows, ids, winner, ctx):
+    """Abstain on a missing complement shared by all examples of a verb sense."""
+    if winner["pos"] != "VERB" or "infinitives" not in rows[0]:
+        return True
+    examples = [rows[i]["ctx"] for i in ids if rows[i]["id"] == winner["id"]]
+    if len(examples) < 3:
+        return True
+    forms = set(rows[0]["infinitives"])
+
+    def has_infinitive(c):
+        return any(normalize(w) in forms for w in (c[0] + " " + c[2]).split())
+
+    return not all(map(has_infinitive, examples)) or has_infinitive(ctx)
+
+
+def evaluate(rows, vectors, constrain=False):
     counts = Counter()
     for ids in inventory(rows).values():
         for i in ids:
             # Leave every equivalent citation out, including other sense labels.
-            train = [j for j in ids if rows[j]["group"] != rows[i]["group"]]
+            pool = compatible_ids(rows, ids, rows[i]["ctx"][1]) if constrain else ids
+            train = [j for j in pool if rows[j]["group"] != rows[i]["group"]]
             if not any(rows[j]["id"] == rows[i]["id"] for j in train):
                 continue
             ranked = rank(rows, vectors, train, vectors[i])
@@ -219,7 +267,14 @@ def evaluate(rows, vectors):
                 Counter(rows[j]["id"] for j in train).most_common(1)[0][0]
                 == rows[i]["id"]
             )
-            if consistent and gap >= MIN_GAP:
+            if (
+                consistent
+                and gap >= MIN_GAP
+                and (
+                    not constrain
+                    or supported_frame(rows, train, ordered[0], rows[i]["ctx"])
+                )
+            ):
                 counts["suggested"] += 1
                 counts["suggested_correct"] += correct
     return counts
@@ -246,10 +301,12 @@ def load_predictor(root, index):
                 continue
             ctx = clean(target(text, t))
             if normalize(ctx[0] + ctx[2]):
-                jobs.append((t, by_key[keys[0]], ctx))
+                ids = compatible_ids(rows, by_key[keys[0]], ctx[1])
+                if len({rows[i]["id"] for i in ids}) >= 2:
+                    jobs.append((t, ids, ctx))
         results = []
         if jobs:
-            for (t, ids, _), query in zip(jobs, encode(root, [j[2] for j in jobs])):
+            for (t, ids, ctx), query in zip(jobs, encode(root, [j[2] for j in jobs])):
                 ranked = rank(rows, vectors, ids, query)
                 if not ranked:
                     continue
@@ -257,6 +314,8 @@ def load_predictor(root, index):
                 if gap < MIN_GAP or not consistent:
                     continue
                 best = ordered[0]
+                if not supported_frame(rows, ids, best, ctx):
+                    continue
                 results.append(
                     {
                         **{k: t[k] for k in ("start", "end", "text", "lemma")},
@@ -288,7 +347,7 @@ def main():
             parser.error("provide --entries")
         train(args.entries, args.root, index, args.include_ocr, args.forms)
     elif args.action == "evaluate":
-        print(json.dumps(evaluate(*load(index))))
+        print(json.dumps(evaluate(*load(index), constrain=True)))
     elif args.action == "serve":
         serve(None, args.origin, load_predictor(args.root, index))
     else:

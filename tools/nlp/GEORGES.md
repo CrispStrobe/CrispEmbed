@@ -60,3 +60,41 @@ python3 georges_align.py "$data/entries.jsonl" "$data/ls.xml" "$data/multilingua
 ```
 
 The aligner checks file digests and filters by normalized lemma, compatible word class and available conjugation information. It ranks up to three candidates per German sense by shared normalized quotations or fragments and then multilingual cosine. The English definitions are heuristically extracted italic spans. Pass --include-ocr for a broader review queue. Never substitute these links for trained or independently reviewed senses. Run `python3 -m unittest test_georges test_latin_wsd` for offline regression tests.
+
+## Independent sentences and morphology
+
+Recreate the forms and index with the commands above to enable these checks. Older three-column morphology files and indexes still work without the extra evidence. For multiply attested verb lemmas the optional fourth column carries the WORDS citation form. The index matches it to a unique infinitive ending in each Georges article. When all articles can be identified, an observed verb form removes incompatible paradigms from both the winning sense and the alternatives. Ambiguous forms retain all matching articles. An unknown form leaves the original ranking intact. Separately, when all three or more training examples of a verb sense contain a neighboring infinitive, the helper withholds that sense if the new context has none recognized. The infinitive vocabulary is limited to forms recognized in the source snippets. Ambiguous infinitives can pass this heuristic and unseen infinitives can lead to abstention.
+
+Run from tools/nlp with the updated checked index.
+
+```sh
+python3 georges_eval.py "$dir"
+python3 georges_eval.py "$dir" --validation
+```
+
+The TSV files contain newly composed sentences with intended sense labels. They are separate from dictionary training and are not an expert-annotated corpus. The evaluator rejects exact normalized training overlap, duplicate sentences, partial targets and missing or ambiguous label IDs. It compares identical embeddings with and without the two morphology checks. The output includes per-lemma abstentions and counts of expected labels lost during filtering.
+
+| Suite | Method | First choice correct | Suggestions | Correct suggestions | Abstentions |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 35 development cases | Original | 11 | 6 | 4 | 29 |
+| 35 development cases | With morphology | 11 | 4 | 4 | 31 |
+| 21 separate validation cases | Original | 6 | 4 | 4 | 17 |
+| 21 separate validation cases | With morphology | 7 | 4 | 4 | 17 |
+
+The infinitive guard was developed after inspecting the first suite. Paradigm checks narrowed 9 and 6 candidate sets respectively without dropping the intended answer. The validation suite is too small to infer broad accuracy. Both runs still leave most cases unanswered. In the 187 eligible dictionary cases the updated ranker got 76 first choices and 40 of 46 suggestions right.
+
+## OCR review queue
+
+The [Folio extractor](https://github.com/CrispStrobe/CrispFolio/blob/main/tool/GEORGES.md) accepts an optional WORDS vocabulary to recover Latin phrases preceding German explanations. Use the same forms file for both scans so only changes to extraction affect the queue.
+
+```sh
+python3 georges_review.py "$data/entries.jsonl" "$data/extended.jsonl" "$data/extended-forms.jsonl" > "$data/review.jsonl"
+```
+
+Each queued item has at least two unchecked senses with two distinct normalized examples each. Ranked by support for the second best represented sense, the items include scan links and normalized model contexts. Check the original article boundaries, German text and quotations on the scan. Duplicate snippets and previously eligible pairs do not increase the count. The initial comparison identified 171 new lemma and class pairs. The extended OCR trial covered 8,768 contexts for 4,747 senses and 2,542 lemma keys. Its filtered predictions agreed with the OCR labels on 626 of 871 attempts among 4,801 eligible cases. This is noisy label agreement only. Never use review candidates as editorial translations.
+
+## Additional scan trial
+
+Prepare a separate index using [the second Folio sample](https://github.com/CrispStrobe/CrispFolio/blob/f084a62f1221bb62ab0927116314e63eb52d95cd/tool/GEORGES.md#additional-latin-spans-and-a-second-sample) and its own morphology export. Run `python3 georges_eval.py "$trial" --second-sample` with that directory. The trial adds *admiratio*, *miseria* and two numbered *saltus* articles. It contains 224 contexts for 66 senses and ten lemma keys in total. The intended labels in the TSV refer to the extractor's one-based sequence of senses, which can differ from printed section numbers.
+
+On nine authored sentences for the new lemmas, six first choices matched the intended sense. Two suggestions passed the gates, both correct. Seven cases elicited no suggestion. The sample is too small to promote this trial over the default. To try it locally, keep the original model and Lewis & Short files in `$dir` and start `python3 latin_wsd.py serve "$dir" --georges "$trial/georges.npz"`.
