@@ -162,6 +162,10 @@ Two equal-update trials compare rare unpointed nominal and finite-verb replay ag
 
 Two equal-update continuations test automatically labelled contexts from al-Ḫwārizmī and Ibn al-Ǧawzī. The fit verifies the original Arabic editions and screens shared sentences and phrases using held-out surface strings. Cheikho's collection remains reserved for annotation. [Training inputs and native comparisons](docs/validation/nlp/tafsir-classical-replay/README.md)
 
+## Cheikho POS review packet
+
+Four parts of the reserved edition supply 27 passages with verifiable source offsets. Eleven form a model-assisted pilot and 16 are reserved for human annotation. Native review tools compare exact tag and byte-span agreement with the sealed pilot labels. [Packet and native results](docs/validation/nlp/cheikho-pos-review/README.md)
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.

@@ -1,0 +1,4406 @@
+{
+  "schema": 1,
+  "language": "ar",
+  "status": "needs_review",
+  "source": {
+    "edition": "Arbaʿ rasāʾil li-qudamāʾ falāsifat al-Yūnān wa-Ibn al-ʿIbrī",
+    "attribution": "Louis Cheikho",
+    "release": "1923 collection edited by Louis Cheikho, Hindawi 2018. Includes texts attributed to Themistius, Aristotle, Bar Hebraeus and Plato; collection-level attribution, not an assertion of authenticity.",
+    "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/660d2884fd8702ae64c0862a62ff211a5e475a20/authors/louis-cheikho/works/four-graeco-arabic-treatises/hindawi-hallberg-71846303/ar-etext.txt",
+    "sha256": "8a604edfd747046113524dccbe4059dcc3a4493a8086ae26ef9c7c2de1bb5c57",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "hallberg": "https://doi.org/10.5878/7rbh-gy93",
+    "registry": "https://raw.githubusercontent.com/CrispStrobe/CrispFolio/23b9730076370b8290b3dc8d6918f888ab253207/tool/hq_arabic_classical_supplement.json",
+    "registry_sha256": "376ae751a63b279cddfd6ec88a83413665abe60236b58c67829b45b01c0edc95"
+  },
+  "sections": {
+    "themistius": {
+      "title": "رسالة دامسْطيوس في السياسة",
+      "lines": [
+        [
+          16,
+          22
+        ],
+        [
+          26,
+          60
+        ]
+      ],
+      "screened": 27
+    },
+    "household": {
+      "title": "كتاب تدبير المنزل",
+      "lines": [
+        [
+          90,
+          90
+        ],
+        [
+          94,
+          102
+        ],
+        [
+          106,
+          110
+        ],
+        [
+          114,
+          114
+        ],
+        [
+          118,
+          122
+        ],
+        [
+          126,
+          126
+        ],
+        [
+          130,
+          132
+        ],
+        [
+          136,
+          148
+        ],
+        [
+          152,
+          172
+        ],
+        [
+          176,
+          180
+        ],
+        [
+          184,
+          190
+        ],
+        [
+          194,
+          200
+        ],
+        [
+          204,
+          218
+        ]
+      ],
+      "screened": 59
+    },
+    "bar-hebraeus": {
+      "title": "الأحاديث المطربة لابن العبري",
+      "lines": [
+        [
+          310,
+          378
+        ],
+        [
+          382,
+          412
+        ],
+        [
+          416,
+          432
+        ],
+        [
+          436,
+          452
+        ],
+        [
+          456,
+          474
+        ],
+        [
+          478,
+          488
+        ],
+        [
+          492,
+          540
+        ],
+        [
+          544,
+          552
+        ],
+        [
+          556,
+          566
+        ],
+        [
+          570,
+          580
+        ],
+        [
+          584,
+          612
+        ],
+        [
+          616,
+          626
+        ],
+        [
+          630,
+          648
+        ],
+        [
+          652,
+          708
+        ],
+        [
+          712,
+          728
+        ],
+        [
+          732,
+          738
+        ]
+      ],
+      "screened": 265
+    },
+    "plato-letter": {
+      "title": "رسالة قديمة منسوبة إلى أفلاطون",
+      "lines": [
+        [
+          762,
+          788
+        ]
+      ],
+      "screened": 8
+    }
+  },
+  "exclusions": {
+    "tests": {
+      "padt": {
+        "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+      },
+      "ar_pud": {
+        "ar_pud-ud-test.conllu": "git-blob:075361d5425ea0d43ff6b4f5459a306e26df6fbf"
+      },
+      "passages": "5ebca568c08617afbf00ebdd0c5e5aa1e975db27557eb752bcdfe2cc75288bc4"
+    },
+    "labelled_rows": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "tafsir_alignment": "20a911c689d2b7379a087a22d34c37ac9fead988bd51858f124c83a1d3d0e9be",
+    "classical_editions": {
+      "25242408": "45a9f1dcdd124708c5c1039842b43aecaf86cedf2455d86c7da5fcf9b54abf82",
+      "90909497": "c3237823442afd8cd80dc892171ab3a564411ef7d8200be676a04e9693eb4adb"
+    }
+  },
+  "passages": [
+    {
+      "id": "0985d162473652da18d4d61771916339f6e0a5db806b2fff6c366fe9e5ca0fec",
+      "section": "themistius",
+      "line": 20,
+      "source_start": 8118,
+      "source_end": 8256,
+      "text": "ويحتاج إلى العلاج ليغير الكيفيَّات التي به ولما ينالهُ من تفرُّق الاتِّصال.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 12,
+          "form": "ويحتاج",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 13,
+          "end": 19,
+          "form": "إلى",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 20,
+          "end": 32,
+          "form": "العلاج",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 33,
+          "end": 43,
+          "form": "ليغير",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 44,
+          "end": 64,
+          "form": "الكيفيَّات",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 65,
+          "end": 73,
+          "form": "التي",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 74,
+          "end": 78,
+          "form": "به",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 79,
+          "end": 87,
+          "form": "ولما",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 88,
+          "end": 100,
+          "form": "ينالهُ",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 101,
+          "end": 105,
+          "form": "من",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 106,
+          "end": 118,
+          "form": "تفرُّق",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 119,
+          "end": 137,
+          "form": "الاتِّصال",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 137,
+          "end": 138,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    },
+    {
+      "id": "151f89da5686d35cdcb1a207bc3997cef457641f5c9f8e008507726bc2426692",
+      "section": "themistius",
+      "line": 26,
+      "source_start": 9825,
+      "source_end": 10122,
+      "text": "فلمَّا كان الإنسان محتاجًا إلى الغذاء للسبب الذي قدَّمنا ذكره، وإلى التناسل خلق الله عزَّ وجلَّ فيه شهوة هذين، وقرن بهما لذَّةً قوية عجيبة ليضطرَّه إلى استعمالها.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 12,
+          "form": "فلمَّا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 13,
+          "end": 19,
+          "form": "كان",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 20,
+          "end": 34,
+          "form": "الإنسان",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 35,
+          "end": 49,
+          "form": "محتاجًا",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 50,
+          "end": 56,
+          "form": "إلى",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 57,
+          "end": 69,
+          "form": "الغذاء",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 70,
+          "end": 80,
+          "form": "للسبب",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 81,
+          "end": 89,
+          "form": "الذي",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 90,
+          "end": 104,
+          "form": "قدَّمنا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 105,
+          "end": 113,
+          "form": "ذكره",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 113,
+          "end": 115,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 116,
+          "end": 124,
+          "form": "وإلى",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 125,
+          "end": 139,
+          "form": "التناسل",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 140,
+          "end": 146,
+          "form": "خلق",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 147,
+          "end": 155,
+          "form": "الله",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 156,
+          "end": 164,
+          "form": "عزَّ",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 165,
+          "end": 175,
+          "form": "وجلَّ",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 176,
+          "end": 182,
+          "form": "فيه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 183,
+          "end": 191,
+          "form": "شهوة",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 192,
+          "end": 200,
+          "form": "هذين",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 200,
+          "end": 202,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 203,
+          "end": 211,
+          "form": "وقرن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 212,
+          "end": 220,
+          "form": "بهما",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 221,
+          "end": 233,
+          "form": "لذَّةً",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 234,
+          "end": 242,
+          "form": "قوية",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 243,
+          "end": 253,
+          "form": "عجيبة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 254,
+          "end": 270,
+          "form": "ليضطرَّه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 271,
+          "end": 277,
+          "form": "إلى",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 278,
+          "end": 296,
+          "form": "استعمالها",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 296,
+          "end": 297,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    },
+    {
+      "id": "3b00eaf0feeb486fbe53f4e1fac6f3a5df00d048d548534516f47f9b83e66e4a",
+      "section": "themistius",
+      "line": 30,
+      "source_start": 12972,
+      "source_end": 13270,
+      "text": "فإمَّا طريق إصلاح الإنسان لنفسه ومداراتها واستنقاذها ممَّا وقعت فيه من الشرور، فيكون بمفارقة الأفعال الرديئة ومجانبتها والتوبة، واستعمال ضد الحال التي كان عليها.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 12,
+          "form": "فإمَّا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "form": "طريق",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 22,
+          "end": 32,
+          "form": "إصلاح",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 33,
+          "end": 47,
+          "form": "الإنسان",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 48,
+          "end": 58,
+          "form": "لنفسه",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 59,
+          "end": 77,
+          "form": "ومداراتها",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 78,
+          "end": 98,
+          "form": "واستنقاذها",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 99,
+          "end": 109,
+          "form": "ممَّا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 110,
+          "end": 118,
+          "form": "وقعت",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 119,
+          "end": 125,
+          "form": "فيه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 126,
+          "end": 130,
+          "form": "من",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 131,
+          "end": 143,
+          "form": "الشرور",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 143,
+          "end": 145,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 146,
+          "end": 156,
+          "form": "فيكون",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 157,
+          "end": 171,
+          "form": "بمفارقة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 172,
+          "end": 186,
+          "form": "الأفعال",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 187,
+          "end": 201,
+          "form": "الرديئة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 202,
+          "end": 220,
+          "form": "ومجانبتها",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 221,
+          "end": 235,
+          "form": "والتوبة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 235,
+          "end": 237,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 238,
+          "end": 254,
+          "form": "واستعمال",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 255,
+          "end": 259,
+          "form": "ضد",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 260,
+          "end": 270,
+          "form": "الحال",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 271,
+          "end": 279,
+          "form": "التي",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 280,
+          "end": 286,
+          "form": "كان",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 287,
+          "end": 297,
+          "form": "عليها",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 297,
+          "end": 298,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "3c8cee124eb23d4396c66af1b644e11036d1b521d76ce0a84ed5af85b987716b",
+      "section": "themistius",
+      "line": 38,
+      "source_start": 16540,
+      "source_end": 16658,
+      "text": "ومنهم من لا يتنبَّه عليه ولا يقبله متى سمعه من غيره وهذا شر الناس.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 10,
+          "form": "ومنهم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 11,
+          "end": 15,
+          "form": "من",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 16,
+          "end": 20,
+          "form": "لا",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 21,
+          "end": 35,
+          "form": "يتنبَّه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 36,
+          "end": 44,
+          "form": "عليه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 45,
+          "end": 51,
+          "form": "ولا",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 52,
+          "end": 62,
+          "form": "يقبله",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 63,
+          "end": 69,
+          "form": "متى",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 70,
+          "end": 78,
+          "form": "سمعه",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 79,
+          "end": 83,
+          "form": "من",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 84,
+          "end": 92,
+          "form": "غيره",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 93,
+          "end": 101,
+          "form": "وهذا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 102,
+          "end": 106,
+          "form": "شر",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 107,
+          "end": 117,
+          "form": "الناس",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 117,
+          "end": 118,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "3482b3cf5ca4ffc9435a1a5bf735ce8c14d0e234e3b852e6fa6f387a156d5216",
+      "section": "themistius",
+      "line": 40,
+      "source_start": 18084,
+      "source_end": 18247,
+      "text": "فليس يوجد محارب ولا معتدٍ ولا متخطٍّ طورَهُ، كلٌّ قد لزم طبقته ووقف في ظلِّه، وعرف مقداره.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 8,
+          "form": "فليس",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 9,
+          "end": 17,
+          "form": "يوجد",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 18,
+          "end": 28,
+          "form": "محارب",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 29,
+          "end": 35,
+          "form": "ولا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 36,
+          "end": 46,
+          "form": "معتدٍ",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 47,
+          "end": 53,
+          "form": "ولا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 54,
+          "end": 66,
+          "form": "متخطٍّ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 67,
+          "end": 79,
+          "form": "طورَهُ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 79,
+          "end": 81,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 82,
+          "end": 90,
+          "form": "كلٌّ",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 91,
+          "end": 95,
+          "form": "قد",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 96,
+          "end": 102,
+          "form": "لزم",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 103,
+          "end": 113,
+          "form": "طبقته",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 114,
+          "end": 122,
+          "form": "ووقف",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 123,
+          "end": 127,
+          "form": "في",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 128,
+          "end": 138,
+          "form": "ظلِّه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 138,
+          "end": 140,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 141,
+          "end": 149,
+          "form": "وعرف",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 150,
+          "end": 162,
+          "form": "مقداره",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 162,
+          "end": 163,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "265a63a17a82c1ba45134991ce7a0a496e47e6788de8ee9de67fa4e5c87e7cd4",
+      "section": "themistius",
+      "line": 42,
+      "source_start": 19733,
+      "source_end": 20075,
+      "text": "فواجبٌ من ذلك أن يكون المتقلَّد لسياستهم معرَّى من الشره قاهرًا للذَّاته لا يطلق لنفسه منها إلَّا ما كان به قوام بدنه، فإنَّ من قهرته لذاته فهو عبدٌ لها ومن كان عبدًا فليس له بالحقيقة مُلك.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 12,
+          "form": "فواجبٌ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 13,
+          "end": 17,
+          "form": "من",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 18,
+          "end": 24,
+          "form": "ذلك",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 25,
+          "end": 29,
+          "form": "أن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 30,
+          "end": 38,
+          "form": "يكون",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 39,
+          "end": 57,
+          "form": "المتقلَّد",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 58,
+          "end": 74,
+          "form": "لسياستهم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 75,
+          "end": 87,
+          "form": "معرَّى",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 88,
+          "end": 92,
+          "form": "من",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 93,
+          "end": 103,
+          "form": "الشره",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 104,
+          "end": 116,
+          "form": "قاهرًا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 117,
+          "end": 133,
+          "form": "للذَّاته",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 134,
+          "end": 138,
+          "form": "لا",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 139,
+          "end": 147,
+          "form": "يطلق",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 148,
+          "end": 158,
+          "form": "لنفسه",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 159,
+          "end": 167,
+          "form": "منها",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 168,
+          "end": 178,
+          "form": "إلَّا",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 179,
+          "end": 183,
+          "form": "ما",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 184,
+          "end": 190,
+          "form": "كان",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 191,
+          "end": 195,
+          "form": "به",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 196,
+          "end": 204,
+          "form": "قوام",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 205,
+          "end": 213,
+          "form": "بدنه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 213,
+          "end": 215,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 216,
+          "end": 226,
+          "form": "فإنَّ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 227,
+          "end": 231,
+          "form": "من",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 232,
+          "end": 242,
+          "form": "قهرته",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 243,
+          "end": 253,
+          "form": "لذاته",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 254,
+          "end": 260,
+          "form": "فهو",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 261,
+          "end": 269,
+          "form": "عبدٌ",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 270,
+          "end": 276,
+          "form": "لها",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 277,
+          "end": 283,
+          "form": "ومن",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 284,
+          "end": 290,
+          "form": "كان",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 291,
+          "end": 301,
+          "form": "عبدًا",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 302,
+          "end": 310,
+          "form": "فليس",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 311,
+          "end": 315,
+          "form": "له",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 316,
+          "end": 332,
+          "form": "بالحقيقة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 333,
+          "end": 341,
+          "form": "مُلك",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 341,
+          "end": 342,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "305a6251ee0d7ac45dacfdfd079536864c3bb1b07c227abfe7d79fdfccfc7692",
+      "section": "themistius",
+      "line": 52,
+      "source_start": 23624,
+      "source_end": 23820,
+      "text": "ويميِّز منهم الشيخ الفاني ومَن نالته آفة فأضعفت قواه، إلَّا أن يكون يصلح للمشورة والرأي والتدبير في الحروب.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 14,
+          "form": "ويميِّز",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "form": "منهم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 24,
+          "end": 34,
+          "form": "الشيخ",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 35,
+          "end": 47,
+          "form": "الفاني",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 48,
+          "end": 56,
+          "form": "ومَن",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 57,
+          "end": 67,
+          "form": "نالته",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 68,
+          "end": 74,
+          "form": "آفة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 75,
+          "end": 87,
+          "form": "فأضعفت",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 88,
+          "end": 96,
+          "form": "قواه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 96,
+          "end": 98,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 99,
+          "end": 109,
+          "form": "إلَّا",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 110,
+          "end": 114,
+          "form": "أن",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 115,
+          "end": 123,
+          "form": "يكون",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 124,
+          "end": 132,
+          "form": "يصلح",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 133,
+          "end": 147,
+          "form": "للمشورة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 148,
+          "end": 160,
+          "form": "والرأي",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 161,
+          "end": 177,
+          "form": "والتدبير",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 178,
+          "end": 182,
+          "form": "في",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 183,
+          "end": 195,
+          "form": "الحروب",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 195,
+          "end": 196,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "225b152566b3ad63c38379720782fd186f6c710cb169fca6b4064e5fb836aea5",
+      "section": "themistius",
+      "line": 60,
+      "source_start": 27833,
+      "source_end": 27963,
+      "text": "فمعلوم أن جميع ما وصفنا به الملك ينبغي أن يكون في وزيره موجودًا والسلام.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 12,
+          "form": "فمعلوم",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 13,
+          "end": 17,
+          "form": "أن",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 18,
+          "end": 26,
+          "form": "جميع",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 27,
+          "end": 31,
+          "form": "ما",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 32,
+          "end": 42,
+          "form": "وصفنا",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 43,
+          "end": 47,
+          "form": "به",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 48,
+          "end": 58,
+          "form": "الملك",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 59,
+          "end": 69,
+          "form": "ينبغي",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 70,
+          "end": 74,
+          "form": "أن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 75,
+          "end": 83,
+          "form": "يكون",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 84,
+          "end": 88,
+          "form": "في",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 89,
+          "end": 99,
+          "form": "وزيره",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 100,
+          "end": 114,
+          "form": "موجودًا",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 115,
+          "end": 129,
+          "form": "والسلام",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 129,
+          "end": 130,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    },
+    {
+      "id": "0ef1550d2d1ce1234692cf687d76ed7bdc50a0a142c6dca84dcd06dc4e95c822",
+      "section": "household",
+      "line": 100,
+      "source_start": 38271,
+      "source_end": 38480,
+      "text": "وإن كان فيه احتمال لتعلُّم كثير منها فليس فيه احتمال لتعلُّمها كلها، والإنسان محتاج في تدبيره معاشهُ إلى الصناعات.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "form": "وإن",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 7,
+          "end": 13,
+          "form": "كان",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "form": "فيه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 21,
+          "end": 33,
+          "form": "احتمال",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 34,
+          "end": 48,
+          "form": "لتعلُّم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 49,
+          "end": 57,
+          "form": "كثير",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 58,
+          "end": 66,
+          "form": "منها",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 67,
+          "end": 75,
+          "form": "فليس",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 76,
+          "end": 82,
+          "form": "فيه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 83,
+          "end": 95,
+          "form": "احتمال",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 96,
+          "end": 114,
+          "form": "لتعلُّمها",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 115,
+          "end": 123,
+          "form": "كلها",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 123,
+          "end": 125,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 126,
+          "end": 142,
+          "form": "والإنسان",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 143,
+          "end": 153,
+          "form": "محتاج",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 154,
+          "end": 158,
+          "form": "في",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 159,
+          "end": 171,
+          "form": "تدبيره",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 172,
+          "end": 184,
+          "form": "معاشهُ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 185,
+          "end": 191,
+          "form": "إلى",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 192,
+          "end": 208,
+          "form": "الصناعات",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 208,
+          "end": 209,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "0641ad91e999b2ef3b6b0830a1a50b1bb82654fe038435a1812d6b9b8af5e399",
+      "section": "household",
+      "line": 102,
+      "source_start": 38482,
+      "source_end": 38789,
+      "text": "والصناعات أيضًا مضمَّنٌ بعضها ببعض كالبناء الذي يحتاج إلى النجار، والنجار يحتاج إلى صناعة الحدادين وصناعة الحدادين تحتاج إلى أصحاب المعادن، وتلك الصناعة إلى البنَّاء.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 18,
+          "form": "والصناعات",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 19,
+          "end": 29,
+          "form": "أيضًا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 30,
+          "end": 44,
+          "form": "مضمَّنٌ",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 45,
+          "end": 55,
+          "form": "بعضها",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 56,
+          "end": 64,
+          "form": "ببعض",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 65,
+          "end": 79,
+          "form": "كالبناء",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 80,
+          "end": 88,
+          "form": "الذي",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 89,
+          "end": 99,
+          "form": "يحتاج",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 100,
+          "end": 106,
+          "form": "إلى",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 107,
+          "end": 119,
+          "form": "النجار",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 119,
+          "end": 121,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 122,
+          "end": 136,
+          "form": "والنجار",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 137,
+          "end": 147,
+          "form": "يحتاج",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 148,
+          "end": 154,
+          "form": "إلى",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 155,
+          "end": 165,
+          "form": "صناعة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 166,
+          "end": 182,
+          "form": "الحدادين",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 183,
+          "end": 195,
+          "form": "وصناعة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 196,
+          "end": 212,
+          "form": "الحدادين",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 213,
+          "end": 223,
+          "form": "تحتاج",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 224,
+          "end": 230,
+          "form": "إلى",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 231,
+          "end": 241,
+          "form": "أصحاب",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 242,
+          "end": 256,
+          "form": "المعادن",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 256,
+          "end": 258,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 259,
+          "end": 267,
+          "form": "وتلك",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 268,
+          "end": 282,
+          "form": "الصناعة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 283,
+          "end": 289,
+          "form": "إلى",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 290,
+          "end": 306,
+          "form": "البنَّاء",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 306,
+          "end": 307,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    },
+    {
+      "id": "119ce0bd91a196128719c3d34f34a41e6a6bbde2765d3a73e198420aa421e675",
+      "section": "household",
+      "line": 132,
+      "source_start": 50520,
+      "source_end": 50637,
+      "text": "والمقتِّر يُؤتى من قِبَل أنه لا يعرف الواجب وما في تركه من النقص.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 18,
+          "form": "والمقتِّر",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 19,
+          "end": 29,
+          "form": "يُؤتى",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 30,
+          "end": 34,
+          "form": "من",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 35,
+          "end": 45,
+          "form": "قِبَل",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 46,
+          "end": 52,
+          "form": "أنه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 53,
+          "end": 57,
+          "form": "لا",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 58,
+          "end": 66,
+          "form": "يعرف",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 67,
+          "end": 79,
+          "form": "الواجب",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 80,
+          "end": 86,
+          "form": "وما",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 87,
+          "end": 91,
+          "form": "في",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 92,
+          "end": 100,
+          "form": "تركه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 101,
+          "end": 105,
+          "form": "من",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 106,
+          "end": 116,
+          "form": "النقص",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 116,
+          "end": 117,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "20fcfd7e1551387f3ff196aa8acb7b91060d0d3f5a6e30cc82b5e0304c7864ed",
+      "section": "household",
+      "line": 164,
+      "source_start": 68347,
+      "source_end": 68479,
+      "text": "فالذي يحتاج إليه الولد من المرأة أمران: أحدهما من البدن، والآخر من النفس.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 10,
+          "form": "فالذي",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 11,
+          "end": 21,
+          "form": "يحتاج",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "form": "إليه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 31,
+          "end": 41,
+          "form": "الولد",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 42,
+          "end": 46,
+          "form": "من",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 47,
+          "end": 59,
+          "form": "المرأة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 60,
+          "end": 70,
+          "form": "أمران",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 70,
+          "end": 71,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 72,
+          "end": 84,
+          "form": "أحدهما",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 85,
+          "end": 89,
+          "form": "من",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 90,
+          "end": 100,
+          "form": "البدن",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 100,
+          "end": 102,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 103,
+          "end": 115,
+          "form": "والآخر",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 116,
+          "end": 120,
+          "form": "من",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 121,
+          "end": 131,
+          "form": "النفس",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 131,
+          "end": 132,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "034e777f9607463fc44c405173a15b0703c75acba40290b0e0eea45a19d31506",
+      "section": "household",
+      "line": 168,
+      "source_start": 71241,
+      "source_end": 71544,
+      "text": "وهل يتم هذا كله إلَّا مع صيانة النفس واطِّراح الشهوات واللذات إلا ما حَسُن منها وبَعُد عن الغلو ثم الصبر على الأذى، واحتمال المشَقَّة والسخاء بالنفس والانقياد للعدل؟",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "form": "وهل",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 7,
+          "end": 13,
+          "form": "يتم",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "form": "هذا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 21,
+          "end": 27,
+          "form": "كله",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 28,
+          "end": 38,
+          "form": "إلَّا",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 39,
+          "end": 43,
+          "form": "مع",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 44,
+          "end": 54,
+          "form": "صيانة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 55,
+          "end": 65,
+          "form": "النفس",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 66,
+          "end": 82,
+          "form": "واطِّراح",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 83,
+          "end": 97,
+          "form": "الشهوات",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 98,
+          "end": 112,
+          "form": "واللذات",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 113,
+          "end": 119,
+          "form": "إلا",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 120,
+          "end": 124,
+          "form": "ما",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 125,
+          "end": 135,
+          "form": "حَسُن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 136,
+          "end": 144,
+          "form": "منها",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 145,
+          "end": 157,
+          "form": "وبَعُد",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 158,
+          "end": 162,
+          "form": "عن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 163,
+          "end": 173,
+          "form": "الغلو",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 174,
+          "end": 178,
+          "form": "ثم",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 179,
+          "end": 189,
+          "form": "الصبر",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 190,
+          "end": 196,
+          "form": "على",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 197,
+          "end": 207,
+          "form": "الأذى",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 207,
+          "end": 209,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 210,
+          "end": 224,
+          "form": "واحتمال",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 225,
+          "end": 243,
+          "form": "المشَقَّة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 244,
+          "end": 258,
+          "form": "والسخاء",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 259,
+          "end": 271,
+          "form": "بالنفس",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 272,
+          "end": 290,
+          "form": "والانقياد",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 291,
+          "end": 301,
+          "form": "للعدل",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 301,
+          "end": 303,
+          "form": "؟",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    },
+    {
+      "id": "171afebb26b0700bbd9ebe32be9a87a592912d9d532edeca54d1c4bc73e10dbe",
+      "section": "household",
+      "line": 172,
+      "source_start": 73739,
+      "source_end": 73808,
+      "text": "ثمَّ يتلو أمر المرأَة أمر الولد فأقول:",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 8,
+          "form": "ثمَّ",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 9,
+          "end": 17,
+          "form": "يتلو",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 18,
+          "end": 24,
+          "form": "أمر",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 25,
+          "end": 39,
+          "form": "المرأَة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 40,
+          "end": 46,
+          "form": "أمر",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 47,
+          "end": 57,
+          "form": "الولد",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 58,
+          "end": 68,
+          "form": "فأقول",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 68,
+          "end": 69,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "09d9c0fe94252da7f4d911fd80072de8ecd46a27a6b4b92638147e5002bb916b",
+      "section": "household",
+      "line": 190,
+      "source_start": 83245,
+      "source_end": 83425,
+      "text": "ووقت الطعام بالنهار للصبي هو الوقت الذي يكون قد فرغ فيه من وظيفته التي يتعلَّمها وتعب تعبًا كافيًا.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 8,
+          "form": "ووقت",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 9,
+          "end": 21,
+          "form": "الطعام",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 22,
+          "end": 36,
+          "form": "بالنهار",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 37,
+          "end": 47,
+          "form": "للصبي",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 48,
+          "end": 52,
+          "form": "هو",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 53,
+          "end": 63,
+          "form": "الوقت",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 64,
+          "end": 72,
+          "form": "الذي",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 73,
+          "end": 81,
+          "form": "يكون",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 82,
+          "end": 86,
+          "form": "قد",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 87,
+          "end": 93,
+          "form": "فرغ",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 94,
+          "end": 100,
+          "form": "فيه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 101,
+          "end": 105,
+          "form": "من",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 106,
+          "end": 118,
+          "form": "وظيفته",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 119,
+          "end": 127,
+          "form": "التي",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 128,
+          "end": 146,
+          "form": "يتعلَّمها",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 147,
+          "end": 155,
+          "form": "وتعب",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 156,
+          "end": 166,
+          "form": "تعبًا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 167,
+          "end": 179,
+          "form": "كافيًا",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 179,
+          "end": 180,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    },
+    {
+      "id": "12962dd2527b9a68936f8eb54c69b91b471096030bcc008d9b42e903b4a95a89",
+      "section": "household",
+      "line": 218,
+      "source_start": 96026,
+      "source_end": 96236,
+      "text": "وينبغي أن ىحدر (يحذَّر) على الصبيِّ الجماعُ أو أن يُعَرَّف شيء (شيئًا) من أمر الجماع أو يقارنه (يقاربُهُ) حتى يتزوَّج.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 12,
+          "form": "وينبغي",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 13,
+          "end": 17,
+          "form": "أن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 18,
+          "end": 26,
+          "form": "ىحدر",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 27,
+          "end": 28,
+          "form": "(",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 28,
+          "end": 40,
+          "form": "يحذَّر",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 40,
+          "end": 41,
+          "form": ")",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 42,
+          "end": 48,
+          "form": "على",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 49,
+          "end": 63,
+          "form": "الصبيِّ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 64,
+          "end": 78,
+          "form": "الجماعُ",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 79,
+          "end": 83,
+          "form": "أو",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 84,
+          "end": 88,
+          "form": "أن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 89,
+          "end": 105,
+          "form": "يُعَرَّف",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 106,
+          "end": 112,
+          "form": "شيء",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 113,
+          "end": 114,
+          "form": "(",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 114,
+          "end": 124,
+          "form": "شيئًا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 124,
+          "end": 125,
+          "form": ")",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 126,
+          "end": 130,
+          "form": "من",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 131,
+          "end": 137,
+          "form": "أمر",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 138,
+          "end": 150,
+          "form": "الجماع",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 151,
+          "end": 155,
+          "form": "أو",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 156,
+          "end": 168,
+          "form": "يقارنه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 169,
+          "end": 170,
+          "form": "(",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 170,
+          "end": 186,
+          "form": "يقاربُهُ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 186,
+          "end": 187,
+          "form": ")",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 188,
+          "end": 194,
+          "form": "حتى",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 195,
+          "end": 209,
+          "form": "يتزوَّج",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 209,
+          "end": 210,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "065eb6e890cebf47566536a00ee3ef2fb544253cd015bcbaeb41d7053e6e776b",
+      "section": "bar-hebraeus",
+      "line": 442,
+      "source_start": 134303,
+      "source_end": 134427,
+      "text": "قال آخر: إنَّ كثرة الأكل تُعمي القلب كما أنَّ كثرة الماء تُفسد الزرع.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "form": "قال",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 7,
+          "end": 13,
+          "form": "آخر",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 13,
+          "end": 14,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "form": "إنَّ",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "form": "كثرة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 33,
+          "end": 43,
+          "form": "الأكل",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 44,
+          "end": 54,
+          "form": "تُعمي",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 55,
+          "end": 65,
+          "form": "القلب",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 66,
+          "end": 72,
+          "form": "كما",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 73,
+          "end": 81,
+          "form": "أنَّ",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 82,
+          "end": 90,
+          "form": "كثرة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 91,
+          "end": 101,
+          "form": "الماء",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 102,
+          "end": 112,
+          "form": "تُفسد",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 113,
+          "end": 123,
+          "form": "الزرع",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 123,
+          "end": 124,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "04771019db53fddfa28adca0cb1594ac46c4edb2df4d801ca3c6160ec9328d28",
+      "section": "bar-hebraeus",
+      "line": 452,
+      "source_start": 135217,
+      "source_end": 135526,
+      "text": "قال آخر: ينبغي لرئيس الشعب أن يقوم ذاته أوَّلًا، ثم يسعى بعد ذلك في تقويم من هم تحت يده، وإلَّا أشبه رجلًا يروم تقويم الظل المعوج قبل أن يقوِّم الجسم الذي يتكوَّن منه الظل.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "form": "قال",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 7,
+          "end": 13,
+          "form": "آخر",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 13,
+          "end": 14,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 15,
+          "end": 25,
+          "form": "ينبغي",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 26,
+          "end": 36,
+          "form": "لرئيس",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 37,
+          "end": 47,
+          "form": "الشعب",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 48,
+          "end": 52,
+          "form": "أن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 53,
+          "end": 61,
+          "form": "يقوم",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 62,
+          "end": 70,
+          "form": "ذاته",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 71,
+          "end": 85,
+          "form": "أوَّلًا",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 85,
+          "end": 87,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 88,
+          "end": 92,
+          "form": "ثم",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 93,
+          "end": 101,
+          "form": "يسعى",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 102,
+          "end": 108,
+          "form": "بعد",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 109,
+          "end": 115,
+          "form": "ذلك",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 116,
+          "end": 120,
+          "form": "في",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 121,
+          "end": 131,
+          "form": "تقويم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 132,
+          "end": 136,
+          "form": "من",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 137,
+          "end": 141,
+          "form": "هم",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 142,
+          "end": 148,
+          "form": "تحت",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 149,
+          "end": 155,
+          "form": "يده",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 155,
+          "end": 157,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 158,
+          "end": 170,
+          "form": "وإلَّا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 171,
+          "end": 179,
+          "form": "أشبه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 180,
+          "end": 190,
+          "form": "رجلًا",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 191,
+          "end": 199,
+          "form": "يروم",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 200,
+          "end": 210,
+          "form": "تقويم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 211,
+          "end": 219,
+          "form": "الظل",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 220,
+          "end": 232,
+          "form": "المعوج",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 233,
+          "end": 239,
+          "form": "قبل",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 240,
+          "end": 244,
+          "form": "أن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 245,
+          "end": 257,
+          "form": "يقوِّم",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 258,
+          "end": 268,
+          "form": "الجسم",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 269,
+          "end": 277,
+          "form": "الذي",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 278,
+          "end": 292,
+          "form": "يتكوَّن",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 293,
+          "end": 299,
+          "form": "منه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 300,
+          "end": 308,
+          "form": "الظل",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 308,
+          "end": 309,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "02a4a5ae12236690c97e97b5899c50514d03c034d61c618e2e81b7db8134887e",
+      "section": "bar-hebraeus",
+      "line": 482,
+      "source_start": 139423,
+      "source_end": 139544,
+      "text": "قال آخر: إن المرأة الصالحة هي شبه الغراب الأبيض، أعني عديمة الوجود.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "form": "قال",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 7,
+          "end": 13,
+          "form": "آخر",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 13,
+          "end": 14,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 15,
+          "end": 19,
+          "form": "إن",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 20,
+          "end": 32,
+          "form": "المرأة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 33,
+          "end": 47,
+          "form": "الصالحة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 48,
+          "end": 52,
+          "form": "هي",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 53,
+          "end": 59,
+          "form": "شبه",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 60,
+          "end": 72,
+          "form": "الغراب",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 73,
+          "end": 85,
+          "form": "الأبيض",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 85,
+          "end": 87,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 88,
+          "end": 96,
+          "form": "أعني",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 97,
+          "end": 107,
+          "form": "عديمة",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 108,
+          "end": 120,
+          "form": "الوجود",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 120,
+          "end": 121,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    },
+    {
+      "id": "03638ac239dc2354baffce108fd234ed88da9206d1696564ab7706182395e40c",
+      "section": "bar-hebraeus",
+      "line": 486,
+      "source_start": 139878,
+      "source_end": 140078,
+      "text": "فأجاب: إنني أعرَفُ منه بالجواب عن سؤَالي لكني أردْتُ أن يذوق طعم لذَّة التعليم؛ ليحرص كثيرًا على اقتباس العلم.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 10,
+          "form": "فأجاب",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 10,
+          "end": 11,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 12,
+          "end": 20,
+          "form": "إنني",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 21,
+          "end": 33,
+          "form": "أعرَفُ",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 34,
+          "end": 40,
+          "form": "منه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 41,
+          "end": 55,
+          "form": "بالجواب",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 56,
+          "end": 60,
+          "form": "عن",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 61,
+          "end": 73,
+          "form": "سؤَالي",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 74,
+          "end": 82,
+          "form": "لكني",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 83,
+          "end": 95,
+          "form": "أردْتُ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 96,
+          "end": 100,
+          "form": "أن",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 101,
+          "end": 109,
+          "form": "يذوق",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 110,
+          "end": 116,
+          "form": "طعم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 117,
+          "end": 127,
+          "form": "لذَّة",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 128,
+          "end": 142,
+          "form": "التعليم",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 142,
+          "end": 144,
+          "form": "؛",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 145,
+          "end": 155,
+          "form": "ليحرص",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 156,
+          "end": 168,
+          "form": "كثيرًا",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 169,
+          "end": 175,
+          "form": "على",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 176,
+          "end": 188,
+          "form": "اقتباس",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 189,
+          "end": 199,
+          "form": "العلم",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 199,
+          "end": 200,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "0338188137e0ac051fc8a80e1bda54e9796eac6236ec364588b3e321cd002347",
+      "section": "bar-hebraeus",
+      "line": 572,
+      "source_start": 151713,
+      "source_end": 151816,
+      "text": "فقال لهم: إني خشيت أن أقول له شيئًا، فيستحي ويكف عن سؤالي.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 8,
+          "form": "فقال",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 9,
+          "end": 15,
+          "form": "لهم",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 15,
+          "end": 16,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 17,
+          "end": 23,
+          "form": "إني",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "form": "خشيت",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 33,
+          "end": 37,
+          "form": "أن",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 38,
+          "end": 46,
+          "form": "أقول",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 47,
+          "end": 51,
+          "form": "له",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 52,
+          "end": 62,
+          "form": "شيئًا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 62,
+          "end": 64,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 65,
+          "end": 77,
+          "form": "فيستحي",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 78,
+          "end": 86,
+          "form": "ويكف",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 87,
+          "end": 91,
+          "form": "عن",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 92,
+          "end": 102,
+          "form": "سؤالي",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 102,
+          "end": 103,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "01fa450e0d0ca496e2c6e9574abde337c3d45f8e3725793730e0f6ce925e8273",
+      "section": "bar-hebraeus",
+      "line": 642,
+      "source_start": 163481,
+      "source_end": 163594,
+      "text": "فقال للخادم: هاتِ لي كوز ماء لأشرب لعلِّي لا أجد فيه باذنجانًا.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 8,
+          "form": "فقال",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 9,
+          "end": 21,
+          "form": "للخادم",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 21,
+          "end": 22,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 23,
+          "end": 31,
+          "form": "هاتِ",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 32,
+          "end": 36,
+          "form": "لي",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 37,
+          "end": 43,
+          "form": "كوز",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 44,
+          "end": 50,
+          "form": "ماء",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 51,
+          "end": 61,
+          "form": "لأشرب",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 62,
+          "end": 74,
+          "form": "لعلِّي",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 75,
+          "end": 79,
+          "form": "لا",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 80,
+          "end": 86,
+          "form": "أجد",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 87,
+          "end": 93,
+          "form": "فيه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 94,
+          "end": 112,
+          "form": "باذنجانًا",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 112,
+          "end": 113,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    },
+    {
+      "id": "0549b4e307b785d515d1b73740b7daf15e2dc972fddb6294ab8d93349732c9c3",
+      "section": "bar-hebraeus",
+      "line": 680,
+      "source_start": 167491,
+      "source_end": 167820,
+      "text": "عادت عجوز مريضًا فقالت لأهله: «صدِّقوني إني ضعفتُ كثيرًا ولم يَعُد يمكنني أن أروح وأجي في كل وقت، فإذا مات مريضكم أسأل الله أن يرحمَه ويُبقي حياتكم ولا تلوموني إنْ لم آت فأحضر دفنهُ.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 8,
+          "form": "عادت",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 9,
+          "end": 17,
+          "form": "عجوز",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 18,
+          "end": 30,
+          "form": "مريضًا",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 31,
+          "end": 41,
+          "form": "فقالت",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 42,
+          "end": 52,
+          "form": "لأهله",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 52,
+          "end": 53,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 54,
+          "end": 56,
+          "form": "«",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 56,
+          "end": 72,
+          "form": "صدِّقوني",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 73,
+          "end": 79,
+          "form": "إني",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 80,
+          "end": 90,
+          "form": "ضعفتُ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 91,
+          "end": 103,
+          "form": "كثيرًا",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 104,
+          "end": 110,
+          "form": "ولم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 111,
+          "end": 121,
+          "form": "يَعُد",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 122,
+          "end": 134,
+          "form": "يمكنني",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 135,
+          "end": 139,
+          "form": "أن",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 140,
+          "end": 148,
+          "form": "أروح",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 149,
+          "end": 157,
+          "form": "وأجي",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 158,
+          "end": 162,
+          "form": "في",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 163,
+          "end": 167,
+          "form": "كل",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 168,
+          "end": 174,
+          "form": "وقت",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 174,
+          "end": 176,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 177,
+          "end": 185,
+          "form": "فإذا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 186,
+          "end": 192,
+          "form": "مات",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 193,
+          "end": 205,
+          "form": "مريضكم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 206,
+          "end": 214,
+          "form": "أسأل",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 215,
+          "end": 223,
+          "form": "الله",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 224,
+          "end": 228,
+          "form": "أن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 229,
+          "end": 241,
+          "form": "يرحمَه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 242,
+          "end": 254,
+          "form": "ويُبقي",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 255,
+          "end": 267,
+          "form": "حياتكم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 268,
+          "end": 274,
+          "form": "ولا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 275,
+          "end": 289,
+          "form": "تلوموني",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 290,
+          "end": 296,
+          "form": "إنْ",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 297,
+          "end": 301,
+          "form": "لم",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 302,
+          "end": 306,
+          "form": "آت",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 307,
+          "end": 317,
+          "form": "فأحضر",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 318,
+          "end": 328,
+          "form": "دفنهُ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 328,
+          "end": 329,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "0221b367e396961863983670be1ce40d9d388e0c0a8a173f6114cad1c343c350",
+      "section": "bar-hebraeus",
+      "line": 738,
+      "source_start": 175337,
+      "source_end": 175508,
+      "text": "سرق آخر حمارًا وأخذه للسوق ليبيعهُ، فسُرق منهُ فلمَّا سألوه بكم بعت الحمار أجابهم: برأس مالهِ.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "form": "سرق",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 7,
+          "end": 13,
+          "form": "آخر",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 14,
+          "end": 26,
+          "form": "حمارًا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 27,
+          "end": 37,
+          "form": "وأخذه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 38,
+          "end": 48,
+          "form": "للسوق",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 49,
+          "end": 63,
+          "form": "ليبيعهُ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 63,
+          "end": 65,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 66,
+          "end": 76,
+          "form": "فسُرق",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 77,
+          "end": 85,
+          "form": "منهُ",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 86,
+          "end": 98,
+          "form": "فلمَّا",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 99,
+          "end": 109,
+          "form": "سألوه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 110,
+          "end": 116,
+          "form": "بكم",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 117,
+          "end": 123,
+          "form": "بعت",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 124,
+          "end": 136,
+          "form": "الحمار",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 137,
+          "end": 149,
+          "form": "أجابهم",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 149,
+          "end": 150,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 151,
+          "end": 159,
+          "form": "برأس",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 160,
+          "end": 170,
+          "form": "مالهِ",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 170,
+          "end": 171,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    },
+    {
+      "id": "8403f3ff6646ea61e8a3bc0143c50221025dc71be5778a62ce2805ecdd6c2875",
+      "section": "plato-letter",
+      "line": 774,
+      "source_start": 188464,
+      "source_end": 188530,
+      "text": "قال له: ما فضلُ شبع الملوك على غيرهم؟",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "form": "قال",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 7,
+          "end": 11,
+          "form": "له",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 11,
+          "end": 12,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 13,
+          "end": 17,
+          "form": "ما",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 18,
+          "end": 26,
+          "form": "فضلُ",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 27,
+          "end": 33,
+          "form": "شبع",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 34,
+          "end": 46,
+          "form": "الملوك",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 47,
+          "end": 53,
+          "form": "على",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 54,
+          "end": 64,
+          "form": "غيرهم",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 64,
+          "end": 66,
+          "form": "؟",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": false
+    },
+    {
+      "id": "4f0d067d7a2b0da54d6919781508337b5093d162f6bd2b1ebe7b7bde82d70416",
+      "section": "plato-letter",
+      "line": 778,
+      "source_start": 193248,
+      "source_end": 193323,
+      "text": "فقال بعضهم: يا معلم وإن انكسر بقيَّة الجب.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 8,
+          "form": "فقال",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 9,
+          "end": 19,
+          "form": "بعضهم",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 19,
+          "end": 20,
+          "form": ":",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 21,
+          "end": 25,
+          "form": "يا",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 26,
+          "end": 34,
+          "form": "معلم",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 35,
+          "end": 41,
+          "form": "وإن",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 42,
+          "end": 52,
+          "form": "انكسر",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 53,
+          "end": 65,
+          "form": "بقيَّة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 66,
+          "end": 74,
+          "form": "الجب",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 74,
+          "end": 75,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    },
+    {
+      "id": "0163b5a403e174a720d35db5f2372e791b6472be708d5568418caaeed246e0f0",
+      "section": "plato-letter",
+      "line": 786,
+      "source_start": 197284,
+      "source_end": 197493,
+      "text": "ثمَّ إذا سبقت المشيَّة من بارئه والإرادة من خالقه، فنقَلَه إلى أن صار في الأنثَيين فلو خُيِّر الانتقال لم يختر ذلك.",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 8,
+          "form": "ثمَّ",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 9,
+          "end": 15,
+          "form": "إذا",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 16,
+          "end": 24,
+          "form": "سبقت",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 25,
+          "end": 41,
+          "form": "المشيَّة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 42,
+          "end": 46,
+          "form": "من",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 47,
+          "end": 57,
+          "form": "بارئه",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 58,
+          "end": 74,
+          "form": "والإرادة",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 75,
+          "end": 79,
+          "form": "من",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 80,
+          "end": 90,
+          "form": "خالقه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 90,
+          "end": 92,
+          "form": "،",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 93,
+          "end": 107,
+          "form": "فنقَلَه",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 108,
+          "end": 114,
+          "form": "إلى",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 115,
+          "end": 119,
+          "form": "أن",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 120,
+          "end": 126,
+          "form": "صار",
+          "target": true,
+          "unseen": true
+        },
+        {
+          "start": 127,
+          "end": 131,
+          "form": "في",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 132,
+          "end": 150,
+          "form": "الأنثَيين",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 151,
+          "end": 157,
+          "form": "فلو",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 158,
+          "end": 170,
+          "form": "خُيِّر",
+          "target": true,
+          "unseen": false
+        },
+        {
+          "start": 171,
+          "end": 187,
+          "form": "الانتقال",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 188,
+          "end": 192,
+          "form": "لم",
+          "target": false,
+          "unseen": false
+        },
+        {
+          "start": 193,
+          "end": 201,
+          "form": "يختر",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 202,
+          "end": 208,
+          "form": "ذلك",
+          "target": false,
+          "unseen": true
+        },
+        {
+          "start": 208,
+          "end": 209,
+          "form": ".",
+          "target": false,
+          "unseen": false
+        }
+      ],
+      "pilot": true
+    }
+  ]
+}
