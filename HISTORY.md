@@ -552,6 +552,59 @@ now 40.7). Time falls by about a fifth.
 `CRISPEMBED_WORD_ALIGN_SENTENCES=0` brings the older method back. Texts without
 sentence ends still use it. The original projects' output is not affected.
 
+## PyLaia HOME-Alcar medieval Latin line OCR — 1 January 2027
+
+- Added `models/convert-pylaia-to-gguf.py` for `Teklia/pylaia-home-alcar`
+  (MIT, 5,355,794 params, 130 classes, line height 128): validates the
+  checkpoint's `model` archive topology (4 conv blocks 1->12->24->48->48 with
+  LeakyReLU and pools 2x2/2x2/none/2x2, columnwise sequencer `none-16`
+  (`c*16+h`), 3x BiLSTM 256, linear 512->130), folds each eval-mode BatchNorm
+  into its 3x3 convolution, keeps PyTorch C-order weights (ggml `ne0 = in`) and
+  writes the alphabet and preprocessing constants as `pylaia.*` metadata.
+- Added `src/pylaia_ocr.{h,cpp}` (engine 30, `CRISPEMBED_OCR_ENGINE_PYLAIA`,
+  default-off `CRISPEMBED_PYLAIA_OCR`, `CRISPEMBED_PYLAIA_BENCH`): Pillow-luma
+  / invert / Pillow-LANCZOS preprocessing, unrolled ggml BiLSTM graph with stage
+  outputs, greedy CTC decode matching `CTCGreedyDecoder`; wired through
+  `src/crispembed.{h,cpp}`, `src/ocr_orchestrator.{h,cpp}` (DBNet + line),
+  CLI/server engine maps and default alias `pylaia-home-alcar`, unified `-m`
+  arch dispatch, Rust/Python/Dart constants, CMake `test-pylaia` /
+  `test-pylaia-diff`, and synthetic GGUF contract cases (`exercise_pylaia` in
+  `tests/test_paddle_sequence.cpp`).
+- Added `tools/dump_pylaia_reference.py` (real `LaiaCRNN` from PyLaia `b95fcbb`
+  with forward hooks; per-layer bidirectional stages from real single-layer
+  `nn.LSTM` modules asserted equal to `model.rnn`) and
+  `tests/test_pylaia_diff.cpp`. F32: 21/21 diff entries PASS at cos_min =
+  cos_global = 1.0000000, `input_image` bit-exact, logits max_abs 9.9e-5,
+  decoded text identical, 0/112 argmax mismatches (`stage-parity-f32.txt`).
+  F16: 21/21 PASS, min cos_min 0.9997785, 0/112 argmax (`stage-parity-f16.txt`).
+  All 40 HOME-Alcar panel lines decode identically to PyTorch.
+- Quantization sweep on nine real HOME-Alcar lines (`quant-sweep.json`): F32
+  21.4 MB and F16 10.7 MB 9/9 lines, 0/1472 argmax; `q8_0` 5.8 MB 9/9, 4/1472,
+  logits cos_global min 0.999994; `q6_k` 4.5 MB 8/9, 14/1472; `q5_k` 7/9;
+  `q4_k` 5/9, 30/1472; `q4_0` 3/9; `iq4_nl` 6/9; `q5_0` 6/9. All 13 RNN/linear
+  matrices are 256-aligned (no k-quant fallback); conv weights F16 and biases
+  F32 by guard. Per-tensor overrides (head F16/Q8_0, RNN Q8_0) measured; none
+  beats plain Q8_0. Published F16 + Q8_0 only.
+- 40-line HOME-Alcar benchmark on the identical lines as Kraken PP-OCRv6
+  (`bench-alcar40.json`, greedy CTC, no LM, NFKC+lowercase, punct-stripped
+  variants, GT `¬` removed): F16 CER mean 0.0977 / micro 0.0845, WER mean
+  0.2862 / micro 0.2563, no-punct CER 0.0868 / 0.0733, 5.1 s; Q8_0 0.0986 /
+  0.0849, 2.9 s; F32 0.0972 / 0.0840. `kraken-ppocrv6-tiny/small/medium` on the
+  same lines: CER mean 0.2565 / 0.2397 / 0.2290. Upstream README reports 8.35%
+  greedy / 7.85% with the 6-gram LM over all 6,932 test lines; the 6-gram ARPA
+  LM is not ported, so this is a greedy-only result.
+- Published `cstr/pylaia-home-alcar-GGUF` revision
+  `7d5bf46b4643ad32b74c01bd2395790d627f7a4b` (F16 10,740,768 B Q8_0 5,763,232 B;
+  private upload, SHA-256 readback, public flip, anonymous readback verified;
+  Q8_0 re-quantization from F16 byte-identical); pinned aliases
+  `pylaia-home-alcar` (F16), `-f16`, `-q8_0` in `model_mgr.cpp` /
+  `model_hashes.h`; record `tests/results/pylaia/20261231/publish.json`.
+- Added `docs/pylaia-ocr.md`, README engine row, `tests/test_pylaia.py` and env
+  docs (`list_env_vars.py --write/--check/--presence` pass). Open: hosted CI
+  consumer check of auto-download, WASM build, the 6-gram LM decoder, a larger
+  held-out CER panel, a 4-bit gate, Pillow thumbnail `reducing_gap` resize path
+  for downscales, and GPU/Metal/batching.
+
 ## HeOCR Hebrew handwriting line OCR — 31 December 2026
 
 - Added `models/convert-heocr-to-gguf.py` for `HeOCR/heocr-reader-handwriting`

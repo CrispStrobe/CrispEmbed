@@ -25,8 +25,8 @@ class HeocrWiring(unittest.TestCase):
             "src/ocr_orchestrator.h": "heocr,             // 29, DBNet + HeOCR Hebrew line reader",
         }.items():
             self.assertIn(snippet, text(path), path)
-        self.assertIn("#define CRISPEMBED_OCR_ENGINE_COUNT 30", text("src/crispembed.h"))
-        self.assertIn("pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 30;", text("crispembed-sys/src/lib.rs"))
+        self.assertIn("#define CRISPEMBED_OCR_ENGINE_COUNT 31", text("src/crispembed.h"))
+        self.assertIn("pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 31;", text("crispembed-sys/src/lib.rs"))
 
     def test_registry_and_gate(self):
         mgr = text("examples/cli/model_mgr.cpp")

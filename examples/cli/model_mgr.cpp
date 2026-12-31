@@ -1753,6 +1753,28 @@ static const ModelEntry k_registry[] = {
       "heocr-handwriting-v1.4-q8_0.gguf",
       "HeOCR Hebrew handwriting line reader v1.4 Q8_0 (--ocr-engine heocr)", "41 MB", "apache-2.0",
       "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF" },
+    // PyLaia HOME-Alcar medieval Latin line recognizer (Teklia/pylaia-home-alcar,
+    // MIT, 5.36M, CNN + 3x BiLSTM + CTC, H=128): converted by
+    // models/convert-pylaia-to-gguf.py and quantized with crispembed-quantize;
+    // F16 and Q8_0 published on the Hub (cstr/pylaia-home-alcar-GGUF rev
+    // 7d5bf46b). `pylaia-home-alcar` is the engine's default recognizer alias
+    // and resolves to F16; Q8_0 is the conservative quant (9/9 stress lines
+    // decoded equal to the reference).
+    { "pylaia-home-alcar", "pylaia-home-alcar-f16.gguf",
+      "https://huggingface.co/cstr/pylaia-home-alcar-GGUF/resolve/7d5bf46b4643ad32b74c01bd2395790d627f7a4b/"
+      "pylaia-home-alcar-f16.gguf",
+      "PyLaia HOME-Alcar medieval Latin line OCR F16 (default, --ocr-engine pylaia)", "10.7 MB", "mit",
+      "https://huggingface.co/cstr/pylaia-home-alcar-GGUF" },
+    { "pylaia-home-alcar-f16", "pylaia-home-alcar-f16.gguf",
+      "https://huggingface.co/cstr/pylaia-home-alcar-GGUF/resolve/7d5bf46b4643ad32b74c01bd2395790d627f7a4b/"
+      "pylaia-home-alcar-f16.gguf",
+      "PyLaia HOME-Alcar medieval Latin line OCR F16 (--ocr-engine pylaia)", "10.7 MB", "mit",
+      "https://huggingface.co/cstr/pylaia-home-alcar-GGUF" },
+    { "pylaia-home-alcar-q8_0", "pylaia-home-alcar-q8_0.gguf",
+      "https://huggingface.co/cstr/pylaia-home-alcar-GGUF/resolve/7d5bf46b4643ad32b74c01bd2395790d627f7a4b/"
+      "pylaia-home-alcar-q8_0.gguf",
+      "PyLaia HOME-Alcar medieval Latin line OCR Q8_0 (--ocr-engine pylaia)", "5.8 MB", "mit",
+      "https://huggingface.co/cstr/pylaia-home-alcar-GGUF" },
     // PP-LCNet text-line orientation: PaddlePaddle/PP-LCNet_x1_0_textline_ori
     // @cd237a44 via models/convert-pplcnet-orientation-to-gguf.py, checked
     // against Paddle's predictor by tools/ci-heavy/pplcnet_orientation.sh.

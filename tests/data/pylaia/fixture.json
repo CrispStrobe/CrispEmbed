@@ -1,0 +1,10 @@
+{
+  "dataset": "Teklia/HOME-Alcar-line",
+  "licence": "MIT",
+  "split": "test",
+  "row": 0,
+  "file": "line00.png",
+  "source": "first 40 test rows saved from datasets-server (offset=0, length=40); row 0",
+  "text": "pud Regniacum, in Valle Vi¬",
+  "note": "PNG conversion of the dataset's grayscale 900x128 line00.jpg (lossless pixels fed to both PyTorch and the native runtime)."
+}

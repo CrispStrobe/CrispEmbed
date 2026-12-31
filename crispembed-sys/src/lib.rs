@@ -377,8 +377,10 @@ pub const CRISPEMBED_OCR_ENGINE_LECTOR: c_int = 27;
 pub const CRISPEMBED_OCR_ENGINE_WARAQA: c_int = 28;
 /// HeOCR Hebrew line OCR stage (needs `CRISPEMBED_HEOCR_OCR=1`).
 pub const CRISPEMBED_OCR_ENGINE_HEOCR: c_int = 29;
+/// PyLaia HOME-Alcar medieval Latin line OCR stage (needs `CRISPEMBED_PYLAIA_OCR=1`).
+pub const CRISPEMBED_OCR_ENGINE_PYLAIA: c_int = 30;
 /// One past the highest assigned selector.
-pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 30;
+pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 31;
 
 /// One fully-specified OCR pipeline stage (full per-stage builder). Field order
 /// must match `crispembed_ocr_stage` in crispembed.h exactly.

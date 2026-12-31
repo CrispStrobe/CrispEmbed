@@ -1,0 +1,22 @@
+decoded=pud Regniacum in Valle vi¬
+input_image      cos_min=1.0000000 cos_global=1.0000000 max_abs=0.000e+00 rms=0.000e+00 mine=204.2 ref=204.2 PASS
+conv0_act        cos_min=1.0000000 cos_global=1.0000000 max_abs=4.351e-06 rms=3.587e-07 mine=1254 ref=1254 PASS
+conv0            cos_min=1.0000000 cos_global=1.0000000 max_abs=4.172e-06 rms=4.000e-07 mine=784.2 ref=784.2 PASS
+conv1_act        cos_min=1.0000000 cos_global=1.0000000 max_abs=5.722e-06 rms=3.341e-07 mine=599 ref=599 PASS
+conv1            cos_min=1.0000000 cos_global=1.0000000 max_abs=5.722e-06 rms=4.241e-07 mine=420 ref=420 PASS
+conv2            cos_min=1.0000000 cos_global=1.0000000 max_abs=4.768e-06 rms=3.637e-07 mine=397.7 ref=397.7 PASS
+conv3_act        cos_min=1.0000000 cos_global=1.0000000 max_abs=5.215e-07 rms=2.890e-08 mine=21.71 ref=21.71 PASS
+conv3            cos_min=1.0000000 cos_global=1.0000000 max_abs=5.215e-07 rms=4.050e-08 mine=16.26 ref=16.26 PASS
+seq              cos_min=1.0000000 cos_global=1.0000000 max_abs=5.215e-07 rms=4.050e-08 mine=16.26 ref=16.26 PASS
+rnn_l0_fwd       cos_min=1.0000000 cos_global=1.0000000 max_abs=5.020e-07 rms=4.948e-08 mine=14.45 ref=14.45 PASS
+rnn_l0_rev       cos_min=1.0000000 cos_global=1.0000000 max_abs=4.768e-07 rms=4.652e-08 mine=13.07 ref=13.07 PASS
+rnn_l0           cos_min=1.0000000 cos_global=1.0000000 max_abs=5.020e-07 rms=4.802e-08 mine=19.48 ref=19.48 PASS
+rnn_l1_fwd       cos_min=1.0000000 cos_global=1.0000000 max_abs=1.162e-06 rms=6.602e-08 mine=26.13 ref=26.13 PASS
+rnn_l1_rev       cos_min=1.0000000 cos_global=1.0000000 max_abs=9.909e-07 rms=5.954e-08 mine=24.44 ref=24.44 PASS
+rnn_l1           cos_min=1.0000000 cos_global=1.0000000 max_abs=1.162e-06 rms=6.286e-08 mine=35.78 ref=35.78 PASS
+rnn_l2_fwd       cos_min=1.0000000 cos_global=1.0000000 max_abs=3.071e-06 rms=1.096e-07 mine=49.49 ref=49.49 PASS
+rnn_l2_rev       cos_min=1.0000000 cos_global=1.0000000 max_abs=3.219e-06 rms=1.250e-07 mine=52.52 ref=52.52 PASS
+rnn_l2           cos_min=1.0000000 cos_global=1.0000000 max_abs=3.219e-06 rms=1.175e-07 mine=72.16 ref=72.16 PASS
+logits           cos_min=1.0000000 cos_global=1.0000000 max_abs=9.918e-05 rms=1.580e-05 mine=5531 ref=5531 PASS
+decoded_vs_ref   mine=pud Regniacum in Valle vi¬ ref=pud Regniacum in Valle vi¬ PASS
+logits_argmax    mismatches=0/112 PASS
