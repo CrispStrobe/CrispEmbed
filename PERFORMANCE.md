@@ -154,6 +154,10 @@ The logit and component selectors both reach 94.82% on PADT. The component arm g
 
 Name evidence raises the PUD candidate ceiling to 90.94%. Promoting all accepted name proposals yields 83.60% on PUD and 89.70% on PADT. On the screened manually reviewed IAHLT panel the override gains 23 correct tags, with a five-document interval spanning zero. [Candidate coverage and override scores](docs/validation/nlp/arabic-name-candidates/README.md)
 
+## Joint Arabic PADT and PUD POS comparison
+
+The two-stage selector reaches 94.94% on PADT and 79.26% on PUD, gaining 36 and 15 correct tags over the released Q8. It adds three and two tags over the archived splitter chooser. [Paired scores and raw spans](docs/validation/nlp/arabic-dual-pos/README.md)
+
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
 On 8,560 pointed targets from 22 reserved surahs, [coarse agreement](docs/validation/nlp/arabic-tafsir/README.md) rises from 20.30% to 77.10% with the mixed export. PADT and PUD fall by 0.22 and 0.20 points. F16 POS linear weights reduce the maximum observed precision-panel logit error from 0.4345 to 0.0272 and match all five native and WASM text fixtures. The word and character tables retain their original quantized storage.
