@@ -1,0 +1,304 @@
+"""Fit source-specific sense prototypes from Georges 1843 citations."""
+
+import argparse
+from collections import defaultdict, Counter
+import json
+from pathlib import Path
+import re
+import sys
+
+import numpy as np
+
+from latin_wsd import encode, normalize, target, serve
+
+MODEL = "georges-1843-v1"
+MIN_GAP = 0.035
+SOURCE = "georges-1843"
+PLACEHOLDER = re.compile(
+    r"\b(?:alci|alqd|alqm|alqo|alcjs|alicui|aliquem|aliquid|alqs)\b", re.I
+)
+
+
+def verb_class(grammar):
+    ending = normalize(grammar.split(",")[-1])
+    return {"are": 1, "ire": 4, "ere": 2 if "ēre" in grammar else 3}.get(ending)
+
+
+def clean(ctx):
+    # Surrounding punctuation has no consistent meaning in elliptical citations.
+    return tuple(
+        " ".join(
+            re.findall(r"[^\W\d_]+", s.lower().replace("æ", "ae").replace("œ", "oe"))
+        )
+        for s in ctx
+    )
+
+
+def context(entry, citation, mode, inflections=()):
+    """Expand elliptical dictionary objects only for verbs with known inflection."""
+    lemma = normalize(entry["lemma"])
+    text = " ".join(PLACEHOLDER.sub("", citation).split())
+    if not text or not lemma or len(text) > 240:
+        return None
+    forms = {lemma, *inflections}
+    finite = None
+    if entry["pos"] == "VERB" and lemma.endswith("o"):
+        cls = verb_class(entry.get("grammar", ""))
+        if cls:
+            stem = lemma[:-1]
+            if cls == 4:
+                stem = stem.removesuffix("i")
+            if cls == 2:
+                stem = stem.removesuffix("e")
+            vowel = {1: "a", 2: "e", 3: "i", 4: "i"}[cls]
+            finite = stem + vowel + "t"
+            forms.update(
+                stem + vowel + suffix
+                for suffix in (
+                    "t",
+                    "nt",
+                    "s",
+                    "mus",
+                    "tis",
+                    "re",
+                    "tur",
+                    "ntur",
+                    "ndis",
+                    "ndum",
+                    "ndi",
+                    "ns",
+                )
+            )
+            if cls == 3:
+                forms.update([stem + "ere", stem + "unt", stem + "endis"])
+            if cls == 4:
+                forms.add(stem + "iunt")
+            for principal in entry.get("grammar", "").split(",")[:2]:
+                part = normalize(principal)
+                if part in ("aui", "iui", "atum", "itum"):
+                    part = stem + part
+                if part.endswith("i") and len(part) > 2:
+                    forms.update((part, part + "t"))
+    hits = [m for m in re.finditer(r"[^\W\d_]+", text) if normalize(m[0]) in forms]
+    if len(hits) == 1:
+        m = hits[0]
+        if not normalize(text[: m.start()] + text[m.end() :]):
+            return None
+        return text[: m.start()], m[0], text[m.end() :]
+    if not hits and finite and mode == "fragment" and len(text.split()) <= 5:
+        return "", finite, text
+    return None
+
+
+def morphology(path):
+    forms = defaultdict(set)
+    if path:
+        with path.open(encoding="utf8") as f:
+            for line in f:
+                lemma, pos, word = json.loads(line)
+                forms[normalize(lemma), pos].add(normalize(word))
+    return forms
+
+
+def records(path, include_ocr=False, forms_path=None):
+    forms = morphology(forms_path)
+    seen = defaultdict(dict)
+    with path.open(encoding="utf8") as source:
+        for line in source:
+            entry = json.loads(line)
+            if entry["pos"] in ("PROPN", "X"):
+                continue
+            page = entry["source"].split("/")[-1]
+            if not page.isdigit():
+                raise ValueError("Missing page identifier")
+            for s in entry["senses"]:
+                reviewed = s.get("reviewed") is True
+                if not reviewed and not include_ocr:
+                    continue
+                modes = s.get("citation_modes", ["explicit"] * len(s["citations"]))
+                for citation, mode in zip(s["citations"], modes, strict=True):
+                    ctx = context(
+                        entry,
+                        citation,
+                        mode,
+                        forms[normalize(entry["lemma"]), entry["pos"]],
+                    )
+                    if not ctx:
+                        continue
+                    key = (
+                        normalize(entry["lemma"]),
+                        entry["pos"],
+                        normalize(" ".join(clean(ctx))),
+                    )
+                    seen[key][s["id"]] = dict(
+                        id=s["id"],
+                        lemma=key[0],
+                        pos=key[1],
+                        definition=s["definition"],
+                        reviewed=reviewed,
+                        url="https://www.e-rara.ch/zut/content/pageview/" + page,
+                        ctx=clean(ctx),
+                        group=key[2],
+                    )
+    return [next(iter(v.values())) for v in seen.values() if len(v) == 1]
+
+
+def train(path, root, out, include_ocr=False, forms_path=None):
+    rows = records(path, include_ocr, forms_path)
+    if not rows:
+        raise ValueError("No supported citation contexts")
+    vectors = encode(root, [r["ctx"] for r in rows])
+    np.savez_compressed(
+        out, rows=json.dumps(rows, ensure_ascii=False), vectors=vectors, model=MODEL
+    )
+    print(
+        json.dumps(
+            dict(
+                contexts=len(rows),
+                senses=len({r["id"] for r in rows}),
+                lemmas=len({r["lemma"] for r in rows}),
+            )
+        )
+    )
+
+
+def load(path):
+    with np.load(path, allow_pickle=False) as index:
+        if str(index["model"]) != MODEL:
+            raise ValueError("Unexpected index version")
+        rows = json.loads(str(index["rows"]))
+        vectors = index["vectors"]
+    if vectors.shape != (len(rows), 768) or not np.isfinite(vectors).all():
+        raise ValueError("Invalid citation matrix")
+    return rows, vectors
+
+
+def rank(rows, vectors, ids, query):
+    # Mean cosine per sense. Retain the nearest example as a consistency check.
+    scores = defaultdict(list)
+    first = {}
+    for i, sim in zip(ids, vectors[ids] @ query):
+        key = rows[i]["id"]
+        first[key] = rows[i]
+        scores[key].append(float(sim))
+    ordered = sorted(scores, key=lambda k: -np.mean(scores[k]))
+    if len(ordered) < 2:
+        return None
+    top, second = ordered[:2]
+    gap = float(np.mean(scores[top]) - np.mean(scores[second]))
+    # Require two independent examples to beat every competing citation.
+    consistent = len(scores[top]) >= 2 and sorted(scores[top])[-2] > max(
+        max(scores[k]) for k in ordered[1:]
+    )
+    return [first[k] for k in ordered], gap, consistent
+
+
+def inventory(rows):
+    by_key = defaultdict(list)
+    for i, r in enumerate(rows):
+        by_key[r["lemma"], r["pos"]].append(i)
+    return by_key
+
+
+def evaluate(rows, vectors):
+    counts = Counter()
+    for ids in inventory(rows).values():
+        for i in ids:
+            # Leave every equivalent citation out, including other sense labels.
+            train = [j for j in ids if rows[j]["group"] != rows[i]["group"]]
+            if not any(rows[j]["id"] == rows[i]["id"] for j in train):
+                continue
+            ranked = rank(rows, vectors, train, vectors[i])
+            if not ranked:
+                continue
+            ordered, gap, consistent = ranked
+            correct = ordered[0]["id"] == rows[i]["id"]
+            counts["tested"] += 1
+            counts["correct"] += correct
+            counts["majority_correct"] += (
+                Counter(rows[j]["id"] for j in train).most_common(1)[0][0]
+                == rows[i]["id"]
+            )
+            if consistent and gap >= MIN_GAP:
+                counts["suggested"] += 1
+                counts["suggested_correct"] += correct
+    return counts
+
+
+def load_predictor(root, index):
+    rows, vectors = load(index)
+    by_key = inventory(rows)
+
+    def predict(request):
+        text, tokens = request["text"], request["tokens"]
+        if len(tokens) > 256 or len(text) > 16384:
+            raise ValueError("Sentence too long")
+        jobs = []
+        for t in tokens:
+            lemma = normalize(t["lemma"])
+            pos = t.get("pos", "").upper()
+            if not t["lemma"].isalpha() or not lemma:
+                continue
+            keys = [
+                key for key in by_key if key[0] == lemma and (not pos or pos == key[1])
+            ]
+            if len(keys) != 1:
+                continue
+            ctx = clean(target(text, t))
+            if normalize(ctx[0] + ctx[2]):
+                jobs.append((t, by_key[keys[0]], ctx))
+        results = []
+        if jobs:
+            for (t, ids, _), query in zip(jobs, encode(root, [j[2] for j in jobs])):
+                ranked = rank(rows, vectors, ids, query)
+                if not ranked:
+                    continue
+                ordered, gap, consistent = ranked
+                if gap < MIN_GAP or not consistent:
+                    continue
+                best = ordered[0]
+                results.append(
+                    {
+                        **{k: t[k] for k in ("start", "end", "text", "lemma")},
+                        **{k: best[k] for k in ("id", "definition", "url", "reviewed")},
+                        "gap": gap,
+                        "alternatives": [
+                            {k: r[k] for k in ("id", "definition", "reviewed")}
+                            for r in ordered[1:4]
+                        ],
+                    }
+                )
+        return dict(model=MODEL, source=SOURCE, results=results)
+
+    return predict
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["prepare", "evaluate", "predict", "serve"])
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--entries", type=Path)
+    parser.add_argument("--forms", type=Path)
+    parser.add_argument("--include-ocr", action="store_true")
+    parser.add_argument("--origin", default="https://crispstrobe.github.io")
+    args = parser.parse_args()
+    index = args.root / ("georges-ocr.npz" if args.include_ocr else "georges.npz")
+    if args.action == "prepare":
+        if not args.entries:
+            parser.error("provide --entries")
+        train(args.entries, args.root, index, args.include_ocr, args.forms)
+    elif args.action == "evaluate":
+        print(json.dumps(evaluate(*load(index))))
+    elif args.action == "serve":
+        serve(None, args.origin, load_predictor(args.root, index))
+    else:
+        print(
+            json.dumps(
+                load_predictor(args.root, index)(json.load(sys.stdin)),
+                ensure_ascii=False,
+            )
+        )
+
+
+if __name__ == "__main__":
+    main()

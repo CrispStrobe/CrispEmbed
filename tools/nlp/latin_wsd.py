@@ -232,7 +232,9 @@ def predictor(root, rows, vectors):
     return predict
 
 
-def serve(predict, origin):
+def serve(predict, origin, georges=None):
+    handlers = {"/v1/latin-senses": predict, "/v1/georges": georges}
+
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, body):
             self.send_response(status)
@@ -245,7 +247,7 @@ def serve(predict, origin):
 
         def handle_request(self):
             if (
-                self.path != "/v1/latin-senses"
+                handlers.get(self.path) is None
                 or self.headers.get("Host") != "127.0.0.1:8766"
                 or self.headers.get("Origin", origin) != origin
             ):
@@ -259,7 +261,7 @@ def serve(predict, origin):
                     or self.headers.get_content_type() != "application/json"
                 ):
                     return self.send_error(400)
-                response = predict(json.loads(self.rfile.read(size)))
+                response = handlers[self.path](json.loads(self.rfile.read(size)))
             except (TypeError, ValueError, KeyError, AttributeError):
                 return self.reply(400, {"error": "Invalid sentence or target"})
             self.reply(200, response)
@@ -274,6 +276,9 @@ def main():
     parser.add_argument("action", choices=["prepare", "evaluate", "predict", "serve"])
     parser.add_argument("root", type=Path)
     parser.add_argument("--origin", default="https://crispstrobe.github.io")
+    parser.add_argument(
+        "--georges", type=Path, help="Additional Georges citation index (.npz)"
+    )
     args = parser.parse_args()
     root = args.root
     rows = citations(root)
@@ -287,7 +292,12 @@ def main():
     if args.action == "evaluate":
         print(json.dumps(evaluate(rows, vectors), indent=2))
     elif args.action == "serve":
-        serve(predictor(root, rows, vectors), args.origin)
+        optional = None
+        if args.georges:
+            from georges import load_predictor
+
+            optional = load_predictor(root, args.georges)
+        serve(predictor(root, rows, vectors), args.origin, optional)
     else:
         print(json.dumps(predictor(root, rows, vectors)(json.load(sys.stdin))))
 
