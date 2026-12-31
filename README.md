@@ -513,7 +513,7 @@ unified `crispembed_ocr_model_*` C API. Available through CLI (`--ocr`), server
 | **MiniCPM-OCR 1.0 (experimental)** | SigLIP + MiniCPM resampler + Qwen3.5 decoder | 1.3B | Default-off (`CRISPEMBED_MINICPM_OCR=1` + `CRISPEMBED_QWEN35_OCR=1`; Q8_0 also needs `CRISPEMBED_QWEN35_QUANT=1`); registry `minicpm-ocr` (F16) / `minicpm-ocr-q8` (Q8_0); engine 23; graph decoder + F32 vision by default (6.2x the old path, token-identical on 20 real pages), low-memory fallback `CRISPEMBED_MINICPM_OCR_LOW_MEMORY`; [spec](docs/minicpm-ocr-inference-spec.md) | Apache-2.0 |
 | **jina-ocr-v1** | SAM + CLIP-L + DeepSeek-V2 MoE (Unlimited-OCR engine) | 3.4B (570M active) | Doc OCR → Markdown; text exact vs transformers | CC BY-NC 4.0 |
 | **Qari-OCR** | Qwen2-VL-2B + LoRA | 2B | Arabic OCR with diacritics | Apache-2.0 |
-| **Medieval manuscripts (convert it yourself)** | Kraken PP-OCRv6 lines + BLLA line finding, or TrOCR for Latin | 2–640 MB | No download by name yet; output matches the originals, but only rendered text was read so far. See the [record](HISTORY.md#medieval-manuscript-htr--25-december-2026) | Apache-2.0 / MIT |
+| **Kraken PP-OCRv6 lines** | PP-OCRv6 CTC (kraken 7, H=96, 1623 classes, 44 languages) | 0.69M–15.9M (1.7–34.7 MB F16) | Named downloads `kraken-ppocrv6-{tiny,small,medium}`; real handwritten-line benchmark on 40 HOME-Alcar lines (`docs/kraken-ppocrv6.md`); pair with BLLA line finding | Apache-2.0 |
 | **LFM2.5-VL** | SigLIP2 NaFlex 400M + LFM2 hybrid conv/attn 3B | 3.4B | Doc OCR (VLM); needs `CRISPEMBED_ACCEPT_LFM_LICENSE=1` | LFM-1.0 (revenue-capped) |
 
 <a id="document-vlm-qualification-status-20-december-2026"></a>

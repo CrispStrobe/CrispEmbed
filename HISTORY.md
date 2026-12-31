@@ -607,6 +607,29 @@ sentence ends still use it. The original projects' output is not affected.
   artifacts, hashes, commands and card outline are in
   `tests/results/heocr/20261231/publish-handoff.json`. Open: hosted CI, WASM,
   real handwriting CER panel, sibling HeOCR readers graph check.
+## Kraken PP-OCRv6 named aliases and real handwriting benchmark — 31 December 2026
+
+- Published `cstr/kraken-ppocrv6-GGUF` revision `5da1fff78ab01a0ef0a16e01108d9364b582f7a2`
+  (uploaded private, read back and SHA-256 verified, then public) with F16 GGUFs
+  of `small-models-for-glam/kraken-ppocrv6-{tiny,small,medium}` (`tiny.safetensors`
+  @045d350d, `small.safetensors` @49c249bf, `medium.safetensors` @f7fd70f3,
+  Apache-2.0, Benjamin Kiessling/Inria; Zenodo 21788403/21788410). Files:
+  `kraken-ppocrv6-tiny-f16.gguf` 1,740,896 B, `-small-` 7,511,904 B,
+  `-medium-` 34,734,208 B. Converted with `models/convert-ppocrv6-to-gguf.py`
+  from main 7bce124cb (Kraken auto-detect, H=96, 1,623 classes).
+- Registry aliases `kraken-ppocrv6-tiny`, `kraken-ppocrv6-small`,
+  `kraken-ppocrv6-medium` resolve pinned URLs and SHA-256 in
+  `examples/cli/model_hashes.h`; docs/kraken-ppocrv6.md, README matrix row,
+  tests/test_kraken_ppocrv6.py and `tests/results/htr/kraken/20261231/`
+  (publish.json, bench-alcar40.json, bench-alcar40-samples.json) added.
+- Real-handwriting line benchmark: 40 test lines of `Teklia/HOME-Alcar-line`
+  (MIT, medieval Latin diplomatic transcriptions), native CLI on CPU. Mean/micro
+  CER (NFKC+lowercase): tiny 0.2565/0.2715, small 0.2397/0.2534, medium
+  0.2290/0.2407; mean WER 0.6974/0.6563/0.6334; punctuation-stripped CER
+  0.2392/0.2232/0.2139. 6.6/28.7/98.8 s for 40 lines. This replaces the
+  rendered-text-only evidence; it is 40 lines from one benchmark with greedy CTC
+  and no language model, not a general quality claim, and not comparable to the
+  upstream mixed-test Latin 9.12% figure. No quantization published.
 
 ## Waraqa Arabic printed-line OCR — 31 December 2026
 
