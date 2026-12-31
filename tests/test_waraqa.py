@@ -27,11 +27,38 @@ class WaraqaWiring(unittest.TestCase):
 
     def test_registry_and_gate(self):
         mgr = text("examples/cli/model_mgr.cpp")
-        self.assertIn('"waraqa-v1", "waraqa-v1-f32.gguf"', mgr)
+        rev = "4576dd702241ac12a2798625b6d1be7d503b165a"
+        pins = {
+            "waraqa-v1-f16.gguf": "1b3fe9b757cadb7996ff38247fa87a16c5fac4dcf2d0a72159d4089c755821d2",
+            "waraqa-v1-q6_k.gguf": "9ce8cb38b79421045fed2b86b94e04ec5345cf785068613fe1e4eb3df4dd1a8c",
+            "waraqa-v1-q8_0.gguf": "a75689af86b134f382f572e6da9294d8fe94cb4fc162a4030cef1024dae22f58",
+        }
+        aliases = {"waraqa-v1": "waraqa-v1-f16.gguf"}
+        for kind in ("f16", "q6_k", "q8_0"):
+            aliases["waraqa-v1-" + kind] = "waraqa-v1-" + kind + ".gguf"
+        header = text("examples/cli/model_hashes.h")
+        base = f"https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/{rev}/"
+        for alias, filename in aliases.items():
+            self.assertIn(f'{{ "{alias}", "{filename}"', mgr)
+            url = base + filename
+            self.assertIn(f'"{base}"\n      "{filename}"', mgr)
+            self.assertIn(f'{{ "{url}",\n      "{pins[filename]}" }},', header)
         self.assertIn("CRISPEMBED_WARAQA_OCR", text("src/crispembed.cpp") + text("examples/cli/main.cpp"))
         arch = text("src/crispembed.cpp")
         self.assertIn('if (arch == "waraqa") return OCR_MODEL_WARAQA;', arch)
         self.assertIn("waraqa_ocr_init(path, n_threads)", arch)
+
+    def test_publish_record(self):
+        import json
+        record = json.loads(text("tests/results/waraqa/20261231/publish.json"))
+        self.assertEqual(record["destination"], "cstr/waraqa-v1-GGUF")
+        self.assertRegex(record["hub_revision"], r"^[0-9a-f]{40}$")
+        mgr = text("examples/cli/model_mgr.cpp")
+        header = text("examples/cli/model_hashes.h")
+        for row in record["files"].values():
+            url = f'https://huggingface.co/{record["destination"]}/resolve/{record["hub_revision"]}/{row["filename"]}'
+            self.assertIn(f'"{row["filename"]}"', mgr)
+            self.assertIn(f'{{ "{url}",\n      "{row["sha256"]}" }},', header)
 
     def test_converter_contract(self):
         converter = text("models/convert-waraqa-to-gguf.py")

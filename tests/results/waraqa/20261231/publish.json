@@ -1,0 +1,56 @@
+{
+  "profile": "waraqa-v1",
+  "upstream": "ieasybooks-org/waraqa",
+  "upstream_revision": "e4832897906b6de6fdbe4245653031ddc70ede33",
+  "upstream_file": "models/v1.onnx",
+  "upstream_file_sha256": "4b365feb518204c465543c94174d839234c07d3f00444d1ed9b7d963ee3b65d5",
+  "upstream_license": "apache-2.0",
+  "converter_commit": "23e35cba11fbbab9fe0bb26267034aa8f1a7abeb",
+  "source_commit": "2e7cf7309c9bbef7967a9aae022c9a7b594269c3",
+  "destination": "cstr/waraqa-v1-GGUF",
+  "hub_revision": "4576dd702241ac12a2798625b6d1be7d503b165a",
+  "private_during_upload": true,
+  "visibility_after_checks": "public",
+  "files": {
+    "f16": {
+      "filename": "waraqa-v1-f16.gguf",
+      "bytes": 23635360,
+      "sha256": "1b3fe9b757cadb7996ff38247fa87a16c5fac4dcf2d0a72159d4089c755821d2",
+      "overrides": []
+    },
+    "q6_k": {
+      "filename": "waraqa-v1-q6_k.gguf",
+      "bytes": 12280544,
+      "sha256": "9ce8cb38b79421045fed2b86b94e04ec5345cf785068613fe1e4eb3df4dd1a8c",
+      "overrides": []
+    },
+    "q8_0": {
+      "filename": "waraqa-v1-q8_0.gguf",
+      "bytes": 13232864,
+      "sha256": "a75689af86b134f382f572e6da9294d8fe94cb4fc162a4030cef1024dae22f58",
+      "overrides": []
+    }
+  },
+  "commands": [
+    "python3 models/convert-waraqa-to-gguf.py --onnx models/v1.onnx --output waraqa-v1-f16.gguf --fp16",
+    "build/crispembed-quantize waraqa-v1-f16.gguf waraqa-v1-q6_k.gguf q6_k",
+    "build/crispembed-quantize waraqa-v1-f16.gguf waraqa-v1-q8_0.gguf q8_0"
+  ],
+  "reproducibility": "Both quantize commands reproduced the q6_k and q8_0 bytes byte-for-byte from f16 on 2e7cf7309 (CPU Release build, 2026-12-31).",
+  "readback": "All three GGUFs and card files were downloaded back from the Hub at hub_revision and hash-checked after upload (with the token while private, then anonymously after switching to public).",
+  "card_files": ["README.md", "LICENSE", "NOTICE", "UPSTREAM.md", "manifest.json"],
+  "local_smoke": {
+    "fixture": "tests/data/waraqa_arabic_line_crop.png",
+    "decoded": {
+      "waraqa-v1-f16.gguf": "أبجدية عربية",
+      "waraqa-v1-q6_k.gguf": "أبجدية عربية",
+      "waraqa-v1-q8_0.gguf": "أبجدية عربية"
+    },
+    "online_auto_download": "2026-12-31: build/crispembed -m waraqa-v1 (F16), -m waraqa-v1-q6_k and -m waraqa-v1-q8_0 each downloaded into ~/.cache/crispembed, printed 'Verifying SHA-256...' and decoded أبجدية عربية (CPU Release build of 2e7cf7309)."
+  },
+  "open_gates": [
+    "No hosted CI consumer test of the auto-download path yet (local online smoke only).",
+    "No Arabic real-scan CER panel against Tesseract-LSTM ara and Qari 2B; single fixture plus rendered lines only.",
+    "No 4-bit publication (requires its own CER gate)."
+  ]
+}

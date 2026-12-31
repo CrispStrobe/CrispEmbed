@@ -483,7 +483,7 @@ unified `crispembed_ocr_model_*` C API. Available through CLI (`--ocr`), server
 | Model | Architecture | Params | Use case | License |
 |-------|-------------|--------|----------|---------|
 | **PP-OCRv6** | PPLCNetV4 + light-SVTR + CTC | 5–63 MB | Text regions and line recognition. See the [synthetic corpus](#measured-against-the-engines-we-port) | Apache-2.0 |
-| **Waraqa v1** | Conv stem + 6L Transformer + CTC | 11.8M (24 MB F16) | Arabic printed lines incl. diacritics, CPU/browser-friendly; `--ocr-engine waraqa` ([doc](docs/waraqa-ocr.md)) | Apache-2.0 |
+| **Waraqa v1** | Conv stem + 6L Transformer + CTC | 11.8M (24 MB F16, 12.3 MB Q6_K) | Arabic printed lines incl. diacritics, CPU/browser-friendly; hosted GGUFs `waraqa-v1-{f16,q6_k,q8_0}`, `--ocr-engine waraqa` ([doc](docs/waraqa-ocr.md)) | Apache-2.0 |
 | **EasyOCR** | VGG/ResNet + BiLSTM + CTC | 16 MB | General doc pipeline, EasyOCR-compatible output | Apache-2.0 |
 | **PARSeq** | ViT + Transformer | 24M | Scene text (SOTA, ECCV'22) | Apache-2.0 |
 | **DBNet + TrOCR** | ResNet-18+FPNC → DeiT+Transformer | 7+63M | General doc pipeline (~200ms/region) | MIT / Apache-2.0 |
