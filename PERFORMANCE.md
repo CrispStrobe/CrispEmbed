@@ -140,6 +140,10 @@ Targeted replay reaches 92.76% and 93.01% agreement after vowel marks are remove
 
 Replay from two CrispFolio works reaches 91.79% and 93.04% pointed agreement on 10,264 projected labels. It gains 67 and 28 pointed decisions over matched Tafsir runs, while losing 104 and 64 decisions with vowels removed. The stronger Tafsir control reaches 93.25% without vowels. [Corpus receipt and benchmarks](docs/validation/nlp/tafsir-classical-replay/README.md)
 
+## Exact UPOS in the Cheikho pilot
+
+The published contextual baseline matches 56 of 86 model-assisted consensus tags with vowels removed. Both experimental continuations match 54. All four models recover all 86 raw target offsets. [Coverage, written-word convention and paired reviews](docs/validation/nlp/cheikho-pos-review/README.md)
+
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
 On 8,560 pointed targets from 22 reserved surahs, [coarse agreement](docs/validation/nlp/arabic-tafsir/README.md) rises from 20.30% to 77.10% with the mixed export. PADT and PUD fall by 0.22 and 0.20 points. F16 POS linear weights reduce the maximum observed precision-panel logit error from 0.4345 to 0.0272 and match all five native and WASM text fixtures. The word and character tables retain their original quantized storage.

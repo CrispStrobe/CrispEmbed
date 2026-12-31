@@ -37,6 +37,8 @@ Candidate sentences are screened by normalized whole-sentence and five-word fing
 
 The 12,616 labels are automatically supervised target occurrences. The receipt pins the source bytes, the three predictors, and the full sequence of accepted labels used to construct the auxiliary pools. [Corpus receipt](corpus.json)
 
+The reserved Cheikho collection has since supplied a model-blind 27-passage review packet with a separate 11-passage model-assisted pilot. [Independent review packet and diagnostic scores](../cheikho-pos-review/README.md)
+
 ## Matched comparison
 
 Each seed starts from its previous rare-form checkpoint. The control draws auxiliary contexts from difficult rare words in the screened Tafsir fit. The classical arm draws from the new agreement labels. They use the same 512 updates, ordinary Tafsir batches, general replay examples, loss weights and preserved starting-model probabilities. The auxiliary batch contains 12 nominal and 12 finite-verb targets in both arms. Identical class and expanded sentence-length bands are drawn from strata present in both pools. The selected word's lookup ID is masked and its characters and sentence context remain visible.
