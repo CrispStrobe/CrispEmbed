@@ -1,0 +1,1341 @@
+{
+  "inputs": {
+    "baseline/ar-tafsir-encoder.gguf": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9",
+    "baseline/ar.gguf": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+    "ar.soft.jsonl": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "ar.split.pt": "3e3a249ce9323651d58654207eeb34bac1016a3ef7a0d1e4cd0293b5095690f1",
+    "ar_v2_md-f32.gguf": "2c3120d4705c7c14da49a0f12c770f2af0c570670dd2e85ac68cee3e7c70a443",
+    "tafsir-aligned.jsonl": "20a911c689d2b7379a087a22d34c37ac9fead988bd51858f124c83a1d3d0e9be"
+  },
+  "inventory": {
+    "fit": {
+      "nominal": 13913,
+      "explicit-particle": 588,
+      "pronominal": 1169,
+      "finite-verb": 8777,
+      "preposition": 1947,
+      "coordinator": 336
+    },
+    "development": {
+      "nominal": 5572,
+      "pronominal": 575,
+      "finite-verb": 3512,
+      "coordinator": 114,
+      "preposition": 831,
+      "explicit-particle": 309
+    }
+  },
+  "fit_verses": 2919,
+  "development_verses": 1309,
+  "fit_overlap_removed": 895,
+  "arms": {
+    "301230-control": {
+      "seed": 301230,
+      "steps": 384,
+      "replay_batches": 500,
+      "quran_batches": 366,
+      "torch": "2.14.1+cu130",
+      "arm": "control",
+      "checkpoint": "b2003578711714ee3f4d0470d1562cf6d75ee99ff5ba834939703f99a58f307d",
+      "history": [
+        {
+          "step": 0,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4946
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3075
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 102
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 0
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 15
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 35
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4942
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3040
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 818
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 203
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 354
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22799,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 128,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 5078
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3113
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 154
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 0
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 22
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 35
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4963
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3086
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 817
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 204
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 358
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22840,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 256,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 5137
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3143
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 68
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 0
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 23
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 35
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4999
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3102
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 817
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 204
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 371
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22852,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 384,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 5116
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3181
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 90
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 0
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 21
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 35
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 5016
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3147
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 816
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 204
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 372
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 23004,
+                "tokens": 27979
+              }
+            }
+          }
+        }
+      ],
+      "export": {
+        "model": "8125c8a524ea53106bb707f56ced751c055b3632601d1c5c36298ae87cdaa5e5",
+        "bytes": 13985472,
+        "precision": {
+          "min_cos": 0.9999998227530402,
+          "max_abs": 0.13995387597657327,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16
+        },
+        "full_precision": {
+          "min_cos": 0.9999999999999951,
+          "max_abs": 1.5687499995920007e-05,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16
+        },
+        "frozen_tensors": [
+          "encoder.weight",
+          "mixer.weight",
+          "labels.weight",
+          "arc.weight",
+          "arc.bias",
+          "distance.bias",
+          "pos.word.weight",
+          "split.table",
+          "split.head",
+          "split.bias"
+        ],
+        "development_precision": {
+          "pointed": {
+            "f32": {
+              "min_cos": 0.9999999999999606,
+              "max_abs": 4.580585937219439e-05,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            },
+            "mixed": {
+              "min_cos": 0.9999995199663995,
+              "max_abs": 0.4454955876953193,
+              "exact_tokens": 439,
+              "total_tokens": 440,
+              "sentences": 48
+            }
+          },
+          "without-vowels": {
+            "f32": {
+              "min_cos": 0.9999999999999685,
+              "max_abs": 3.818007812128599e-05,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            },
+            "mixed": {
+              "min_cos": 0.999999754486784,
+              "max_abs": 0.13506701074219052,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            }
+          }
+        }
+      }
+    },
+    "301230-grammar": {
+      "seed": 301230,
+      "steps": 384,
+      "replay_batches": 500,
+      "quran_batches": 366,
+      "torch": "2.14.1+cu130",
+      "arm": "grammar",
+      "checkpoint": "fbaf77a854e8f06dda190efa63f049b0590faa86e8f2e46eb2892290fa0d791e",
+      "history": [
+        {
+          "step": 0,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4946
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3075
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 102
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 0
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 15
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 35
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4942
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3040
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 818
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 203
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 354
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22799,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 128,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4778
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3126
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 770
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 71
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 213
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 406
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4905
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3068
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 815
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 220
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 520
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22602,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 256,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4963
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3094
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 813
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 104
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 225
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 463
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4949
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3074
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 815
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 212
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 544
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22469,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 384,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4960
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3168
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 813
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 110
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 270
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 477
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4950
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3092
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 816
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 226
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 546
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22692,
+                "tokens": 27979
+              }
+            }
+          }
+        }
+      ],
+      "export": {
+        "model": "df8f190ba305f4354a28b37b351da601fe78c19612831a91c256a8908267b81d",
+        "bytes": 13985472,
+        "precision": {
+          "min_cos": 0.9999999425461462,
+          "max_abs": 0.1356429725585997,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16
+        },
+        "full_precision": {
+          "min_cos": 0.9999999999999927,
+          "max_abs": 3.0846679692331236e-05,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16
+        },
+        "frozen_tensors": [
+          "encoder.weight",
+          "mixer.weight",
+          "labels.weight",
+          "arc.weight",
+          "arc.bias",
+          "distance.bias",
+          "pos.word.weight",
+          "split.table",
+          "split.head",
+          "split.bias"
+        ],
+        "development_precision": {
+          "pointed": {
+            "f32": {
+              "min_cos": 0.9999999999999671,
+              "max_abs": 3.814042969452203e-05,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            },
+            "mixed": {
+              "min_cos": 0.9999993976628094,
+              "max_abs": 0.2777862649414118,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            }
+          },
+          "without-vowels": {
+            "f32": {
+              "min_cos": 0.9999999999999699,
+              "max_abs": 3.8121386722878015e-05,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            },
+            "mixed": {
+              "min_cos": 0.9999994939012897,
+              "max_abs": 0.15163420947265394,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            }
+          }
+        }
+      }
+    },
+    "301231-control": {
+      "seed": 301231,
+      "steps": 384,
+      "replay_batches": 500,
+      "quran_batches": 366,
+      "torch": "2.14.1+cu130",
+      "arm": "control",
+      "checkpoint": "4a18d1b4a4815f6e22fe191c401ee3f7c5ea3ebe9a513df1cc71dea7c41c040f",
+      "history": [
+        {
+          "step": 0,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4946
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3075
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 102
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 0
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 15
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 35
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4942
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3040
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 818
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 203
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 354
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22799,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 128,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 5176
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3015
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 84
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 0
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 15
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 35
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4973
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3075
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 817
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 204
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 352
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22796,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 256,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 5108
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3154
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 76
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 0
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 21
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 35
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 5017
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3129
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 818
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 203
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 360
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22838,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 384,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 5160
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3184
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 51
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 0
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 16
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 34
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 5071
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3158
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 817
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 203
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 359
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22714,
+                "tokens": 27979
+              }
+            }
+          }
+        }
+      ],
+      "export": {
+        "model": "280af1fd4a290032e311712c42e6c79dc31f3acac757ded9c802b44122d64c80",
+        "bytes": 13985472,
+        "precision": {
+          "min_cos": 0.9999999403437767,
+          "max_abs": 0.2741856210937499,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16
+        },
+        "full_precision": {
+          "min_cos": 0.9999999999999948,
+          "max_abs": 3.065136718305439e-05,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16
+        },
+        "frozen_tensors": [
+          "encoder.weight",
+          "mixer.weight",
+          "labels.weight",
+          "arc.weight",
+          "arc.bias",
+          "distance.bias",
+          "pos.word.weight",
+          "split.table",
+          "split.head",
+          "split.bias"
+        ],
+        "development_precision": {
+          "pointed": {
+            "f32": {
+              "min_cos": 0.9999999999999603,
+              "max_abs": 3.8136621100193224e-05,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            },
+            "mixed": {
+              "min_cos": 0.9999997108666604,
+              "max_abs": 0.15644074638672123,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            }
+          },
+          "without-vowels": {
+            "f32": {
+              "min_cos": 0.999999999999965,
+              "max_abs": 5.34375000000864e-05,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            },
+            "mixed": {
+              "min_cos": 0.9999998138223917,
+              "max_abs": 0.16472241674804877,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            }
+          }
+        }
+      }
+    },
+    "301231-grammar": {
+      "seed": 301231,
+      "steps": 384,
+      "replay_batches": 500,
+      "quran_batches": 366,
+      "torch": "2.14.1+cu130",
+      "arm": "grammar",
+      "checkpoint": "4c0aeceed3d4d3d99d48609288e5528299a018e844d846fd781b506d3d71ffa0",
+      "history": [
+        {
+          "step": 0,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4946
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3075
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 102
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 0
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 15
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 35
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4942
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3040
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 818
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 203
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 354
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22799,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 128,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4873
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3068
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 768
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 52
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 229
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 348
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4923
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3037
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 815
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 227
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 525
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22606,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 256,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4923
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3066
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 813
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 106
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 209
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 463
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4946
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3087
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 820
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 226
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 543
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22576,
+                "tokens": 27979
+              }
+            }
+          }
+        },
+        {
+          "step": 384,
+          "development": {
+            "pointed": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4991
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3165
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 813
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 110
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 237
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 479
+              }
+            },
+            "without-vowels": {
+              "nominal": {
+                "tokens": 5572,
+                "correct": 4987
+              },
+              "finite-verb": {
+                "tokens": 3512,
+                "correct": 3122
+              },
+              "preposition": {
+                "tokens": 831,
+                "correct": 825
+              },
+              "coordinator": {
+                "tokens": 114,
+                "correct": 114
+              },
+              "explicit-particle": {
+                "tokens": 309,
+                "correct": 223
+              },
+              "pronominal": {
+                "tokens": 575,
+                "correct": 550
+              }
+            },
+            "modern": {
+              "upos": {
+                "correct": 22464,
+                "tokens": 27979
+              }
+            }
+          }
+        }
+      ],
+      "export": {
+        "model": "bfe70736eb87c30f6df240d87a17e0eba91660a293d2cd4a671fa30fdb76f078",
+        "bytes": 13985472,
+        "precision": {
+          "min_cos": 0.9999998897763775,
+          "max_abs": 0.19386329296875715,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16
+        },
+        "full_precision": {
+          "min_cos": 0.9999999999999959,
+          "max_abs": 1.574853516217445e-05,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16
+        },
+        "frozen_tensors": [
+          "encoder.weight",
+          "mixer.weight",
+          "labels.weight",
+          "arc.weight",
+          "arc.bias",
+          "distance.bias",
+          "pos.word.weight",
+          "split.table",
+          "split.head",
+          "split.bias"
+        ],
+        "development_precision": {
+          "pointed": {
+            "f32": {
+              "min_cos": 0.9999999999999626,
+              "max_abs": 3.8116113287856024e-05,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            },
+            "mixed": {
+              "min_cos": 0.9999994484570022,
+              "max_abs": 0.17153933515625397,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            }
+          },
+          "without-vowels": {
+            "f32": {
+              "min_cos": 0.999999999999967,
+              "max_abs": 4.544824219010479e-05,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            },
+            "mixed": {
+              "min_cos": 0.9999994900284641,
+              "max_abs": 0.1402397545898424,
+              "exact_tokens": 440,
+              "total_tokens": 440,
+              "sentences": 48
+            }
+          }
+        }
+      }
+    }
+  }
+}

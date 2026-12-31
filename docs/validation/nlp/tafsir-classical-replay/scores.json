@@ -1,0 +1,4797 @@
+{
+  "seal": "327ca08c3ae8c3d3e243ae08976a0134e3c114d17a00f43ddbb61fd5216fce31",
+  "quran": {
+    "pointed": {
+      "legacy": {
+        "general": {
+          "tokens": 8560,
+          "fixed": 59,
+          "broken": 5836,
+          "baseline_correct": 7515,
+          "candidate_correct": 1738,
+          "delta_points": -67.48831775700934,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -70.06500649547571,
+            -65.62349574437744
+          ]
+        },
+        "published": {
+          "tokens": 8560,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 7515,
+          "candidate_correct": 7515,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 8560,
+          "fixed": 460,
+          "broken": 205,
+          "baseline_correct": 7515,
+          "candidate_correct": 7770,
+          "delta_points": 2.9789719626168223,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            1.9817423047342329,
+            3.6892592598374008
+          ]
+        },
+        "301231-prior": {
+          "tokens": 8560,
+          "fixed": 466,
+          "broken": 141,
+          "baseline_correct": 7515,
+          "candidate_correct": 7840,
+          "delta_points": 3.796728971962617,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.1953846021617447,
+            4.319982781976387
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 8560,
+          "fixed": 470,
+          "broken": 270,
+          "baseline_correct": 7515,
+          "candidate_correct": 7715,
+          "delta_points": 2.336448598130841,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.15350982359581247,
+            3.5124353584886263
+          ]
+        },
+        "301230-classical": {
+          "tokens": 8560,
+          "fixed": 472,
+          "broken": 206,
+          "baseline_correct": 7515,
+          "candidate_correct": 7781,
+          "delta_points": 3.107476635514019,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            1.7662474307526672,
+            3.9175374160260867
+          ],
+          "vs_prior": {
+            "tokens": 8560,
+            "fixed": 122,
+            "broken": 111,
+            "baseline_correct": 7770,
+            "candidate_correct": 7781,
+            "delta_points": 0.12850467289719625,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.6839825711549077,
+              0.6817957675610088
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 8560,
+            "fixed": 124,
+            "broken": 58,
+            "baseline_correct": 7715,
+            "candidate_correct": 7781,
+            "delta_points": 0.7710280373831776,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.12987916747094708,
+              1.9200173925434758
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 8560,
+          "fixed": 518,
+          "broken": 153,
+          "baseline_correct": 7515,
+          "candidate_correct": 7880,
+          "delta_points": 4.264018691588785,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.348686331822786,
+            4.934987788785206
+          ]
+        },
+        "301231-classical": {
+          "tokens": 8560,
+          "fixed": 520,
+          "broken": 132,
+          "baseline_correct": 7515,
+          "candidate_correct": 7903,
+          "delta_points": 4.5327102803738315,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.5920460345391425,
+            5.279184204082644
+          ],
+          "vs_prior": {
+            "tokens": 8560,
+            "fixed": 127,
+            "broken": 64,
+            "baseline_correct": 7840,
+            "candidate_correct": 7903,
+            "delta_points": 0.735981308411215,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.25396846542802,
+              1.1422820549025143
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 8560,
+            "fixed": 68,
+            "broken": 45,
+            "baseline_correct": 7880,
+            "candidate_correct": 7903,
+            "delta_points": 0.26869158878504673,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.04232879347985335,
+              0.4972845771519254
+            ]
+          }
+        }
+      },
+      "extended": {
+        "general": {
+          "tokens": 10264,
+          "fixed": 165,
+          "broken": 5854,
+          "baseline_correct": 7684,
+          "candidate_correct": 1995,
+          "delta_points": -55.426734216679655,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -58.07803865281119,
+            -53.82225833606923
+          ]
+        },
+        "published": {
+          "tokens": 10264,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 7684,
+          "candidate_correct": 7684,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 10264,
+          "fixed": 1934,
+          "broken": 206,
+          "baseline_correct": 7684,
+          "candidate_correct": 9412,
+          "delta_points": 16.835541699142635,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            14.8592202015344,
+            18.299644858044196
+          ]
+        },
+        "301231-prior": {
+          "tokens": 10264,
+          "fixed": 1926,
+          "broken": 142,
+          "baseline_correct": 7684,
+          "candidate_correct": 9468,
+          "delta_points": 17.381137957911147,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            15.7581255281761,
+            18.670638036486494
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 10264,
+          "fixed": 1941,
+          "broken": 271,
+          "baseline_correct": 7684,
+          "candidate_correct": 9354,
+          "delta_points": 16.27045985970382,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            13.238248448411621,
+            18.093324949384137
+          ]
+        },
+        "301230-classical": {
+          "tokens": 10264,
+          "fixed": 1944,
+          "broken": 207,
+          "baseline_correct": 7684,
+          "candidate_correct": 9421,
+          "delta_points": 16.923226812159,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            14.644197401839541,
+            18.389771778290037
+          ],
+          "vs_prior": {
+            "tokens": 10264,
+            "fixed": 126,
+            "broken": 117,
+            "baseline_correct": 9412,
+            "candidate_correct": 9421,
+            "delta_points": 0.08768511301636789,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.646853481446464,
+              0.5798767154290236
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 10264,
+            "fixed": 128,
+            "broken": 61,
+            "baseline_correct": 9354,
+            "candidate_correct": 9421,
+            "delta_points": 0.6527669524551831,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.10257147234360013,
+              1.6437455405210453
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 10264,
+          "fixed": 1992,
+          "broken": 154,
+          "baseline_correct": 7684,
+          "candidate_correct": 9522,
+          "delta_points": 17.907248636009353,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            15.992048251911902,
+            19.37068077660365
+          ]
+        },
+        "301231-classical": {
+          "tokens": 10264,
+          "fixed": 1999,
+          "broken": 133,
+          "baseline_correct": 7684,
+          "candidate_correct": 9550,
+          "delta_points": 18.18004676539361,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            16.251358717946136,
+            19.683324442391115
+          ],
+          "vs_prior": {
+            "tokens": 10264,
+            "fixed": 151,
+            "broken": 69,
+            "baseline_correct": 9468,
+            "candidate_correct": 9550,
+            "delta_points": 0.798908807482463,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.4028738028523111,
+              1.127875358952628
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 10264,
+            "fixed": 73,
+            "broken": 45,
+            "baseline_correct": 9522,
+            "candidate_correct": 9550,
+            "delta_points": 0.2727981293842556,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.07124380707503647,
+              0.4781516760636971
+            ]
+          }
+        }
+      },
+      "nominal": {
+        "general": {
+          "tokens": 5325,
+          "fixed": 59,
+          "broken": 3310,
+          "baseline_correct": 4682,
+          "candidate_correct": 1431,
+          "delta_points": -61.051643192488264,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -65.12852549301756,
+            -58.16570151176358
+          ]
+        },
+        "published": {
+          "tokens": 5325,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 4682,
+          "candidate_correct": 4682,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 5325,
+          "fixed": 267,
+          "broken": 140,
+          "baseline_correct": 4682,
+          "candidate_correct": 4809,
+          "delta_points": 2.384976525821596,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.9964281148978363,
+            3.5351456871680393
+          ]
+        },
+        "301231-prior": {
+          "tokens": 5325,
+          "fixed": 282,
+          "broken": 85,
+          "baseline_correct": 4682,
+          "candidate_correct": 4879,
+          "delta_points": 3.699530516431925,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.5528578009055973,
+            4.841270193127792
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 5325,
+          "fixed": 279,
+          "broken": 194,
+          "baseline_correct": 4682,
+          "candidate_correct": 4767,
+          "delta_points": 1.596244131455399,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -1.3255244809144688,
+            3.422570820717392
+          ]
+        },
+        "301230-classical": {
+          "tokens": 5325,
+          "fixed": 306,
+          "broken": 142,
+          "baseline_correct": 4682,
+          "candidate_correct": 4846,
+          "delta_points": 3.07981220657277,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            1.4025599965989528,
+            4.33558646372511
+          ],
+          "vs_prior": {
+            "tokens": 5325,
+            "fixed": 93,
+            "broken": 56,
+            "baseline_correct": 4809,
+            "candidate_correct": 4846,
+            "delta_points": 0.6948356807511737,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.2077269741380553,
+              1.2922670321698682
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 5325,
+            "fixed": 101,
+            "broken": 22,
+            "baseline_correct": 4767,
+            "candidate_correct": 4846,
+            "delta_points": 1.483568075117371,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.5164759024369127,
+              3.1097827719203956
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 5325,
+          "fixed": 328,
+          "broken": 96,
+          "baseline_correct": 4682,
+          "candidate_correct": 4914,
+          "delta_points": 4.356807511737089,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.056659092337037,
+            5.559327683644169
+          ]
+        },
+        "301231-classical": {
+          "tokens": 5325,
+          "fixed": 326,
+          "broken": 90,
+          "baseline_correct": 4682,
+          "candidate_correct": 4918,
+          "delta_points": 4.431924882629108,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.0901947526868083,
+            5.61450440116457
+          ],
+          "vs_prior": {
+            "tokens": 5325,
+            "fixed": 79,
+            "broken": 40,
+            "baseline_correct": 4879,
+            "candidate_correct": 4918,
+            "delta_points": 0.7323943661971831,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.05604561209075565,
+              1.1721381581384527
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 5325,
+            "fixed": 35,
+            "broken": 31,
+            "baseline_correct": 4914,
+            "candidate_correct": 4918,
+            "delta_points": 0.07511737089201878,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.27472662273938037,
+              0.30468030782037936
+            ]
+          }
+        }
+      },
+      "finite-verb": {
+        "general": {
+          "tokens": 3235,
+          "fixed": 0,
+          "broken": 2526,
+          "baseline_correct": 2833,
+          "candidate_correct": 307,
+          "delta_points": -78.08346213292117,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -79.6986202367358,
+            -76.47646002786543
+          ]
+        },
+        "published": {
+          "tokens": 3235,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2833,
+          "candidate_correct": 2833,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 3235,
+          "fixed": 193,
+          "broken": 65,
+          "baseline_correct": 2833,
+          "candidate_correct": 2961,
+          "delta_points": 3.956723338485317,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.946904502564593,
+            4.639749492248238
+          ]
+        },
+        "301231-prior": {
+          "tokens": 3235,
+          "fixed": 184,
+          "broken": 56,
+          "baseline_correct": 2833,
+          "candidate_correct": 2961,
+          "delta_points": 3.956723338485317,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.8841050386217084,
+            4.72053813400962
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 3235,
+          "fixed": 191,
+          "broken": 76,
+          "baseline_correct": 2833,
+          "candidate_correct": 2948,
+          "delta_points": 3.554868624420402,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.2850693220129776,
+            4.33295567165813
+          ]
+        },
+        "301230-classical": {
+          "tokens": 3235,
+          "fixed": 166,
+          "broken": 64,
+          "baseline_correct": 2833,
+          "candidate_correct": 2935,
+          "delta_points": 3.153013910355487,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            1.8881546317576299,
+            3.896598171850856
+          ],
+          "vs_prior": {
+            "tokens": 3235,
+            "fixed": 29,
+            "broken": 55,
+            "baseline_correct": 2961,
+            "candidate_correct": 2935,
+            "delta_points": -0.80370942812983,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -1.654374028595751,
+              -0.1921245694392805
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 3235,
+            "fixed": 23,
+            "broken": 36,
+            "baseline_correct": 2948,
+            "candidate_correct": 2935,
+            "delta_points": -0.401854714064915,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.8547008547008547,
+              0.08630669811608505
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 3235,
+          "fixed": 190,
+          "broken": 57,
+          "baseline_correct": 2833,
+          "candidate_correct": 2966,
+          "delta_points": 4.1112828438949,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.9835235497292714,
+            4.811862053429061
+          ]
+        },
+        "301231-classical": {
+          "tokens": 3235,
+          "fixed": 194,
+          "broken": 42,
+          "baseline_correct": 2833,
+          "candidate_correct": 2985,
+          "delta_points": 4.698608964451314,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.999962278385515,
+            5.268165823599992
+          ],
+          "vs_prior": {
+            "tokens": 3235,
+            "fixed": 48,
+            "broken": 24,
+            "baseline_correct": 2961,
+            "candidate_correct": 2985,
+            "delta_points": 0.7418856259659969,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.09514672441078853,
+              1.459243131480843
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 3235,
+            "fixed": 33,
+            "broken": 14,
+            "baseline_correct": 2966,
+            "candidate_correct": 2985,
+            "delta_points": 0.5873261205564142,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.250864090288969,
+              1.1698517681574718
+            ]
+          }
+        }
+      },
+      "preposition": {
+        "general": {
+          "tokens": 795,
+          "fixed": 102,
+          "broken": 16,
+          "baseline_correct": 122,
+          "candidate_correct": 208,
+          "delta_points": 10.817610062893081,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            8.22429906542056,
+            13.106648278194639
+          ]
+        },
+        "published": {
+          "tokens": 795,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 122,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 795,
+          "fixed": 664,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 786,
+          "delta_points": 83.52201257861635,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            79.76186513220468,
+            85.97295973604164
+          ]
+        },
+        "301231-prior": {
+          "tokens": 795,
+          "fixed": 666,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 788,
+          "delta_points": 83.77358490566037,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            80.03723383933574,
+            86.34539458223009
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 795,
+          "fixed": 663,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 785,
+          "delta_points": 83.39622641509433,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            79.48699421965318,
+            85.89388631840544
+          ]
+        },
+        "301230-classical": {
+          "tokens": 795,
+          "fixed": 664,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 786,
+          "delta_points": 83.52201257861635,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            79.79084809845058,
+            85.9170552129135
+          ],
+          "vs_prior": {
+            "tokens": 795,
+            "fixed": 1,
+            "broken": 1,
+            "baseline_correct": 786,
+            "candidate_correct": 786,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.37737632414309663,
+              0.32363770829727284
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 795,
+            "fixed": 1,
+            "broken": 0,
+            "baseline_correct": 785,
+            "candidate_correct": 786,
+            "delta_points": 0.12578616352201258,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.0,
+              0.42019018133569186
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 795,
+          "fixed": 668,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 790,
+          "delta_points": 84.0251572327044,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            80.43478260869566,
+            86.56988233264838
+          ]
+        },
+        "301231-classical": {
+          "tokens": 795,
+          "fixed": 668,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 790,
+          "delta_points": 84.0251572327044,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            80.43478260869566,
+            86.56988233264838
+          ],
+          "vs_prior": {
+            "tokens": 795,
+            "fixed": 2,
+            "broken": 0,
+            "baseline_correct": 788,
+            "candidate_correct": 790,
+            "delta_points": 0.25157232704402516,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.0,
+              0.7837400909255028
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 795,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 790,
+            "candidate_correct": 790,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "coordinator": {
+        "general": {
+          "tokens": 122,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 0,
+          "candidate_correct": 0,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "published": {
+          "tokens": 122,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 0,
+          "candidate_correct": 0,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 122,
+          "fixed": 122,
+          "broken": 0,
+          "baseline_correct": 0,
+          "candidate_correct": 122,
+          "delta_points": 100.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            100.0,
+            100.0
+          ]
+        },
+        "301231-prior": {
+          "tokens": 122,
+          "fixed": 122,
+          "broken": 0,
+          "baseline_correct": 0,
+          "candidate_correct": 122,
+          "delta_points": 100.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            100.0,
+            100.0
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 122,
+          "fixed": 120,
+          "broken": 0,
+          "baseline_correct": 0,
+          "candidate_correct": 120,
+          "delta_points": 98.36065573770492,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            94.56521739130434,
+            100.0
+          ]
+        },
+        "301230-classical": {
+          "tokens": 122,
+          "fixed": 121,
+          "broken": 0,
+          "baseline_correct": 0,
+          "candidate_correct": 121,
+          "delta_points": 99.18032786885246,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            96.73913043478261,
+            100.0
+          ],
+          "vs_prior": {
+            "tokens": 122,
+            "fixed": 0,
+            "broken": 1,
+            "baseline_correct": 122,
+            "candidate_correct": 121,
+            "delta_points": -0.819672131147541,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 16,
+            "surah_percentile_95": [
+              -3.260869565217391,
+              0.0
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 122,
+            "fixed": 1,
+            "broken": 0,
+            "baseline_correct": 120,
+            "candidate_correct": 121,
+            "delta_points": 0.819672131147541,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 16,
+            "surah_percentile_95": [
+              0.0,
+              3.4482758620689653
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 122,
+          "fixed": 122,
+          "broken": 0,
+          "baseline_correct": 0,
+          "candidate_correct": 122,
+          "delta_points": 100.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            100.0,
+            100.0
+          ]
+        },
+        "301231-classical": {
+          "tokens": 122,
+          "fixed": 122,
+          "broken": 0,
+          "baseline_correct": 0,
+          "candidate_correct": 122,
+          "delta_points": 100.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            100.0,
+            100.0
+          ],
+          "vs_prior": {
+            "tokens": 122,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 122,
+            "candidate_correct": 122,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 16,
+            "surah_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 122,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 122,
+            "candidate_correct": 122,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 16,
+            "surah_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "explicit-particle": {
+        "general": {
+          "tokens": 280,
+          "fixed": 4,
+          "broken": 2,
+          "baseline_correct": 15,
+          "candidate_correct": 17,
+          "delta_points": 0.7142857142857143,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            -0.9092294900221728,
+            2.7777777777777777
+          ]
+        },
+        "published": {
+          "tokens": 280,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 15,
+          "candidate_correct": 15,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 280,
+          "fixed": 227,
+          "broken": 1,
+          "baseline_correct": 15,
+          "candidate_correct": 241,
+          "delta_points": 80.71428571428571,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            76.08649201040505,
+            84.46601941747574
+          ]
+        },
+        "301231-prior": {
+          "tokens": 280,
+          "fixed": 228,
+          "broken": 1,
+          "baseline_correct": 15,
+          "candidate_correct": 242,
+          "delta_points": 81.07142857142857,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            75.50171273328608,
+            84.63855421686748
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 280,
+          "fixed": 226,
+          "broken": 1,
+          "baseline_correct": 15,
+          "candidate_correct": 240,
+          "delta_points": 80.35714285714286,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            75.57603686635944,
+            83.52601156069365
+          ]
+        },
+        "301230-classical": {
+          "tokens": 280,
+          "fixed": 225,
+          "broken": 1,
+          "baseline_correct": 15,
+          "candidate_correct": 239,
+          "delta_points": 80.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            75.252400240024,
+            83.125
+          ],
+          "vs_prior": {
+            "tokens": 280,
+            "fixed": 2,
+            "broken": 4,
+            "baseline_correct": 241,
+            "candidate_correct": 239,
+            "delta_points": -0.7142857142857143,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 17,
+            "surah_percentile_95": [
+              -2.5641025641025643,
+              0.5509641873278237
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 280,
+            "fixed": 1,
+            "broken": 2,
+            "baseline_correct": 240,
+            "candidate_correct": 239,
+            "delta_points": -0.35714285714285715,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 17,
+            "surah_percentile_95": [
+              -1.492537313432836,
+              0.9805128948130959
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 280,
+          "fixed": 237,
+          "broken": 1,
+          "baseline_correct": 15,
+          "candidate_correct": 251,
+          "delta_points": 84.28571428571429,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            78.57142857142857,
+            88.54186545801527
+          ]
+        },
+        "301231-classical": {
+          "tokens": 280,
+          "fixed": 238,
+          "broken": 1,
+          "baseline_correct": 15,
+          "candidate_correct": 252,
+          "delta_points": 84.64285714285714,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            78.69547398431932,
+            88.91420854055909
+          ],
+          "vs_prior": {
+            "tokens": 280,
+            "fixed": 11,
+            "broken": 1,
+            "baseline_correct": 242,
+            "candidate_correct": 252,
+            "delta_points": 3.5714285714285716,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 17,
+            "surah_percentile_95": [
+              1.8381509713977333,
+              5.882352941176471
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 280,
+            "fixed": 1,
+            "broken": 0,
+            "baseline_correct": 251,
+            "candidate_correct": 252,
+            "delta_points": 0.35714285714285715,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 17,
+            "surah_percentile_95": [
+              0.0,
+              0.9584856076799899
+            ]
+          }
+        }
+      },
+      "pronominal": {
+        "general": {
+          "tokens": 507,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 32,
+          "candidate_correct": 32,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "published": {
+          "tokens": 507,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 32,
+          "candidate_correct": 32,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 507,
+          "fixed": 461,
+          "broken": 0,
+          "baseline_correct": 32,
+          "candidate_correct": 493,
+          "delta_points": 90.92702169625247,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            86.59568622866496,
+            94.11764705882354
+          ]
+        },
+        "301231-prior": {
+          "tokens": 507,
+          "fixed": 444,
+          "broken": 0,
+          "baseline_correct": 32,
+          "candidate_correct": 476,
+          "delta_points": 87.57396449704142,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            82.44572649572649,
+            91.37931034482759
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 507,
+          "fixed": 462,
+          "broken": 0,
+          "baseline_correct": 32,
+          "candidate_correct": 494,
+          "delta_points": 91.12426035502959,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            86.68627365862129,
+            94.4055944055944
+          ]
+        },
+        "301230-classical": {
+          "tokens": 507,
+          "fixed": 462,
+          "broken": 0,
+          "baseline_correct": 32,
+          "candidate_correct": 494,
+          "delta_points": 91.12426035502959,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            86.6893440636549,
+            94.44444444444444
+          ],
+          "vs_prior": {
+            "tokens": 507,
+            "fixed": 1,
+            "broken": 0,
+            "baseline_correct": 493,
+            "candidate_correct": 494,
+            "delta_points": 0.19723865877712032,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 19,
+            "surah_percentile_95": [
+              0.0,
+              0.6134969325153374
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 507,
+            "fixed": 1,
+            "broken": 1,
+            "baseline_correct": 494,
+            "candidate_correct": 494,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 19,
+            "surah_percentile_95": [
+              -0.5836860309008579,
+              0.643104066903109
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 507,
+          "fixed": 447,
+          "broken": 0,
+          "baseline_correct": 32,
+          "candidate_correct": 479,
+          "delta_points": 88.16568047337279,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            82.72567488091657,
+            92.1717720685112
+          ]
+        },
+        "301231-classical": {
+          "tokens": 507,
+          "fixed": 451,
+          "broken": 0,
+          "baseline_correct": 32,
+          "candidate_correct": 483,
+          "delta_points": 88.95463510848126,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            83.87060610444091,
+            92.73129133406202
+          ],
+          "vs_prior": {
+            "tokens": 507,
+            "fixed": 11,
+            "broken": 4,
+            "baseline_correct": 476,
+            "candidate_correct": 483,
+            "delta_points": 1.3806706114398422,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 19,
+            "surah_percentile_95": [
+              0.25380710659898476,
+              2.3077264653641203
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 507,
+            "fixed": 4,
+            "broken": 0,
+            "baseline_correct": 479,
+            "candidate_correct": 483,
+            "delta_points": 0.7889546351084813,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 19,
+            "surah_percentile_95": [
+              0.2066115702479339,
+              1.4367816091954022
+            ]
+          }
+        }
+      }
+    },
+    "without-vowels": {
+      "legacy": {
+        "general": {
+          "tokens": 8560,
+          "fixed": 41,
+          "broken": 2024,
+          "baseline_correct": 7564,
+          "candidate_correct": 5581,
+          "delta_points": -23.16588785046729,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -26.50265094918841,
+            -21.07475335313692
+          ]
+        },
+        "published": {
+          "tokens": 8560,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 7564,
+          "candidate_correct": 7564,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 8560,
+          "fixed": 434,
+          "broken": 87,
+          "baseline_correct": 7564,
+          "candidate_correct": 7911,
+          "delta_points": 4.053738317757009,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.5503440024997666,
+            4.6332822315526965
+          ]
+        },
+        "301231-prior": {
+          "tokens": 8560,
+          "fixed": 459,
+          "broken": 87,
+          "baseline_correct": 7564,
+          "candidate_correct": 7936,
+          "delta_points": 4.345794392523365,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.8676715509018633,
+            4.8746314628051515
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 8560,
+          "fixed": 448,
+          "broken": 112,
+          "baseline_correct": 7564,
+          "candidate_correct": 7900,
+          "delta_points": 3.925233644859813,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.345443591049806,
+            4.528047999998705
+          ]
+        },
+        "301230-classical": {
+          "tokens": 8560,
+          "fixed": 378,
+          "broken": 147,
+          "baseline_correct": 7564,
+          "candidate_correct": 7795,
+          "delta_points": 2.6985981308411215,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            1.1999621530698066,
+            3.65072758736701
+          ],
+          "vs_prior": {
+            "tokens": 8560,
+            "fixed": 74,
+            "broken": 190,
+            "baseline_correct": 7911,
+            "candidate_correct": 7795,
+            "delta_points": -1.355140186915888,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -2.715395680383749,
+              -0.5503889347127057
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 8560,
+            "fixed": 55,
+            "broken": 160,
+            "baseline_correct": 7900,
+            "candidate_correct": 7795,
+            "delta_points": -1.2266355140186915,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -2.3399733475547237,
+              -0.561796392523873
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 8560,
+          "fixed": 481,
+          "broken": 96,
+          "baseline_correct": 7564,
+          "candidate_correct": 7949,
+          "delta_points": 4.497663551401869,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.9110602278637256,
+            4.981005038718253
+          ]
+        },
+        "301231-classical": {
+          "tokens": 8560,
+          "fixed": 413,
+          "broken": 97,
+          "baseline_correct": 7564,
+          "candidate_correct": 7880,
+          "delta_points": 3.691588785046729,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.034305371146016,
+            4.281657575042449
+          ],
+          "vs_prior": {
+            "tokens": 8560,
+            "fixed": 83,
+            "broken": 139,
+            "baseline_correct": 7936,
+            "candidate_correct": 7880,
+            "delta_points": -0.6542056074766355,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -1.1583219370104616,
+              -0.2716043395480835
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 8560,
+            "fixed": 47,
+            "broken": 116,
+            "baseline_correct": 7949,
+            "candidate_correct": 7880,
+            "delta_points": -0.8060747663551402,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -1.0755119258338182,
+              -0.5621094786057502
+            ]
+          }
+        }
+      },
+      "extended": {
+        "general": {
+          "tokens": 10264,
+          "fixed": 46,
+          "broken": 2070,
+          "baseline_correct": 8958,
+          "candidate_correct": 6934,
+          "delta_points": -19.719407638347622,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -22.612241725943775,
+            -17.983164535587644
+          ]
+        },
+        "published": {
+          "tokens": 10264,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 8958,
+          "candidate_correct": 8958,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 10264,
+          "fixed": 653,
+          "broken": 90,
+          "baseline_correct": 8958,
+          "candidate_correct": 9521,
+          "delta_points": 5.485190958690569,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            4.9960908740088215,
+            6.023641340492708
+          ]
+        },
+        "301231-prior": {
+          "tokens": 10264,
+          "fixed": 678,
+          "broken": 89,
+          "baseline_correct": 8958,
+          "candidate_correct": 9547,
+          "delta_points": 5.738503507404521,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            5.2264808362369335,
+            6.24811470445161
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 10264,
+          "fixed": 670,
+          "broken": 114,
+          "baseline_correct": 8958,
+          "candidate_correct": 9514,
+          "delta_points": 5.416991426344505,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            4.690316718583665,
+            6.050696731731565
+          ]
+        },
+        "301230-classical": {
+          "tokens": 10264,
+          "fixed": 602,
+          "broken": 150,
+          "baseline_correct": 8958,
+          "candidate_correct": 9410,
+          "delta_points": 4.403741231488699,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.9314017761811426,
+            5.341113987212633
+          ],
+          "vs_prior": {
+            "tokens": 10264,
+            "fixed": 84,
+            "broken": 195,
+            "baseline_correct": 9521,
+            "candidate_correct": 9410,
+            "delta_points": -1.0814497272018706,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -2.2550059504625937,
+              -0.4292516423511496
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 10264,
+            "fixed": 58,
+            "broken": 162,
+            "baseline_correct": 9514,
+            "candidate_correct": 9410,
+            "delta_points": -1.0132501948558068,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -1.9744551964815518,
+              -0.45376851582311073
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 10264,
+          "fixed": 716,
+          "broken": 103,
+          "baseline_correct": 8958,
+          "candidate_correct": 9571,
+          "delta_points": 5.972330475448168,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            5.372088878510485,
+            6.409968512607773
+          ]
+        },
+        "301231-classical": {
+          "tokens": 10264,
+          "fixed": 653,
+          "broken": 104,
+          "baseline_correct": 8958,
+          "candidate_correct": 9507,
+          "delta_points": 5.348791893998441,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            4.630749718271079,
+            5.925807735552561
+          ],
+          "vs_prior": {
+            "tokens": 10264,
+            "fixed": 105,
+            "broken": 145,
+            "baseline_correct": 9547,
+            "candidate_correct": 9507,
+            "delta_points": -0.3897116134060795,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.8571284312185892,
+              -0.021957035134717334
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 10264,
+            "fixed": 55,
+            "broken": 119,
+            "baseline_correct": 9571,
+            "candidate_correct": 9507,
+            "delta_points": -0.6235385814497272,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.8686874585173819,
+              -0.39661885933321467
+            ]
+          }
+        }
+      },
+      "nominal": {
+        "general": {
+          "tokens": 5325,
+          "fixed": 33,
+          "broken": 1424,
+          "baseline_correct": 4737,
+          "candidate_correct": 3346,
+          "delta_points": -26.122065727699532,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -29.6517106082996,
+            -23.46551613898933
+          ]
+        },
+        "published": {
+          "tokens": 5325,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 4737,
+          "candidate_correct": 4737,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 5325,
+          "fixed": 248,
+          "broken": 53,
+          "baseline_correct": 4737,
+          "candidate_correct": 4932,
+          "delta_points": 3.6619718309859155,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.1125291740052443,
+            4.220266432527656
+          ]
+        },
+        "301231-prior": {
+          "tokens": 5325,
+          "fixed": 277,
+          "broken": 41,
+          "baseline_correct": 4737,
+          "candidate_correct": 4973,
+          "delta_points": 4.431924882629108,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.8670438608787268,
+            4.942739957006402
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 5325,
+          "fixed": 248,
+          "broken": 70,
+          "baseline_correct": 4737,
+          "candidate_correct": 4915,
+          "delta_points": 3.3427230046948355,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.505743650689367,
+            4.019162799644153
+          ]
+        },
+        "301230-classical": {
+          "tokens": 5325,
+          "fixed": 193,
+          "broken": 78,
+          "baseline_correct": 4737,
+          "candidate_correct": 4852,
+          "delta_points": 2.15962441314554,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            1.137351172087313,
+            3.071972218179391
+          ],
+          "vs_prior": {
+            "tokens": 5325,
+            "fixed": 24,
+            "broken": 104,
+            "baseline_correct": 4932,
+            "candidate_correct": 4852,
+            "delta_points": -1.5023474178403755,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -2.1058004099557737,
+              -0.9590503074644099
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 5325,
+            "fixed": 22,
+            "broken": 85,
+            "baseline_correct": 4915,
+            "candidate_correct": 4852,
+            "delta_points": -1.1830985915492958,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -1.6469557788679179,
+              -0.6514522381686377
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 5325,
+          "fixed": 262,
+          "broken": 62,
+          "baseline_correct": 4737,
+          "candidate_correct": 4937,
+          "delta_points": 3.755868544600939,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.09216010053776,
+            4.261019982026573
+          ]
+        },
+        "301231-classical": {
+          "tokens": 5325,
+          "fixed": 211,
+          "broken": 66,
+          "baseline_correct": 4737,
+          "candidate_correct": 4882,
+          "delta_points": 2.723004694835681,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            1.9273061431460354,
+            3.409151482845512
+          ],
+          "vs_prior": {
+            "tokens": 5325,
+            "fixed": 16,
+            "broken": 107,
+            "baseline_correct": 4973,
+            "candidate_correct": 4882,
+            "delta_points": -1.7089201877934272,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -2.2141150145601185,
+              -1.3308710111105821
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 5325,
+            "fixed": 19,
+            "broken": 74,
+            "baseline_correct": 4937,
+            "candidate_correct": 4882,
+            "delta_points": -1.0328638497652582,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -1.3437468978456661,
+              -0.7192738276103998
+            ]
+          }
+        }
+      },
+      "finite-verb": {
+        "general": {
+          "tokens": 3235,
+          "fixed": 8,
+          "broken": 600,
+          "baseline_correct": 2827,
+          "candidate_correct": 2235,
+          "delta_points": -18.29984544049459,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -21.53927303956928,
+            -16.08656939107123
+          ]
+        },
+        "published": {
+          "tokens": 3235,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2827,
+          "candidate_correct": 2827,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 3235,
+          "fixed": 186,
+          "broken": 34,
+          "baseline_correct": 2827,
+          "candidate_correct": 2979,
+          "delta_points": 4.698608964451314,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.7534999537004885,
+            5.848941895258342
+          ]
+        },
+        "301231-prior": {
+          "tokens": 3235,
+          "fixed": 182,
+          "broken": 46,
+          "baseline_correct": 2827,
+          "candidate_correct": 2963,
+          "delta_points": 4.204018547140649,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            3.3658607695841316,
+            5.224460383494923
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 3235,
+          "fixed": 200,
+          "broken": 42,
+          "baseline_correct": 2827,
+          "candidate_correct": 2985,
+          "delta_points": 4.884080370942813,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            4.046621027212451,
+            5.781669110884915
+          ]
+        },
+        "301230-classical": {
+          "tokens": 3235,
+          "fixed": 185,
+          "broken": 69,
+          "baseline_correct": 2827,
+          "candidate_correct": 2943,
+          "delta_points": 3.5857805255023183,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.26816462895212423,
+            5.246175814624315
+          ],
+          "vs_prior": {
+            "tokens": 3235,
+            "fixed": 50,
+            "broken": 86,
+            "baseline_correct": 2979,
+            "candidate_correct": 2943,
+            "delta_points": -1.1128284389489953,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -4.436789905715449,
+              0.406036276161054
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 3235,
+            "fixed": 33,
+            "broken": 75,
+            "baseline_correct": 2985,
+            "candidate_correct": 2943,
+            "delta_points": -1.2982998454404946,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -4.441843707069845,
+              0.04525014989008059
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 3235,
+          "fixed": 219,
+          "broken": 34,
+          "baseline_correct": 2827,
+          "candidate_correct": 3012,
+          "delta_points": 5.7187017001545595,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            4.746494850450547,
+            6.7324161414364765
+          ]
+        },
+        "301231-classical": {
+          "tokens": 3235,
+          "fixed": 202,
+          "broken": 31,
+          "baseline_correct": 2827,
+          "candidate_correct": 2998,
+          "delta_points": 5.285935085007728,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            4.240833426634204,
+            6.2872870088056345
+          ],
+          "vs_prior": {
+            "tokens": 3235,
+            "fixed": 67,
+            "broken": 32,
+            "baseline_correct": 2963,
+            "candidate_correct": 2998,
+            "delta_points": 1.0819165378670788,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.34720342500360907,
+              1.6569335401117895
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 3235,
+            "fixed": 28,
+            "broken": 42,
+            "baseline_correct": 3012,
+            "candidate_correct": 2998,
+            "delta_points": -0.4327666151468315,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.8171014540927332,
+              -0.1191594501426906
+            ]
+          }
+        }
+      },
+      "preposition": {
+        "general": {
+          "tokens": 795,
+          "fixed": 1,
+          "broken": 2,
+          "baseline_correct": 781,
+          "candidate_correct": 780,
+          "delta_points": -0.12578616352201258,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -0.5000125125125126,
+            0.351493848857645
+          ]
+        },
+        "published": {
+          "tokens": 795,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 781,
+          "candidate_correct": 781,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 795,
+          "fixed": 8,
+          "broken": 2,
+          "baseline_correct": 781,
+          "candidate_correct": 787,
+          "delta_points": 0.7547169811320755,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -0.22989167096543786,
+            1.7745457128386306
+          ]
+        },
+        "301231-prior": {
+          "tokens": 795,
+          "fixed": 8,
+          "broken": 1,
+          "baseline_correct": 781,
+          "candidate_correct": 788,
+          "delta_points": 0.8805031446540881,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            1.8279897718332017
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 795,
+          "fixed": 8,
+          "broken": 0,
+          "baseline_correct": 781,
+          "candidate_correct": 789,
+          "delta_points": 1.0062893081761006,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.256722972917444,
+            1.8869333984815435
+          ]
+        },
+        "301230-classical": {
+          "tokens": 795,
+          "fixed": 9,
+          "broken": 1,
+          "baseline_correct": 781,
+          "candidate_correct": 789,
+          "delta_points": 1.0062893081761006,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.13623514801015776,
+            1.9145880988938677
+          ],
+          "vs_prior": {
+            "tokens": 795,
+            "fixed": 2,
+            "broken": 0,
+            "baseline_correct": 787,
+            "candidate_correct": 789,
+            "delta_points": 0.25157232704402516,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.0,
+              0.6012024048096193
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 795,
+            "fixed": 1,
+            "broken": 1,
+            "baseline_correct": 789,
+            "candidate_correct": 789,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.37975886797901526,
+              0.36332537499007933
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 795,
+          "fixed": 8,
+          "broken": 2,
+          "baseline_correct": 781,
+          "candidate_correct": 787,
+          "delta_points": 0.7547169811320755,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -0.22989167096543786,
+            1.7745457128386306
+          ]
+        },
+        "301231-classical": {
+          "tokens": 795,
+          "fixed": 9,
+          "broken": 2,
+          "baseline_correct": 781,
+          "candidate_correct": 788,
+          "delta_points": 0.8805031446540881,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -0.11737434004733453,
+            1.9557158312297145
+          ],
+          "vs_prior": {
+            "tokens": 795,
+            "fixed": 1,
+            "broken": 1,
+            "baseline_correct": 788,
+            "candidate_correct": 788,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.3472222222222222,
+              0.44544257173775625
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 795,
+            "fixed": 1,
+            "broken": 0,
+            "baseline_correct": 787,
+            "candidate_correct": 788,
+            "delta_points": 0.12578616352201258,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              0.0,
+              0.5181571256969715
+            ]
+          }
+        }
+      },
+      "coordinator": {
+        "general": {
+          "tokens": 122,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 122,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "published": {
+          "tokens": 122,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 122,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 122,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 122,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301231-prior": {
+          "tokens": 122,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 122,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 122,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 122,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-classical": {
+          "tokens": 122,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 122,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ],
+          "vs_prior": {
+            "tokens": 122,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 122,
+            "candidate_correct": 122,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 16,
+            "surah_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 122,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 122,
+            "candidate_correct": 122,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 16,
+            "surah_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 122,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 122,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301231-classical": {
+          "tokens": 122,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 122,
+          "candidate_correct": 122,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 16,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ],
+          "vs_prior": {
+            "tokens": 122,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 122,
+            "candidate_correct": 122,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 16,
+            "surah_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 122,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 122,
+            "candidate_correct": 122,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 16,
+            "surah_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "explicit-particle": {
+        "general": {
+          "tokens": 280,
+          "fixed": 1,
+          "broken": 1,
+          "baseline_correct": 189,
+          "candidate_correct": 189,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            -1.1627906976744187,
+            1.162960696314427
+          ]
+        },
+        "published": {
+          "tokens": 280,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 189,
+          "candidate_correct": 189,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 280,
+          "fixed": 19,
+          "broken": 0,
+          "baseline_correct": 189,
+          "candidate_correct": 208,
+          "delta_points": 6.785714285714286,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            3.7433155080213902,
+            10.30049421251138
+          ]
+        },
+        "301231-prior": {
+          "tokens": 280,
+          "fixed": 23,
+          "broken": 0,
+          "baseline_correct": 189,
+          "candidate_correct": 212,
+          "delta_points": 8.214285714285714,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            4.150904251154779,
+            12.0
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 280,
+          "fixed": 26,
+          "broken": 0,
+          "baseline_correct": 189,
+          "candidate_correct": 215,
+          "delta_points": 9.285714285714286,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            4.8307589626239515,
+            13.896536669016232
+          ]
+        },
+        "301230-classical": {
+          "tokens": 280,
+          "fixed": 27,
+          "broken": 0,
+          "baseline_correct": 189,
+          "candidate_correct": 216,
+          "delta_points": 9.642857142857142,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            5.0,
+            14.52991452991453
+          ],
+          "vs_prior": {
+            "tokens": 280,
+            "fixed": 8,
+            "broken": 0,
+            "baseline_correct": 208,
+            "candidate_correct": 216,
+            "delta_points": 2.857142857142857,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 17,
+            "surah_percentile_95": [
+              0.38755948639669574,
+              5.691129242253276
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 280,
+            "fixed": 2,
+            "broken": 1,
+            "baseline_correct": 215,
+            "candidate_correct": 216,
+            "delta_points": 0.35714285714285715,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 17,
+            "surah_percentile_95": [
+              -0.9523809523809523,
+              1.486988847583643
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 280,
+          "fixed": 32,
+          "broken": 0,
+          "baseline_correct": 189,
+          "candidate_correct": 221,
+          "delta_points": 11.428571428571429,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            7.012195121951219,
+            16.1393028007575
+          ]
+        },
+        "301231-classical": {
+          "tokens": 280,
+          "fixed": 36,
+          "broken": 0,
+          "baseline_correct": 189,
+          "candidate_correct": 225,
+          "delta_points": 12.857142857142858,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 17,
+          "surah_percentile_95": [
+            8.133874042089703,
+            17.718523411576747
+          ],
+          "vs_prior": {
+            "tokens": 280,
+            "fixed": 14,
+            "broken": 1,
+            "baseline_correct": 212,
+            "candidate_correct": 225,
+            "delta_points": 4.642857142857143,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 17,
+            "surah_percentile_95": [
+              2.3255813953488373,
+              6.8085765101113225
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 280,
+            "fixed": 5,
+            "broken": 1,
+            "baseline_correct": 221,
+            "candidate_correct": 225,
+            "delta_points": 1.4285714285714286,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 17,
+            "surah_percentile_95": [
+              -0.45254010695187163,
+              2.766832610747158
+            ]
+          }
+        }
+      },
+      "pronominal": {
+        "general": {
+          "tokens": 507,
+          "fixed": 3,
+          "broken": 43,
+          "baseline_correct": 302,
+          "candidate_correct": 262,
+          "delta_points": -7.889546351084813,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            -10.979280484761086,
+            -4.278074866310161
+          ]
+        },
+        "published": {
+          "tokens": 507,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 302,
+          "candidate_correct": 302,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 507,
+          "fixed": 192,
+          "broken": 1,
+          "baseline_correct": 302,
+          "candidate_correct": 493,
+          "delta_points": 37.67258382642998,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            30.992904478105064,
+            43.71376029263938
+          ]
+        },
+        "301231-prior": {
+          "tokens": 507,
+          "fixed": 188,
+          "broken": 1,
+          "baseline_correct": 302,
+          "candidate_correct": 489,
+          "delta_points": 36.883629191321496,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            30.393950263032043,
+            43.02683319669455
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 507,
+          "fixed": 188,
+          "broken": 2,
+          "baseline_correct": 302,
+          "candidate_correct": 488,
+          "delta_points": 36.68639053254438,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            30.225988700564972,
+            42.91425605448722
+          ]
+        },
+        "301230-classical": {
+          "tokens": 507,
+          "fixed": 188,
+          "broken": 2,
+          "baseline_correct": 302,
+          "candidate_correct": 488,
+          "delta_points": 36.68639053254438,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            30.225988700564972,
+            42.91425605448722
+          ],
+          "vs_prior": {
+            "tokens": 507,
+            "fixed": 0,
+            "broken": 5,
+            "baseline_correct": 493,
+            "candidate_correct": 488,
+            "delta_points": -0.9861932938856016,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 19,
+            "surah_percentile_95": [
+              -1.6871327431337526,
+              -0.26453281400510975
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 507,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 488,
+            "candidate_correct": 488,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 19,
+            "surah_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 507,
+          "fixed": 195,
+          "broken": 5,
+          "baseline_correct": 302,
+          "candidate_correct": 492,
+          "delta_points": 37.47534516765286,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            31.68130599681196,
+            43.230574969321275
+          ]
+        },
+        "301231-classical": {
+          "tokens": 507,
+          "fixed": 195,
+          "broken": 5,
+          "baseline_correct": 302,
+          "candidate_correct": 492,
+          "delta_points": 37.47534516765286,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 19,
+          "surah_percentile_95": [
+            31.03419824741095,
+            44.08174237436911
+          ],
+          "vs_prior": {
+            "tokens": 507,
+            "fixed": 7,
+            "broken": 4,
+            "baseline_correct": 489,
+            "candidate_correct": 492,
+            "delta_points": 0.591715976331361,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 19,
+            "surah_percentile_95": [
+              -1.0810810810810811,
+              2.183406113537118
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 507,
+            "fixed": 2,
+            "broken": 2,
+            "baseline_correct": 492,
+            "candidate_correct": 492,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 19,
+            "surah_percentile_95": [
+              -0.7707252923607293,
+              0.8888888888888888
+            ]
+          }
+        }
+      }
+    }
+  },
+  "unseen": {
+    "pointed": {
+      "extended": {
+        "general": {
+          "tokens": 2334,
+          "fixed": 22,
+          "broken": 1667,
+          "baseline_correct": 2015,
+          "candidate_correct": 370,
+          "delta_points": -70.47986289631534,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -75.53370349468887,
+            -66.51218600488565
+          ]
+        },
+        "published": {
+          "tokens": 2334,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2015,
+          "candidate_correct": 2015,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 2334,
+          "fixed": 129,
+          "broken": 86,
+          "baseline_correct": 2015,
+          "candidate_correct": 2058,
+          "delta_points": 1.842330762639246,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -0.6822207965490239,
+            3.56169753658989
+          ]
+        },
+        "301231-prior": {
+          "tokens": 2334,
+          "fixed": 127,
+          "broken": 66,
+          "baseline_correct": 2015,
+          "candidate_correct": 2076,
+          "delta_points": 2.6135389888603258,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.7050321907945912,
+            3.849827294340107
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 2334,
+          "fixed": 131,
+          "broken": 116,
+          "baseline_correct": 2015,
+          "candidate_correct": 2030,
+          "delta_points": 0.6426735218508998,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -2.574861937931717,
+            2.6304999933756346
+          ]
+        },
+        "301230-classical": {
+          "tokens": 2334,
+          "fixed": 117,
+          "broken": 100,
+          "baseline_correct": 2015,
+          "candidate_correct": 2032,
+          "delta_points": 0.7283633247643531,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -2.445012113676633,
+            2.7094772977207318
+          ],
+          "vs_prior": {
+            "tokens": 2334,
+            "fixed": 31,
+            "broken": 57,
+            "baseline_correct": 2058,
+            "candidate_correct": 2032,
+            "delta_points": -1.113967437874893,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -2.6713839446628103,
+              0.0
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 2334,
+            "fixed": 34,
+            "broken": 32,
+            "baseline_correct": 2030,
+            "candidate_correct": 2032,
+            "delta_points": 0.0856898029134533,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.7250620705934083,
+              0.7072194645895835
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 2334,
+          "fixed": 134,
+          "broken": 82,
+          "baseline_correct": 2015,
+          "candidate_correct": 2067,
+          "delta_points": 2.227934875749786,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -0.07682413016464722,
+            3.795502600248329
+          ]
+        },
+        "301231-classical": {
+          "tokens": 2334,
+          "fixed": 132,
+          "broken": 70,
+          "baseline_correct": 2015,
+          "candidate_correct": 2077,
+          "delta_points": 2.6563838903170525,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.5084745762711864,
+            4.038294121372922
+          ],
+          "vs_prior": {
+            "tokens": 2334,
+            "fixed": 36,
+            "broken": 35,
+            "baseline_correct": 2076,
+            "candidate_correct": 2077,
+            "delta_points": 0.04284490145672665,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.6410513643659711,
+              0.7508539960684523
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 2334,
+            "fixed": 33,
+            "broken": 23,
+            "baseline_correct": 2067,
+            "candidate_correct": 2077,
+            "delta_points": 0.4284490145672665,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.18819819735189924,
+              0.9929113228675864
+            ]
+          }
+        }
+      },
+      "legacy": {
+        "general": {
+          "tokens": 2333,
+          "fixed": 22,
+          "broken": 1667,
+          "baseline_correct": 2015,
+          "candidate_correct": 370,
+          "delta_points": -70.51007286755251,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -75.59682829233847,
+            -66.52904308667647
+          ]
+        },
+        "published": {
+          "tokens": 2333,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2015,
+          "candidate_correct": 2015,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 2333,
+          "fixed": 129,
+          "broken": 86,
+          "baseline_correct": 2015,
+          "candidate_correct": 2058,
+          "delta_points": 1.8431204457779682,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -0.6822207965490239,
+            3.5636406055300838
+          ]
+        },
+        "301231-prior": {
+          "tokens": 2333,
+          "fixed": 127,
+          "broken": 66,
+          "baseline_correct": 2015,
+          "candidate_correct": 2076,
+          "delta_points": 2.614659237033862,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.7050321907945912,
+            3.8523154137544986
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 2333,
+          "fixed": 131,
+          "broken": 116,
+          "baseline_correct": 2015,
+          "candidate_correct": 2030,
+          "delta_points": 0.6429489927132448,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -2.574861937931717,
+            2.6304999933756346
+          ]
+        },
+        "301230-classical": {
+          "tokens": 2333,
+          "fixed": 117,
+          "broken": 100,
+          "baseline_correct": 2015,
+          "candidate_correct": 2032,
+          "delta_points": 0.7286755250750108,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -2.445996819239591,
+            2.7095029077240524
+          ],
+          "vs_prior": {
+            "tokens": 2333,
+            "fixed": 31,
+            "broken": 57,
+            "baseline_correct": 2058,
+            "candidate_correct": 2032,
+            "delta_points": -1.1144449207029576,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -2.672897326194899,
+              0.0
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 2333,
+            "fixed": 34,
+            "broken": 32,
+            "baseline_correct": 2030,
+            "candidate_correct": 2032,
+            "delta_points": 0.08572653236176597,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.7250646039295789,
+              0.7074781068553117
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 2333,
+          "fixed": 134,
+          "broken": 82,
+          "baseline_correct": 2015,
+          "candidate_correct": 2067,
+          "delta_points": 2.2288898414059153,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -0.0768259150222013,
+            3.7984530364039775
+          ]
+        },
+        "301231-classical": {
+          "tokens": 2333,
+          "fixed": 132,
+          "broken": 70,
+          "baseline_correct": 2015,
+          "candidate_correct": 2077,
+          "delta_points": 2.657522503214745,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.5084745762711864,
+            4.040812762063704
+          ],
+          "vs_prior": {
+            "tokens": 2333,
+            "fixed": 36,
+            "broken": 35,
+            "baseline_correct": 2076,
+            "candidate_correct": 2077,
+            "delta_points": 0.042863266180882986,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.6410513643659711,
+              0.7508600785136748
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 2333,
+            "fixed": 33,
+            "broken": 23,
+            "baseline_correct": 2067,
+            "candidate_correct": 2077,
+            "delta_points": 0.4286326618088298,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -0.1882867856942967,
+              0.9929113228675864
+            ]
+          }
+        }
+      }
+    },
+    "without-vowels": {
+      "extended": {
+        "general": {
+          "tokens": 2334,
+          "fixed": 19,
+          "broken": 562,
+          "baseline_correct": 2007,
+          "candidate_correct": 1464,
+          "delta_points": -23.26478149100257,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -28.947804112931333,
+            -19.582847213823815
+          ]
+        },
+        "published": {
+          "tokens": 2334,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2007,
+          "candidate_correct": 2007,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 2334,
+          "fixed": 134,
+          "broken": 42,
+          "baseline_correct": 2007,
+          "candidate_correct": 2099,
+          "delta_points": 3.9417309340188518,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.7156312979193804,
+            5.075950575173178
+          ]
+        },
+        "301231-prior": {
+          "tokens": 2334,
+          "fixed": 137,
+          "broken": 44,
+          "baseline_correct": 2007,
+          "candidate_correct": 2100,
+          "delta_points": 3.9845758354755785,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.7934877265552713,
+            4.945521871073671
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 2334,
+          "fixed": 131,
+          "broken": 50,
+          "baseline_correct": 2007,
+          "candidate_correct": 2088,
+          "delta_points": 3.4704370179948585,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.2363843629818074,
+            4.426798733893353
+          ]
+        },
+        "301230-classical": {
+          "tokens": 2334,
+          "fixed": 103,
+          "broken": 84,
+          "baseline_correct": 2007,
+          "candidate_correct": 2026,
+          "delta_points": 0.8140531276778064,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -3.3087825702845306,
+            3.047504925008018
+          ],
+          "vs_prior": {
+            "tokens": 2334,
+            "fixed": 26,
+            "broken": 99,
+            "baseline_correct": 2099,
+            "candidate_correct": 2026,
+            "delta_points": -3.1276778063410453,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -6.803945068959002,
+              -1.1043388947511728
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 2334,
+            "fixed": 21,
+            "broken": 83,
+            "baseline_correct": 2088,
+            "candidate_correct": 2026,
+            "delta_points": -2.6563838903170525,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -6.0564404860622,
+              -1.0030835534643112
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 2334,
+          "fixed": 142,
+          "broken": 46,
+          "baseline_correct": 2007,
+          "candidate_correct": 2103,
+          "delta_points": 4.113110539845758,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.6917525072151984,
+            5.234001031883282
+          ]
+        },
+        "301231-classical": {
+          "tokens": 2334,
+          "fixed": 121,
+          "broken": 44,
+          "baseline_correct": 2007,
+          "candidate_correct": 2084,
+          "delta_points": 3.299057412167952,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            1.9953856724267613,
+            4.321270854667379
+          ],
+          "vs_prior": {
+            "tokens": 2334,
+            "fixed": 33,
+            "broken": 49,
+            "baseline_correct": 2100,
+            "candidate_correct": 2084,
+            "delta_points": -0.6855184233076264,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -1.294008422279845,
+              -0.15751632920144956
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 2334,
+            "fixed": 20,
+            "broken": 39,
+            "baseline_correct": 2103,
+            "candidate_correct": 2084,
+            "delta_points": -0.8140531276778064,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -1.3198100671962327,
+              -0.36003397075088983
+            ]
+          }
+        }
+      },
+      "legacy": {
+        "general": {
+          "tokens": 2333,
+          "fixed": 19,
+          "broken": 562,
+          "baseline_correct": 2007,
+          "candidate_correct": 1464,
+          "delta_points": -23.27475353621946,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -28.959832736922518,
+            -19.584916566448285
+          ]
+        },
+        "published": {
+          "tokens": 2333,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2007,
+          "candidate_correct": 2007,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "301230-prior": {
+          "tokens": 2333,
+          "fixed": 134,
+          "broken": 42,
+          "baseline_correct": 2007,
+          "candidate_correct": 2099,
+          "delta_points": 3.9434204886412343,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.7156312979193804,
+            5.079413472706155
+          ]
+        },
+        "301231-prior": {
+          "tokens": 2333,
+          "fixed": 137,
+          "broken": 44,
+          "baseline_correct": 2007,
+          "candidate_correct": 2100,
+          "delta_points": 3.9862837548221175,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.7935835300376373,
+            4.947681217385534
+          ]
+        },
+        "301230-tafsir": {
+          "tokens": 2333,
+          "fixed": 131,
+          "broken": 50,
+          "baseline_correct": 2007,
+          "candidate_correct": 2088,
+          "delta_points": 3.4719245606515217,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.2364161436739654,
+            4.428514095205028
+          ]
+        },
+        "301230-classical": {
+          "tokens": 2333,
+          "fixed": 103,
+          "broken": 84,
+          "baseline_correct": 2007,
+          "candidate_correct": 2026,
+          "delta_points": 0.8144020574367766,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -3.3097839292941855,
+            3.049232546411436
+          ],
+          "vs_prior": {
+            "tokens": 2333,
+            "fixed": 26,
+            "broken": 99,
+            "baseline_correct": 2099,
+            "candidate_correct": 2026,
+            "delta_points": -3.1290184312044578,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -6.8075251447616765,
+              -1.1043388947511728
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 2333,
+            "fixed": 21,
+            "broken": 83,
+            "baseline_correct": 2088,
+            "candidate_correct": 2026,
+            "delta_points": -2.657522503214745,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -6.056501778579184,
+              -1.0033444816053512
+            ]
+          }
+        },
+        "301231-tafsir": {
+          "tokens": 2333,
+          "fixed": 142,
+          "broken": 46,
+          "baseline_correct": 2007,
+          "candidate_correct": 2103,
+          "delta_points": 4.114873553364767,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            2.6917525072151984,
+            5.236509223981691
+          ]
+        },
+        "301231-classical": {
+          "tokens": 2333,
+          "fixed": 121,
+          "broken": 44,
+          "baseline_correct": 2007,
+          "candidate_correct": 2084,
+          "delta_points": 3.3004714959279897,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            1.9962354736825474,
+            4.3259701063524
+          ],
+          "vs_prior": {
+            "tokens": 2333,
+            "fixed": 33,
+            "broken": 49,
+            "baseline_correct": 2100,
+            "candidate_correct": 2084,
+            "delta_points": -0.6858122588941278,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -1.2940909490567885,
+              -0.15759049027224373
+            ]
+          },
+          "vs_tafsir": {
+            "tokens": 2333,
+            "fixed": 20,
+            "broken": 39,
+            "baseline_correct": 2103,
+            "candidate_correct": 2084,
+            "delta_points": -0.8144020574367766,
+            "seed": 261226,
+            "draws": 10000,
+            "scored_surahs": 22,
+            "surah_percentile_95": [
+              -1.3198536152699565,
+              -0.36016755015737983
+            ]
+          }
+        }
+      }
+    }
+  },
+  "modern": {
+    "padt": {
+      "general": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 112,
+        "broken": 74,
+        "baseline_correct": 22272,
+        "candidate_correct": 22310,
+        "delta_points": 0.16144793304159408,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.04599859474306356,
+          0.2768740698137286
+        ],
+        "vs_general": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 22310,
+          "candidate_correct": 22310,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "published": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 22272,
+        "candidate_correct": 22272,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "vs_general": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 74,
+          "broken": 112,
+          "baseline_correct": 22310,
+          "candidate_correct": 22272,
+          "delta_points": -0.16144793304159408,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.27687406981372864,
+            -0.04599859474306357
+          ]
+        }
+      },
+      "301230-prior": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 84,
+        "broken": 75,
+        "baseline_correct": 22272,
+        "candidate_correct": 22281,
+        "delta_points": 0.038237668351956494,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.06579355534126245,
+          0.14590036267544415
+        ],
+        "vs_general": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 74,
+          "broken": 103,
+          "baseline_correct": 22310,
+          "candidate_correct": 22281,
+          "delta_points": -0.1232102646896376,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.23764435272542,
+            -0.008617532525467162
+          ]
+        }
+      },
+      "301231-prior": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 88,
+        "broken": 76,
+        "baseline_correct": 22272,
+        "candidate_correct": 22284,
+        "delta_points": 0.05098355780260866,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.05713116485296409,
+          0.15945227265588072
+        ],
+        "vs_general": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 73,
+          "broken": 99,
+          "baseline_correct": 22310,
+          "candidate_correct": 22284,
+          "delta_points": -0.11046437523898543,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.2222911843845988,
+            0.004223218239182328
+          ]
+        }
+      },
+      "301230-tafsir": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 107,
+        "broken": 82,
+        "baseline_correct": 22272,
+        "candidate_correct": 22297,
+        "delta_points": 0.10621574542210137,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.004435377929256231,
+          0.22202315582609244
+        ],
+        "vs_general": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 87,
+          "broken": 100,
+          "baseline_correct": 22310,
+          "candidate_correct": 22297,
+          "delta_points": -0.055232187619492716,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.17372723292103656,
+            0.06610470587447421
+          ]
+        }
+      },
+      "301230-classical": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 94,
+        "broken": 83,
+        "baseline_correct": 22272,
+        "candidate_correct": 22283,
+        "delta_points": 0.0467349279857246,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.06318150801932347,
+          0.1577152600170503
+        ],
+        "vs_general": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 79,
+          "broken": 106,
+          "baseline_correct": 22310,
+          "candidate_correct": 22283,
+          "delta_points": -0.11471300505586948,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.233018898612697,
+            0.008388921025871887
+          ]
+        },
+        "vs_prior": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 46,
+          "broken": 44,
+          "baseline_correct": 22281,
+          "candidate_correct": 22283,
+          "delta_points": 0.00849725963376811,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.06932119703356662,
+            0.08629921388001359
+          ]
+        },
+        "vs_tafsir": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 37,
+          "broken": 51,
+          "baseline_correct": 22297,
+          "candidate_correct": 22283,
+          "delta_points": -0.059480817436376766,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.13734562030883768,
+            0.016635164164898835
+          ]
+        }
+      },
+      "301231-tafsir": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 93,
+        "broken": 93,
+        "baseline_correct": 22272,
+        "candidate_correct": 22272,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.11202731857183153,
+          0.1148357958671211
+        ],
+        "vs_general": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 73,
+          "broken": 111,
+          "baseline_correct": 22310,
+          "candidate_correct": 22272,
+          "delta_points": -0.16144793304159408,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.28386767121512235,
+            -0.038783076147215205
+          ]
+        }
+      },
+      "301231-classical": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 87,
+        "broken": 88,
+        "baseline_correct": 22272,
+        "candidate_correct": 22271,
+        "delta_points": -0.004248629816884055,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.11896392697415017,
+          0.111841161661684
+        ],
+        "vs_general": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 66,
+          "broken": 105,
+          "baseline_correct": 22310,
+          "candidate_correct": 22271,
+          "delta_points": -0.16569656285847814,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.28244072123917613,
+            -0.04747969384600893
+          ]
+        },
+        "vs_prior": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 37,
+          "broken": 50,
+          "baseline_correct": 22284,
+          "candidate_correct": 22271,
+          "delta_points": -0.055232187619492716,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.13419453215855126,
+            0.02223349055753007
+          ]
+        },
+        "vs_tafsir": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 36,
+          "broken": 37,
+          "baseline_correct": 22272,
+          "candidate_correct": 22271,
+          "delta_points": -0.004248629816884055,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.0803057843430327,
+            0.0697044171708408
+          ]
+        }
+      }
+    },
+    "ar_pud": {
+      "general": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 135,
+        "broken": 74,
+        "baseline_correct": 16369,
+        "candidate_correct": 16430,
+        "delta_points": 0.2940184123005736,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.15594219191321212,
+          0.4331300788324231
+        ],
+        "vs_general": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 16430,
+          "candidate_correct": 16430,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "published": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 16369,
+        "candidate_correct": 16369,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "vs_general": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 74,
+          "broken": 135,
+          "baseline_correct": 16430,
+          "candidate_correct": 16369,
+          "delta_points": -0.2940184123005736,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.4331300788324232,
+            -0.15594219191321215
+          ]
+        }
+      },
+      "301230-prior": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 133,
+        "broken": 93,
+        "baseline_correct": 16369,
+        "candidate_correct": 16409,
+        "delta_points": 0.192798958885622,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.04906452401454171,
+          0.33420855394964627
+        ],
+        "vs_general": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 85,
+          "broken": 106,
+          "baseline_correct": 16430,
+          "candidate_correct": 16409,
+          "delta_points": -0.10121945341495156,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.23396437525657557,
+            0.0333137429252212
+          ]
+        }
+      },
+      "301231-prior": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 131,
+        "broken": 92,
+        "baseline_correct": 16369,
+        "candidate_correct": 16408,
+        "delta_points": 0.18797898491348147,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.04256373508553026,
+          0.3352184341110943
+        ],
+        "vs_general": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 83,
+          "broken": 105,
+          "baseline_correct": 16430,
+          "candidate_correct": 16408,
+          "delta_points": -0.10603942738709211,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.23718879143790825,
+            0.028929779029536286
+          ]
+        }
+      },
+      "301230-tafsir": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 127,
+        "broken": 120,
+        "baseline_correct": 16369,
+        "candidate_correct": 16376,
+        "delta_points": 0.033739817804983856,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.1138780647678672,
+          0.18158659596917054
+        ],
+        "vs_general": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 70,
+          "broken": 124,
+          "baseline_correct": 16430,
+          "candidate_correct": 16376,
+          "delta_points": -0.2602785944955897,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.39185575484024293,
+            -0.13241574260023933
+          ]
+        }
+      },
+      "301230-classical": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 134,
+        "broken": 92,
+        "baseline_correct": 16369,
+        "candidate_correct": 16411,
+        "delta_points": 0.20243890682990312,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.061588044984713874,
+          0.3474072774448263
+        ],
+        "vs_general": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 72,
+          "broken": 91,
+          "baseline_correct": 16430,
+          "candidate_correct": 16411,
+          "delta_points": -0.09157950547067045,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.21468671937132142,
+            0.029282648329515316
+          ]
+        },
+        "vs_prior": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 50,
+          "broken": 48,
+          "baseline_correct": 16409,
+          "candidate_correct": 16411,
+          "delta_points": 0.0096399479442811,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.08649698041930946,
+            0.10828929981220416
+          ]
+        },
+        "vs_tafsir": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 65,
+          "broken": 30,
+          "baseline_correct": 16376,
+          "candidate_correct": 16411,
+          "delta_points": 0.16869908902491926,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.07206575347767065,
+            0.26938650832107913
+          ]
+        }
+      },
+      "301231-tafsir": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 122,
+        "broken": 122,
+        "baseline_correct": 16369,
+        "candidate_correct": 16369,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.15176755870676162,
+          0.15562451094767238
+        ],
+        "vs_general": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 69,
+          "broken": 130,
+          "baseline_correct": 16430,
+          "candidate_correct": 16369,
+          "delta_points": -0.2940184123005736,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.4287969600196192,
+            -0.16040343918340288
+          ]
+        }
+      },
+      "301231-classical": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 126,
+        "broken": 89,
+        "baseline_correct": 16369,
+        "candidate_correct": 16406,
+        "delta_points": 0.17833903696920037,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.033873620937020725,
+          0.32582935411375913
+        ],
+        "vs_general": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 74,
+          "broken": 98,
+          "baseline_correct": 16430,
+          "candidate_correct": 16406,
+          "delta_points": -0.11567937533137321,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.24102251396763524,
+            0.009690333967257884
+          ]
+        },
+        "vs_prior": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 57,
+          "broken": 59,
+          "baseline_correct": 16408,
+          "candidate_correct": 16406,
+          "delta_points": -0.0096399479442811,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.11180883637354842,
+            0.09596054111170145
+          ]
+        },
+        "vs_tafsir": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 69,
+          "broken": 32,
+          "baseline_correct": 16369,
+          "candidate_correct": 16406,
+          "delta_points": 0.17833903696920037,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.07915231550490906,
+            0.2821909986392893
+          ]
+        }
+      }
+    }
+  },
+  "raw": {
+    "padt": {
+      "general": {
+        "precision": 0.9473304166843648,
+        "recall": 0.9475719080596507,
+        "f1": 0.9474511469838572,
+        "correct": 22303,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "published": {
+        "precision": 0.9454190205156522,
+        "recall": 0.9456600246420529,
+        "f1": 0.9455395072217502,
+        "correct": 22258,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "301230-prior": {
+        "precision": 0.9459287261606423,
+        "recall": 0.946169860220079,
+        "f1": 0.9460492778249787,
+        "correct": 22270,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "301231-prior": {
+        "precision": 0.9461411035127214,
+        "recall": 0.9463822917109233,
+        "f1": 0.9462616822429907,
+        "correct": 22275,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "301230-tafsir": {
+        "precision": 0.9467357600985431,
+        "recall": 0.946977099885287,
+        "f1": 0.946856414613424,
+        "correct": 22289,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "301230-classical": {
+        "precision": 0.9460561525718897,
+        "recall": 0.9462973191145856,
+        "f1": 0.9461767204757859,
+        "correct": 22273,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "301231-tafsir": {
+        "precision": 0.9455889223973155,
+        "recall": 0.9458299698347283,
+        "f1": 0.9457094307561598,
+        "correct": 22262,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "301231-classical": {
+        "precision": 0.9455889223973155,
+        "recall": 0.9458299698347283,
+        "f1": 0.9457094307561598,
+        "correct": 22262,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      }
+    },
+    "ar_pud": {
+      "general": {
+        "precision": 0.6654044561519042,
+        "recall": 0.5844218441220418,
+        "f1": 0.6222895121763453,
+        "correct": 12125,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "published": {
+        "precision": 0.6657886071781364,
+        "recall": 0.5847592423000916,
+        "f1": 0.6226487721009007,
+        "correct": 12132,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "301230-prior": {
+        "precision": 0.6657337284601031,
+        "recall": 0.5847110425603702,
+        "f1": 0.6225974492545356,
+        "correct": 12131,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "301231-prior": {
+        "precision": 0.6650751838437055,
+        "recall": 0.5841326456837133,
+        "f1": 0.621981575098155,
+        "correct": 12119,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "301230-tafsir": {
+        "precision": 0.6632093074305784,
+        "recall": 0.5824938545331855,
+        "f1": 0.6202365983217429,
+        "correct": 12085,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "301230-classical": {
+        "precision": 0.6646910328174734,
+        "recall": 0.5837952475056635,
+        "f1": 0.6216223151735996,
+        "correct": 12112,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "301231-tafsir": {
+        "precision": 0.6637580946109098,
+        "recall": 0.5829758519303996,
+        "f1": 0.6207498267853935,
+        "correct": 12095,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "301231-classical": {
+        "precision": 0.6648007902535397,
+        "recall": 0.5838916469851063,
+        "f1": 0.6217249608663297,
+        "correct": 12114,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      }
+    }
+  },
+  "quantization": {
+    "301230-classical": {
+      "model": "f6aa2b24975ad2b79ff1a39fa54e9439f640ad77c8e19211f7e4666f2e6b4901",
+      "bytes": 12961888,
+      "precision": {
+        "min_cos": 0.9999947668290062,
+        "max_abs": 0.8509217333984509,
+        "exact_tokens": 79,
+        "total_tokens": 79,
+        "sentences": 16
+      },
+      "development_precision": {
+        "pointed": {
+          "q8": {
+            "min_cos": 0.9999858160650485,
+            "max_abs": 1.122440369677733,
+            "exact_tokens": 434,
+            "total_tokens": 440,
+            "sentences": 48
+          }
+        },
+        "without-vowels": {
+          "q8": {
+            "min_cos": 0.9999905215430561,
+            "max_abs": 0.6934547551757788,
+            "exact_tokens": 440,
+            "total_tokens": 440,
+            "sentences": 48
+          }
+        }
+      }
+    },
+    "301231-classical": {
+      "model": "450767772809b23c7a51c2d76d7bef47622a491846df5ac8736c9a5fbf309e2b",
+      "bytes": 12961888,
+      "precision": {
+        "min_cos": 0.9999978749248566,
+        "max_abs": 0.7984165117187558,
+        "exact_tokens": 79,
+        "total_tokens": 79,
+        "sentences": 16
+      },
+      "development_precision": {
+        "pointed": {
+          "q8": {
+            "min_cos": 0.9999812612624884,
+            "max_abs": 1.0771904175292946,
+            "exact_tokens": 438,
+            "total_tokens": 440,
+            "sentences": 48
+          }
+        },
+        "without-vowels": {
+          "q8": {
+            "min_cos": 0.9999927991327245,
+            "max_abs": 0.6405486668945315,
+            "exact_tokens": 440,
+            "total_tokens": 440,
+            "sentences": 48
+          }
+        }
+      }
+    }
+  },
+  "modern_inputs": {
+    "padt": {
+      "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+    },
+    "ar_pud": {
+      "ar_pud-ud-test.conllu": "git-blob:075361d5425ea0d43ff6b4f5459a306e26df6fbf"
+    }
+  },
+  "passages": {
+    "source": "https://doi.org/10.5281/zenodo.25401656",
+    "sha256": "5ebca568c08617afbf00ebdd0c5e5aa1e975db27557eb752bcdfe2cc75288bc4",
+    "overlap": {
+      "excluded": 6,
+      "sentence": 0,
+      "phrase": 6
+    },
+    "quran_excluded": 0,
+    "screened": {
+      "classical": {
+        "passages": 33,
+        "aligned": 5785,
+        "common": 3380,
+        "scores": {
+          "general": {
+            "scored_sentences": 33,
+            "tokens": 3380,
+            "fixed": 16,
+            "broken": 55,
+            "baseline_correct": 2517,
+            "candidate_correct": 2478,
+            "delta_points": -1.1538461538461537,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -1.6148066943991766,
+              -0.74265218336493
+            ]
+          },
+          "published": {
+            "scored_sentences": 33,
+            "tokens": 3380,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 2517,
+            "candidate_correct": 2517,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "301230-prior": {
+            "scored_sentences": 33,
+            "tokens": 3380,
+            "fixed": 17,
+            "broken": 46,
+            "baseline_correct": 2517,
+            "candidate_correct": 2488,
+            "delta_points": -0.8579881656804734,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -1.5000197472353871,
+              -0.2619472531089603
+            ]
+          },
+          "301231-prior": {
+            "scored_sentences": 33,
+            "tokens": 3380,
+            "fixed": 17,
+            "broken": 38,
+            "baseline_correct": 2517,
+            "candidate_correct": 2496,
+            "delta_points": -0.621301775147929,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -1.1519005663918,
+              -0.10207522201066464
+            ]
+          },
+          "301230-tafsir": {
+            "scored_sentences": 33,
+            "tokens": 3380,
+            "fixed": 12,
+            "broken": 53,
+            "baseline_correct": 2517,
+            "candidate_correct": 2476,
+            "delta_points": -1.21301775147929,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -1.8441418112657222,
+              -0.6535696812314181
+            ]
+          },
+          "301230-classical": {
+            "scored_sentences": 33,
+            "tokens": 3380,
+            "fixed": 21,
+            "broken": 43,
+            "baseline_correct": 2517,
+            "candidate_correct": 2495,
+            "delta_points": -0.650887573964497,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -1.1720096518441916,
+              -0.17655892115251534
+            ]
+          },
+          "301231-tafsir": {
+            "scored_sentences": 33,
+            "tokens": 3380,
+            "fixed": 18,
+            "broken": 45,
+            "baseline_correct": 2517,
+            "candidate_correct": 2490,
+            "delta_points": -0.7988165680473372,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -1.3167612762548093,
+              -0.3158559696778269
+            ]
+          },
+          "301231-classical": {
+            "scored_sentences": 33,
+            "tokens": 3380,
+            "fixed": 21,
+            "broken": 35,
+            "baseline_correct": 2517,
+            "candidate_correct": 2503,
+            "delta_points": -0.41420118343195267,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -1.002257997395211,
+              0.08246459313391502
+            ]
+          }
+        }
+      },
+      "modern": {
+        "passages": 24,
+        "aligned": 6010,
+        "common": 4006,
+        "scores": {
+          "general": {
+            "scored_sentences": 24,
+            "tokens": 4006,
+            "fixed": 14,
+            "broken": 30,
+            "baseline_correct": 3300,
+            "candidate_correct": 3284,
+            "delta_points": -0.39940089865202194,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.9316159452507885,
+              0.027265424902961057
+            ]
+          },
+          "published": {
+            "scored_sentences": 24,
+            "tokens": 4006,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 3300,
+            "candidate_correct": 3300,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "301230-prior": {
+            "scored_sentences": 24,
+            "tokens": 4006,
+            "fixed": 8,
+            "broken": 22,
+            "baseline_correct": 3300,
+            "candidate_correct": 3286,
+            "delta_points": -0.34947578632051923,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.604653080532365,
+              -0.12800655475317874
+            ]
+          },
+          "301231-prior": {
+            "scored_sentences": 24,
+            "tokens": 4006,
+            "fixed": 12,
+            "broken": 23,
+            "baseline_correct": 3300,
+            "candidate_correct": 3289,
+            "delta_points": -0.2745881178232651,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.5558704410979729,
+              -0.020397489539756564
+            ]
+          },
+          "301230-tafsir": {
+            "scored_sentences": 24,
+            "tokens": 4006,
+            "fixed": 8,
+            "broken": 30,
+            "baseline_correct": 3300,
+            "candidate_correct": 3278,
+            "delta_points": -0.5491762356465302,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.8353582215880668,
+              -0.28873223143555204
+            ]
+          },
+          "301230-classical": {
+            "scored_sentences": 24,
+            "tokens": 4006,
+            "fixed": 14,
+            "broken": 23,
+            "baseline_correct": 3300,
+            "candidate_correct": 3291,
+            "delta_points": -0.22466300549176235,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.4545540698876559,
+              0.029666773196372925
+            ]
+          },
+          "301231-tafsir": {
+            "scored_sentences": 24,
+            "tokens": 4006,
+            "fixed": 6,
+            "broken": 29,
+            "baseline_correct": 3300,
+            "candidate_correct": 3277,
+            "delta_points": -0.5741387918122816,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.8831119959860365,
+              -0.280178044393953
+            ]
+          },
+          "301231-classical": {
+            "scored_sentences": 24,
+            "tokens": 4006,
+            "fixed": 15,
+            "broken": 20,
+            "baseline_correct": 3300,
+            "candidate_correct": 3295,
+            "delta_points": -0.12481278082875687,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.3245266840521927,
+              0.11617859578496179
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,9 +1,15 @@
 #include "nlp/pipeline.h"
+#include "nlp/classical_json.h"
 #include <iostream>
 #include <iterator>
 #include <stdexcept>
 int main(int argc, char ** argv) {
     try {
+        if (argc == 2 && std::string(argv[1]) == "--rank-classical") {
+            std::string line;
+            while (std::getline(std::cin, line)) std::cout << crisparabic::classical::rank_json(line) << std::endl;
+            return 0;
+        }
         crispnlp::Options o;
         std::string text;
         bool provided = false;
@@ -13,7 +19,9 @@ int main(int argc, char ** argv) {
                 if (++i >= argc) throw std::invalid_argument("missing value for " + arg);
                 return argv[i];
             };
-            if (arg == "--language")
+            if (arg == "--classical")
+                o.classical = true;
+            else if (arg == "--language")
                 o.language = value();
             else if (arg == "--model")
                 o.model = value();
@@ -30,7 +38,8 @@ int main(int argc, char ** argv) {
             else if (arg == "--threads")
                 o.threads = std::stoi(value());
             else if (arg == "--help") {
-                std::cout << "crisp-ar [--language ar|grc|he|fa|la] [--model FILE] [--manifest FILE --sha256 HASH] "
+                std::cout << "crisp-ar --rank-classical\ncrisp-ar [--classical] [--language ar|grc|he|fa|la] [--model "
+                             "FILE] [--manifest FILE --sha256 HASH] "
                              "[--diacritizer FILE] [--threads "
                              "N] [--encoder FILE] [--ner FILE] [TEXT]\n";
                 return 0;

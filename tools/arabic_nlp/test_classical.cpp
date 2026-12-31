@@ -1,0 +1,68 @@
+#include "nlp/classical_json.h"
+#include "crispembed.h"
+#include <iostream>
+
+int main() {
+    using namespace crisparabic::classical;
+    const S place =
+        R"([{"text":"جهة","analyses":[]},{"text":"القبلة","analyses":[{"pos":"noun_prop","lex":"قبلة","diac":"القبلَةِ","cas":"g"},{"pos":"noun","lex":"قُبْلَة","diac":"القُبْلَةِ","cas":"g"},{"pos":"noun","lex":"قِبْلَة","diac":"القِبْلَةِ","cas":"g"}]}])";
+    const S expected = R"([[-1,""],[2,"prayer-direction"]])";
+    char error[128] = {};
+    auto result = crispembed_nlp_rank_classical(place.c_str(), error, sizeof(error));
+    if (!result || result != expected) {
+        std::cerr << error;
+        return 1;
+    }
+    crispembed_nlp_rank_free(result);
+    if (crispembed_nlp_rank_classical("{}", error, sizeof(error)) || !error[0]) return 2;
+    auto marked = place;
+    marked.replace(marked.find("القبلة"), S("القبلة").size(), "القُبلة");
+    if (rank_json(marked) != R"([[-1,""],[-1,""]])") return 3;
+    const S nested = R"([{"text":"عن","analyses":[{"pos":"prep","diac":"عَنْ"}]},
+ {"text":"عقيدة","analyses":[{"pos":"noun","lex":"عَقِيدَة","cas":"g","diac":"عَقِيدَةٍ"},{"pos":"noun","lex":"عَقِيدَة","cas":"g","diac":"عَقِيدَةِ"}]},
+ {"text":"كل","analyses":[{"pos":"noun_quant","lex":"كُلّ","cas":"g","diac":"كُلِّ"}]},
+ {"text":"فرقة","analyses":[{"pos":"noun","lex":"فِرْقَة","cas":"n","diac":"فِرْقَةٌ"},{"pos":"noun","lex":"فِرْقَة","cas":"g","diac":"فِرْقَةٍ"}]}])";
+    if (rank_json(nested) !=
+        R"([[0,"governing-preposition"],[1,"nested-construct"],[0,"construct-head"],[1,"construct-complement"]])")
+        return 4;
+    try {
+        rank_json(R"([{"text":"x","analyses":[],"selected":0}])");
+        return 5;
+    } catch (const std::invalid_argument &) {
+    }
+    const S mood = R"([{"text":"لم","analyses":[{"diac":"لَمْ","pos":"part_neg"}]},
+    {"text":"يحصل","analyses":[{"lex":"حَصَل","pos":"verb","mod":"i","diac":"يَحْصُلُ"},{"lex":"حَصَل","pos":"verb","mod":"j","diac":"يَحْصُلْ"}]}])";
+    if (rank_json(mood) != R"([[0,"mood-governor"],[1,"jussive"]])") return 6;
+    const S question =
+        R"([{"text":"من","analyses":[{"diac":"مَنْ","lex":"مَنْ","pos":"pron_rel"}]},{"text":"قال","analyses":[{"diac":"قَالَ","pos":"verb"}]}])";
+    if (rank_json(question) != R"([[-1,""],[-1,""]])") return 7;
+    const S demonstrative = R"([{"text":"في","analyses":[{"pos":"prep","diac":"فِي"}]},
+    {"text":"هذه","analyses":[{"pos":"pron_dem","cas":"u","diac":"هَٰذِهِ","num":"s","gen":"f"}]},
+    {"text":"العلوم","analyses":[{"pos":"noun","cas":"n","lex":"عِلْم","diac":"العُلُومُ","num":"p"},{"pos":"noun","cas":"g","lex":"عِلْم","diac":"العُلُومِ","num":"p"}]}])";
+    if (rank_json(demonstrative) !=
+        R"([[0,"demonstrative-preposition"],[0,"demonstrative"],[1,"demonstrative-agreement"]])")
+        return 8;
+    const S adverb = R"([{"text":"بعد","analyses":[{"pos":"noun","cas":"a","diac":"بَعْدَ"}]},
+    {"text":"الفجر","analyses":[{"pos":"noun","cas":"n","lex":"فَجْر","diac":"الفَجْرُ"},{"pos":"noun","cas":"g","lex":"فَجْر","diac":"الفَجْرِ"}]}])";
+    if (rank_json(adverb) != R"([[0,"adverbial"],[1,"adverbial-complement"]])") return 9;
+    const S what =
+        R"([{"text":"ما","analyses":[{"diac":"مَا","pos":"noun_prop"},{"diac":"مَا","pos":"part_interrog"}]},{"text":"هو","analyses":[],"after":")";
+    if (rank_json(what + R"(؟"}])") != R"([[1,"interrogative"],[-1,""]])") return 10;
+    if (rank_json(what + R"(."}])") != R"([[-1,""],[-1,""]])") return 11;
+    const S governed = R"([{"text":"أن","analyses":[{"diac":"أَنَّ","pos":"conj_sub"}]},
+    {"text":"العلم","analyses":[{"pos":"noun","lex":"عِلْم","cas":"n","diac":"العِلْمُ"},{"pos":"noun","lex":"عِلْم","cas":"a","diac":"العِلْمَ"}]}])";
+    if (rank_json(governed) != R"([[-1,""],[1,"accusative-subject"]])") return 12;
+    const S provision = R"({"text":"لم","analyses":[{"diac":"لَمْ","pos":"part_neg"}]},
+    {"text":"يرزق","analyses":[{"pos":"verb","root":"ر.ز.ق","lex":"رَزَق","mod":"j","vox":"a","diac":"يَرْزُقْ"},{"pos":"verb","root":"ر.ز.ق","lex":"رَزَق","mod":"j","vox":"p","diac":"يُرْزَقْ"}]},
+    {"text":"العلم","analyses":[]}])";
+    if (rank_json(R"([{"text":"من","analyses":[]},)" + provision).find(R"([1,"jussive"])") == S::npos) return 13;
+    if (rank_json("[" + provision).find(R"([0,"jussive"])") == S::npos) return 14;
+    const S each =
+        R"([{"text":"وكل","analyses":[{"pos":"verb","lex":"وَكَل","diac":"وَكَلَ"},{"pos":"noun_quant","lex":"كُلّ","cas":"n","diac":"وَكُلُّ"}]},
+    {"text":"فريق","analyses":[{"pos":"noun","lex":"فَرِيق","cas":"n","diac":"فَرِيقٌ"},{"pos":"noun","lex":"فَرِيق","cas":"g","diac":"فَرِيقٍ"}]})";
+    if (rank_json(each + "]") != R"([[-1,""],[-1,""]])") return 15;
+    if (rank_json(each + R"(,{"text":"يزعم","analyses":[{"pos":"verb","diac":"يَزْعُمُ"}]}])") !=
+        R"([[1,"construct-head"],[1,"construct-complement"],[-1,""]])")
+        return 16;
+    return 0;
+}

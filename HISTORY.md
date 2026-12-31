@@ -1,3 +1,10 @@
+## Arabic POS tensor precision
+
+F16 POS matrices recover all but one F32 decision across 28,012
+development labels. With the fixed splitter chooser, F16 adds two
+correct PADT tags and one PUD tag over Q8. Its PADT score is 94.94%.
+[Precision sweep and held-out comparisons](docs/validation/nlp/arabic-pos-precision/README.md)
+
 ## Hebrew and Persian Tesseract line order
 
 The [frozen visual transcripts](tests/results/ocr-portfolio/tesseract/languages/README.md#separate-direction-from-character-mistakes)
@@ -166,6 +173,26 @@ The Linux preview 5 editions of CrispFolio and CrispOffice offer the contextual 
 ## Matched Qurʾanic Arabic encoder comparison
 
 The [Tafsir encoder experiment](docs/validation/nlp/tafsir-encoder/README.md) compares classifier, character and contextual adaptation with matched batches and a replicated contextual gain. Its mixed GGUF retains the POS linear matrices and arc projection in F16.
+
+## Explicit Qurʾanic Arabic grammar supervision
+
+Two matched fits add whole-word preposition, conjunction, particle and pronominal labels from the CC BY 4.0 Tafsir Center annotations. The sealed evaluation covers reserved surahs, supplied-token and raw PADT and PUD, and native Q8 and mixed-precision parity. The fits remain experimental after the nominal and PUD regressions. [Experiment and receipts](docs/validation/nlp/tafsir-grammar/README.md)
+
+## Qurʾanic POS training across spellings
+
+Two seeded continuations carry confident teacher predictions across pointed and unpointed views of the same training word. The held-out comparison covers projected grammar agreement, previously unseen normalized forms, modern treebanks and independent passage transfer. The quantization audit measures the sentence and character encoders, classifier and character lookup precision. [Training and native evaluation](docs/validation/nlp/tafsir-retention/README.md)
+
+## Rare unpointed Arabic POS targets
+
+Two equal-update trials compare rare unpointed nominal and finite-verb replay against uniformly sampled examples with matching category and length bands. The corpus screen verifies three classical CrispFolio editions and counts 4,488 candidate sentences for annotation. [Training, native results and edition receipt](docs/validation/nlp/tafsir-rare-forms/README.md)
+
+## Classical Arabic replay from CrispFolio editions
+
+Two equal-update continuations test automatically labelled contexts from al-Ḫwārizmī and Ibn al-Ǧawzī. The fit verifies the original Arabic editions and screens shared sentences and phrases using held-out surface strings. Cheikho's collection remains reserved for annotation. [Training inputs and native comparisons](docs/validation/nlp/tafsir-classical-replay/README.md)
+
+## Cheikho POS review packet
+
+Four parts of the reserved edition supply 27 passages with verifiable source offsets. Eleven form a model-assisted pilot and 16 are reserved for human annotation. Native review tools compare exact tag and byte-span agreement with the sealed pilot labels. [Packet and native results](docs/validation/nlp/cheikho-pos-review/README.md)
 
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
