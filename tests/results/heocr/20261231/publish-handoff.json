@@ -72,5 +72,7 @@
     "stage_parity": "tests/results/heocr/20261231/stage-parity-{f32,f16}.txt (86 stages, cos_min 1.0000000 / >=0.9999568, argmax 0/223, decoded identical)",
     "stage_parity_dynamic_int8_reference": "tests/results/heocr/20261231/stage-parity-int8-reference-f32.txt",
     "quant_sweep": "tests/results/heocr/20261231/quant-sweep.json"
-  }
+  },
+  "source_commit": "fd39e834f",
+  "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/445"
 }
