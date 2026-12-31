@@ -773,7 +773,7 @@ float torch_expf(float d) {
     static const float poly[6] = { 0.000198527617612853646278381f, 0.00139304355252534151077271f,
                                    0.00833336077630519866943359f,  0.0416664853692054748535156f,
                                    0.166666671633720397949219f,    0.5f };
-    const float q = std::nearbyintf(d * r_ln2);
+    const float q = ::nearbyintf(d * r_ln2);
     float s = fma32(q, -l2u, d);
     s = fma32(q, -l2l, s);
     float u = poly[0];
@@ -783,7 +783,7 @@ float torch_expf(float d) {
     if (std::isnan(q)) qi = 0;
     if (qi < -300) qi = -300;
     if (qi > 300) qi = 300;
-    u = std::ldexpf(u, qi);
+    u = ::ldexpf(u, qi);
     if (d < -104.0f) u = 0.0f;
     if (d > 104.0f) u = std::numeric_limits<float>::infinity();
     return u;
