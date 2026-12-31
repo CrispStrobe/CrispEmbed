@@ -243,7 +243,8 @@ def evaluate_treebanks(report, paths, references):
         }
         print(name, [(k, r["candidate_correct"]) for k, r in report["modern"][name].items()], flush=True)
         report["raw"][name] = {
-            arm: metrics(total(evaluate_spans(Path("build/eval-crisp-ar"), model, "ar", sentences).values()),
+            arm: metrics(total(evaluate_spans(Path("build/eval-crisp-ar"), model, "ar", sentences,
+                                              tag_rows=guesses[arm]).values()),
                          total(coverage.values()))["span_pos"]
             for arm, model in paths.items()
         }

@@ -1,4 +1,5 @@
 #include "arabic.h"
+#include "classical.h"
 #include "core/env_gate.h"
 #include "context.h"
 #include "arabic_morph.h"
@@ -50,15 +51,16 @@ int overlap(const Marks & hint, const Marks & candidate) {
         if (std::binary_search(candidate.begin(), candidate.end(), m)) ++n;
     return n;
 }
-void analyze(crispembed_ar_morph * m, Token & t, const std::string & marked) {
+void analyze(crispembed_ar_morph * m, Token & t, const std::string & marked, bool classical_mode) {
     char *raw = nullptr, error[512] = {};
     size_t size = 0;
     int status = crispembed_ar_morph_analyze(m, t.text.data(), t.text.size(), &raw, &size, error, sizeof(error));
     std::unique_ptr<char, decltype(&crispembed_ar_morph_string_free)> owner(raw, crispembed_ar_morph_string_free);
     if (status || !raw) throw std::runtime_error(error);
     auto json = core_json_value::parse(std::string(raw, size));
-    std::tuple<int, bool, bool, int, bool> best;
+    std::tuple<int, bool, bool, bool, int, bool> best;
     auto supplied = marks(t.text), predicted = marks(marked);
+    const auto spelling = classical_mode ? classical::bare(t.text) : std::string{};
     for (auto & row : json.a) {
         Analysis a;
         for (auto & kv : row.o)
@@ -67,8 +69,15 @@ void analyze(crispembed_ar_morph * m, Token & t, const std::string & marked) {
         int agreement = overlap(supplied, reading);
         // Reward matching marks and penalize extra predicted ones, e.g.
         // an otherwise indistinguishable geminated verb.
+        // The raw database also supplies interrogative أَلِـ analyses
+        // for written ال. Prefer faithful spelling before breaking POS ties.
+        const bool faithful = classical_mode && classical::bare(attr(a, "diac")) == spelling;
+        const auto pos = attr(a, "pos");
+        const bool agrees =
+            !t.pos.empty() && (upos(pos) == t.pos || (classical_mode && ((t.pos == "PART" && pos == "part_neg") ||
+                                                                         (t.pos == "NOUN" && pos == "noun_quant"))));
         const auto score = std::make_tuple(
-            agreement, !t.pos.empty() && upos(attr(a, "pos")) == t.pos, !supplied.empty() && supplied == reading,
+            agreement, faithful, agrees, !supplied.empty() && supplied == reading,
             predicted.empty() ? 0 : 2 * overlap(predicted, reading) - int(reading.size()), attr(a, "root") != "NTWS");
         if (t.selected < 0 || score > best) {
             best = score;
@@ -76,6 +85,8 @@ void analyze(crispembed_ar_morph * m, Token & t, const std::string & marked) {
         }
         t.analyses.push_back(std::move(a));
     }
+}
+void project(Token & t) {
     if (t.selected < 0) return;
     const auto & a = t.analyses[t.selected];
     t.lemma = attr(a, "lex");
@@ -109,8 +120,11 @@ struct Arabic::Impl {
     std::unique_ptr<crispembed_context, decltype(&crispembed_free)> enc{ nullptr, crispembed_free };
     std::unique_ptr<void, decltype(&crispembed_ner_free)> ner{ nullptr, crispembed_ner_free };
 #endif
-    bool external = false;
+    bool external = false, use_classical = false;
     explicit Impl(const Options & o) : threads(o.threads), language(o.language) {
+        use_classical = o.classical;
+        if (use_classical && (language != "ar" || o.manifest.empty()))
+            throw std::invalid_argument("classical needs Arabic morphology");
         if (!supported_language(language)) throw std::invalid_argument("unsupported language");
         if (language != "ar" && !o.manifest.empty()) throw std::invalid_argument("Camel Morph requires Arabic");
         // CRISPEMBED_ARABIC_NLP=0 disables document NLP for all five languages.
@@ -198,14 +212,37 @@ Doc Arabic::process(const std::string & text) {
             for (size_t i = 0; i < m.tokens.size(); ++i)
                 if (m.tokens[i].norm == d.tokens[i].norm) marked[i] = m.tokens[i].text;
     }
+    std::vector<classical::Choice> choices(impl->use_classical ? d.tokens.size() : 0);
     for (auto s : d.sentences) {
         if (impl->context) {
             auto scores = impl->context->predict(d, s, impl->threads);
             impl->context->decode(d, s, scores, !impl->external);
         }
-        if (impl->morph)
+        if (impl->morph) {
             for (size_t i = s.begin; i < s.end; ++i)
-                if (d.tokens[i].arabic) analyze(impl->morph.get(), d.tokens[i], marked[i]);
+                if (d.tokens[i].arabic) analyze(impl->morph.get(), d.tokens[i], marked[i], impl->use_classical);
+            if (impl->use_classical) {
+                size_t start = s.begin;
+                bool report = false;
+                for (size_t i = s.begin; i < s.end; ++i) {
+                    const auto & t = d.tokens[i];
+                    if (!t.arabic || classical::bare(t.text) != t.text || t.pos == "PUNCT") {
+                        classical::rank(d.tokens, start, i, choices, t.text, report);
+                        report = t.text == "،" && classical::reported(d.tokens, start, i);
+                        start = i + 1;
+                    }
+                }
+                classical::rank(d.tokens, start, s.end, choices, {}, report);
+            }
+            for (size_t i = s.begin; i < s.end; ++i) {
+                auto & t = d.tokens[i];
+                if (impl->use_classical && choices[i].index >= 0) {
+                    t.selected = choices[i].index;
+                    t.classical_rule = choices[i].rule;
+                }
+                project(t);
+            }
+        }
     }
     impl->enrich(d);
     return d;

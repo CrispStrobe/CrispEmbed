@@ -27,7 +27,7 @@ jobs:
       - name: Build standalone ggml pipeline
         run: |
           cmake -S tools/arabic_nlp -B build -DCMAKE_BUILD_TYPE=Release
-          cmake --build build --parallel 3 --target crisp-ar test-crisp-ar test-crisp-tree eval-crisp-ar crispembed-quantize crispembed-diff-arabic
+          cmake --build build --parallel 3 --target crisp-ar test-crisp-ar test-classical test-crisp-tree eval-crisp-ar crispembed-quantize crispembed-diff-arabic
           ctest --test-dir build --output-on-failure
       - name: Test synthetic reference tensors
         run: |

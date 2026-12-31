@@ -154,6 +154,18 @@ Two matched fits add whole-word preposition, conjunction, particle and pronomina
 
 Two seeded continuations carry confident teacher predictions across pointed and unpointed views of the same training word. The held-out comparison covers projected grammar agreement, previously unseen normalized forms, modern treebanks and independent passage transfer. The quantization audit measures the sentence and character encoders, classifier and character lookup precision. [Training and native evaluation](docs/validation/nlp/tafsir-retention/README.md)
 
+## Rare unpointed Arabic POS targets
+
+Two equal-update trials compare rare unpointed nominal and finite-verb replay against uniformly sampled examples with matching category and length bands. The corpus screen verifies three classical CrispFolio editions and counts 4,488 candidate sentences for annotation. [Training, native results and edition receipt](docs/validation/nlp/tafsir-rare-forms/README.md)
+
+## Classical Arabic replay from CrispFolio editions
+
+Two equal-update continuations test automatically labelled contexts from al-Ḫwārizmī and Ibn al-Ǧawzī. The fit verifies the original Arabic editions and screens shared sentences and phrases using held-out surface strings. Cheikho's collection remains reserved for annotation. [Training inputs and native comparisons](docs/validation/nlp/tafsir-classical-replay/README.md)
+
+## Cheikho POS review packet
+
+Four parts of the reserved edition supply 27 passages with verifiable source offsets. Eleven form a model-assisted pilot and 16 are reserved for human annotation. Native review tools compare exact tag and byte-span agreement with the sealed pilot labels. [Packet and native results](docs/validation/nlp/cheikho-pos-review/README.md)
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.

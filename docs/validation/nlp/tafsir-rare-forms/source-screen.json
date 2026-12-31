@@ -1,0 +1,50 @@
+{
+  "registry": "https://raw.githubusercontent.com/CrispStrobe/CrispFolio/23b9730076370b8290b3dc8d6918f888ab253207/tool/hq_arabic_classical_supplement.json",
+  "registry_sha256": "376ae751a63b279cddfd6ec88a83413665abe60236b58c67829b45b01c0edc95",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "doi": "https://doi.org/10.5878/7rbh-gy93",
+  "inputs": {
+    "baseline/ar-tafsir-encoder.gguf": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9",
+    "baseline/ar.gguf": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+    "ar.soft.jsonl": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "ar.split.pt": "3e3a249ce9323651d58654207eeb34bac1016a3ef7a0d1e4cd0293b5095690f1",
+    "ar_v2_md-f32.gguf": "2c3120d4705c7c14da49a0f12c770f2af0c570670dd2e85ac68cee3e7c70a443",
+    "tafsir-aligned.jsonl": "20a911c689d2b7379a087a22d34c37ac9fead988bd51858f124c83a1d3d0e9be"
+  },
+  "books": {
+    "25242408": {
+      "extracted": 2275,
+      "eligible": 2193,
+      "eligible_words": 27018,
+      "outside_tafsir_lexicon": 18473,
+      "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/660d2884fd8702ae64c0862a62ff211a5e475a20/authors/al-khwarizmi-al-katib/works/mafatih-al-ulum/hindawi-hallberg-25242408/ar-etext.txt",
+      "source_sha256": "45a9f1dcdd124708c5c1039842b43aecaf86cedf2455d86c7da5fcf9b54abf82",
+      "attribution": "Muḥammad ibn Aḥmad al-Ḫwārizmī",
+      "work": "Mafātīḥ al-ʿulūm",
+      "edition": "Tenth-century encyclopedia, 1930 edition edited by Muḥammad Kamāl al-Dīn al-Adhamī, Hindawi 2020. Fiqh, theology, grammar, philosophy and sciences."
+    },
+    "90909497": {
+      "extracted": 1772,
+      "eligible": 1741,
+      "eligible_words": 22343,
+      "outside_tafsir_lexicon": 12591,
+      "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/660d2884fd8702ae64c0862a62ff211a5e475a20/authors/ibn-al-jawzi/works/akhbar-al-humqa-wa-al-mughaffalin/hindawi-hallberg-90909497/ar-etext.txt",
+      "source_sha256": "c3237823442afd8cd80dc892171ab3a564411ef7d8200be676a04e9693eb4adb",
+      "attribution": "Ibn al-Ǧawzī",
+      "work": "Aḫbār al-ḥumqā wa-l-muġaffalīn",
+      "edition": "Twelfth-century adab and anecdotes, 1928 edition, Hindawi 2020. Includes transmission reports and verse."
+    },
+    "71846303": {
+      "extracted": 555,
+      "eligible": 554,
+      "eligible_words": 9530,
+      "outside_tafsir_lexicon": 5839,
+      "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/660d2884fd8702ae64c0862a62ff211a5e475a20/authors/louis-cheikho/works/four-graeco-arabic-treatises/hindawi-hallberg-71846303/ar-etext.txt",
+      "source_sha256": "8a604edfd747046113524dccbe4059dcc3a4493a8086ae26ef9c7c2de1bb5c57",
+      "attribution": "Louis Cheikho",
+      "work": "Arbaʿ rasāʾil li-qudamāʾ falāsifat al-Yūnān wa-Ibn al-ʿIbrī",
+      "edition": "1923 collection edited by Louis Cheikho, Hindawi 2018. Includes texts attributed to Themistius, Aristotle, Bar Hebraeus and Plato; collection-level attribution, not an assertion of authenticity."
+    }
+  },
+  "status": "annotation-candidates"
+}
