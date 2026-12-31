@@ -1,0 +1,96 @@
+{
+  "language": "ar",
+  "input": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+  "parent": "7528cf2fe717baf7c57f323ae331c1ae210a86e389d84300307ae1022205dea3",
+  "projected": "26660bef19ed3cc6a56d7dca05120910260e4fa5c29b325ee1f093a3d27ea9a7",
+  "counts": {
+    "dev": 28012,
+    "train": 1101297
+  },
+  "selected": 1,
+  "candidates": [
+    {
+      "correct": 24928,
+      "total": 28012,
+      "masked_specials": 0,
+      "sha256": "3e3a249ce9323651d58654207eeb34bac1016a3ef7a0d1e4cd0293b5095690f1",
+      "name": "ar.split.pt",
+      "split_dev": {
+        "tokens": 28012,
+        "correct": 26028,
+        "expanded": 6897,
+        "predicted": 6225,
+        "matched": 5169,
+        "same_parts": 26260,
+        "unseen_expanded": 2727,
+        "unseen_predicted": 2124,
+        "unseen_matched": 1464,
+        "accuracy": 0.9291732114807939,
+        "precision": 0.8303614457831325,
+        "recall": 0.7494562853414528,
+        "unseen_precision": 0.6892655367231638,
+        "unseen_recall": 0.5368536853685368
+      },
+      "margin": 0.0,
+      "epoch": 4
+    },
+    {
+      "correct": 24929,
+      "total": 28012,
+      "masked_specials": 0,
+      "sha256": "6b2e5a7ab05ab05837a5fcf1e2e66675266a118e96b5b0b50ac35dfb0e62dca4",
+      "name": "ar.refresh.pt",
+      "split_dev": {
+        "tokens": 28012,
+        "correct": 26087,
+        "expanded": 6897,
+        "predicted": 6271,
+        "matched": 5197,
+        "same_parts": 26348,
+        "unseen_expanded": 2275,
+        "unseen_predicted": 1791,
+        "unseen_matched": 1143,
+        "accuracy": 0.9312794516635727,
+        "precision": 0.8287354488917238,
+        "recall": 0.7535160214586052,
+        "unseen_precision": 0.6381909547738693,
+        "unseen_recall": 0.5024175824175824
+      },
+      "margin": 0.0,
+      "epoch": 3
+    },
+    {
+      "correct": 24917,
+      "total": 28012,
+      "masked_specials": 0,
+      "sha256": "7d8746631f4966b12d0a208c973f3e419fe616b9705a07cf922662126f14b782",
+      "name": "ar.affix.pt",
+      "split_dev": {
+        "tokens": 28012,
+        "correct": 26096,
+        "expanded": 6897,
+        "predicted": 6279,
+        "matched": 5209,
+        "same_parts": 26351,
+        "unseen_expanded": 2275,
+        "unseen_predicted": 1811,
+        "unseen_matched": 1167,
+        "accuracy": 0.9316007425389119,
+        "precision": 0.8295906991559165,
+        "recall": 0.7552559083659562,
+        "unseen_precision": 0.6443953616786305,
+        "unseen_recall": 0.5129670329670329
+      },
+      "margin": 0.0,
+      "epoch": 4
+    }
+  ],
+  "dev": [
+    24928,
+    24929,
+    24917
+  ],
+  "total": 28012,
+  "splitter": "6b2e5a7ab05ab05837a5fcf1e2e66675266a118e96b5b0b50ac35dfb0e62dca4",
+  "weights": "7528cf2fe717baf7c57f323ae331c1ae210a86e389d84300307ae1022205dea3"
+}

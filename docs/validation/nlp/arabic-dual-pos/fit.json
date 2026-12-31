@@ -1,0 +1,140 @@
+{
+  "inputs": {
+    "split_control": "75debbbccb83e80cff91f002a8589d55e1277df91aaaa24f01c4c4b6a67282a0",
+    "archived_weights_reproduced": true,
+    "earlier_evidence": "b45f9a7e5bc8f58ddc816243dc7b42656cf1ef7dfbf15e3e27e73050bf6670da",
+    "model_sha256": {
+      "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+      "ordinary": "a0ad4af0aa99f45846ca1add7db2a6a7858c419d03ce603e386704945229cac8",
+      "affix": "7dbd23c1309f39fd032c06bd3411902b3ac9d6baf6e7aa709bbb062f21dcf36e",
+      "contextual": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9",
+      "cautious": "865473493d782cbebfa854759b8c0ec77f4089952d48d75549b55cf81861c436",
+      "strict": "46e8170ecb6f59b0e6b6fd8242c02876224ceff941d810473b3d95a75a4cf108"
+    },
+    "corpus": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "scorer": "4d134b670f97e1e23fd4d45622d6d9661d9ccfd7958c8baa1b90f2cb4e74b7d4",
+    "binary": "cad5e619bff31ceee834a9467f004ce767e39f5ed981006c16f637166366989f"
+  },
+  "cutoff": 0.2,
+  "protected": [
+    "X",
+    "PROPN",
+    "PUNCT",
+    "SYM"
+  ],
+  "development": {
+    "hindawi-hallberg-38039429": {
+      "retained": 1209,
+      "excluded": 2,
+      "tokens": 13964
+    },
+    "hindawi-hallberg-97086179": {
+      "retained": 1377,
+      "excluded": 3,
+      "tokens": 13902
+    },
+    "modern-iahlt-replay": {
+      "retained": 591,
+      "exposed_to_parent": true,
+      "tokens": 13995
+    }
+  },
+  "curves": {
+    "hindawi-hallberg-38039429": {
+      "0.15": {
+        "gain": 2,
+        "fixes": 3,
+        "losses": 1,
+        "changes": 7
+      },
+      "0.2": {
+        "gain": 2,
+        "fixes": 2,
+        "losses": 0,
+        "changes": 5
+      },
+      "0.25": {
+        "gain": 1,
+        "fixes": 1,
+        "losses": 0,
+        "changes": 4
+      },
+      "0.35": {
+        "gain": 1,
+        "fixes": 1,
+        "losses": 0,
+        "changes": 1
+      },
+      "0.5": {
+        "gain": 0,
+        "fixes": 0,
+        "losses": 0,
+        "changes": 0
+      }
+    },
+    "hindawi-hallberg-97086179": {
+      "0.15": {
+        "gain": -4,
+        "fixes": 4,
+        "losses": 8,
+        "changes": 19
+      },
+      "0.2": {
+        "gain": 0,
+        "fixes": 3,
+        "losses": 3,
+        "changes": 12
+      },
+      "0.25": {
+        "gain": 0,
+        "fixes": 1,
+        "losses": 1,
+        "changes": 7
+      },
+      "0.35": {
+        "gain": 0,
+        "fixes": 0,
+        "losses": 0,
+        "changes": 2
+      },
+      "0.5": {
+        "gain": 0,
+        "fixes": 0,
+        "losses": 0,
+        "changes": 0
+      }
+    },
+    "modern-iahlt-replay": {
+      "0.15": {
+        "gain": 0,
+        "fixes": 1,
+        "losses": 1,
+        "changes": 7
+      },
+      "0.2": {
+        "gain": 0,
+        "fixes": 1,
+        "losses": 1,
+        "changes": 6
+      },
+      "0.25": {
+        "gain": 0,
+        "fixes": 1,
+        "losses": 1,
+        "changes": 3
+      },
+      "0.35": {
+        "gain": -1,
+        "fixes": 0,
+        "losses": 1,
+        "changes": 1
+      },
+      "0.5": {
+        "gain": -1,
+        "fixes": 0,
+        "losses": 1,
+        "changes": 1
+      }
+    }
+  }
+}

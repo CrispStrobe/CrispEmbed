@@ -1,0 +1,1093 @@
+{
+  "seal": "391ea590e04fdaa426709d09f00ecda42c350ba8e8773213d5a916549135a0d4",
+  "treebanks": {
+    "padt": {
+      "pins": {
+        "splits": {
+          "test": {
+            "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+          }
+        }
+      },
+      "all": {
+        "released": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 22310,
+          "candidate_correct": 22310,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ],
+          "vs_chooser": {
+            "scored_sentences": 680,
+            "tokens": 23537,
+            "fixed": 54,
+            "broken": 87,
+            "baseline_correct": 22343,
+            "candidate_correct": 22310,
+            "delta_points": -0.1402047839571738,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.24009291744085484,
+              -0.03984566848015069
+            ]
+          }
+        },
+        "chooser": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 87,
+          "broken": 54,
+          "baseline_correct": 22310,
+          "candidate_correct": 22343,
+          "delta_points": 0.1402047839571738,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.03984566848015066,
+            0.24009291744085481
+          ],
+          "vs_chooser": {
+            "scored_sentences": 680,
+            "tokens": 23537,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 22343,
+            "candidate_correct": 22343,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "strict": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 58,
+          "broken": 57,
+          "baseline_correct": 22310,
+          "candidate_correct": 22311,
+          "delta_points": 0.004248629816884055,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.09777941322442961,
+            0.10240603436271115
+          ],
+          "vs_chooser": {
+            "scored_sentences": 680,
+            "tokens": 23537,
+            "fixed": 75,
+            "broken": 107,
+            "baseline_correct": 22343,
+            "candidate_correct": 22311,
+            "delta_points": -0.13595615414028975,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.25191471769985907,
+              -0.020761511480431233
+            ]
+          }
+        },
+        "dual": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 90,
+          "broken": 54,
+          "baseline_correct": 22310,
+          "candidate_correct": 22346,
+          "delta_points": 0.15295067340782598,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.053058842902912046,
+            0.2543942394100184
+          ],
+          "vs_chooser": {
+            "scored_sentences": 680,
+            "tokens": 23537,
+            "fixed": 3,
+            "broken": 0,
+            "baseline_correct": 22343,
+            "candidate_correct": 22346,
+            "delta_points": 0.012745889450652165,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.02935875242204528
+            ]
+          }
+        }
+      },
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "screened": {
+        "released": {
+          "scored_sentences": 669,
+          "tokens": 23046,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 21834,
+          "candidate_correct": 21834,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ],
+          "vs_chooser": {
+            "scored_sentences": 669,
+            "tokens": 23046,
+            "fixed": 53,
+            "broken": 87,
+            "baseline_correct": 21868,
+            "candidate_correct": 21834,
+            "delta_points": -0.14753102490670833,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.24913392627089462,
+              -0.048183061884684304
+            ]
+          }
+        },
+        "chooser": {
+          "scored_sentences": 669,
+          "tokens": 23046,
+          "fixed": 87,
+          "broken": 53,
+          "baseline_correct": 21834,
+          "candidate_correct": 21868,
+          "delta_points": 0.14753102490670833,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.04818306188468428,
+            0.24913392627089462
+          ],
+          "vs_chooser": {
+            "scored_sentences": 669,
+            "tokens": 23046,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 21868,
+            "candidate_correct": 21868,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "strict": {
+          "scored_sentences": 669,
+          "tokens": 23046,
+          "fixed": 58,
+          "broken": 57,
+          "baseline_correct": 21834,
+          "candidate_correct": 21835,
+          "delta_points": 0.0043391477913737745,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.10049388985440329,
+            0.1078520615625995
+          ],
+          "vs_chooser": {
+            "scored_sentences": 669,
+            "tokens": 23046,
+            "fixed": 74,
+            "broken": 107,
+            "baseline_correct": 21868,
+            "candidate_correct": 21835,
+            "delta_points": -0.14319187711533454,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.2604628593083762,
+              -0.02687621673235333
+            ]
+          }
+        },
+        "dual": {
+          "scored_sentences": 669,
+          "tokens": 23046,
+          "fixed": 90,
+          "broken": 53,
+          "baseline_correct": 21834,
+          "candidate_correct": 21871,
+          "delta_points": 0.16054846828082964,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.05923650494253639,
+            0.2622092317209004
+          ],
+          "vs_chooser": {
+            "scored_sentences": 669,
+            "tokens": 23046,
+            "fixed": 3,
+            "broken": 0,
+            "baseline_correct": 21868,
+            "candidate_correct": 21871,
+            "delta_points": 0.013017443374121323,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.029791259096271862
+            ]
+          }
+        }
+      },
+      "raw": {
+        "released": {
+          "correct": 22303,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9474511469838572
+        },
+        "chooser": {
+          "correct": 22339,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9489804587935429
+        },
+        "strict": {
+          "correct": 22302,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9474086661002549
+        },
+        "dual": {
+          "correct": 22341,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9490654205607477
+        }
+      }
+    },
+    "ar_pud": {
+      "pins": {
+        "splits": {
+          "test": {
+            "ar_pud-ud-test.conllu": "git-blob:075361d5425ea0d43ff6b4f5459a306e26df6fbf"
+          }
+        }
+      },
+      "all": {
+        "released": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 16430,
+          "candidate_correct": 16430,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ],
+          "vs_chooser": {
+            "scored_sentences": 1000,
+            "tokens": 20747,
+            "fixed": 22,
+            "broken": 35,
+            "baseline_correct": 16443,
+            "candidate_correct": 16430,
+            "delta_points": -0.06265966163782716,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.1438441881045814,
+              0.01473748926764741
+            ]
+          }
+        },
+        "chooser": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 35,
+          "broken": 22,
+          "baseline_correct": 16430,
+          "candidate_correct": 16443,
+          "delta_points": 0.06265966163782716,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.01473748926764742,
+            0.1438441881045814
+          ],
+          "vs_chooser": {
+            "scored_sentences": 1000,
+            "tokens": 20747,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 16443,
+            "candidate_correct": 16443,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "strict": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 22,
+          "broken": 3,
+          "baseline_correct": 16430,
+          "candidate_correct": 16449,
+          "delta_points": 0.09157950547067045,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.04785490499883294,
+            0.14042359555153797
+          ],
+          "vs_chooser": {
+            "scored_sentences": 1000,
+            "tokens": 20747,
+            "fixed": 30,
+            "broken": 24,
+            "baseline_correct": 16443,
+            "candidate_correct": 16449,
+            "delta_points": 0.028919843832843302,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.04383855241697928,
+              0.10131284576827872
+            ]
+          }
+        },
+        "dual": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 37,
+          "broken": 22,
+          "baseline_correct": 16430,
+          "candidate_correct": 16445,
+          "delta_points": 0.07229960958210825,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.004922947696715686,
+            0.1543734728833912
+          ],
+          "vs_chooser": {
+            "scored_sentences": 1000,
+            "tokens": 20747,
+            "fixed": 2,
+            "broken": 0,
+            "baseline_correct": 16443,
+            "candidate_correct": 16445,
+            "delta_points": 0.0096399479442811,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.024351133618819777
+            ]
+          }
+        }
+      },
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "screened": {
+        "released": {
+          "scored_sentences": 989,
+          "tokens": 20485,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 16221,
+          "candidate_correct": 16221,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ],
+          "vs_chooser": {
+            "scored_sentences": 989,
+            "tokens": 20485,
+            "fixed": 22,
+            "broken": 35,
+            "baseline_correct": 16234,
+            "candidate_correct": 16221,
+            "delta_points": -0.06346106907493287,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.14292050662855454,
+              0.014548452491810896
+            ]
+          }
+        },
+        "chooser": {
+          "scored_sentences": 989,
+          "tokens": 20485,
+          "fixed": 35,
+          "broken": 22,
+          "baseline_correct": 16221,
+          "candidate_correct": 16234,
+          "delta_points": 0.06346106907493287,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.014548452491810897,
+            0.14292050662855454
+          ],
+          "vs_chooser": {
+            "scored_sentences": 989,
+            "tokens": 20485,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 16234,
+            "candidate_correct": 16234,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "strict": {
+          "scored_sentences": 989,
+          "tokens": 20485,
+          "fixed": 22,
+          "broken": 3,
+          "baseline_correct": 16221,
+          "candidate_correct": 16240,
+          "delta_points": 0.09275079326336344,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.04807883018244732,
+            0.1402661913818699
+          ],
+          "vs_chooser": {
+            "scored_sentences": 989,
+            "tokens": 20485,
+            "fixed": 30,
+            "broken": 24,
+            "baseline_correct": 16234,
+            "candidate_correct": 16240,
+            "delta_points": 0.02928972418843056,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.04384714893049637,
+              0.10182188969078985
+            ]
+          }
+        },
+        "dual": {
+          "scored_sentences": 989,
+          "tokens": 20485,
+          "fixed": 37,
+          "broken": 22,
+          "baseline_correct": 16221,
+          "candidate_correct": 16236,
+          "delta_points": 0.0732243104710764,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.004907746633824975,
+            0.15399570792621367
+          ],
+          "vs_chooser": {
+            "scored_sentences": 989,
+            "tokens": 20485,
+            "fixed": 2,
+            "broken": 0,
+            "baseline_correct": 16234,
+            "candidate_correct": 16236,
+            "delta_points": 0.00976324139614352,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.02464638598303159
+            ]
+          }
+        }
+      },
+      "raw": {
+        "released": {
+          "correct": 12125,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.6222895121763453
+        },
+        "chooser": {
+          "correct": 12135,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.6228027406399959
+        },
+        "strict": {
+          "correct": 12128,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.6224434807154405
+        },
+        "dual": {
+          "correct": 12136,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.622854063486361
+        }
+      }
+    }
+  },
+  "al_ansari": {
+    "source": "https://doi.org/10.5281/zenodo.25401656",
+    "sha256": "5ebca568c08617afbf00ebdd0c5e5aa1e975db27557eb752bcdfe2cc75288bc4",
+    "overlap": {
+      "excluded": 6,
+      "sentence": 0,
+      "phrase": 6
+    },
+    "classical": {
+      "released": {
+        "scored_sentences": 33,
+        "tokens": 3380,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 2478,
+        "candidate_correct": 2478,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "vs_chooser": {
+          "scored_sentences": 33,
+          "tokens": 3380,
+          "fixed": 3,
+          "broken": 9,
+          "baseline_correct": 2484,
+          "candidate_correct": 2478,
+          "delta_points": -0.17751479289940827,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.38887809011454333,
+            0.0
+          ]
+        }
+      },
+      "chooser": {
+        "scored_sentences": 33,
+        "tokens": 3380,
+        "fixed": 9,
+        "broken": 3,
+        "baseline_correct": 2478,
+        "candidate_correct": 2484,
+        "delta_points": 0.17751479289940827,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.3888780901145432
+        ],
+        "vs_chooser": {
+          "scored_sentences": 33,
+          "tokens": 3380,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2484,
+          "candidate_correct": 2484,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "strict": {
+        "scored_sentences": 33,
+        "tokens": 3380,
+        "fixed": 5,
+        "broken": 10,
+        "baseline_correct": 2478,
+        "candidate_correct": 2473,
+        "delta_points": -0.14792899408284024,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.35156335839071196,
+          0.028177149794962643
+        ],
+        "vs_chooser": {
+          "scored_sentences": 33,
+          "tokens": 3380,
+          "fixed": 6,
+          "broken": 17,
+          "baseline_correct": 2484,
+          "candidate_correct": 2473,
+          "delta_points": -0.3254437869822485,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.6472629833266578,
+            -0.06303531376221916
+          ]
+        }
+      },
+      "dual": {
+        "scored_sentences": 33,
+        "tokens": 3380,
+        "fixed": 9,
+        "broken": 3,
+        "baseline_correct": 2478,
+        "candidate_correct": 2484,
+        "delta_points": 0.17751479289940827,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.3888780901145432
+        ],
+        "vs_chooser": {
+          "scored_sentences": 33,
+          "tokens": 3380,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2484,
+          "candidate_correct": 2484,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "modern": {
+      "released": {
+        "scored_sentences": 24,
+        "tokens": 4006,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 3284,
+        "candidate_correct": 3284,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "vs_chooser": {
+          "scored_sentences": 24,
+          "tokens": 4006,
+          "fixed": 3,
+          "broken": 9,
+          "baseline_correct": 3290,
+          "candidate_correct": 3284,
+          "delta_points": -0.14977533699450823,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.33176965721327445,
+            0.0
+          ]
+        }
+      },
+      "chooser": {
+        "scored_sentences": 24,
+        "tokens": 4006,
+        "fixed": 9,
+        "broken": 3,
+        "baseline_correct": 3284,
+        "candidate_correct": 3290,
+        "delta_points": 0.14977533699450823,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.3317696572132744
+        ],
+        "vs_chooser": {
+          "scored_sentences": 24,
+          "tokens": 4006,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 3290,
+          "candidate_correct": 3290,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "strict": {
+        "scored_sentences": 24,
+        "tokens": 4006,
+        "fixed": 2,
+        "broken": 4,
+        "baseline_correct": 3284,
+        "candidate_correct": 3282,
+        "delta_points": -0.04992511233150274,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.14160394819498365,
+          0.04882961693733193
+        ],
+        "vs_chooser": {
+          "scored_sentences": 24,
+          "tokens": 4006,
+          "fixed": 3,
+          "broken": 11,
+          "baseline_correct": 3290,
+          "candidate_correct": 3282,
+          "delta_points": -0.19970044932601097,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.3992680112020991,
+            -0.025859839668994054
+          ]
+        }
+      },
+      "dual": {
+        "scored_sentences": 24,
+        "tokens": 4006,
+        "fixed": 9,
+        "broken": 3,
+        "baseline_correct": 3284,
+        "candidate_correct": 3290,
+        "delta_points": 0.14977533699450823,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.3317696572132744
+        ],
+        "vs_chooser": {
+          "scored_sentences": 24,
+          "tokens": 4006,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 3290,
+          "candidate_correct": 3290,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "hindawi": {
+    "overlap": {
+      "excluded": 9,
+      "sentence": 0,
+      "phrase": 9
+    },
+    "screened": {
+      "released": {
+        "scored_sentences": 1487,
+        "tokens": 27734,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 25846,
+        "candidate_correct": 25846,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "vs_chooser": {
+          "scored_sentences": 1487,
+          "tokens": 27734,
+          "fixed": 132,
+          "broken": 197,
+          "baseline_correct": 25911,
+          "candidate_correct": 25846,
+          "delta_points": -0.2343693661210067,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.3648855262090983,
+            -0.10473719156480088
+          ]
+        }
+      },
+      "chooser": {
+        "scored_sentences": 1487,
+        "tokens": 27734,
+        "fixed": 197,
+        "broken": 132,
+        "baseline_correct": 25846,
+        "candidate_correct": 25911,
+        "delta_points": 0.2343693661210067,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.10473719156480085,
+          0.3648855262090983
+        ],
+        "vs_chooser": {
+          "scored_sentences": 1487,
+          "tokens": 27734,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 25911,
+          "candidate_correct": 25911,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "strict": {
+        "scored_sentences": 1487,
+        "tokens": 27734,
+        "fixed": 151,
+        "broken": 310,
+        "baseline_correct": 25846,
+        "candidate_correct": 25687,
+        "delta_points": -0.5733035263575395,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.7332492902585579,
+          -0.4145468991744228
+        ],
+        "vs_chooser": {
+          "scored_sentences": 1487,
+          "tokens": 27734,
+          "fixed": 179,
+          "broken": 403,
+          "baseline_correct": 25911,
+          "candidate_correct": 25687,
+          "delta_points": -0.8076728924785462,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.9741774941661426,
+            -0.6400049082768294
+          ]
+        }
+      },
+      "dual": {
+        "scored_sentences": 1487,
+        "tokens": 27734,
+        "fixed": 203,
+        "broken": 137,
+        "baseline_correct": 25846,
+        "candidate_correct": 25912,
+        "delta_points": 0.2379750486767145,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.10611392905291935,
+          0.371533667639338
+        ],
+        "vs_chooser": {
+          "scored_sentences": 1487,
+          "tokens": 27734,
+          "fixed": 6,
+          "broken": 5,
+          "baseline_correct": 25911,
+          "candidate_correct": 25912,
+          "delta_points": 0.0036056825557077956,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.018392022363802548,
+            0.028170007350165862
+          ]
+        }
+      }
+    }
+  },
+  "reviewed_iahlt": {
+    "coverage": {
+      "annotation_copies": 238,
+      "labelled_tokens": 2980,
+      "unusable_boundaries": 16,
+      "masked_tokens": 63,
+      "sentences": 141,
+      "documents": 5
+    },
+    "overlap": {
+      "excluded": 7,
+      "sentence": 0,
+      "phrase": 7
+    },
+    "screened": {
+      "released": {
+        "scored_sentences": 134,
+        "tokens": 2529,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 1673,
+        "candidate_correct": 1673,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "vs_chooser": {
+          "scored_sentences": 134,
+          "tokens": 2529,
+          "fixed": 2,
+          "broken": 2,
+          "baseline_correct": 1673,
+          "candidate_correct": 1673,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.1583578347610534,
+            0.15955484260988623
+          ]
+        }
+      },
+      "chooser": {
+        "scored_sentences": 134,
+        "tokens": 2529,
+        "fixed": 2,
+        "broken": 2,
+        "baseline_correct": 1673,
+        "candidate_correct": 1673,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.15955484260988625,
+          0.15835783476105333
+        ],
+        "vs_chooser": {
+          "scored_sentences": 134,
+          "tokens": 2529,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 1673,
+          "candidate_correct": 1673,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "strict": {
+        "scored_sentences": 134,
+        "tokens": 2529,
+        "fixed": 1,
+        "broken": 1,
+        "baseline_correct": 1673,
+        "candidate_correct": 1673,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.11583235366079261,
+          0.11569945517110958
+        ],
+        "vs_chooser": {
+          "scored_sentences": 134,
+          "tokens": 2529,
+          "fixed": 3,
+          "broken": 3,
+          "baseline_correct": 1673,
+          "candidate_correct": 1673,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.19142419601837674,
+            0.19193857965451055
+          ]
+        }
+      },
+      "dual": {
+        "scored_sentences": 134,
+        "tokens": 2529,
+        "fixed": 2,
+        "broken": 2,
+        "baseline_correct": 1673,
+        "candidate_correct": 1673,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.15955484260988625,
+          0.15835783476105333
+        ],
+        "vs_chooser": {
+          "scored_sentences": 134,
+          "tokens": 2529,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 1673,
+          "candidate_correct": 1673,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "both_treebanks_improved": true
+}

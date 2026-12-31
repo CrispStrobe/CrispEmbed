@@ -178,6 +178,10 @@ Two selectors fit to the same Hindawi development works compare native POS score
 
 The native evaluator exposes name margins alongside POS scores. The fit learns from cleaned IAHLT person and place spans and finds 955 PUD reference tags missing from the released top three. Forcing the proposals as surface tags gains 915 PUD decisions and loses 1,197 PADT decisions. The separate, manually reviewed IAHLT morphology panel stays evaluation-only. [Name candidate fit and test protocol](docs/validation/nlp/arabic-name-candidates/README.md)
 
+## Arabic POS gains on both treebanks
+
+The archived splitter GGUFs reproduced byte for byte. A second logit selector can add changes where the original chooser kept the released tag. The same sealed policy gains 36 tags on PADT and 15 on PUD against the released Q8. [Dual benchmark and reproduction](docs/validation/nlp/arabic-dual-pos/README.md)
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
