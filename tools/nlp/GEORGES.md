@@ -273,3 +273,26 @@ The [recorded run](georges_rerank_results.json) used 733 eligible OCR lemmas acr
 | Combined with E5 | 433 | 14 |
 
 After calibration, the full ranker accepted 55 OCR cases with 12 disagreements and zero passages. The reduced ranker accepted 56 OCR cases with 12 disagreements and zero passages. On the full model the Brier score changed from 0.6478 to 0.6483 on OCR and from 0.7751 to 0.7713 on passages. Neither result supports assuming well-calibrated confidence on reader text. No automatic selection is enabled. A future comparison needs independently reviewed passages with broader verb and sense coverage.
+
+## Parallel German editions
+
+Generate the [local reciprocal verse export](https://github.com/CrispStrobe/CrispFolio/blob/main/tool/GEORGES.md#reproduce-the-german-parallel-comparison) first. Use the same Latin BERT and E5 directories as above. The optional second command uses the separate 224-example scan trial.
+
+```sh
+python3 georges_parallel.py "$dir" "$archives/latVUC.zip" "$archives/parallel.json" "$e5"
+python3 georges_parallel.py "$dir" "$archives/latVUC.zip" "$archives/parallel.json" "$e5" --trial-index "$trial/georges.npz"
+python3 -m unittest test_georges_parallel
+```
+
+For each occurrence the script verifies the Latin text digest, whole-word target and indexed candidate senses. Both German translations must be present. It omits targets with ambiguous, multiple, missing or mismatched labels. Latin BERT ranks the compatible senses using the existing citation comparison before abstention. For each German edition, E5 compares the entire verse with each compatible Georges definition. The combined German score averages the two cosines. Exact ties receive no vote. Neither translations nor gold labels participate in fitting.
+
+The control substitutes each other available German verse pair for the same Latin lemma while retaining the original candidates. The reported expected count averages over these replacements per query and then sums over queries. Singletons cannot enter this comparison. Consistently favouring one sense of a lemma can give apparently strong scores even when the verse adds no information.
+
+The main sample uses the Biblical references from the three existing Clementine manifests. The [additional sample](georges_parallel_trial.tsv) uses up to ten qualifying verses for each of the three extra trial nouns in SHA-256 reference order. It uses single whole-word matches from the local WORDS forms-v4 export and excludes previously sampled references and indexed quotations. Labels are provisional AI readings assigned before scoring. The woodland reading of saltus is broader than some glosses, and the sample contains little within-lemma variation. Independent annotation is needed before using it as a measure of translation quality.
+
+| Sample | References | Both editions | Scored | Frequency | Latin | Luther | Elberfelder | German mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Main | 88 | 67 | 49 | 8 | 13 | 12 | 13 | 16 |
+| Additional nouns | 22 | 19 | 16 | 7 | 5 | 11 | 7 | 12 |
+
+On the 47 comparable main cases, aligned verses produced 15 correct first choices and the other-verse expectation was 15.744. On the 15 comparable additional cases both counts were 11. All three rankers agreed on ten main cases, only three of them correct. The results provide no support for using verse-level German similarity to automatically resolve the target occurrence. Future evaluations should test word or phrase alignment on passages with contrasting senses for the same lemma.

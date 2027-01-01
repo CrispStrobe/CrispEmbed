@@ -1,0 +1,170 @@
+{
+  "primary": {
+    "coverage": {
+      "verses": 88,
+      "luther": 67,
+      "elberfelder": 67,
+      "excluded_labels": 26,
+      "unpaired_labelled": 13
+    },
+    "total": {
+      "tested": 49,
+      "frequency": 8,
+      "latin": 13,
+      "luther": 12,
+      "elberfelder": 13,
+      "mean": 16,
+      "agree": 28,
+      "agree_correct": 6,
+      "control_size": 47,
+      "aligned_control_correct": 15,
+      "unanimous": 10,
+      "unanimous_correct": 3
+    },
+    "other_verse_expected_correct": 15.744,
+    "lemmas": {
+      "amo": {
+        "tested": 28,
+        "frequency": 0,
+        "latin": 7,
+        "luther": 4,
+        "elberfelder": 6,
+        "mean": 6,
+        "agree": 16,
+        "agree_correct": 2,
+        "control_size": 28,
+        "aligned_control_correct": 6,
+        "unanimous": 7,
+        "unanimous_correct": 1
+      },
+      "anima": {
+        "tested": 1,
+        "frequency": 1,
+        "latin": 1,
+        "luther": 0,
+        "elberfelder": 0,
+        "mean": 0,
+        "agree": 1,
+        "agree_correct": 0
+      },
+      "creo": {
+        "tested": 1,
+        "frequency": 1,
+        "latin": 1,
+        "luther": 1,
+        "elberfelder": 0,
+        "mean": 1
+      },
+      "lux": {
+        "tested": 2,
+        "frequency": 1,
+        "latin": 0,
+        "luther": 0,
+        "elberfelder": 0,
+        "mean": 0,
+        "control_size": 2,
+        "aligned_control_correct": 0,
+        "agree": 1,
+        "agree_correct": 0
+      },
+      "nox": {
+        "tested": 3,
+        "frequency": 3,
+        "latin": 2,
+        "luther": 2,
+        "elberfelder": 2,
+        "mean": 2,
+        "agree": 3,
+        "agree_correct": 2,
+        "unanimous": 1,
+        "unanimous_correct": 1,
+        "control_size": 3,
+        "aligned_control_correct": 2
+      },
+      "uolo": {
+        "tested": 3,
+        "frequency": 2,
+        "latin": 1,
+        "luther": 2,
+        "elberfelder": 2,
+        "mean": 2,
+        "agree": 3,
+        "agree_correct": 2,
+        "unanimous": 2,
+        "unanimous_correct": 1,
+        "control_size": 3,
+        "aligned_control_correct": 2
+      },
+      "lego": {
+        "tested": 11,
+        "frequency": 0,
+        "latin": 1,
+        "luther": 3,
+        "elberfelder": 3,
+        "mean": 5,
+        "control_size": 11,
+        "aligned_control_correct": 5,
+        "agree": 4,
+        "agree_correct": 0
+      }
+    }
+  },
+  "trial": {
+    "coverage": {
+      "verses": 22,
+      "luther": 19,
+      "elberfelder": 19,
+      "unpaired_labelled": 3,
+      "excluded_labels": 3
+    },
+    "total": {
+      "tested": 16,
+      "frequency": 7,
+      "latin": 5,
+      "luther": 11,
+      "elberfelder": 7,
+      "mean": 12,
+      "agree": 10,
+      "agree_correct": 6,
+      "control_size": 15,
+      "aligned_control_correct": 11
+    },
+    "other_verse_expected_correct": 11.0,
+    "lemmas": {
+      "admiratio": {
+        "tested": 1,
+        "frequency": 0,
+        "latin": 0,
+        "luther": 1,
+        "elberfelder": 1,
+        "mean": 1,
+        "agree": 1,
+        "agree_correct": 1
+      },
+      "miseria": {
+        "tested": 7,
+        "frequency": 7,
+        "latin": 5,
+        "luther": 2,
+        "elberfelder": 1,
+        "mean": 3,
+        "control_size": 7,
+        "aligned_control_correct": 3,
+        "agree": 4,
+        "agree_correct": 0
+      },
+      "saltus": {
+        "tested": 8,
+        "frequency": 0,
+        "latin": 0,
+        "luther": 8,
+        "elberfelder": 5,
+        "mean": 8,
+        "agree": 5,
+        "agree_correct": 5,
+        "control_size": 8,
+        "aligned_control_correct": 8
+      }
+    }
+  }
+}
