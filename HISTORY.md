@@ -1569,6 +1569,42 @@ sentence ends still use it. The original projects' output is not affected.
   Open gates: 4-bit publication CER, larger hosted panel (U+06D6..U+06ED marks,
   held-out books), hosted CI auto-download consumer test.
 
+## Waraqa extended real-scan Arabic print CER panel (v2) — 1 January 2027
+
+- Froze a second, book-disjoint real-scan panel `wikisource-arabic-print-extended-v2`
+  in `tests/results/waraqa/20270101-v2/` (`manifest.json`, `panel-summary.json`,
+  `cer-panel-{f16,q6_k,q8_0,q4_k,tesseract-ara}.json`) with 548 grayscale crops in
+  `tests/data/waraqa-panel-v2/`: 29 quality-3/4 `Page:` pages (ns=104) from four books
+  not in the original 185-line panel — الروم في سياستهم وحضارتهم ودينهم وثقافتهم وصلاتهم
+  بالعرب (1951) ج.1 (Asad Rustum, 8 pages, 173 lines), مذكراتي عن الثورة العربية الكبرى
+  (1956, Ahmad Qadri, 11 pages, 240 lines), دمعة وابتسامة (1914, Gibran, 8 pages, 90
+  lines) and التيجان في ملوك حمير (2 pages, 45 lines). 503/548 lines are modern
+  unvocalized print with punctuation and 137 Arabic-Indic digits; page text CC-BY-SA-4.0,
+  all four scan files public domain (per-file templates/categories in the manifest).
+- Projection cropper with marginal running-head/footer band drops (gap > 2x median),
+  indent-tolerant right margin (3% of width) and centred-heading exemption; every accepted
+  page confirmed by Tesseract `ara` spot checks (paired GT line beats its neighbours on
+  >=4/5 bands). 275 candidate pages were rendered and evaluated; 246 rejected pages are
+  recorded with reasons (192 band/GT line-count mismatches, 22 chars/width outliers, 22
+  margin/indent outliers, 3 band-height, 3 spot-check, 2 quality<3, 1 render error, 1
+  omitted by the line-count target).
+- U+06D6..U+06ED marks: a census of ns=104 (CirrusSearch insource 108 pages, 38
+  quality-3/4 pages over ~25 books with 1,178 marks; `{{قرآن}}` template 376 pages / 115
+  books) found no quality-3/4 page whose proofread line breaks pair line-for-line with
+  print: the dense carrier المقدمة الآجرومية (1866, 1,043 marks) has marginal gloss and
+  heading bands plus merged short lines, التيجان mark pages 293/326/337 have wrapped
+  Quran-verse GT, the rest are paragraph-wrapped or quality 1. The extended panel
+  therefore carries 0 U+06D6..U+06ED marks; that gate stays open with the census documented.
+- Results (local CPU, 548 lines, same GGUFs): F16 norm CER micro/macro 0.0374/0.0399, WER
+  0.1835/0.1841, exact 126/548, raw CER 0.0605; `q6_k` 0.0372/0.0397, 127 exact, raw
+  0.0603; `q8_0` 0.0372/0.0397, 128 exact, raw 0.0604; `q4_k` 0.0381/0.0404, 123 exact, raw
+  0.0611; Tesseract-LSTM `ara` 0.2307/0.2382, WER 0.5929/0.5981, 5 exact, raw 0.2601.
+  Per-book norm CER (F16): damaa 0.0214, mudh 0.0284, rum 0.0432, tijan 0.0849. F16 vs
+  `q6_k`/`q8_0`/`q4_k` hypotheses differ on 36/23/141 of 548 lines. Not run on this panel:
+  Qari 2B, `q4_0`, `iq4_nl`, hosted CI.
+- Docs: extended panel section and open-gates edit in `docs/waraqa-ocr.md`;
+  `tests/test_waraqa.py` `WaraqaPanelV2`; the original 185-line receipt is untouched.
+
 ## Waraqa v1 real-scan Arabic print CER panel — 1 January 2027
 
 - Frozen panel `wikisource-arabic-print-3books-v1` in

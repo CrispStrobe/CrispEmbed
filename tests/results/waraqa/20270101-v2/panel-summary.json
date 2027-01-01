@@ -1,0 +1,1611 @@
+{
+ "label": "wikisource-arabic-print-extended-v2",
+ "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+ "crops": "tests/data/waraqa-panel-v2",
+ "dataset": "ar.wikisource.org proofread Page: pages (ns=104, quality level 3) + scanned PDF book files hosted on Wikimedia Commons / ar.wikisource",
+ "licence": "Page transcriptions: CC-BY-SA-4.0 (Arabic Wikisource). Scanned book files: public domain (per-file licence in sources).",
+ "relation_to_v1": {
+  "label": "wikisource-arabic-print-3books-v1",
+  "receipt": "tests/results/waraqa/20270101/manifest.json",
+  "books": [
+   "riyad",
+   "araa",
+   "adab"
+  ],
+  "overlap_pages": 0,
+  "note": "book-disjoint extended panel; original receipt left untouched"
+ },
+ "lines": 548,
+ "pages": 29,
+ "books": 4,
+ "lines_by_book": {
+  "rum": 173,
+  "damaa": 90,
+  "mudh": 240,
+  "tijan": 45
+ },
+ "pages_by_book": {
+  "rum": 8,
+  "damaa": 8,
+  "mudh": 11,
+  "tijan": 2
+ },
+ "groups": {
+  "rum": "modern",
+  "mudh": "modern",
+  "damaa": "modern",
+  "tijan": "classical"
+ },
+ "coverage": {
+  "chars": 32223,
+  "arabic_letters": 25481,
+  "tashkeel_064b_0652": 355,
+  "tashkeel_0653_065f": 0,
+  "dagger_alif_0670": 0,
+  "tatweel_0640": 2,
+  "ornate_quran_brackets_fd3e_fd3f": 0,
+  "quranic_marks_0610_061a": 0,
+  "quranic_marks_06d6_06ed": 0,
+  "quranic_marks_08d3_08ff": 0,
+  "sallallahou_fdfa": 0,
+  "arabic_indic_digits": 137,
+  "latin_letters": 0
+ },
+ "rejected_pages": 246,
+ "sources": [
+  {
+   "book": "rum",
+   "file": "الروم في سياستهم وحضارتهم ودينهم وثقافتهم وصلاتهم بالعرب (1951) ج.1.pdf",
+   "index": "فهرس:الروم في سياستهم وحضارتهم ودينهم وثقافتهم وصلاتهم بالعرب (1951) ج.1.pdf",
+   "file_page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B1%D9%88%D9%85_%D9%81%D9%8A_%D8%B3%D9%8A%D8%A7%D8%B3%D8%AA%D9%87%D9%85_%D9%88%D8%AD%D8%B6%D8%A7%D8%B1%D8%AA%D9%87%D9%85_%D9%88%D8%AF%D9%8A%D9%86%D9%87%D9%85_%D9%88%D8%AB%D9%82%D8%A7%D9%81%D8%AA%D9%87%D9%85_%D9%88%D8%B5%D9%84%D8%A7%D8%AA%D9%87%D9%85_%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_(1951)_%D8%AC.1.pdf",
+   "file_licence": "Public domain (ar.wikisource file metadata license_short=Public domain; categories PD-Lebanon)",
+   "page_text_licence": "CC-BY-SA-4.0 (Arabic Wikisource proofread page transcription; attribution required)",
+   "file_sha1": "7d6fa502569ed688c8002d8c25d73664a50c88b3",
+   "file_timestamp": "2021-09-19T18:32:23Z"
+  },
+  {
+   "book": "damaa",
+   "file": "دمعة وابتسامة (1914) - جبران خليل جبران.pdf",
+   "index": "فهرس:دمعة وابتسامة (1914) - جبران خليل جبران.pdf",
+   "file_page": "https://commons.wikimedia.org/wiki/File:%D8%AF%D9%85%D8%B9%D8%A9_%D9%88%D8%A7%D8%A8%D8%AA%D8%B3%D8%A7%D9%85%D8%A9_(1914)_-_%D8%AC%D8%A8%D8%B1%D8%A7%D9%86_%D8%AE%D9%84%D9%8A%D9%84_%D8%AC%D8%A8%D8%B1%D8%A7%D9%86.pdf",
+   "file_licence": "Public domain (ar.wikisource file metadata license_short=Public domain; categories PD-US-expired; Internet Archive abookoftearsmirt00gibr)",
+   "page_text_licence": "CC-BY-SA-4.0 (Arabic Wikisource proofread page transcription; attribution required)",
+   "file_sha1": "04731b7471d50c3b9e89222cbe824fbdca18c8b3",
+   "file_timestamp": "2020-10-22T11:29:41Z"
+  },
+  {
+   "book": "mudh",
+   "file": "مذكراتي عن الثورة العربية الكبرى.pdf",
+   "index": "فهرس:مذكراتي عن الثورة العربية الكبرى.pdf",
+   "file_page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA%D9%8A_%D8%B9%D9%86_%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89.pdf",
+   "file_licence": "Public domain (ar.wikisource file metadata license_short=Public domain; category PD-Syria)",
+   "page_text_licence": "CC-BY-SA-4.0 (Arabic Wikisource proofread page transcription; attribution required)",
+   "file_sha1": "cdbac8468801d7a099cb2995ae6b95cea34effb8",
+   "file_timestamp": "2021-10-08T15:42:07Z"
+  },
+  {
+   "book": "tijan",
+   "file": "التيجان في ملوك حمير.pdf",
+   "index": "فهرس:التيجان في ملوك حمير.pdf",
+   "file_page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%AA%D9%8A%D8%AC%D8%A7%D9%86_%D9%81%D9%8A_%D9%85%D9%84%D9%88%D9%83_%D8%AD%D9%85%D9%8A%D8%B1.pdf",
+   "file_licence": "Public domain (ar.wikisource file metadata license_short=Public domain; categories PD Old / PD-scan (PD-old-70); 1928 book; Internet Archive Al-tijanFiMulukHimyar)",
+   "page_text_licence": "CC-BY-SA-4.0 (Arabic Wikisource proofread page transcription; attribution required)",
+   "file_sha1": "0c7f20a852eb2db48ffba69fc558eed3c95f4132",
+   "file_timestamp": "2015-07-25T15:51:12Z"
+  }
+ ],
+ "normalization": {
+  "raw": "NFC, whitespace collapsed, stripped (diacritics, Quranic marks, punctuation, digits all kept as is)",
+  "nfkc": "NFKC, Unicode format characters (bidi marks) removed, whitespace collapsed, stripped",
+  "nfkc_nopunct": "NFKC, format characters and Unicode punctuation (categories P*) removed, diacritics/Quranic marks kept, whitespace collapsed, stripped",
+  "nfkc_nomarks": "NFKC, format characters, Arabic tashkeel U+064B..U+0652, U+0653..U+065F, U+0670, tatweel U+0640, Quranic annotation U+0610..U+061A, U+06D6..U+06ED, U+08D3..U+08FF, U+06DD, U+06DE, U+06E9 and ornate brackets U+FD3E/U+FD3F removed; whitespace collapsed, stripped",
+  "nfkc_nomarks_nopunct": "nfkc_nomarks plus Unicode punctuation (P*) removed, whitespace collapsed, stripped",
+  "nfkc_nomarks_nopunct_nospace": "nfkc_nomarks_nopunct with all whitespace removed"
+ },
+ "models": [
+  {
+   "id": "waraqa-v1-f16",
+   "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+   "label": "waraqa-v1-f16",
+   "lines": 548,
+   "timing": {
+    "wall_s": 194.0468573749531,
+    "total_ms_sum": 145113.05499999993,
+    "mean_ms_per_line": 264.8048448905108,
+    "max_ms": 981.74,
+    "mean_wall_ms_per_line": 354.10010469881956
+   },
+   "variants": {
+    "raw": {
+     "exact": 63,
+     "exact_rate": 0.11496350364963503,
+     "char_edits": 1916,
+     "ref_chars": 31676,
+     "cer_micro": 0.060487435282232604,
+     "cer_macro": 0.06334964994532052,
+     "word_edits": 1760,
+     "ref_words": 5744,
+     "wer_micro": 0.3064066852367688,
+     "wer_macro": 0.3127904460705558
+    },
+    "nfkc": {
+     "exact": 63,
+     "exact_rate": 0.11496350364963503,
+     "char_edits": 1916,
+     "ref_chars": 31676,
+     "cer_micro": 0.060487435282232604,
+     "cer_macro": 0.06334964994532052,
+     "word_edits": 1760,
+     "ref_words": 5744,
+     "wer_micro": 0.3064066852367688,
+     "wer_macro": 0.3127904460705558
+    },
+    "nfkc_nopunct": {
+     "exact": 96,
+     "exact_rate": 0.17518248175182483,
+     "char_edits": 1548,
+     "ref_chars": 31122,
+     "cer_micro": 0.04973973395026027,
+     "cer_macro": 0.052147463778738634,
+     "word_edits": 1238,
+     "ref_words": 5673,
+     "wer_micro": 0.21822668781949586,
+     "wer_macro": 0.22005438549690415
+    },
+    "nfkc_nomarks": {
+     "exact": 78,
+     "exact_rate": 0.14233576642335766,
+     "char_edits": 1527,
+     "ref_chars": 31318,
+     "cer_micro": 0.048757902803499585,
+     "cer_macro": 0.05169223661959779,
+     "word_edits": 1577,
+     "ref_words": 5743,
+     "wer_micro": 0.27459515932439493,
+     "wer_macro": 0.2794883796252411
+    },
+    "nfkc_nomarks_nopunct": {
+     "exact": 126,
+     "exact_rate": 0.22992700729927007,
+     "char_edits": 1151,
+     "ref_chars": 30764,
+     "cer_micro": 0.03741386035626056,
+     "cer_macro": 0.03988712948624723,
+     "word_edits": 1041,
+     "ref_words": 5672,
+     "wer_micro": 0.18353314527503525,
+     "wer_macro": 0.184082042248101
+    },
+    "nfkc_nomarks_nopunct_nospace": {
+     "exact": 132,
+     "exact_rate": 0.24087591240875914,
+     "char_edits": 1018,
+     "ref_chars": 25640,
+     "cer_micro": 0.03970358814352574,
+     "cer_macro": 0.04206068762439233,
+     "word_edits": 416,
+     "ref_words": 548,
+     "wer_micro": 0.7591240875912408,
+     "wer_macro": 0.7591240875912408
+    }
+   },
+   "by_book": {
+    "damaa": {
+     "raw": {
+      "lines": 90,
+      "exact": 25,
+      "cer_micro": 0.04330604700290468,
+      "cer_macro": 0.05990555322987827,
+      "wer_micro": 0.20803443328550933,
+      "wer_macro": 0.24338664421997735
+     },
+     "nfkc": {
+      "lines": 90,
+      "exact": 25,
+      "cer_micro": 0.04330604700290468,
+      "cer_macro": 0.05990555322987827,
+      "wer_micro": 0.20803443328550933,
+      "wer_macro": 0.24338664421997735
+     },
+     "nfkc_nopunct": {
+      "lines": 90,
+      "exact": 35,
+      "cer_micro": 0.03460394701270614,
+      "cer_macro": 0.05012912092167733,
+      "wer_micro": 0.14887218045112782,
+      "wer_macro": 0.17508818342151672
+     },
+     "nfkc_nomarks": {
+      "lines": 90,
+      "exact": 36,
+      "cer_micro": 0.030869212022745736,
+      "cer_macro": 0.045409326552725636,
+      "wer_micro": 0.15948275862068967,
+      "wer_macro": 0.19561688311688302
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 90,
+      "exact": 51,
+      "cer_micro": 0.021359223300970873,
+      "cer_macro": 0.03509565666545633,
+      "wer_micro": 0.0963855421686747,
+      "wer_macro": 0.12446208112874779
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 90,
+      "exact": 52,
+      "cer_micro": 0.021774991751897062,
+      "cer_macro": 0.03627211084680061,
+      "wer_micro": 0.4222222222222222,
+      "wer_macro": 0.4222222222222222
+     }
+    },
+    "mudh": {
+     "raw": {
+      "lines": 240,
+      "exact": 34,
+      "cer_micro": 0.04163191548512649,
+      "cer_macro": 0.042242555799101515,
+      "wer_micro": 0.22482082233119577,
+      "wer_macro": 0.22493359649609665
+     },
+     "nfkc": {
+      "lines": 240,
+      "exact": 34,
+      "cer_micro": 0.04163191548512649,
+      "cer_macro": 0.042242555799101515,
+      "wer_micro": 0.22482082233119577,
+      "wer_macro": 0.22493359649609665
+     },
+     "nfkc_nopunct": {
+      "lines": 240,
+      "exact": 54,
+      "cer_micro": 0.03270564915758176,
+      "cer_macro": 0.03307915357462325,
+      "wer_micro": 0.14837476099426386,
+      "wer_macro": 0.14665673446923447
+     },
+     "nfkc_nomarks": {
+      "lines": 240,
+      "exact": 36,
+      "cer_micro": 0.037369519832985386,
+      "cer_macro": 0.038073197335079016,
+      "wer_micro": 0.20973217653715578,
+      "wer_macro": 0.2103797591297592
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 240,
+      "exact": 63,
+      "cer_micro": 0.028423589452792743,
+      "cer_macro": 0.02890394574790011,
+      "wer_micro": 0.13193116634799235,
+      "wer_macro": 0.1310242997742998
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 240,
+      "exact": 68,
+      "cer_micro": 0.030597460155118043,
+      "cer_macro": 0.03117632277159367,
+      "wer_micro": 0.7166666666666667,
+      "wer_macro": 0.7166666666666667
+     }
+    },
+    "rum": {
+     "raw": {
+      "lines": 173,
+      "exact": 4,
+      "cer_micro": 0.08339469808541973,
+      "cer_macro": 0.08378306141479157,
+      "wer_micro": 0.4202586206896552,
+      "wer_macro": 0.4314875073545594
+     },
+     "nfkc": {
+      "lines": 173,
+      "exact": 4,
+      "cer_micro": 0.08339469808541973,
+      "cer_macro": 0.08378306141479157,
+      "wer_micro": 0.4202586206896552,
+      "wer_macro": 0.4314875073545594
+     },
+     "nfkc_nopunct": {
+      "lines": 173,
+      "exact": 7,
+      "cer_micro": 0.06759797487342958,
+      "cer_macro": 0.06763270802246123,
+      "wer_micro": 0.27885652642934194,
+      "wer_macro": 0.2851514413653143
+     },
+     "nfkc_nomarks": {
+      "lines": 173,
+      "exact": 6,
+      "cer_micro": 0.06056616194865043,
+      "cer_macro": 0.06139825271198306,
+      "wer_micro": 0.36476293103448276,
+      "wer_macro": 0.37360274600159005
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 173,
+      "exact": 12,
+      "cer_micro": 0.043219932918064204,
+      "cer_macro": 0.04362567122355479,
+      "wer_micro": 0.21790722761596548,
+      "wer_macro": 0.22179050878472853
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 173,
+      "exact": 12,
+      "cer_micro": 0.05026273703449852,
+      "cer_macro": 0.050762054172804154,
+      "wer_micro": 0.930635838150289,
+      "wer_macro": 0.930635838150289
+     }
+    },
+    "tijan": {
+     "raw": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09366704588547592,
+      "cer_macro": 0.10425389695118366,
+      "wer_micro": 0.4425925925925926,
+      "wer_macro": 0.4638436563436562
+     },
+     "nfkc": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09366704588547592,
+      "cer_macro": 0.10425389695118366,
+      "wer_micro": 0.4425925925925926,
+      "wer_macro": 0.4638436563436562
+     },
+     "nfkc_nopunct": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09007981755986318,
+      "cer_macro": 0.0983496427111647,
+      "wer_micro": 0.43413729128014844,
+      "wer_macro": 0.4511789136789137
+     },
+     "nfkc_nomarks": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.08848207475209764,
+      "cer_macro": 0.09957869329338297,
+      "wer_micro": 0.43148148148148147,
+      "wer_macro": 0.4539932289932288
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.08486238532110092,
+      "cer_macro": 0.09367443905336403,
+      "wer_micro": 0.4230055658627087,
+      "wer_macro": 0.44132848632848626
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.07210179076343072,
+      "cer_macro": 0.07823586677505107,
+      "wer_micro": 1.0,
+      "wer_macro": 1.0
+     }
+    }
+   },
+   "confidence": {
+    "mean": 0.984966620437956,
+    "min": 0.745059,
+    "max": 0.9997998,
+    "n": 548
+   },
+   "engine": {
+    "engine": "waraqa",
+    "binary": "test-waraqa",
+    "binary_sha256": "740f998413904a04e285c686e0dc468a2948efe4579a86554f60b1dd24b59f7e",
+    "model": "waraqa-v1-f16.gguf",
+    "model_sha256": "1b3fe9b757cadb7996ff38247fa87a16c5fac4dcf2d0a72159d4089c755821d2"
+   }
+  },
+  {
+   "id": "waraqa-v1-q6_k",
+   "receipt": "tests/results/waraqa/20270101-v2/cer-panel-q6_k.json",
+   "label": "waraqa-v1-q6_k",
+   "lines": 548,
+   "timing": {
+    "wall_s": 116.40160957165062,
+    "total_ms_sum": 60695.89999999999,
+    "mean_ms_per_line": 110.7589416058394,
+    "max_ms": 688.078,
+    "mean_wall_ms_per_line": 212.41169629863253
+   },
+   "variants": {
+    "raw": {
+     "exact": 64,
+     "exact_rate": 0.11678832116788321,
+     "char_edits": 1910,
+     "ref_chars": 31676,
+     "cer_micro": 0.06029801742644273,
+     "cer_macro": 0.06319070883641462,
+     "word_edits": 1752,
+     "ref_words": 5744,
+     "wer_micro": 0.3050139275766017,
+     "wer_macro": 0.31163016575881564
+    },
+    "nfkc": {
+     "exact": 64,
+     "exact_rate": 0.11678832116788321,
+     "char_edits": 1910,
+     "ref_chars": 31676,
+     "cer_micro": 0.06029801742644273,
+     "cer_macro": 0.06319070883641462,
+     "word_edits": 1752,
+     "ref_words": 5744,
+     "wer_micro": 0.3050139275766017,
+     "wer_macro": 0.31163016575881564
+    },
+    "nfkc_nopunct": {
+     "exact": 98,
+     "exact_rate": 0.17883211678832117,
+     "char_edits": 1542,
+     "ref_chars": 31122,
+     "cer_micro": 0.049546944283786386,
+     "cer_macro": 0.05195772538060877,
+     "word_edits": 1230,
+     "ref_words": 5673,
+     "wer_micro": 0.2168164992067689,
+     "wer_macro": 0.2188587542830248
+    },
+    "nfkc_nomarks": {
+     "exact": 79,
+     "exact_rate": 0.14416058394160583,
+     "char_edits": 1521,
+     "ref_chars": 31318,
+     "cer_micro": 0.04856631968835813,
+     "cer_macro": 0.0515385032846752,
+     "word_edits": 1570,
+     "ref_words": 5743,
+     "wer_micro": 0.2733762841720355,
+     "wer_macro": 0.2785308568155286
+    },
+    "nfkc_nomarks_nopunct": {
+     "exact": 127,
+     "exact_rate": 0.23175182481751824,
+     "char_edits": 1144,
+     "ref_chars": 30764,
+     "cer_micro": 0.0371863216746847,
+     "cer_macro": 0.039670977041011586,
+     "word_edits": 1034,
+     "ref_words": 5672,
+     "wer_micro": 0.18229901269393511,
+     "wer_macro": 0.18308916853624913
+    },
+    "nfkc_nomarks_nopunct_nospace": {
+     "exact": 134,
+     "exact_rate": 0.24452554744525548,
+     "char_edits": 1011,
+     "ref_chars": 25640,
+     "cer_micro": 0.039430577223088924,
+     "cer_macro": 0.04179472175199149,
+     "word_edits": 414,
+     "ref_words": 548,
+     "wer_micro": 0.7554744525547445,
+     "wer_macro": 0.7554744525547445
+    }
+   },
+   "by_book": {
+    "damaa": {
+     "raw": {
+      "lines": 90,
+      "exact": 25,
+      "cer_micro": 0.044098230789543176,
+      "cer_macro": 0.06058191844139612,
+      "wer_micro": 0.2109038737446198,
+      "wer_macro": 0.24601010101010082
+     },
+     "nfkc": {
+      "lines": 90,
+      "exact": 25,
+      "cer_micro": 0.044098230789543176,
+      "cer_macro": 0.06058191844139612,
+      "wer_micro": 0.2109038737446198,
+      "wer_macro": 0.24601010101010082
+     },
+     "nfkc_nopunct": {
+      "lines": 90,
+      "exact": 35,
+      "cer_micro": 0.034874290348742905,
+      "cer_macro": 0.050327533620090036,
+      "wer_micro": 0.14887218045112782,
+      "wer_macro": 0.17508818342151672
+     },
+     "nfkc_nomarks": {
+      "lines": 90,
+      "exact": 36,
+      "cer_micro": 0.0314107771459518,
+      "cer_macro": 0.04588727906583079,
+      "wer_micro": 0.16235632183908047,
+      "wer_macro": 0.19824033990700649
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 90,
+      "exact": 51,
+      "cer_micro": 0.021359223300970873,
+      "cer_macro": 0.03509565666545633,
+      "wer_micro": 0.0963855421686747,
+      "wer_macro": 0.12446208112874779
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 90,
+      "exact": 52,
+      "cer_micro": 0.021774991751897062,
+      "cer_macro": 0.03627211084680061,
+      "wer_micro": 0.4222222222222222,
+      "wer_macro": 0.4222222222222222
+     }
+    },
+    "mudh": {
+     "raw": {
+      "lines": 240,
+      "exact": 35,
+      "cer_micro": 0.04114539894356408,
+      "cer_macro": 0.04177269114412225,
+      "wer_micro": 0.22293474160694077,
+      "wer_macro": 0.2231060490435492
+     },
+     "nfkc": {
+      "lines": 240,
+      "exact": 35,
+      "cer_micro": 0.04114539894356408,
+      "cer_macro": 0.04177269114412225,
+      "wer_micro": 0.22293474160694077,
+      "wer_macro": 0.2231060490435492
+     },
+     "nfkc_nopunct": {
+      "lines": 240,
+      "exact": 56,
+      "cer_micro": 0.03221010901883053,
+      "cer_macro": 0.03259592932293224,
+      "wer_micro": 0.145697896749522,
+      "wer_macro": 0.14415819134569136
+     },
+     "nfkc_nomarks": {
+      "lines": 240,
+      "exact": 37,
+      "cer_micro": 0.036951983298538625,
+      "cer_macro": 0.03767631019407501,
+      "wer_micro": 0.20784609581290078,
+      "wer_macro": 0.2085522116772118
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 240,
+      "exact": 65,
+      "cer_micro": 0.027927417068330025,
+      "cer_macro": 0.02842185992972458,
+      "wer_micro": 0.12925430210325048,
+      "wer_macro": 0.1285257566507567
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 240,
+      "exact": 71,
+      "cer_micro": 0.030000852296940255,
+      "cer_macro": 0.030589881433321715,
+      "wer_micro": 0.7041666666666667,
+      "wer_macro": 0.7041666666666667
+     }
+    },
+    "rum": {
+     "raw": {
+      "lines": 173,
+      "exact": 4,
+      "cer_micro": 0.08321060382916053,
+      "cer_macro": 0.08358326129529214,
+      "wer_micro": 0.4175646551724138,
+      "wer_macro": 0.4289826903988753
+     },
+     "nfkc": {
+      "lines": 173,
+      "exact": 4,
+      "cer_micro": 0.08321060382916053,
+      "cer_macro": 0.08358326129529214,
+      "wer_micro": 0.4175646551724138,
+      "wer_macro": 0.4289826903988753
+     },
+     "nfkc_nopunct": {
+      "lines": 173,
+      "exact": 7,
+      "cer_micro": 0.06759797487342958,
+      "cer_macro": 0.06760253284455461,
+      "wer_micro": 0.2783171521035599,
+      "wer_macro": 0.28483031098638045
+     },
+     "nfkc_nomarks": {
+      "lines": 173,
+      "exact": 6,
+      "cer_micro": 0.06037806827800245,
+      "cer_macro": 0.06121323144102307,
+      "wer_micro": 0.36260775862068967,
+      "wer_macro": 0.3717401898037737
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 173,
+      "exact": 11,
+      "cer_micro": 0.043219932918064204,
+      "cer_macro": 0.04360976981530621,
+      "wer_micro": 0.21790722761596548,
+      "wer_macro": 0.22211163916366236
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 173,
+      "exact": 11,
+      "cer_micro": 0.05026273703449852,
+      "cer_macro": 0.050733132919102523,
+      "wer_micro": 0.9364161849710982,
+      "wer_macro": 0.9364161849710982
+     }
+    },
+    "tijan": {
+     "raw": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09366704588547592,
+      "cer_macro": 0.10423968231010333,
+      "wer_micro": 0.4425925925925926,
+      "wer_macro": 0.4638436563436562
+     },
+     "nfkc": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09366704588547592,
+      "cer_macro": 0.10423968231010333,
+      "wer_micro": 0.4425925925925926,
+      "wer_macro": 0.4638436563436562
+     },
+     "nfkc_nopunct": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09007981755986318,
+      "cer_macro": 0.09833542807008439,
+      "wer_micro": 0.43413729128014844,
+      "wer_macro": 0.4511789136789137
+     },
+     "nfkc_nomarks": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.08848207475209764,
+      "cer_macro": 0.09957869329338297,
+      "wer_micro": 0.43148148148148147,
+      "wer_macro": 0.4539932289932288
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.08486238532110092,
+      "cer_macro": 0.09367443905336403,
+      "wer_micro": 0.4230055658627087,
+      "wer_macro": 0.44132848632848626
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.07210179076343072,
+      "cer_macro": 0.07823586677505107,
+      "wer_micro": 1.0,
+      "wer_macro": 1.0
+     }
+    }
+   },
+   "confidence": {
+    "mean": 0.9852071697080297,
+    "min": 0.7600901,
+    "max": 0.9998022,
+    "n": 548
+   },
+   "engine": {
+    "engine": "waraqa",
+    "binary": "test-waraqa",
+    "binary_sha256": "740f998413904a04e285c686e0dc468a2948efe4579a86554f60b1dd24b59f7e",
+    "model": "waraqa-v1-q6_k.gguf",
+    "model_sha256": "9ce8cb38b79421045fed2b86b94e04ec5345cf785068613fe1e4eb3df4dd1a8c"
+   }
+  },
+  {
+   "id": "waraqa-v1-q8_0",
+   "receipt": "tests/results/waraqa/20270101-v2/cer-panel-q8_0.json",
+   "label": "waraqa-v1-q8_0",
+   "lines": 548,
+   "timing": {
+    "wall_s": 116.77976224035956,
+    "total_ms_sum": 80582.07099999994,
+    "mean_ms_per_line": 147.04757481751813,
+    "max_ms": 816.973,
+    "mean_wall_ms_per_line": 213.1017559130649
+   },
+   "variants": {
+    "raw": {
+     "exact": 65,
+     "exact_rate": 0.11861313868613138,
+     "char_edits": 1913,
+     "ref_chars": 31676,
+     "cer_micro": 0.06039272635433767,
+     "cer_macro": 0.06326775826756185,
+     "word_edits": 1759,
+     "ref_words": 5744,
+     "wer_micro": 0.3062325905292479,
+     "wer_macro": 0.31245161721895326
+    },
+    "nfkc": {
+     "exact": 65,
+     "exact_rate": 0.11861313868613138,
+     "char_edits": 1913,
+     "ref_chars": 31676,
+     "cer_micro": 0.06039272635433767,
+     "cer_macro": 0.06326775826756185,
+     "word_edits": 1759,
+     "ref_words": 5744,
+     "wer_micro": 0.3062325905292479,
+     "wer_macro": 0.31245161721895326
+    },
+    "nfkc_nopunct": {
+     "exact": 98,
+     "exact_rate": 0.17883211678832117,
+     "char_edits": 1543,
+     "ref_chars": 31122,
+     "cer_micro": 0.04957907589486537,
+     "cer_macro": 0.05198040149798476,
+     "word_edits": 1232,
+     "ref_words": 5673,
+     "wer_micro": 0.21716904635995066,
+     "wer_macro": 0.2190028113613884
+    },
+    "nfkc_nomarks": {
+     "exact": 80,
+     "exact_rate": 0.145985401459854,
+     "char_edits": 1523,
+     "ref_chars": 31318,
+     "cer_micro": 0.048630180726738616,
+     "cer_macro": 0.051577409457415825,
+     "word_edits": 1576,
+     "ref_words": 5743,
+     "wer_micro": 0.27442103430262926,
+     "wer_macro": 0.2791495507736386
+    },
+    "nfkc_nomarks_nopunct": {
+     "exact": 128,
+     "exact_rate": 0.23357664233576642,
+     "char_edits": 1145,
+     "ref_chars": 30764,
+     "cer_micro": 0.037218827200624104,
+     "cer_macro": 0.03968531804339126,
+     "word_edits": 1035,
+     "ref_words": 5672,
+     "wer_micro": 0.182475317348378,
+     "wer_macro": 0.18303046811258522
+    },
+    "nfkc_nomarks_nopunct_nospace": {
+     "exact": 134,
+     "exact_rate": 0.24452554744525548,
+     "char_edits": 1013,
+     "ref_chars": 25640,
+     "cer_micro": 0.03950858034321373,
+     "cer_macro": 0.04185944485857759,
+     "word_edits": 414,
+     "ref_words": 548,
+     "wer_micro": 0.7554744525547445,
+     "wer_macro": 0.7554744525547445
+    }
+   },
+   "by_book": {
+    "damaa": {
+     "raw": {
+      "lines": 90,
+      "exact": 25,
+      "cer_micro": 0.04304198574069184,
+      "cer_macro": 0.05966400733615847,
+      "wer_micro": 0.20516499282639886,
+      "wer_macro": 0.2407631874298539
+     },
+     "nfkc": {
+      "lines": 90,
+      "exact": 25,
+      "cer_micro": 0.04304198574069184,
+      "cer_macro": 0.05966400733615847,
+      "wer_micro": 0.20516499282639886,
+      "wer_macro": 0.2407631874298539
+     },
+     "nfkc_nopunct": {
+      "lines": 90,
+      "exact": 35,
+      "cer_micro": 0.03460394701270614,
+      "cer_macro": 0.05012912092167733,
+      "wer_micro": 0.14736842105263157,
+      "wer_macro": 0.17385361552028214
+     },
+     "nfkc_nomarks": {
+      "lines": 90,
+      "exact": 36,
+      "cer_micro": 0.030327646899539668,
+      "cer_macro": 0.04495410544533062,
+      "wer_micro": 0.15660919540229884,
+      "wer_macro": 0.1929934263267596
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 90,
+      "exact": 51,
+      "cer_micro": 0.021081830790568655,
+      "cer_macro": 0.03488198145178112,
+      "wer_micro": 0.09487951807228916,
+      "wer_macro": 0.12322751322751323
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 90,
+      "exact": 52,
+      "cer_micro": 0.021774991751897062,
+      "cer_macro": 0.03627211084680061,
+      "wer_micro": 0.4222222222222222,
+      "wer_macro": 0.4222222222222222
+     }
+    },
+    "mudh": {
+     "raw": {
+      "lines": 240,
+      "exact": 36,
+      "cer_micro": 0.04156241312204615,
+      "cer_macro": 0.042171767779807405,
+      "wer_micro": 0.2259524707657488,
+      "wer_macro": 0.22600863257113274
+     },
+     "nfkc": {
+      "lines": 240,
+      "exact": 36,
+      "cer_micro": 0.04156241312204615,
+      "cer_macro": 0.042171767779807405,
+      "wer_micro": 0.2259524707657488,
+      "wer_macro": 0.22600863257113274
+     },
+     "nfkc_nopunct": {
+      "lines": 240,
+      "exact": 56,
+      "cer_micro": 0.03242248336400963,
+      "cer_macro": 0.03279092788662901,
+      "wer_micro": 0.1468451242829828,
+      "wer_macro": 0.14516683547933545
+     },
+     "nfkc_nomarks": {
+      "lines": 240,
+      "exact": 38,
+      "cer_micro": 0.037299930410577595,
+      "cer_macro": 0.038004649459154084,
+      "wer_micro": 0.2108638249717088,
+      "wer_macro": 0.21145479520479535
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 240,
+      "exact": 65,
+      "cer_micro": 0.028140062375956905,
+      "cer_macro": 0.02861796020327505,
+      "wer_micro": 0.13040152963671128,
+      "wer_macro": 0.12953440078440082
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 240,
+      "exact": 70,
+      "cer_micro": 0.030256541379016448,
+      "cer_macro": 0.03082918441947344,
+      "wer_micro": 0.7083333333333334,
+      "wer_macro": 0.7083333333333334
+     }
+    },
+    "rum": {
+     "raw": {
+      "lines": 173,
+      "exact": 4,
+      "cer_micro": 0.08321060382916053,
+      "cer_macro": 0.08366940882600604,
+      "wer_micro": 0.41864224137931033,
+      "wer_macro": 0.4298059519157785
+     },
+     "nfkc": {
+      "lines": 173,
+      "exact": 4,
+      "cer_micro": 0.08321060382916053,
+      "cer_macro": 0.08366940882600604,
+      "wer_micro": 0.41864224137931033,
+      "wer_macro": 0.4298059519157785
+     },
+     "nfkc_nopunct": {
+      "lines": 173,
+      "exact": 7,
+      "cer_micro": 0.06741046315394712,
+      "cer_macro": 0.06742525439096979,
+      "wer_micro": 0.2777777777777778,
+      "wer_macro": 0.28404792060861433
+     },
+     "nfkc_nomarks": {
+      "lines": 173,
+      "exact": 6,
+      "cer_micro": 0.06037806827800245,
+      "cer_macro": 0.061288325495210225,
+      "wer_micro": 0.36314655172413796,
+      "wer_macro": 0.3719211905628092
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 173,
+      "exact": 12,
+      "cer_micro": 0.04302827024436991,
+      "cer_macro": 0.04341619790414552,
+      "wer_micro": 0.2168284789644013,
+      "wer_macro": 0.22068698802802858
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 173,
+      "exact": 12,
+      "cer_micro": 0.050034270047978065,
+      "cer_macro": 0.050514419218869844,
+      "wer_micro": 0.930635838150289,
+      "wer_macro": 0.930635838150289
+     }
+    },
+    "tijan": {
+     "raw": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09404626469472886,
+      "cer_macro": 0.10455419725148397,
+      "wer_micro": 0.4444444444444444,
+      "wer_macro": 0.4656955081955081
+     },
+     "nfkc": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09404626469472886,
+      "cer_macro": 0.10455419725148397,
+      "wer_micro": 0.4444444444444444,
+      "wer_macro": 0.4656955081955081
+     },
+     "nfkc_nopunct": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09045990117825922,
+      "cer_macro": 0.09864994301146501,
+      "wer_micro": 0.4359925788497217,
+      "wer_macro": 0.45303076553076554
+     },
+     "nfkc_nomarks": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.08886346300533944,
+      "cer_macro": 0.09987899359368328,
+      "wer_micro": 0.43333333333333335,
+      "wer_macro": 0.45584508084508063
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.0852446483180428,
+      "cer_macro": 0.09397473935366435,
+      "wer_micro": 0.424860853432282,
+      "wer_macro": 0.44318033818033814
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.07257304429783223,
+      "cer_macro": 0.0785886004611181,
+      "wer_micro": 1.0,
+      "wer_macro": 1.0
+     }
+    }
+   },
+   "confidence": {
+    "mean": 0.9849028479927011,
+    "min": 0.7470179,
+    "max": 0.9997967,
+    "n": 548
+   },
+   "engine": {
+    "engine": "waraqa",
+    "binary": "test-waraqa",
+    "binary_sha256": "740f998413904a04e285c686e0dc468a2948efe4579a86554f60b1dd24b59f7e",
+    "model": "waraqa-v1-q8_0.gguf",
+    "model_sha256": "a75689af86b134f382f572e6da9294d8fe94cb4fc162a4030cef1024dae22f58"
+   }
+  },
+  {
+   "id": "waraqa-v1-q4_k",
+   "receipt": "tests/results/waraqa/20270101-v2/cer-panel-q4_k.json",
+   "label": "waraqa-v1-q4_k",
+   "lines": 548,
+   "timing": {
+    "wall_s": 104.25873633194715,
+    "total_ms_sum": 81639.26499999997,
+    "mean_ms_per_line": 148.97676094890505,
+    "max_ms": 294.84,
+    "mean_wall_ms_per_line": 190.25316848895466
+   },
+   "variants": {
+    "raw": {
+     "exact": 64,
+     "exact_rate": 0.11678832116788321,
+     "char_edits": 1934,
+     "ref_chars": 31676,
+     "cer_micro": 0.061055688849602226,
+     "cer_macro": 0.06402289958009617,
+     "word_edits": 1762,
+     "ref_words": 5744,
+     "wer_micro": 0.30675487465181056,
+     "wer_macro": 0.31458365995318566
+    },
+    "nfkc": {
+     "exact": 64,
+     "exact_rate": 0.11678832116788321,
+     "char_edits": 1934,
+     "ref_chars": 31676,
+     "cer_micro": 0.061055688849602226,
+     "cer_macro": 0.06402289958009617,
+     "word_edits": 1762,
+     "ref_words": 5744,
+     "wer_micro": 0.30675487465181056,
+     "wer_macro": 0.31458365995318566
+    },
+    "nfkc_nopunct": {
+     "exact": 94,
+     "exact_rate": 0.17153284671532848,
+     "char_edits": 1572,
+     "ref_chars": 31122,
+     "cer_micro": 0.050510892616155774,
+     "cer_macro": 0.05276528828863132,
+     "word_edits": 1253,
+     "ref_words": 5673,
+     "wer_micro": 0.2208707914683589,
+     "wer_macro": 0.2232978624173884
+    },
+    "nfkc_nomarks": {
+     "exact": 76,
+     "exact_rate": 0.1386861313868613,
+     "char_edits": 1544,
+     "ref_chars": 31318,
+     "cer_micro": 0.0493007216297337,
+     "cer_macro": 0.052316954067447706,
+     "word_edits": 1580,
+     "ref_words": 5743,
+     "wer_micro": 0.2751175343896918,
+     "wer_macro": 0.28141906755045454
+    },
+    "nfkc_nomarks_nopunct": {
+     "exact": 123,
+     "exact_rate": 0.22445255474452555,
+     "char_edits": 1172,
+     "ref_chars": 30764,
+     "cer_micro": 0.03809647640098817,
+     "cer_macro": 0.04037873412437131,
+     "word_edits": 1055,
+     "ref_words": 5672,
+     "wer_micro": 0.18600141043723553,
+     "wer_macro": 0.18702000047803008
+    },
+    "nfkc_nomarks_nopunct_nospace": {
+     "exact": 129,
+     "exact_rate": 0.2354014598540146,
+     "char_edits": 1038,
+     "ref_chars": 25640,
+     "cer_micro": 0.04048361934477379,
+     "cer_macro": 0.042552560364234625,
+     "word_edits": 419,
+     "ref_words": 548,
+     "wer_micro": 0.7645985401459854,
+     "wer_macro": 0.7645985401459854
+    }
+   },
+   "by_book": {
+    "damaa": {
+     "raw": {
+      "lines": 90,
+      "exact": 27,
+      "cer_micro": 0.045946659625033005,
+      "cer_macro": 0.0625011448471585,
+      "wer_micro": 0.2223816355810617,
+      "wer_macro": 0.26198092031425346
+     },
+     "nfkc": {
+      "lines": 90,
+      "exact": 27,
+      "cer_micro": 0.045946659625033005,
+      "cer_macro": 0.0625011448471585,
+      "wer_micro": 0.2223816355810617,
+      "wer_macro": 0.26198092031425346
+     },
+     "nfkc_nopunct": {
+      "lines": 90,
+      "exact": 36,
+      "cer_micro": 0.035685320356853206,
+      "cer_macro": 0.05024365215232202,
+      "wer_micro": 0.15037593984962405,
+      "wer_macro": 0.18163139329805994
+     },
+     "nfkc_nomarks": {
+      "lines": 90,
+      "exact": 37,
+      "cer_micro": 0.031952342269157864,
+      "cer_macro": 0.04676966619772781,
+      "wer_micro": 0.17097701149425287,
+      "wer_macro": 0.21168029501362823
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 90,
+      "exact": 52,
+      "cer_micro": 0.020804438280166437,
+      "cer_macro": 0.03393196639607501,
+      "wer_micro": 0.09487951807228916,
+      "wer_macro": 0.1283201058201058
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 90,
+      "exact": 52,
+      "cer_micro": 0.02144506763444408,
+      "cer_macro": 0.034691584327249704,
+      "wer_micro": 0.4222222222222222,
+      "wer_macro": 0.4222222222222222
+     }
+    },
+    "mudh": {
+     "raw": {
+      "lines": 240,
+      "exact": 34,
+      "cer_micro": 0.04149291075896581,
+      "cer_macro": 0.04213860912542001,
+      "wer_micro": 0.22180309317238778,
+      "wer_macro": 0.2220454429829432
+     },
+     "nfkc": {
+      "lines": 240,
+      "exact": 34,
+      "cer_micro": 0.04149291075896581,
+      "cer_macro": 0.04213860912542001,
+      "wer_micro": 0.22180309317238778,
+      "wer_macro": 0.2220454429829432
+     },
+     "nfkc_nopunct": {
+      "lines": 240,
+      "exact": 50,
+      "cer_micro": 0.03334277219311907,
+      "cer_macro": 0.03371516321819452,
+      "wer_micro": 0.15105162523900573,
+      "wer_macro": 0.14950395669145672
+     },
+     "nfkc_nomarks": {
+      "lines": 240,
+      "exact": 35,
+      "cer_micro": 0.03743910925539318,
+      "cer_macro": 0.038174636750404306,
+      "wer_micro": 0.20784609581290078,
+      "wer_macro": 0.20847985347985365
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 240,
+      "exact": 58,
+      "cer_micro": 0.029203288914091297,
+      "cer_macro": 0.02967553740205338,
+      "wer_micro": 0.13575525812619502,
+      "wer_macro": 0.1349180449180449
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 240,
+      "exact": 64,
+      "cer_micro": 0.03153498678939742,
+      "cer_macro": 0.032107989203077766,
+      "wer_micro": 0.7333333333333333,
+      "wer_macro": 0.7333333333333333
+     }
+    },
+    "rum": {
+     "raw": {
+      "lines": 173,
+      "exact": 3,
+      "cer_micro": 0.08385493372606774,
+      "cer_macro": 0.08424473974201213,
+      "wer_micro": 0.41810344827586204,
+      "wer_macro": 0.4299451030664903
+     },
+     "nfkc": {
+      "lines": 173,
+      "exact": 3,
+      "cer_micro": 0.08385493372606774,
+      "cer_macro": 0.08424473974201213,
+      "wer_micro": 0.41810344827586204,
+      "wer_macro": 0.4299451030664903
+     },
+     "nfkc_nopunct": {
+      "lines": 173,
+      "exact": 8,
+      "cer_micro": 0.06806675417213576,
+      "cer_macro": 0.06808182658404857,
+      "wer_micro": 0.27993527508090615,
+      "wer_macro": 0.28603398849063594
+     },
+     "nfkc_nomarks": {
+      "lines": 173,
+      "exact": 4,
+      "cer_micro": 0.061130442960594375,
+      "cer_macro": 0.061978628922321824,
+      "wer_micro": 0.36260775862068967,
+      "wer_macro": 0.37244146348192597
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 173,
+      "exact": 13,
+      "cer_micro": 0.04369908960229995,
+      "cer_macro": 0.0440665939400833,
+      "wer_micro": 0.21790722761596548,
+      "wer_macro": 0.2216503791648301
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 173,
+      "exact": 13,
+      "cer_micro": 0.05083390450079964,
+      "cer_macro": 0.051293106298768924,
+      "wer_micro": 0.9248554913294798,
+      "wer_macro": 0.9248554913294798
+     }
+    },
+    "tijan": {
+     "raw": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09556313993174062,
+      "cer_macro": 0.10604088373732191,
+      "wer_micro": 0.45,
+      "wer_macro": 0.46982563732563737
+     },
+     "nfkc": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09556313993174062,
+      "cer_macro": 0.10604088373732191,
+      "wer_micro": 0.45,
+      "wer_macro": 0.46982563732563737
+     },
+     "nfkc_nopunct": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09236031927023945,
+      "cer_macro": 0.10052564704564146,
+      "wer_micro": 0.44341372912801486,
+      "wer_macro": 0.4590127465127465
+     },
+     "nfkc_nomarks": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.09077040427154844,
+      "cer_macro": 0.10169344994460217,
+      "wer_micro": 0.4388888888888889,
+      "wer_macro": 0.4599752099752099
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.08753822629969418,
+      "cer_macro": 0.09617821325292167,
+      "wer_micro": 0.4322820037105751,
+      "wer_macro": 0.4491623191623191
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.07445805843543826,
+      "cer_macro": 0.08037634870494152,
+      "wer_micro": 1.0,
+      "wer_macro": 1.0
+     }
+    }
+   },
+   "confidence": {
+    "mean": 0.9846056523722625,
+    "min": 0.6149138,
+    "max": 0.9998252,
+    "n": 548
+   },
+   "engine": {
+    "engine": "waraqa",
+    "binary": "test-waraqa",
+    "binary_sha256": "740f998413904a04e285c686e0dc468a2948efe4579a86554f60b1dd24b59f7e",
+    "model": "waraqa-v1-q4_k.gguf",
+    "model_sha256": "eefaa3a0822f410e04893da11f5b13df117f819597b7cda412611e7096c578ff"
+   }
+  },
+  {
+   "id": "tesseract-lstm-ara",
+   "receipt": "tests/results/waraqa/20270101-v2/cer-panel-tesseract-ara.json",
+   "label": "tesseract-lstm-ara",
+   "lines": 548,
+   "timing": {
+    "wall_s": 62.06971011986025,
+    "total_ms_sum": 62069.71011986025,
+    "mean_ms_per_line": 113.26589437930701,
+    "max_ms": 654.3338331393898,
+    "mean_wall_ms_per_line": 113.26589437930701
+   },
+   "variants": {
+    "raw": {
+     "exact": 3,
+     "exact_rate": 0.005474452554744526,
+     "char_edits": 8238,
+     "ref_chars": 31676,
+     "cer_micro": 0.2600707159994949,
+     "cer_macro": 0.2685945622461815,
+     "word_edits": 3880,
+     "ref_words": 5744,
+     "wer_micro": 0.6754874651810585,
+     "wer_macro": 0.6850188690060959
+    },
+    "nfkc": {
+     "exact": 3,
+     "exact_rate": 0.005474452554744526,
+     "char_edits": 8052,
+     "ref_chars": 31676,
+     "cer_micro": 0.25419876247000883,
+     "cer_macro": 0.26274711831671765,
+     "word_edits": 3876,
+     "ref_words": 5744,
+     "wer_micro": 0.674791086350975,
+     "wer_macro": 0.6842903244363104
+    },
+    "nfkc_nopunct": {
+     "exact": 4,
+     "exact_rate": 0.0072992700729927005,
+     "char_edits": 7474,
+     "ref_chars": 31122,
+     "cer_micro": 0.2401516612042928,
+     "cer_macro": 0.24916771276342034,
+     "word_edits": 3473,
+     "ref_words": 5673,
+     "wer_micro": 0.6121981315000882,
+     "wer_macro": 0.6191116871773806
+    },
+    "nfkc_nomarks": {
+     "exact": 3,
+     "exact_rate": 0.005474452554744526,
+     "char_edits": 7689,
+     "ref_chars": 31318,
+     "cer_micro": 0.24551376205377098,
+     "cer_macro": 0.25259395308005134,
+     "word_edits": 3780,
+     "ref_words": 5743,
+     "wer_micro": 0.6581925822740727,
+     "wer_macro": 0.66626132130238
+    },
+    "nfkc_nomarks_nopunct": {
+     "exact": 5,
+     "exact_rate": 0.009124087591240875,
+     "char_edits": 7098,
+     "ref_chars": 30764,
+     "cer_micro": 0.23072422311793006,
+     "cer_macro": 0.23821346162619178,
+     "word_edits": 3363,
+     "ref_words": 5672,
+     "wer_micro": 0.5929125528913963,
+     "wer_macro": 0.598085184786827
+    },
+    "nfkc_nomarks_nopunct_nospace": {
+     "exact": 6,
+     "exact_rate": 0.010948905109489052,
+     "char_edits": 6265,
+     "ref_chars": 25640,
+     "cer_micro": 0.24434477379095162,
+     "cer_macro": 0.2513958397251046,
+     "word_edits": 542,
+     "ref_words": 548,
+     "wer_micro": 0.9890510948905109,
+     "wer_macro": 0.9890510948905109
+    }
+   },
+   "by_book": {
+    "damaa": {
+     "raw": {
+      "lines": 90,
+      "exact": 2,
+      "cer_micro": 0.15183522577237918,
+      "cer_macro": 0.18016783573726544,
+      "wer_micro": 0.5150645624103299,
+      "wer_macro": 0.5520729579062913
+     },
+     "nfkc": {
+      "lines": 90,
+      "exact": 2,
+      "cer_micro": 0.1433852653815685,
+      "cer_macro": 0.1730479142291303,
+      "wer_micro": 0.5136298421807748,
+      "wer_macro": 0.5506840690174024
+     },
+     "nfkc_nopunct": {
+      "lines": 90,
+      "exact": 3,
+      "cer_micro": 0.13517166801838335,
+      "cer_macro": 0.16687517374761182,
+      "wer_micro": 0.4781954887218045,
+      "wer_macro": 0.513774250440917
+     },
+     "nfkc_nomarks": {
+      "lines": 90,
+      "exact": 2,
+      "cer_micro": 0.12401841321418901,
+      "cer_macro": 0.15293981174377536,
+      "wer_micro": 0.4698275862068966,
+      "wer_macro": 0.5086461069794402
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 90,
+      "exact": 4,
+      "cer_micro": 0.11345353675450763,
+      "cer_macro": 0.14507671664013452,
+      "wer_micro": 0.42319277108433734,
+      "wer_macro": 0.46226070226070215
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 90,
+      "exact": 5,
+      "cer_micro": 0.11646321346090399,
+      "cer_macro": 0.14647870410152325,
+      "wer_micro": 0.9444444444444444,
+      "wer_macro": 0.9444444444444444
+     }
+    },
+    "mudh": {
+     "raw": {
+      "lines": 240,
+      "exact": 1,
+      "cer_micro": 0.36926605504587157,
+      "cer_macro": 0.37795978307571454,
+      "wer_micro": 0.7431158053564693,
+      "wer_macro": 0.7542927789802791
+     },
+     "nfkc": {
+      "lines": 240,
+      "exact": 1,
+      "cer_micro": 0.3592577147623019,
+      "cer_macro": 0.36792733683565776,
+      "wer_micro": 0.7419841569219162,
+      "wer_macro": 0.7531501022126024
+     },
+     "nfkc_nopunct": {
+      "lines": 240,
+      "exact": 1,
+      "cer_micro": 0.344471187880504,
+      "cer_macro": 0.3530799051155007,
+      "wer_micro": 0.6925430210325048,
+      "wer_macro": 0.7009934625559624
+     },
+     "nfkc_nomarks": {
+      "lines": 240,
+      "exact": 1,
+      "cer_micro": 0.3582463465553236,
+      "cer_macro": 0.3666647380755345,
+      "wer_micro": 0.7404752923425123,
+      "wer_macro": 0.7516406163281163
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 240,
+      "exact": 1,
+      "cer_micro": 0.3434221718174086,
+      "cer_macro": 0.35175242446865157,
+      "wer_micro": 0.6910133843212237,
+      "wer_macro": 0.6994839766714765
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 240,
+      "exact": 1,
+      "cer_micro": 0.3612034432796386,
+      "cer_macro": 0.3708421904005506,
+      "wer_micro": 0.9958333333333333,
+      "wer_macro": 0.9958333333333333
+     }
+    },
+    "rum": {
+     "raw": {
+      "lines": 173,
+      "exact": 0,
+      "cer_micro": 0.15887334315169366,
+      "cer_macro": 0.16034464273778826,
+      "wer_micro": 0.6029094827586207,
+      "wer_macro": 0.6160138833549241
+     },
+     "nfkc": {
+      "lines": 173,
+      "exact": 0,
+      "cer_micro": 0.15813696612665684,
+      "cer_macro": 0.15963989744925913,
+      "wer_micro": 0.6029094827586207,
+      "wer_macro": 0.6160138833549241
+     },
+     "nfkc_nopunct": {
+      "lines": 173,
+      "exact": 0,
+      "cer_micro": 0.14016501031314457,
+      "cer_macro": 0.1414578122355925,
+      "wer_micro": 0.4929881337648328,
+      "wer_macro": 0.5018171295627943
+     },
+     "nfkc_nomarks": {
+      "lines": 173,
+      "exact": 0,
+      "cer_micro": 0.13890717577353523,
+      "cer_macro": 0.14083105071348787,
+      "wer_micro": 0.5716594827586207,
+      "wer_macro": 0.5840965392988517
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 173,
+      "exact": 0,
+      "cer_micro": 0.11950167704839483,
+      "cer_macro": 0.12108080651309938,
+      "wer_micro": 0.45738942826321466,
+      "wer_macro": 0.46533431244413925
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 173,
+      "exact": 0,
+      "cer_micro": 0.13947909527073338,
+      "cer_macro": 0.14133234644131676,
+      "wer_micro": 1.0,
+      "wer_macro": 1.0
+     }
+    },
+    "tijan": {
+     "raw": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.2366325369738339,
+      "cer_macro": 0.27832763917210224,
+      "wer_micro": 0.8,
+      "wer_macro": 0.8467356717356719
+     },
+     "nfkc": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.23587409935532802,
+      "cer_macro": 0.27757434350355237,
+      "wer_micro": 0.8,
+      "wer_macro": 0.8467356717356719
+     },
+     "nfkc_nopunct": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.2329912580767769,
+      "cer_macro": 0.2736391602798131,
+      "wer_micro": 0.7977736549165121,
+      "wer_macro": 0.844016169016169
+     },
+     "nfkc_nomarks": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.2311212814645309,
+      "cer_macro": 0.273190984874815,
+      "wer_micro": 0.7944444444444444,
+      "wer_macro": 0.8420134495134497
+     },
+     "nfkc_nomarks_nopunct": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.22821100917431192,
+      "cer_macro": 0.2692558016510758,
+      "wer_micro": 0.7922077922077922,
+      "wer_macro": 0.8392939467939469
+     },
+     "nfkc_nomarks_nopunct_nospace": {
+      "lines": 45,
+      "exact": 0,
+      "cer_micro": 0.21347785108388312,
+      "cer_macro": 0.24731589266089476,
+      "wer_micro": 1.0,
+      "wer_macro": 1.0
+     }
+    }
+   },
+   "engine": {
+    "engine": "tesseract",
+    "binary": "tesseract",
+    "version": "tesseract 5.5.2",
+    "lang": "ara",
+    "psm": 13
+   }
+  }
+ ]
+}
