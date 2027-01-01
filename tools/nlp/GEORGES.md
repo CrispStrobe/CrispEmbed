@@ -212,3 +212,28 @@ The original Clementine, verb challenge and earlier authored suites kept the sam
 The authored evaluator now preserves clause punctuation for grammatical checks while using the same normalized BERT input as the live helper. If a proposed sense has examples with personal pronouns but lacks the observed object, check whether at least two competing senses also take personal pronouns. In that case require the same independent evidence as for a shared pronoun. The model and index remain unchanged.
 
 On reinspection of the 20 authored examples, *Cur me amas, mi frater?* exposed a mistaken suggestion of gratitude. After this change the helper abstains there, leaving five correct suggestions and fifteen abstentions. This set now informs development and cannot measure unseen performance independently. The 35 contrasts, 21 validation sentences and four passage suites retained their suggestion counts. The 187 dictionary holdouts still produced 43 correct suggestions and six errors. The evidence does not justify restoring the readings of *ergo amo te* and *merito te amo* by relaxing the shared pronoun check.
+
+## Do annotated dependencies help select verb senses?
+
+Use the 202-example reviewed index above and the four hash-pinned UD test files from the [Latin domain evaluation](../../packages/crisp_language/tool/latin_domains.md), which also lists treebank sources and licenses. Run from tools/nlp with the model directory in $dir and the CoNLL-U directory in $ud.
+
+```sh
+python3 georges_dependencies.py "$dir" "$ud"
+python3 -m unittest test_georges_dependencies test_georges test_georges_frames test_georges_passages test_latin_wsd
+```
+
+[Provisional labels](georges_dependencies.tsv) identify one occurrence per sentence by treebank, sentence and basic token number. The first five eligible instances per lemma and treebank were taken in file order, where available. Each target has at least two other non-punctuation tokens in its dependency subtree and at least one outside it. Exact normalized overlaps with indexed examples, authored suites and earlier sampled contexts are excluded. The sample omits Jerome's Vulgate. A reference check after the initial run found two prior PROIEL cases (76090 and 84870). Both are excluded without replacement from all figures below. Four of the original 39 had ambiguous labels.
+
+The same frozen Latin BERT and Georges ranking and abstention rules score all three views. Inputs use UD basic forms in source order without separate punctuation tokens. The window is centred on the verb and shifted at sentence boundaries to match the subtree word count. The subtree uses gold descendant links, including discontinuous dependents. All views share the encoder's 32-piece limit per side.
+
+| Input | First sense correct / 33 | Correct suggestions | Wrong suggestions | Abstentions |
+| --- | ---: | ---: | ---: | ---: |
+| Sentence | 12 | 3 | 4 | 26 |
+| Same-length window | 9 | 3 | 1 | 29 |
+| Dependency subtree | 12 | 2 | 1 | 30 |
+
+Choosing the most frequently cited compatible sense for each verb form scored 14/33 before abstention, ahead of all three contextual runs. Ties use index order. This baseline does not provide a confidence decision.
+
+Subtrees corrected seven first choices and spoiled seven compared with sentence context. They scored 2/11 on Perseus, 1/5 on non-Biblical PROIEL, 3/9 on ITTB and 6/8 on LLCT. Several charter passages repeat the same formula. No change to the default helper is justified by these data.
+
+Labels were assigned by the coding assistant before inference, without independent philological review. In particular, distinctions between willingness and desire are uncertain. Prior corpus use and possible BERT exposure limit generalization. Scores describe the restricted four-verb sample with annotated lemmas and dependencies. Raw reader text, predicted parses and other dictionaries require separate evaluation.
