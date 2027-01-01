@@ -25,6 +25,14 @@ cosine with the same token disagreement. The precision audit preserves
 [CPU controls](docs/validation/byt5-salamanca/graph-cpu-summary.json) ·
 [Hosted run and tensor inventory](docs/validation/byt5-salamanca/graph-colab-summary.json)
 
+[PR #468](https://github.com/CrispStrobe/CrispEmbed/pull/468) merged at
+`888390548`. Required Linux CI matched the standalone CPU graph on the
+synthetic checkpoint under both GGUF naming schemes. The stock C quantizer
+produced the expected decoder FFN types and preserved the two bias tables
+byte-for-byte in F32. The trained checkpoint receipts identify their original
+tested conversion. Independent editorial validation precedes default
+registration. [Native compatibility check](https://github.com/CrispStrobe/CrispEmbed/actions/runs/53199432662/job/164742943267)
+
 ## OCR integration — 1 January 2027
 
 Combined [Nuqta and Polish Tesseract](https://github.com/CrispStrobe/CrispEmbed/pull/389),
