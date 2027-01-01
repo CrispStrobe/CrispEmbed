@@ -81,8 +81,22 @@ requires matching its F32 attention and learned relative-position bias.
 The [ByT5 cross-attention trial](https://github.com/CrispStrobe/CrispEmbed/blob/e2cb36a515ed6288aad6e411139066b45f8aaab4/docs/validation/byt5-salamanca/cross-layout/README.md)
 packs the reusable F32 cross-attention operands in the setup graph. At 512
 encoder tokens the baseline materializes 18 MiB of these operands per output
-token. That figure describes tensor sizes. CPU end-to-end timings determine
-whether changing the layout is worthwhile.
+token. That figure describes tensor sizes. The candidate matched all nine
+released Q8_0 inputs byte-for-byte across the two native graphs, including
+the intermediate tensors, generated IDs and decoded output. The synthetic
+boundary tests also passed for F32 and Q8_0 up to 512 encoder tokens.
+
+| Input | Decode after the first token, baseline / trial | Full CLI, baseline / trial |
+| --- | ---: | ---: |
+| 30 UTF-8 bytes | 584 / 571 ms | 1.960 / 1.937 s |
+| 136 UTF-8 bytes | 2,947 / 2,664 ms | 9.012 / 6.985 s |
+
+These are medians after warm-up over three alternating repetitions per
+arm, with two native CPU threads and the same released Q8_0 file. The
+136-byte input used 130 subsequent decode steps. Its decoder median fell
+9.6%. End-to-end times varied substantially between repetitions. The
+candidate remains on its own branch while the optimization awaits
+confirmation on more input lengths and backends. [Raw timing receipt](../tests/results/salamanca-release/byt5-graph-comparison.json)
 
 CANINE already packs QKV in 13 full-query blocks and both convolution
 kernels, evaluates only the final CLS query and reuses the allocated graph.

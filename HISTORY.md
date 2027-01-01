@@ -12,6 +12,14 @@ evaluation gate for use as a default.
 [Model comparisons](docs/salamanca-ggml-qualification.md) ·
 [Validation and publication receipts](tests/results/salamanca-release/)
 
+The separate [ByT5 cross-attention packing trial](https://github.com/CrispStrobe/CrispEmbed/tree/e2cb36a515ed6288aad6e411139066b45f8aaab4)
+matched nine released Q8_0 inputs byte-for-byte through the native taps
+and output. Its 136-byte input reduced median subsequent decode from
+2.947 to 2.664 seconds on Colab CPU. Short input changed from 0.584 to
+0.571 seconds. End-to-end times had enough spread to warrant further
+benchmarking before changing the release graph.
+[Timing and model identity](tests/results/salamanca-release/byt5-graph-comparison.json)
+
 ## Arabic news review in CrispFolio
 
 The review export opens all 128 passages in CrispFolio's treebank editor
