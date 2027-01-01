@@ -1056,6 +1056,51 @@ sentence ends still use it. The original projects' output is not affected.
   and no language model, not a general quality claim, and not comparable to the
   upstream mixed-test Latin 9.12% figure. No quantization published.
 
+## Waraqa v1 real-scan Arabic print CER panel — 1 January 2027
+
+- Frozen panel `wikisource-arabic-print-3books-v1` in
+  `tests/results/waraqa/20270101/` (`manifest.json`, `panel-summary.json`,
+  `cer-panel-{f16,q6_k,q8_0}.json`, `cer-panel-tesseract-ara.json`) and 185
+  grayscale line crops under `tests/data/waraqa-panel/`, built by
+  `tools/bench_waraqa_panel.py` (normalisation variants, per-line records,
+  timings) from nine quality-3 Arabic Wikisource `Page:` pages (ns=104) of
+  three books with public-domain Commons scans: رياض الصالحين (دار الريان).pdf
+  pages 34/89/145/175/216/355/426 (152 lines, fully vocalized hadith with
+  Quran verses), الآراء والمعتقدات (1926) - غوستاف لوبون.pdf page 101
+  (25 lines, modern unvocalized print), الأدب الصغير لابن المقفع.pdf page 50
+  (8 lines, 1911 microfilm-style scan). Page text CC-BY-SA-4.0; per-page
+  revids, pageids, licence templates, 1280px render URLs and SHA-256 frozen
+  in the manifest. Text coverage: 3,886 tashkeel marks, 8 ornate Quranic
+  brackets ﴿﴾, 1 dagger alif, 12 ﷺ ligatures, 162 Arabic-Indic digits.
+- Cropping: horizontal projection of background-normalised ink (peaks/valleys
+  for riyad/araa, row-threshold for adab), paired one-to-one in reading order
+  with rendered-GT lines only when band count, band heights, char/width ratios
+  and right margin agree; 19 tested pages rejected with reasons recorded
+  (including riyad 174 where proofread line breaks differ from print). Two
+  pages with centred headings (216, 426) relaxed the margin rule after
+  Tesseract spot checks on six bands each.
+- Results (local CPU, 1 January 2027; `test-waraqa --bench`, 4 threads; Tesseract
+  5.5.2 `-l ara --psm 13` on identical crops). Headline `norm` =
+  `nfkc_nomarks_nopunct` CER micro/macro, WER micro/macro, exact lines; raw =
+  everything kept: F16 0.0226/0.0229, WER 0.0556/0.0601, 121/185, raw CER
+  0.0861; `q6_k` 0.0227/0.0230, WER 0.0560/0.0606, 120/185, raw 0.0860;
+  `q8_0` 0.0226/0.0229, WER 0.0556/0.0601, 121/185, raw 0.0860; Tesseract-LSTM
+  `ara` 0.1383/0.1394, WER 0.3402/0.3550, 8/185, raw 0.2420. Per-book norm CER:
+  riyad (152) 0.0218/0.0219/0.0218 vs Tesseract 0.1235; araa (25)
+  0.0291/0.0291/0.0291 vs 0.1169; adab (8) 0.0124/0.0124/0.0124 vs 0.6615.
+  Model hypotheses differ on 14/185 lines (F16 vs `q6_k`) and 10/185 (F16 vs
+  `q8_0`); `q6_k` misses only `riyad-p216-l16` from the exact set.
+- Docs: panel section in `docs/waraqa-ocr.md` (sources, cropping/pairing,
+  normalisation, tables, limits); `tests/test_waraqa.py` `WaraqaPanel` offline
+  checks (manifest schema/hashes, mark coverage, normalisation, receipts,
+  summary). No 4-bit recipe and no Qari 2B run: the public Qari repos
+  `NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct`, `NAMAA-Space/Qari-OCR-0.1-VL-2B-Instruct`
+  and `NAMAA-Space/Qari-OCR-0.2.2.1-VL-2B-Instruct` are Apache-2.0 and
+  accessible (the old `Qari/*` ids return 401) but a Qwen2-VL 2B comparison
+  needs a hosted GPU run and prompt recipe. Timings are local wall-clock
+  observations, not a speed comparison (F16/`q6_k` ran under host contention,
+  `q8_0` idle at 208 ms/line; Tesseract 703 ms/line).
+
 ## Waraqa Arabic printed-line OCR — 31 December 2026
 
 - Added `models/convert-waraqa-to-gguf.py`: converts `ieasybooks-org/waraqa`

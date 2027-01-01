@@ -1,0 +1,4924 @@
+{
+ "label": "wikisource-arabic-print-3books-v1",
+ "created": "2027-01-01",
+ "description": "Real scanned Arabic printed page lines from Arabic Wikisource proofread Page: pages (ns=104, quality level 3), with GT from the proofread wikitext rendered through the MediaWiki parser. Line crops made with a horizontal-projection cropper on 1280px Wikimedia page renders.",
+ "dataset": "ar.wikisource.org proofread Page: pages (ns=104, quality level 3) + Wikimedia Commons scanned PDF book files",
+ "revision": "frozen 2027-01-01 (per-page revision ids below; no page changed during the build)",
+ "split": "test",
+ "licence": "Page transcriptions: CC-BY-SA-4.0 (Arabic Wikisource). Scanned book files: public domain (per-file Commons licence recorded under sources; see per-file file_licence).",
+ "attribution": "Text from ar.wikisource.org (CC BY-SA 4.0), scanned editions on Wikimedia Commons (public domain); see sources and pages for titles, revisions and licence templates.",
+ "sources": [
+  {
+   "file": "رياض الصالحين (دار الريان).pdf",
+   "index": "فهرس:رياض الصالحين (دار الريان).pdf",
+   "host": "commons.wikimedia.org",
+   "file_page": "https://commons.wikimedia.org/wiki/File:رياض_الصالحين_(دار_الريان).pdf",
+   "author": "يحيى بن شرف النووي (al-Nawawi, d. 677 AH / 1277 CE)",
+   "edition": "دار الريان Cairo edition, scan dated 1900 by uploader, source archive.org/details/alfirdwsiy2018_gmail_2357",
+   "file_licence": "Public domain (Commons template PD-old-100; author d. 1277)",
+   "file_sha1": "53c1f71f3be4b1bce5fc2529746a13ec7c032328",
+   "file_timestamp": "2026-07-10T00:00:01Z",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/رياض_الصالحين_(دار_الريان).pdf",
+   "script": "fully vocalized classical hadith print; tashkeel, dagger alif, ornate Quranic brackets ﴿﴾, ﷺ ligature, Quran verse quotations",
+   "code": "riyad",
+   "page_text_licence": "CC-BY-SA-4.0 (Arabic Wikisource proofread page transcription; attribution required)",
+   "page_titles": [
+    "صفحة:رياض الصالحين (دار الريان).pdf/34",
+    "صفحة:رياض الصالحين (دار الريان).pdf/89",
+    "صفحة:رياض الصالحين (دار الريان).pdf/145",
+    "صفحة:رياض الصالحين (دار الريان).pdf/175",
+    "صفحة:رياض الصالحين (دار الريان).pdf/216",
+    "صفحة:رياض الصالحين (دار الريان).pdf/355",
+    "صفحة:رياض الصالحين (دار الريان).pdf/426"
+   ]
+  },
+  {
+   "file": "الآراء والمعتقدات (1926) - غوستاف لوبون.pdf",
+   "index": "فهرس:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf",
+   "host": "commons.wikimedia.org",
+   "file_page": "https://commons.wikimedia.org/wiki/File:الآراء_والمعتقدات_(1926)_-_غوستاف_لوبون.pdf",
+   "author": "غوستاف لوبون (Gustave Le Bon), Arabic translation 1926",
+   "edition": "1926 Cairo Arabic print, source archive.org/details/al.aaraa.w.al.mootqdat",
+   "file_licence": "Public domain (Commons template PD-two: PD-Egypt + PD-US-expired)",
+   "file_sha1": "a147b5133a9f5c55b9010b11b880289169ac8214",
+   "file_timestamp": "2021-10-19T18:28:39Z",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/الآراء_والمعتقدات_(1926)_-_غوستاف_لوبون.pdf",
+   "script": "modern unvocalized Arabic print, punctuation and Arabic-Indic/Latin digits",
+   "code": "araa",
+   "page_text_licence": "CC-BY-SA-4.0 (Arabic Wikisource proofread page transcription; attribution required)",
+   "page_titles": [
+    "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101"
+   ]
+  },
+  {
+   "file": "الأدب الصغير لابن المقفع.pdf",
+   "index": "فهرس:الأدب الصغير لابن المقفع.pdf",
+   "host": "commons.wikimedia.org",
+   "file_page": "https://commons.wikimedia.org/wiki/File:الأدب_الصغير_لابن_المقفع.pdf",
+   "author": "عبد الله ابن المقفع (Ibn al-Muqaffaʿ, d. ~139 AH / 756 CE), ed. أحمد زكي باشا (Ahmad Zaki Pasha)",
+   "edition": "1911 Egypt print, source aco.dlib.nyu.edu/book/aub_aco001362 (AUB/ACO scan)",
+   "file_licence": "Public domain (Commons template PD-old-70-expired)",
+   "file_sha1": "d64db0654148b7438813179b76f2110ed5aa3d69",
+   "file_timestamp": "2026-04-21T06:45:35Z",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/الأدب_الصغير_لابن_المقفع.pdf",
+   "script": "fully vocalized classical adab print on microfilm-style scan (noisy, lower contrast)",
+   "code": "adab",
+   "page_text_licence": "CC-BY-SA-4.0 (Arabic Wikisource proofread page transcription; attribution required)",
+   "page_titles": [
+    "صفحة:الأدب الصغير لابن المقفع.pdf/50"
+   ]
+  }
+ ],
+ "cropping": {
+  "method": "horizontal projection of background-normalised ink (Gaussian blur sigma=0.02*width, diff>28, 2x2 open, border bars whitened), row-profile line peaks/valleys with 0.62*pitch cap (\"peaks\"), or row-threshold 0.025 with 4-row gap merge and 0.028*height minimum band height (\"threshold\") for the low-contrast adab scan. Crops are line bands trimmed horizontally to columns with >2% of band height ink, 8px padding; grayscale PNG.",
+  "pairing": "One-to-one in reading order (top to bottom), accepted only when detected band count equals rendered-GT line count (lines with >=5 Arabic letters) and per-line checks pass: band height within 0.55-1.8x median, right margin (x1) std <=2% width, non-space char count divided by band width within 0.5-2.0x median. Pages failing any check were rejected (see rejected_pages)."
+ },
+ "normalization": {
+  "raw": "NFC, whitespace collapsed, stripped (diacritics, Quranic marks, punctuation, digits all kept as is)",
+  "nfkc": "NFKC, Unicode format characters (bidi marks) removed, whitespace collapsed, stripped",
+  "nfkc_nopunct": "NFKC, format characters and Unicode punctuation (categories P*) removed, diacritics/Quranic marks kept, whitespace collapsed, stripped",
+  "nfkc_nomarks": "NFKC, format characters, Arabic tashkeel U+064B..U+0652, U+0653..U+065F, U+0670, tatweel U+0640, Quranic annotation marks U+0610..U+061A, U+06D6..U+06ED, U+08D3..U+08FF, U+06DD, U+06DE, U+06E9 and ornate brackets U+FD3E/U+FD3F removed; whitespace collapsed, stripped",
+  "nfkc_nomarks_nopunct": "nfkc_nomarks plus Unicode punctuation (P*) removed, whitespace collapsed, stripped",
+  "nfkc_nomarks_nopunct_nospace": "nfkc_nomarks_nopunct with all whitespace removed"
+ },
+ "counts": {
+  "pages": 9,
+  "books": 3,
+  "lines": 185,
+  "lines_by_book": {
+   "riyad": 152,
+   "araa": 25,
+   "adab": 8
+  }
+ },
+ "pages": [
+  {
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/رياض_الصالحين_(دار_الريان).pdf/page34-1280px-%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D9%86_%28%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1805
+   ],
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "source_file_sha1": "53c1f71f3be4b1bce5fc2529746a13ec7c032328",
+   "source_file_timestamp": "2026-07-10T00:00:01Z",
+   "cropper": "peaks",
+   "cropper_params": {
+    "prominence": 0.03,
+    "smooth_frac": 0.003,
+    "dist_frac": 0.02,
+    "cap_frac": 0.62
+   },
+   "gt_lines": 22,
+   "detected_bands": 22,
+   "lines": 22,
+   "selection_note": "all strict geometric checks passed; band order spot-checked"
+  },
+  {
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/رياض_الصالحين_(دار_الريان).pdf/page89-1280px-%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D9%86_%28%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1805
+   ],
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "source_file_sha1": "53c1f71f3be4b1bce5fc2529746a13ec7c032328",
+   "source_file_timestamp": "2026-07-10T00:00:01Z",
+   "cropper": "peaks",
+   "cropper_params": {
+    "prominence": 0.03,
+    "smooth_frac": 0.003,
+    "dist_frac": 0.02,
+    "cap_frac": 0.62
+   },
+   "gt_lines": 22,
+   "detected_bands": 22,
+   "lines": 22,
+   "selection_note": "all strict geometric checks passed; band order spot-checked"
+  },
+  {
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/رياض_الصالحين_(دار_الريان).pdf/page145-1280px-%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D9%86_%28%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1805
+   ],
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "source_file_sha1": "53c1f71f3be4b1bce5fc2529746a13ec7c032328",
+   "source_file_timestamp": "2026-07-10T00:00:01Z",
+   "cropper": "peaks",
+   "cropper_params": {
+    "prominence": 0.03,
+    "smooth_frac": 0.003,
+    "dist_frac": 0.02,
+    "cap_frac": 0.62
+   },
+   "gt_lines": 23,
+   "detected_bands": 23,
+   "lines": 23,
+   "selection_note": "all strict geometric checks passed; band order spot-checked"
+  },
+  {
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/رياض_الصالحين_(دار_الريان).pdf/page175-1280px-%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D9%86_%28%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1805
+   ],
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "source_file_sha1": "53c1f71f3be4b1bce5fc2529746a13ec7c032328",
+   "source_file_timestamp": "2026-07-10T00:00:01Z",
+   "cropper": "peaks",
+   "cropper_params": {
+    "prominence": 0.03,
+    "smooth_frac": 0.003,
+    "dist_frac": 0.02,
+    "cap_frac": 0.62
+   },
+   "gt_lines": 21,
+   "detected_bands": 21,
+   "lines": 21,
+   "selection_note": "all strict geometric checks passed; band order spot-checked"
+  },
+  {
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/رياض_الصالحين_(دار_الريان).pdf/page216-1280px-%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D9%86_%28%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1805
+   ],
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "source_file_sha1": "53c1f71f3be4b1bce5fc2529746a13ec7c032328",
+   "source_file_timestamp": "2026-07-10T00:00:01Z",
+   "cropper": "peaks",
+   "cropper_params": {
+    "prominence": 0.03,
+    "smooth_frac": 0.003,
+    "dist_frac": 0.02,
+    "cap_frac": 0.62
+   },
+   "gt_lines": 21,
+   "detected_bands": 21,
+   "lines": 21,
+   "selection_note": "count/height/char-width checks passed; right-margin uniformity relaxed for a centred chapter heading and indented definition lines; band order verified by Tesseract ara spot checks on 6 bands of this page"
+  },
+  {
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/رياض_الصالحين_(دار_الريان).pdf/page355-1280px-%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D9%86_%28%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1805
+   ],
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "source_file_sha1": "53c1f71f3be4b1bce5fc2529746a13ec7c032328",
+   "source_file_timestamp": "2026-07-10T00:00:01Z",
+   "cropper": "peaks",
+   "cropper_params": {
+    "prominence": 0.03,
+    "smooth_frac": 0.003,
+    "dist_frac": 0.02,
+    "cap_frac": 0.62
+   },
+   "gt_lines": 21,
+   "detected_bands": 21,
+   "lines": 21,
+   "selection_note": "all strict geometric checks passed; band order spot-checked"
+  },
+  {
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/رياض_الصالحين_(دار_الريان).pdf/page426-1280px-%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D9%86_%28%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1805
+   ],
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "source_file_sha1": "53c1f71f3be4b1bce5fc2529746a13ec7c032328",
+   "source_file_timestamp": "2026-07-10T00:00:01Z",
+   "cropper": "peaks",
+   "cropper_params": {
+    "prominence": 0.03,
+    "smooth_frac": 0.003,
+    "dist_frac": 0.02,
+    "cap_frac": 0.62
+   },
+   "gt_lines": 22,
+   "detected_bands": 22,
+   "lines": 22,
+   "selection_note": "count/height/char-width checks passed; right-margin uniformity relaxed for a centred chapter heading and indented definition lines; band order verified by Tesseract ara spot checks on 6 bands of this page"
+  },
+  {
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/الآراء_والمعتقدات_(1926)_-_غوستاف_لوبون.pdf/page101-1280px-%D8%A7%D9%84%D8%A2%D8%B1%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%82%D8%AF%D8%A7%D8%AA_%281926%29_-_%D8%BA%D9%88%D8%B3%D8%AA%D8%A7%D9%81_%D9%84%D9%88%D8%A8%D9%88%D9%86.pdf.jpg",
+   "render_size": [
+    1280,
+    1656
+   ],
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "source_file_sha1": "a147b5133a9f5c55b9010b11b880289169ac8214",
+   "source_file_timestamp": "2021-10-19T18:28:39Z",
+   "cropper": "peaks",
+   "cropper_params": {
+    "prominence": 0.03,
+    "smooth_frac": 0.003,
+    "dist_frac": 0.02,
+    "cap_frac": 0.62
+   },
+   "gt_lines": 25,
+   "detected_bands": 25,
+   "lines": 25,
+   "selection_note": "all strict geometric checks passed; band order spot-checked"
+  },
+  {
+   "book": "adab",
+   "page_title": "صفحة:الأدب الصغير لابن المقفع.pdf/50",
+   "page_number": 50,
+   "pageid": 303538,
+   "revid": 607914,
+   "rev_timestamp": "2026-04-22T05:52:36Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/الأدب_الصغير_لابن_المقفع.pdf/page50-1280px-%D8%A7%D9%84%D8%A3%D8%AF%D8%A8_%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1_%D9%84%D8%A7%D8%A8%D9%86_%D8%A7%D9%84%D9%85%D9%82%D9%81%D8%B9.pdf.jpg",
+   "render_size": [
+    1280,
+    1656
+   ],
+   "render_sha256": "566dc71025d832fb1f3e6d36328aa9809db24fb737f0dafe64777146bbd887db",
+   "source_file_sha1": "d64db0654148b7438813179b76f2110ed5aa3d69",
+   "source_file_timestamp": "2026-04-21T06:45:35Z",
+   "cropper": "threshold",
+   "cropper_params": {
+    "row_thresh": 0.025,
+    "merge_gap": 4,
+    "min_height_frac": 0.028
+   },
+   "gt_lines": 8,
+   "detected_bands": 8,
+   "lines": 8,
+   "selection_note": "all strict geometric checks passed; band order spot-checked"
+  }
+ ],
+ "rejected_pages": [
+  {
+   "book": "araa",
+   "page": 73,
+   "gt_lines": 27,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 24!=27"
+  },
+  {
+   "book": "araa",
+   "page": 76,
+   "gt_lines": 25,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 24!=25"
+  },
+  {
+   "book": "araa",
+   "page": 86,
+   "gt_lines": 20,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 24!=20"
+  },
+  {
+   "book": "araa",
+   "page": 96,
+   "gt_lines": 25,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 24!=25"
+  },
+  {
+   "book": "araa",
+   "page": 98,
+   "gt_lines": 24,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 22!=24"
+  },
+  {
+   "book": "araa",
+   "page": 102,
+   "gt_lines": 26,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 25!=26"
+  },
+  {
+   "book": "araa",
+   "page": 112,
+   "gt_lines": 24,
+   "reason": "per-line chars/band-width outlier (transcription line breaks differ from print)",
+   "detail": "loR l22 0.02/0.07"
+  },
+  {
+   "book": "araa",
+   "page": 115,
+   "gt_lines": 23,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 25!=23"
+  },
+  {
+   "book": "araa",
+   "page": 139,
+   "gt_lines": 7,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 8!=7"
+  },
+  {
+   "book": "araa",
+   "page": 144,
+   "gt_lines": 25,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 24!=25"
+  },
+  {
+   "book": "araa",
+   "page": 152,
+   "gt_lines": 26,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 22!=26"
+  },
+  {
+   "book": "riyad",
+   "page": 46,
+   "gt_lines": 23,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 21!=23"
+  },
+  {
+   "book": "riyad",
+   "page": 109,
+   "gt_lines": 24,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 22!=24"
+  },
+  {
+   "book": "riyad",
+   "page": 116,
+   "gt_lines": 22,
+   "reason": "right margin (line end) not uniform",
+   "detail": "x1std 39.9"
+  },
+  {
+   "book": "riyad",
+   "page": 174,
+   "gt_lines": 23,
+   "reason": "per-line chars/band-width outlier (transcription line breaks differ from print)",
+   "detail": "hiR/loR ratio outliers; Tesseract spot check confirmed several printed lines carry 2 wikitext lines"
+  },
+  {
+   "book": "riyad",
+   "page": 200,
+   "gt_lines": 23,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 22!=23"
+  },
+  {
+   "book": "riyad",
+   "page": 221,
+   "gt_lines": 22,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 21!=22"
+  },
+  {
+   "book": "riyad",
+   "page": 435,
+   "gt_lines": 21,
+   "reason": "line count mismatch between detected bands and GT lines",
+   "detail": "count 20!=21"
+  },
+  {
+   "book": "riyad",
+   "page": 508,
+   "gt_lines": 23,
+   "reason": "right margin (line end) not uniform",
+   "detail": "x1std 61.0"
+  }
+ ],
+ "rows": [
+  {
+   "id": "riyad-p34-l00",
+   "file": "riyad-034-l00.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    197,
+    207,
+    1083,
+    261
+   ],
+   "crop_size": [
+    886,
+    54
+   ],
+   "crop_sha256": "ed719131e13bebfb2ad3f2d8623679194f465662f6f5a14b7d2128d6b88f9a8c",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "رمَضَانَ، وَتَحُجَّ الْبَيْتَ إِنِ اسْتَطَعْتَ إِلَيْهِ سَبِيلًا. قالَ صَدَقْتَ فَعَجِبْنَا لَهُ يَسْأَلُهُ"
+  },
+  {
+   "id": "riyad-p34-l01",
+   "file": "riyad-034-l01.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    201,
+    261,
+    1083,
+    316
+   ],
+   "crop_size": [
+    882,
+    55
+   ],
+   "crop_sha256": "53f21c557ee7417b4c71a6f64d0ef6997ce6756f61a542ed073663fe3e0e2d25",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "وَيُصَدِّقُهُ! قالَ: فَأَخْبِرْنِي عَن الإِيمَانِ. قَالَ: أَنْ تُؤْمِنَ بِاللَّهِ وَمَلائِكَتِهِ وَكُتُبِهِ،"
+  },
+  {
+   "id": "riyad-p34-l02",
+   "file": "riyad-034-l02.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    197,
+    316,
+    1083,
+    369
+   ],
+   "crop_size": [
+    886,
+    53
+   ],
+   "crop_sha256": "df924158e92f928157dd1ae5bb994560e4b5d57dbad148f6876dc31bc56140b9",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "وَرُسُلِهِ، والْيَوْمِ الآخِرِ، وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ. قَالَ: صَدَقْتَ. قَالَ: فَأَخبرني"
+  },
+  {
+   "id": "riyad-p34-l03",
+   "file": "riyad-034-l03.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    195,
+    369,
+    1082,
+    421
+   ],
+   "crop_size": [
+    887,
+    52
+   ],
+   "crop_sha256": "14de201e97ec816c4f65a441f7b8919602d4e7f63109b73077fc68a15aeaa975",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "عَنِ الإِحْسَانِ. قَالَ: أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ ؛ فإنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ . قَالَ"
+  },
+  {
+   "id": "riyad-p34-l04",
+   "file": "riyad-034-l04.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    197,
+    421,
+    1082,
+    475
+   ],
+   "crop_size": [
+    885,
+    54
+   ],
+   "crop_sha256": "6a2e21fbc7fb93cdaceb4e35c48ba500c77a58c6fd6fc22b2ca8cb5550fb54b1",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "أَخْبِرْنِي عَنِ السَّاعَةِ. قَال: مَا المُسْؤُولُ عَنْهَا بِأَعْلَمَ مِن السَّائِلِ. قالَ: فَأَخْبِرْنِي"
+  },
+  {
+   "id": "riyad-p34-l05",
+   "file": "riyad-034-l05.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    196,
+    475,
+    1081,
+    527
+   ],
+   "crop_size": [
+    885,
+    52
+   ],
+   "crop_sha256": "8dc7f4439187a0bb04259db14c0333f4726c6a76d3ce4212c6fba6bbfdd5de3a",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "عَنْ أَمَارَاتِهَا. قالَ: أَنْ تَلِدَ الأمةُ رَبَّتَهَا، وَأَنْ تَرَى الحُفَاةَ الْعُرَاةَ الْعَالَةَ رِعَاءَ"
+  },
+  {
+   "id": "riyad-p34-l06",
+   "file": "riyad-034-l06.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    197,
+    527,
+    1080,
+    580
+   ],
+   "crop_size": [
+    883,
+    53
+   ],
+   "crop_sha256": "e33fe4a940a028d2d9233b467dec8888bd8bf69ca743674e29faae35be07fd98",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "الشَّاءِ يَتَطَاولُونَ فِي الْبُنْيَانِ . ثُمَّ انْطَلَقَ، فَلَبَثْتُ مَلِيّاً، ثُمَّ قَالَ: يَا عُمَرُ أَتَدْرِي"
+  },
+  {
+   "id": "riyad-p34-l07",
+   "file": "riyad-034-l07.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    195,
+    580,
+    1081,
+    642
+   ],
+   "crop_size": [
+    886,
+    62
+   ],
+   "crop_sha256": "523dd0b0647006e20a049c4944f085007120c1df89734fadacb97a1c20c79a96",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "مَنِ السَّائلُ؟ قلتُ: الله ورسولُهُ أَعْلَمُ. قال: فإنَّه جِبْرِيلُ أَتَاكُمْ يُعَلِّمُكُمْ أَمْرَ"
+  },
+  {
+   "id": "riyad-p34-l08",
+   "file": "riyad-034-l08.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    864,
+    642,
+    1081,
+    695
+   ],
+   "crop_size": [
+    217,
+    53
+   ],
+   "crop_sha256": "72e5ef6e8302a7323d6e88e826d4f42c2fbe5e2040cc1c9c30c55538bcf2efaa",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "دِينِكُمْ» رواه مسلم."
+  },
+  {
+   "id": "riyad-p34-l09",
+   "file": "riyad-034-l09.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    195,
+    703,
+    1011,
+    757
+   ],
+   "crop_size": [
+    816,
+    54
+   ],
+   "crop_sha256": "dc8bd2755191d4cc80efc3da3d5488c7a7fe594b6b60848d5a42851879fe9bee",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "وَمَعْنى: «تَلِدُ الأمَةُ رَبَّتهَا» أَيْ: سَيِّدَتهَا؛ ومعناهُ أَنْ تَكْثُرَ السَّرارِي حَتَّى تَلَدَ"
+  },
+  {
+   "id": "riyad-p34-l10",
+   "file": "riyad-034-l10.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    201,
+    757,
+    1079,
+    811
+   ],
+   "crop_size": [
+    878,
+    54
+   ],
+   "crop_sha256": "e2680cd6c950a63b981acdf39f12a59a071a3505ca3463a2650c4394a8af37c9",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "الأمَةُ السُّرِّيَّةُ بنتاً لِسَيِّدِهَا، وَبَنْتُ السَّيِّدِ في مَعْنَى السَّيِّدِ، وَقِيلَ غَيْرُ ذلِك."
+  },
+  {
+   "id": "riyad-p34-l11",
+   "file": "riyad-034-l11.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    360,
+    811,
+    1080,
+    876
+   ],
+   "crop_size": [
+    720,
+    65
+   ],
+   "crop_sha256": "bd86712af5427cf8abb8ed8e89f2a7ab8094b89b57f279307da1d0742ad66c8e",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "وَالْعَالَةُ: الْفُقَرَاءُ. وقولُهُ «مَلِيّاً» أي: زَمَناً طويلاً، وَكَانَ ذلك ثَلاثاً."
+  },
+  {
+   "id": "riyad-p34-l12",
+   "file": "riyad-034-l12.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    201,
+    887,
+    1072,
+    946
+   ],
+   "crop_size": [
+    871,
+    59
+   ],
+   "crop_sha256": "0313b16b9081e58d3acc18258fcc7083d090acc58c6ca9259b9d5518326496b0",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "٦١ - الثاني: عَنْ أبي ذر جُنْدَبِ بْنِ جُنَادَةَ، وَأبي عَبْدِ الرَّحْمَنِ مُعَاذِ بْنِ جَبَل،"
+  },
+  {
+   "id": "riyad-p34-l13",
+   "file": "riyad-034-l13.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    196,
+    946,
+    1081,
+    996
+   ],
+   "crop_size": [
+    885,
+    50
+   ],
+   "crop_sha256": "7f79ca3ec61901291dd2ce2d01c379f39092c41f5e5358e1d6e8773d95ab3be0",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "الله عنهما، عَنْ رسول الله ﷺ قال: «اتَّقِ اللهَ حَيْثُمَا كُنْتَ وَأَتبع"
+  },
+  {
+   "id": "riyad-p34-l14",
+   "file": "riyad-034-l14.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    195,
+    996,
+    1079,
+    1061
+   ],
+   "crop_size": [
+    884,
+    65
+   ],
+   "crop_sha256": "6f775497474b94b036bc7ed29ed9bcb2a6d019a95fddf1c74e4121d5a984e8ad",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ» رواه الترمذي وقال: حديث حسن."
+  },
+  {
+   "id": "riyad-p34-l15",
+   "file": "riyad-034-l15.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    203,
+    1135,
+    1080,
+    1189
+   ],
+   "crop_size": [
+    877,
+    54
+   ],
+   "crop_sha256": "43dded8d09eabc507743920f13721c607e269f6fe0540670bdb33a17bd87a57e",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "٦٢ - الثَّالث: عَن ابْنِ عَبَّاس ، رضي الله عنهما، قال: كُنْتُ خَلْفَ النبي،"
+  },
+  {
+   "id": "riyad-p34-l16",
+   "file": "riyad-034-l16.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    199,
+    1189,
+    1083,
+    1242
+   ],
+   "crop_size": [
+    884,
+    53
+   ],
+   "crop_sha256": "6ecc168ae11372898be4da612b2fe242f936b62c3034a0764456fa3aa66ae493",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "يَوْماً فَقَالَ: «يَاغُلامُ إِنِّي أُعَلِّمُكَ كَلِمَاتٍ: احفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ"
+  },
+  {
+   "id": "riyad-p34-l17",
+   "file": "riyad-034-l17.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    199,
+    1242,
+    1084,
+    1294
+   ],
+   "crop_size": [
+    885,
+    52
+   ],
+   "crop_sha256": "2b0cca75770545786bb22d04cb596af2b6b62ac75d971b41490e40709575f0ef",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "تَجِدْهُ تُجَاهَكَ، إِذَا سَأَلْتَ فَاسْئلِ اللَّهِ، وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ وَاعْلَمْ: أَنَّ"
+  },
+  {
+   "id": "riyad-p34-l18",
+   "file": "riyad-034-l18.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    203,
+    1294,
+    1082,
+    1349
+   ],
+   "crop_size": [
+    879,
+    55
+   ],
+   "crop_sha256": "e431a6dc50143f00008817b3902497ddde6ce7e68e291d3548682a090109c0fb",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "الأُمَّةَ لَوِ اجْتَمَعَتْ عَلَى أَنْ يَنْفَعُوكَ بِشَيْءٍ، لَمْ يَنْفَعُوكَ إِلَّا بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ لَكَ،"
+  },
+  {
+   "id": "riyad-p34-l19",
+   "file": "riyad-034-l19.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    203,
+    1349,
+    1084,
+    1404
+   ],
+   "crop_size": [
+    881,
+    55
+   ],
+   "crop_sha256": "696a88847a40bad40f5f4e4cdcd757186ae85f62de06a1da4f67d261df5d61bf",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "وَإِنَّ اجْتَمَعُوا عَلَى أَنْ يَضُرُّوكَ بِشَيْءٍ لَمْ يَضُرُّوكَ إِلَّا بِشَيْءٍ قَد كَتَبَهُ اللَّهُ عَلَيْكَ؛"
+  },
+  {
+   "id": "riyad-p34-l20",
+   "file": "riyad-034-l20.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    237,
+    1404,
+    1084,
+    1465
+   ],
+   "crop_size": [
+    847,
+    61
+   ],
+   "crop_sha256": "2dbfa6920d57efe31fc7e003b6d562a8ba54ee27d3e4a8b27468b95a3893f615",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "رُفِعَتِ الأَقْلامُ، وَجَفَّتِ الصُّحُفُ» رواه الترمذي وَقَالَ: حديث حسن صحيح."
+  },
+  {
+   "id": "riyad-p34-l21",
+   "file": "riyad-034-l21.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "crop_box": [
+    200,
+    1472,
+    1014,
+    1539
+   ],
+   "crop_size": [
+    814,
+    67
+   ],
+   "crop_sha256": "a0fd4d4d323e6185e58c88be1e89f58fed7d700e6df2330ee0504d82b8d7cf2e",
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "text": "وفي رواية غير الترمذي: «احْفَظ اللهِ تَجِدْهُ أَمَامَكَ، تَعَرَّفْ إلى اللهِ في"
+  },
+  {
+   "id": "riyad-p89-l00",
+   "file": "riyad-089-l00.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    215,
+    210,
+    1066,
+    268
+   ],
+   "crop_size": [
+    851,
+    58
+   ],
+   "crop_sha256": "df222014b224a252ab8c41a19042ef08843ffa5d151d7103d1d29354dbf07bb5",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "حَاجَتِهِ، وَمَنْ فَرَّجَ عَنْ مُسْلِمٍ كُرْبَةً فَرَّجَ اللَّهُ عَنْهُ بِهَا كُرْبَةً مِنْ كُرَب يَوْمِ الْقِيَامَةِ،"
+  },
+  {
+   "id": "riyad-p89-l01",
+   "file": "riyad-089-l01.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    549,
+    268,
+    1066,
+    326
+   ],
+   "crop_size": [
+    517,
+    58
+   ],
+   "crop_sha256": "5c6003f2b86da8d39004bf3121d8bfcc2c854e61f9b9f86dc886fc2a07a3dd43",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "وَمَنْ سَتَرَ مُسْلِماً سَتَرَهُ اللَّهُ يَوْمَ الْقِيامَةِ» متفق عليه ."
+  },
+  {
+   "id": "riyad-p89-l02",
+   "file": "riyad-089-l02.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    207,
+    328,
+    1065,
+    385
+   ],
+   "crop_size": [
+    858,
+    57
+   ],
+   "crop_sha256": "2f1bfe18b7797e6aa7d5021aef145261ead1869f753ef323d2ecf71c007562fd",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "٢٣٤ ـ وعن أبي هريرة رضي الله عنه قال : قال رسول الله : «المُسْلِمُ أخو"
+  },
+  {
+   "id": "riyad-p89-l03",
+   "file": "riyad-089-l03.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    208,
+    385,
+    1064,
+    441
+   ],
+   "crop_size": [
+    856,
+    56
+   ],
+   "crop_sha256": "0b4bc3e40b39098834363dac5c4392e6b38b15d0dd6411851f6272c13e505465",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "الْمُسْلِم لا يخونه وَلا يَكْذِبُهُ وَلا يَخْذُلُهُ ، كُلُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ حَرَامٌ عِرْضُهُ"
+  },
+  {
+   "id": "riyad-p89-l04",
+   "file": "riyad-089-l04.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    208,
+    441,
+    1064,
+    500
+   ],
+   "crop_size": [
+    856,
+    59
+   ],
+   "crop_sha256": "badda96f2cc85fc15e93bc1b1c1912b12f466deeecf7111b9a553467a2936bf1",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "وَمَالُه وَدَمُهُ، التَّقْوَى ههنا ، بِحَسْبِ امْرِىءٍ مِنَ الشَّرِّ أَنْ يَحْقِرَ أَخَاهُ المسلم"
+  },
+  {
+   "id": "riyad-p89-l05",
+   "file": "riyad-089-l05.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    694,
+    500,
+    1064,
+    561
+   ],
+   "crop_size": [
+    370,
+    61
+   ],
+   "crop_sha256": "3b5d30a32890ec90b9ffe7422687494f452656ff241027ac27421b13986d3e4b",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "رواه الترمذي وقال : حديث حسن ."
+  },
+  {
+   "id": "riyad-p89-l06",
+   "file": "riyad-089-l06.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    215,
+    576,
+    1065,
+    631
+   ],
+   "crop_size": [
+    850,
+    55
+   ],
+   "crop_sha256": "06dde362ab18546f4da4f68eda89f87bbbcafa6f2b26de17b365329c326b42de",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "٢٣٥- وعنه قال : قال رسول الله صلى الله عليه وسلم : لا تَحَاسَدُوا، وَلا تَنَاجَشُوا وَلا تَبَاغَضُوا،"
+  },
+  {
+   "id": "riyad-p89-l07",
+   "file": "riyad-089-l07.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    211,
+    631,
+    1068,
+    687
+   ],
+   "crop_size": [
+    857,
+    56
+   ],
+   "crop_sha256": "e6ab425949cbb05dbb473cc2e717d11ac77b118f7fe97a9dec4f67eb94d2b77b",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "وَلا تَدَابَرُوا وَلا يَبعُ بَعْضُكُمْ عَلَى بَيْعِ بَعْضٍ ، وَكُونُوا عِبَادَ اللَّهِ إخواناً . الْمُسْلِمُ"
+  },
+  {
+   "id": "riyad-p89-l08",
+   "file": "riyad-089-l08.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    210,
+    687,
+    1068,
+    739
+   ],
+   "crop_size": [
+    858,
+    52
+   ],
+   "crop_sha256": "7dadb6fbb562452ea447ca0b22c5cd81d165ca6aa486daffdfd8b2ce3f56680e",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "أخو المُسْلِم : لا يَظْلِمُه وَلا يَحْفِرُهُ، وَلا يَخْذُلُهُ التَّقْوَى ههنا - وَيُشِيرُ إِلَى صَدْرِهِ"
+  },
+  {
+   "id": "riyad-p89-l09",
+   "file": "riyad-089-l09.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    212,
+    739,
+    1068,
+    797
+   ],
+   "crop_size": [
+    856,
+    58
+   ],
+   "crop_sha256": "a2f7697df41aaecbf77c08dec68d64a759c3a6d07bce63a24db2db5bd3395f58",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "ثَلاثَ مَرَّاتٍ - بِحَسْبِ امْرِىءٍ مِنَ الشَّرِّ أَنْ يَحْقِرَ أَخَاهُ الْمُسْلِمَ. كُلُّ الْمُسْلِمِ عَلَى"
+  },
+  {
+   "id": "riyad-p89-l10",
+   "file": "riyad-089-l10.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    590,
+    797,
+    1066,
+    856
+   ],
+   "crop_size": [
+    476,
+    59
+   ],
+   "crop_sha256": "f5d5a9e345856d05e4af2a37d18625a3e31bded16b6909d5db15264e2b7605ca",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "الْمُسْلِمِ حَرَامٌ دَمُهُ وَمَالُهُ وَعِرْضه» رواه مسلم ."
+  },
+  {
+   "id": "riyad-p89-l11",
+   "file": "riyad-089-l11.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    210,
+    861,
+    997,
+    917
+   ],
+   "crop_size": [
+    787,
+    56
+   ],
+   "crop_sha256": "6f538b508ac8e6986428098b1e18e5083e6cdf5ea04e3b9ba45b5c4d78d89ef9",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "النجش : أَنْ يَزِيدَ في ثَمَنِ سِلْعَةٍ يُنادى عَلَيْهَا فِي السُّوقِ وَنَحْوِهِ، وَلَا"
+  },
+  {
+   "id": "riyad-p89-l12",
+   "file": "riyad-089-l12.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    209,
+    917,
+    1067,
+    972
+   ],
+   "crop_size": [
+    858,
+    55
+   ],
+   "crop_sha256": "489fecab962b428031ad0cce9354d4b7f7070787ff6db945342c89dff204206e",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "رَغْبَةً لَه فِي شِرَائِهَا بَلْ يَقصِد أَنْ يَغُرَّ غَيْرَهُ، وَهذَا حَرَامٌ. «وَالنَّدَابُرُ» : أَنْ يُعرِضَ"
+  },
+  {
+   "id": "riyad-p89-l13",
+   "file": "riyad-089-l13.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    425,
+    972,
+    1067,
+    1038
+   ],
+   "crop_size": [
+    642,
+    66
+   ],
+   "crop_sha256": "ede06c0281636f55f5ac0ef03497dee56bc012944bd5945da2077db7b0ed5423",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "عَن الْإِنْسَانِ وَيَهْجُرَهُ وَيَجْعَلَهُ كَالشَّيْءِ الَّذِي وَرَاءَ الظهْرِ وَالدُّبرِ ."
+  },
+  {
+   "id": "riyad-p89-l14",
+   "file": "riyad-089-l14.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    209,
+    1051,
+    1070,
+    1111
+   ],
+   "crop_size": [
+    861,
+    60
+   ],
+   "crop_sha256": "6556df000293f547f313f347ea573d7bc8617a031d8344d974ccd9b7c9c7f39b",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "٢٣٦ - وعن أنس رضي الله عنه عن النبي صلى الله عليه وسلم قال: «لا يُؤْمِنُ أَحَدُكُمْ . حَتَّى يُحِبُّ"
+  },
+  {
+   "id": "riyad-p89-l15",
+   "file": "riyad-089-l15.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    706,
+    1111,
+    1067,
+    1170
+   ],
+   "crop_size": [
+    361,
+    59
+   ],
+   "crop_sha256": "7726bd5a42cabb194d3a1c9720c86f0b26b79e9364b5bd3596469c4bdca7b58f",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "لأخِيهِ مَا يُحِبُّ لِنَفْسِهِ» متفق عليه."
+  },
+  {
+   "id": "riyad-p89-l16",
+   "file": "riyad-089-l16.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    216,
+    1185,
+    1065,
+    1241
+   ],
+   "crop_size": [
+    849,
+    56
+   ],
+   "crop_sha256": "c7c9763729ecb191b06dea6a3b79043e8dfafcfd5b84883be742f5c4190b7ae5",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "٢٣٧- وعنه قال : قال رسول الله : «انْصُرْ أَخَاكَ ظَالِماً أَوْ مَظْلُوماً فَقَالَ رَجُلٌ :"
+  },
+  {
+   "id": "riyad-p89-l17",
+   "file": "riyad-089-l17.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    217,
+    1241,
+    1068,
+    1296
+   ],
+   "crop_size": [
+    851,
+    55
+   ],
+   "crop_sha256": "e1b943df82e442e00d5fbf329263f95e808ab88a805ad34ef96c7a7797646b56",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "يا رسول الله أنْصُرُهُ إِذَا كَانَ مَظْلُوماً أَرَأَيْتَ إِنْ كَانَ ظَالِماً كَيْفَ أَنْصُرُهُ؟ قال :"
+  },
+  {
+   "id": "riyad-p89-l18",
+   "file": "riyad-089-l18.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    414,
+    1296,
+    1067,
+    1364
+   ],
+   "crop_size": [
+    653,
+    68
+   ],
+   "crop_sha256": "93f40a5de39e0f31b48a26e33060423fdead1005eecbe49287044e37ace5ec57",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "تحجُزُهُ - أَوْ تَمْنَعُهُ - مِنَ الظُّلْمِ فَإِنْ ذلِكَ نَصْرُهُ» رواه البخاري."
+  },
+  {
+   "id": "riyad-p89-l19",
+   "file": "riyad-089-l19.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    213,
+    1378,
+    1069,
+    1436
+   ],
+   "crop_size": [
+    856,
+    58
+   ],
+   "crop_sha256": "f6269893c66b453633ef0a6fd5858fc96a413551efd9e016f73133c4783083f0",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "٢٣٨ - وعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «حَقُّ الْمُسْلِمِ عَلَى"
+  },
+  {
+   "id": "riyad-p89-l20",
+   "file": "riyad-089-l20.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    216,
+    1436,
+    1068,
+    1494
+   ],
+   "crop_size": [
+    852,
+    58
+   ],
+   "crop_sha256": "529dfa8b619ec88d56033b7d6c282d89886a5f39e0b866086c4c20e787472066",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "الْمُسْلِمِ خَمْسٌ : رَدُّ السَّلامِ ، وَعِيَادَةُ الْمَرِيضِ ، وَاتَّبَاعُ الْجَنائِزِ وَإِجَابَة الدَّعْوَةِ،"
+  },
+  {
+   "id": "riyad-p89-l21",
+   "file": "riyad-089-l21.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/89",
+   "page_number": 89,
+   "pageid": 304968,
+   "revid": 611661,
+   "rev_timestamp": "2026-07-11T13:39:36Z",
+   "quality": 3,
+   "crop_box": [
+    739,
+    1494,
+    1069,
+    1558
+   ],
+   "crop_size": [
+    330,
+    64
+   ],
+   "crop_sha256": "8e4d2a42b0e04b6bcdab55267691e72edb8181de332e4279123caa4a2817e4d0",
+   "render_sha256": "260df3bf2559df024d19c610b29825b222e34220454d69e57e745119d304e09f",
+   "text": "وَتَسْمِيتُ الْعَاطِس » متفق عليه ."
+  },
+  {
+   "id": "riyad-p145-l00",
+   "file": "riyad-145-l00.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    216,
+    226,
+    1057,
+    280
+   ],
+   "crop_size": [
+    841,
+    54
+   ],
+   "crop_sha256": "72d871ab007dbda2fa85d930277f78416104325044b6ed40c73211341e964585",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "٤٣١ – وعن ابن مسعود رضي الله عنه قال: كنا مع رسول الله، ﷺ، في"
+  },
+  {
+   "id": "riyad-p145-l01",
+   "file": "riyad-145-l01.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    220,
+    280,
+    1060,
+    334
+   ],
+   "crop_size": [
+    840,
+    54
+   ],
+   "crop_sha256": "f2418a20093c8107acc97e5a260126ea673e62cb39a6cc4d6ce65c4084ca648c",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "قبةٍ نَحواً مِنْ أَرْبَعينَ فقال: «أَتَرضَونَ أَنْ تَكُونُوا رُبِّعَ أَهْلِ الجَنَّةِ؟ قُلْنَا :"
+  },
+  {
+   "id": "riyad-p145-l02",
+   "file": "riyad-145-l02.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    214,
+    334,
+    1060,
+    385
+   ],
+   "crop_size": [
+    846,
+    51
+   ],
+   "crop_sha256": "0f8ef432dc560371ead63fa1f324901b46f78adbcc8760adf3f68c6d964df8e9",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "نعم. قال : أَتَرْضَوْنَ أنْ تكونوا ثُلُثَ أهل الجنةِ؟ قلنا: نَعَمْ، قال: «وَالَّذِي نَفْسُ"
+  },
+  {
+   "id": "riyad-p145-l03",
+   "file": "riyad-145-l03.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    214,
+    385,
+    1060,
+    439
+   ],
+   "crop_size": [
+    846,
+    54
+   ],
+   "crop_sha256": "ebd6bc6e9d853cab0e91ab5b787c810996f9ec211b3786189be1f03bd5e4d417",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "مُحَمَّدٍ بِيَدِهِ إِنِّي لأرجو أن تَكُونُوا نصف أهْل الجَنَّةِ، وَذَلِكَ أَنَّ الجَنَّةَ لا يَدخُلُهَا"
+  },
+  {
+   "id": "riyad-p145-l04",
+   "file": "riyad-145-l04.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    213,
+    439,
+    1060,
+    495
+   ],
+   "crop_size": [
+    847,
+    56
+   ],
+   "crop_sha256": "688a7f35f2455971faa452694c9d7da210d0f4a7fbd54b3970a3fd4b5275ec9b",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "إلَّا نَفْسٌ مُسْلِمَةٌ، وَمَا أَنْتُم فِي أَهْلِ الشَّركِ إِلَّا كَالشَّعَرِةِ البَيْضَاءِ في جلدِ التَّورِ"
+  },
+  {
+   "id": "riyad-p145-l05",
+   "file": "riyad-145-l05.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    414,
+    495,
+    1057,
+    555
+   ],
+   "crop_size": [
+    643,
+    60
+   ],
+   "crop_sha256": "37d63ca2d3fc6302722d77cc91bc1a7b88eb21e9f96d868b545d2d5ac9c68743",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "الأسودِ، أَوْ كَالشَّعْرَةِ السَّودَاءِ في جلدِ الثَّورِ الأحمر» متفق عليه."
+  },
+  {
+   "id": "riyad-p145-l06",
+   "file": "riyad-145-l06.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    218,
+    560,
+    1057,
+    615
+   ],
+   "crop_size": [
+    839,
+    55
+   ],
+   "crop_sha256": "130a594842a8c18ef486de6e008ec477e8f8624c42d103f8226b07337ff037da",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "٤٣٢ – وعن أبي موسى الأشعري رضي الله عنه قال: قال رسول الله ﷺ :"
+  },
+  {
+   "id": "riyad-p145-l07",
+   "file": "riyad-145-l07.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    214,
+    615,
+    1057,
+    674
+   ],
+   "crop_size": [
+    843,
+    59
+   ],
+   "crop_sha256": "91836a2b1b9dee26b7bcd9bc24395a7c6a47532e6ef5ba3e63559d9d3e67ba2c",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "إذَا كَانَ يَوْمُ القِيَامَةِ دَفَعَ اللهُ لى كُلِّ مُسْلِم يَهُودِيًا أو نصرانياً فَيَقُولُ : هذا"
+  },
+  {
+   "id": "riyad-p145-l08",
+   "file": "riyad-145-l08.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    857,
+    674,
+    1058,
+    729
+   ],
+   "crop_size": [
+    201,
+    55
+   ],
+   "crop_sha256": "6d58270654b79c2287dd6f9fc30e238a512e0e142d6e7a5c85399eae4672e40f",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "فِكاكُكَ مِنَ النَّارِه."
+  },
+  {
+   "id": "riyad-p145-l09",
+   "file": "riyad-145-l09.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    212,
+    736,
+    989,
+    793
+   ],
+   "crop_size": [
+    777,
+    57
+   ],
+   "crop_sha256": "b2ba1000de5679e2941c79594e714345e88216988fa38ba470e9e2ae7bb3feee",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "وفي رواية عنه عن النبي ﷺ قال: «يَجِيءُ يَوْمَ الْقِيَامَةِ نَاسٌ مِنَ الْمُسْلِمِينَ"
+  },
+  {
+   "id": "riyad-p145-l10",
+   "file": "riyad-145-l10.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    530,
+    793,
+    1056,
+    851
+   ],
+   "crop_size": [
+    526,
+    58
+   ],
+   "crop_sha256": "a4a43b2a3109eac0b0155f30b7e58cdf629599484656d4c79a53695a258d521e",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "بِذُنُوبِ أَمْثَالِ الجِبَالِ يَغْفِرُهَا الله لَهُم» رواه مسلم."
+  },
+  {
+   "id": "riyad-p145-l11",
+   "file": "riyad-145-l11.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    212,
+    857,
+    987,
+    915
+   ],
+   "crop_size": [
+    775,
+    58
+   ],
+   "crop_sha256": "f939d1096a8782c905905557c3bed80294298f400f78e4909d7d99ea5fd38b81",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "قوله : «دَفَع إلى كُلِّ مُسْلِمٍ يَهُودِيًا أَوْ نَصَرَانِبًا فَيَقُولُ: هَذَا فِكَاكُكَ مِنَ النَّارِه"
+  },
+  {
+   "id": "riyad-p145-l12",
+   "file": "riyad-145-l12.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    215,
+    915,
+    1056,
+    965
+   ],
+   "crop_size": [
+    841,
+    50
+   ],
+   "crop_sha256": "2091178b63e094ebfa9fbe31ac3f028ba5fc08e68a5fd6de82a66818412eff5a",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "مَعْنَاهُ مَا جَاءَ في حديث أبي هريرة رضي الله عنه : «لِكُلِّ أَحَدٍ مَنزِلٌ فِي الجَنَّةِ،"
+  },
+  {
+   "id": "riyad-p145-l13",
+   "file": "riyad-145-l13.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    210,
+    965,
+    1055,
+    1018
+   ],
+   "crop_size": [
+    845,
+    53
+   ],
+   "crop_sha256": "695c7c8945dea57f742eee33f7c6e50b6a5b809b12abce2a364c671913249e51",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "ومَنزِل في النَّارِ، فالمُؤْمِنُ إذَا دَخَلَ الجَنَّةَ خَلفَهُ الكَافِرُ فِي النَّارِ، لَأَنَّهُ مُسْتَحِقٌ"
+  },
+  {
+   "id": "riyad-p145-l14",
+   "file": "riyad-145-l14.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    214,
+    1018,
+    1055,
+    1070
+   ],
+   "crop_size": [
+    841,
+    52
+   ],
+   "crop_sha256": "ca4c72de0f43f3183855625d69e6d9de52993b1204e4023eb6cb495d15aafbb5",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "لِذلِكَ بِكُفْرِهِ» وَمَعنى «فِكَاكُكَ» : أَنَّكَ كُنْتَ مُعَرَضاً لِدُخُولِ النَّارِ، وَهَذَا فِكَاكُكَ،"
+  },
+  {
+   "id": "riyad-p145-l15",
+   "file": "riyad-145-l15.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    214,
+    1070,
+    1054,
+    1128
+   ],
+   "crop_size": [
+    840,
+    58
+   ],
+   "crop_sha256": "11c27d213c7dce20a2b015df335aaeef4d294dcdb17bba4bb3288f3df027b084",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "لأن الله تعالى قَدْرَ لِلنَّارِ عَدَداً يَمْلَؤُهَا، فَإِذَا دَخَلَهَا الكُفَّارُ بِذُنُوبِهِمْ وكُفْرِهِمْ،"
+  },
+  {
+   "id": "riyad-p145-l16",
+   "file": "riyad-145-l16.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    553,
+    1128,
+    1053,
+    1187
+   ],
+   "crop_size": [
+    500,
+    59
+   ],
+   "crop_sha256": "c128e2996ca2876b4acf1ea5fc7a55afe7cd8467f9798db88fedd3d9a871831e",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "صَارُوا في معنى الفكاك لِلمُسلِمِينَ. والله أعلم."
+  },
+  {
+   "id": "riyad-p145-l17",
+   "file": "riyad-145-l17.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    214,
+    1191,
+    1054,
+    1246
+   ],
+   "crop_size": [
+    840,
+    55
+   ],
+   "crop_sha256": "80b4d4fe50459f5e68470c66b8aaf1a35381d25566f4cc3a0839d3acf90e1834",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "٤٣٣ – وعن ابن عمر رضي الله عنهما قال : سمعت رسول الله، ﷺ، يقول :"
+  },
+  {
+   "id": "riyad-p145-l18",
+   "file": "riyad-145-l18.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    214,
+    1246,
+    1055,
+    1301
+   ],
+   "crop_size": [
+    841,
+    55
+   ],
+   "crop_sha256": "a9dbee07bc20a50d06c9ba3f91e0e30f8e45070df1cc61b95bf9fc6d12c82f8c",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "يُدْنَى الْمُؤْمِنُ يَومَ القِيَامَةِ مِن رَبِّهِ حَتَّى يَضَعَ كَنَفَهُ عَلَيْهِ، فَيُقَرِّرُهُ بِذُنُوبِه، فيقولُ:"
+  },
+  {
+   "id": "riyad-p145-l19",
+   "file": "riyad-145-l19.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    208,
+    1301,
+    1060,
+    1357
+   ],
+   "crop_size": [
+    852,
+    56
+   ],
+   "crop_sha256": "643e12664824e16cdc6b4eaa5afe27138888aec007ee2d9ed92368925f430103",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "أتعرفُ ذَنبَ كَذَا؟ أَتَعرفُ ذَنبٌ كَذَا؟ فيقول : رَبِّ أَعْرِفُ، قال: فَإِنِّي قَد سَتَرْتُهَا"
+  },
+  {
+   "id": "riyad-p145-l20",
+   "file": "riyad-145-l20.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    281,
+    1358,
+    1054,
+    1424
+   ],
+   "crop_size": [
+    773,
+    66
+   ],
+   "crop_sha256": "55db5574755a56b470cc39dbcca14675861d9893b5c3f26dba5530ac7aac1c4e",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "عَلَيكَ في الدُّنيا، وَأَنَا أَغْفِرُها لَكَ اليَومَ، فيُعطى صَحِيفَة حَسَنَاته» متفق عليه."
+  },
+  {
+   "id": "riyad-p145-l21",
+   "file": "riyad-145-l21.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    759,
+    1431,
+    986,
+    1487
+   ],
+   "crop_size": [
+    227,
+    56
+   ],
+   "crop_sha256": "59b50cc4a9fe3732fde0fc2802aa8155cb60683efcd6a870f1e340eb784c2f13",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "كنفه : ستره ورحمته."
+  },
+  {
+   "id": "riyad-p145-l22",
+   "file": "riyad-145-l22.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/145",
+   "page_number": 145,
+   "pageid": 305022,
+   "revid": 616063,
+   "rev_timestamp": "2026-08-07T14:30:22Z",
+   "quality": 3,
+   "crop_box": [
+    209,
+    1497,
+    1050,
+    1564
+   ],
+   "crop_size": [
+    841,
+    67
+   ],
+   "crop_sha256": "eac227b8ede0d2012406b2ec93ef9d108878893bc4bcfd69dcd9b9b03c7ea0c5",
+   "render_sha256": "ea78a9a8c4115ef428cba6cd829df25a20b0d612537192e1e9d5540b42089ca2",
+   "text": "٤٣٤ – وعن ابن مسعود رضي الله عنه، أَنَّ رَجُلًا أَصَابَ مِنِ امْرَأَةٍ قُبْلَةً، فَأَتَى"
+  },
+  {
+   "id": "riyad-p175-l00",
+   "file": "riyad-175-l00.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    222,
+    216,
+    1079,
+    273
+   ],
+   "crop_size": [
+    857,
+    57
+   ],
+   "crop_sha256": "ebc0c105d4594d4617079c0d9b1403d97bb2f3d207e0e1a132cb23c8c2bfd0bb",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "ﷺ «لا تُلْحِفُوا في المسْأَلةِ، فَوَاللهِ لا يَسْأَلُني أَحَدٌ مِنْكُمْ شَيْئًا، فَتُخْرِجَ لَهُ"
+  },
+  {
+   "id": "riyad-p175-l01",
+   "file": "riyad-175-l01.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    399,
+    273,
+    1080,
+    338
+   ],
+   "crop_size": [
+    681,
+    65
+   ],
+   "crop_sha256": "0907591ffa4cd092da3867f6ae71dbd2f7b6b1e06ef7bfc952e8148755f527d0",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "مَسْأَلَتُهُ مِنِّى شَيْئاً وَأَنا لَهُ كارِهُ، فَيُبَارَكَ لهُ فيما أَعْطَيْتُهُ». رواه مسلم."
+  },
+  {
+   "id": "riyad-p175-l02",
+   "file": "riyad-175-l02.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    221,
+    350,
+    1075,
+    407
+   ],
+   "crop_size": [
+    854,
+    57
+   ],
+   "crop_sha256": "f0f4e66855c92eae06fa4435448c061ec5ec593786007213c6e951c8bec44f48",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "٥٢٩ ـ وعن أبي عبد الرحمن عوف بن مالك الأشْجَعِيِّ رضي الله عنه قال: كُنَّا"
+  },
+  {
+   "id": "riyad-p175-l03",
+   "file": "riyad-175-l03.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    221,
+    407,
+    1077,
+    459
+   ],
+   "crop_size": [
+    856,
+    52
+   ],
+   "crop_sha256": "4220aaead7de6f867c92447b86e5eea2ac1ae2e6de007ee9eb0e5811fb80d9d8",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "عِنْدَ رَسُول الله ﷺ تِسْعَةً أَو ثمانِيَةً أَوْ سَبْعَةً فَقَالَ: «أَلا تُبَايِعُونَ رَسُول الله ﷺ»"
+  },
+  {
+   "id": "riyad-p175-l04",
+   "file": "riyad-175-l04.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    221,
+    459,
+    1077,
+    513
+   ],
+   "crop_size": [
+    856,
+    54
+   ],
+   "crop_sha256": "9af173c8d5495834fe8c1b1e9f93360fd594cff0d18b8e6c3fdc593c2f74f193",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "وكُنَّا حَديثي عَهْدٍ ببيعَةٍ، فَقُلْنَا: قَدْ بَايَعْنَاكَ يا رسُولَ اللهِ، ثُمَّ قال: «والا تُبَايِعُونَ"
+  },
+  {
+   "id": "riyad-p175-l05",
+   "file": "riyad-175-l05.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    225,
+    513,
+    1077,
+    565
+   ],
+   "crop_size": [
+    852,
+    52
+   ],
+   "crop_sha256": "905c687e4e5925096e27604147a1f7fa772bc47ae2408c232344fd0517e2ad0d",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "رَسُولَ الله» فَبسطنا أيْدِينا وَقُلْنَا: قَدْ بايعناكَ يا رَسُولَ الله، فَعَلَامَ نُبَايِعُكَ؟ قال:"
+  },
+  {
+   "id": "riyad-p175-l06",
+   "file": "riyad-175-l06.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    220,
+    565,
+    1076,
+    619
+   ],
+   "crop_size": [
+    856,
+    54
+   ],
+   "crop_sha256": "9058b87916fda8552f6938e5bb27917127b6f20cbedeaa53e75ac5bebde4044b",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "على أَنْ تَعْبُدُوا الله ولا تُشْرِكُوا بِهِ شَيْئاً، والصَّلَوَاتِ الخَمْس وَتُطِيعُوا وَأَسَرَّ كلمةً"
+  },
+  {
+   "id": "riyad-p175-l07",
+   "file": "riyad-175-l07.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    220,
+    619,
+    1076,
+    675
+   ],
+   "crop_size": [
+    856,
+    56
+   ],
+   "crop_sha256": "9edf185f819f68d12ad927492c53ef1b2f7505431bc655b23a56122210669379",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "خَفِيَّةً: «وَلَا تَسْأَلُوا النَّاسَ شَيْئاً» فَلَقَدْ رَأَيْتُ بَعْضَ أُولئِكَ النَّفَرِ يَسْقُطُ سَوْطُ أَحَدِهِمْ"
+  },
+  {
+   "id": "riyad-p175-l08",
+   "file": "riyad-175-l08.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    668,
+    675,
+    1075,
+    733
+   ],
+   "crop_size": [
+    407,
+    58
+   ],
+   "crop_sha256": "bbbf67aa32e25115025d9741337ddadd74ed55b80226093b4b52afc11ee592cc",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "فَمَا يَسْأَلُ أَحَداً يُنَاوِلُهُ ايَاهُ. رواه مسلم."
+  },
+  {
+   "id": "riyad-p175-l09",
+   "file": "riyad-175-l09.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    219,
+    740,
+    1070,
+    798
+   ],
+   "crop_size": [
+    851,
+    58
+   ],
+   "crop_sha256": "cd4853b8adbd90f95ff46dee2156f846f65b26bbf8c73657b15286f267c4760f",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "٥٣٠ - وعن ابن عمر رضي الله عنهما أن النبي ﷺ قال: «لَا تَزَالُ المَسْأَلَةُ"
+  },
+  {
+   "id": "riyad-p175-l10",
+   "file": "riyad-175-l10.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    351,
+    798,
+    1075,
+    861
+   ],
+   "crop_size": [
+    724,
+    63
+   ],
+   "crop_sha256": "7576e87c38391accbbef7879afe527825ba6f7b090648634b44c03187de2814e",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "باحَدِكُمْ حَتَّى يَلْقى الله تعالى ولَيْسَ في وَجْهِهِ مُزْعَةُ لَحْم» متفق عليه."
+  },
+  {
+   "id": "riyad-p175-l11",
+   "file": "riyad-175-l11.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    341,
+    864,
+    1004,
+    927
+   ],
+   "crop_size": [
+    663,
+    63
+   ],
+   "crop_sha256": "1aa4ace357c86b954b56ebf67c51c81511cb60ee4a00822d28da263e9c641b6d",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "«المُزْعَةُ» بضم الميم وإسكان الزاي وبالعين المهملة: القطعة."
+  },
+  {
+   "id": "riyad-p175-l12",
+   "file": "riyad-175-l12.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    218,
+    932,
+    1070,
+    990
+   ],
+   "crop_size": [
+    852,
+    58
+   ],
+   "crop_sha256": "7ee2ae24b05939be39bd6355a60504e0550588898157f12d3382c4d37682e687",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "٥٣١ ـ وعنه أن رسول الله ﷺ قال وهو على المِنْبَرِ، وَذَكَرَ الصَّدَقَةَ والتَّعَفُّفَ عَنِ"
+  },
+  {
+   "id": "riyad-p175-l13",
+   "file": "riyad-175-l13.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    216,
+    990,
+    1071,
+    1053
+   ],
+   "crop_size": [
+    855,
+    63
+   ],
+   "crop_sha256": "2c45d6a70f5a883e40d5fde536a567ba8ae08321faeb42e81bddf9dbd9eddb4c",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "المسألة: «اليد العُلْيَا خَيْرٌ مِنَ اليَدِ وَاليَد العُليا هِيَ المُنْفِقَة، والسُّفْلَى هِي السائلة» متفق عليه."
+  },
+  {
+   "id": "riyad-p175-l14",
+   "file": "riyad-175-l14.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    216,
+    1109,
+    1071,
+    1167
+   ],
+   "crop_size": [
+    855,
+    58
+   ],
+   "crop_sha256": "5709ce5d8ddda86a71ba7535db57d0f066d4b9e5b389b1543dabf5b14a49fdc8",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "٥٣٢ - وعن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «مَنْ سَأَلَ"
+  },
+  {
+   "id": "riyad-p175-l15",
+   "file": "riyad-175-l15.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    399,
+    1167,
+    1071,
+    1227
+   ],
+   "crop_size": [
+    672,
+    60
+   ],
+   "crop_sha256": "d373bf6bef626f231d7647a6e1787eba6bf39b550c96196da4d07ae0b8381431",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "النَّاسَ تَكَثُراً فَإنَّما يَسْأَل جَمْراً، فَلْيَسْتَقِل أَوْ لِيَسْتَكْثِر» رواه مسلم."
+  },
+  {
+   "id": "riyad-p175-l16",
+   "file": "riyad-175-l16.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    216,
+    1232,
+    1072,
+    1287
+   ],
+   "crop_size": [
+    856,
+    55
+   ],
+   "crop_sha256": "ad71e7da1bc710d96430a00189d27c0a7ed69ef22de1b721dfa48d46b64ddc30",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "٥٣٣ - وعن سَمُرَةَ بنِ جُندب رضي الله عنه قال: قال رسول اللهِ صَلَّى اللهُ عَلَيْهِ"
+  },
+  {
+   "id": "riyad-p175-l17",
+   "file": "riyad-175-l17.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    215,
+    1287,
+    1071,
+    1346
+   ],
+   "crop_size": [
+    856,
+    59
+   ],
+   "crop_sha256": "46d1dced252407e7256e70e52c739ef1154a34699b49c54c2403114b07e5afc5",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "وآلِهِ وسلَّم : «إنَّ المَسَأَلَةَ كَدُّ يَكُدُّ بها الرّجُلُ وَجْهَهُ، إِلَّا أَنْ يَسأَلَ الرَّجُلُ سُلْطَاناً"
+  },
+  {
+   "id": "riyad-p175-l18",
+   "file": "riyad-175-l18.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    412,
+    1346,
+    1071,
+    1410
+   ],
+   "crop_size": [
+    659,
+    64
+   ],
+   "crop_sha256": "64ffd3a9161aaabb7ee80ac415197dd0403936729f5c2bcb54234ddb967f490a",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "أو في أمْرِ لا بُدَّ مِنْهُ» رواه الترمذي وقال: حديث حسن صحيح."
+  },
+  {
+   "id": "riyad-p175-l19",
+   "file": "riyad-175-l19.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    728,
+    1422,
+    1000,
+    1483
+   ],
+   "crop_size": [
+    272,
+    61
+   ],
+   "crop_sha256": "5eb4bd24580a137ba059453a1d1d05e79954f1619bfa2baaaea8f9c85c01d162",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "«الكدُّ»: الخدش ونحوه."
+  },
+  {
+   "id": "riyad-p175-l20",
+   "file": "riyad-175-l20.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/175",
+   "page_number": 175,
+   "pageid": 305053,
+   "revid": 611805,
+   "rev_timestamp": "2026-07-12T14:35:37Z",
+   "quality": 3,
+   "crop_box": [
+    212,
+    1494,
+    1067,
+    1563
+   ],
+   "crop_size": [
+    855,
+    69
+   ],
+   "crop_sha256": "24112cf56bf18d8140338012e8bb0ab5a45136465cf34e7d1e36f89eacbc0942",
+   "render_sha256": "d69dbfc5067c4ccca8fe0ce42928a00800904037f8311256959742c90fbbed34",
+   "text": "٥٣٤ - وعن ابن مسعود رضي الله عنه قال: قال رسُولُ اللهِ ﷺ: «مَنْ أَصَابَتْهُ"
+  },
+  {
+   "id": "riyad-p216-l00",
+   "file": "riyad-216-l00.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    200,
+    220,
+    1074,
+    276
+   ],
+   "crop_size": [
+    874,
+    56
+   ],
+   "crop_sha256": "198437b4a721d4cb0fc6a224e5963fd8734a91964f2155358231308a62656775",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "أَيُّهَا الَّذِينَ آمَنُوا أَوْفُوا بِالْعُقُودِ ) المائدة: ١. وقال تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لِمَ"
+  },
+  {
+   "id": "riyad-p216-l01",
+   "file": "riyad-216-l01.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    205,
+    276,
+    1073,
+    341
+   ],
+   "crop_size": [
+    868,
+    65
+   ],
+   "crop_sha256": "3ca45bc1b8a8bc1ee5e9fbc867a596042ef4c9e279aa6ab7b16382c44498a298",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "تَقُولُونَ مَا لا تَفْعَلُونَ كَبُرَ مَقْتًا عِنْدَ اللهِ أَنْ تَقُولُوا ما لا مَالاً تَفْعَلُونَ﴾ الصف:"
+  },
+  {
+   "id": "riyad-p216-l02",
+   "file": "riyad-216-l02.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    200,
+    395,
+    1070,
+    452
+   ],
+   "crop_size": [
+    870,
+    57
+   ],
+   "crop_sha256": "a5b65c1a5ca052d7baa252bc79007925587cbaf3e9fc3d7e9e440345e85b27f2",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "٦٨٩ - عن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «آيَةُ المُنَافِقِ"
+  },
+  {
+   "id": "riyad-p216-l03",
+   "file": "riyad-216-l03.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    302,
+    452,
+    1072,
+    510
+   ],
+   "crop_size": [
+    770,
+    58
+   ],
+   "crop_sha256": "04401e69ae509c534fdedf9870321e1c825cf5881e6294686bccc3ce7d20c4b3",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "ثَلاثُ : إِذا حَدَّثَ كَذَبَ، وَإِذا وَعَدَ أَخلَفَ، وَإذَا اؤْتُمِنَ خَانَ» متفق عليه ."
+  },
+  {
+   "id": "riyad-p216-l04",
+   "file": "riyad-216-l04.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    397,
+    518,
+    1005,
+    580
+   ],
+   "crop_size": [
+    608,
+    62
+   ],
+   "crop_sha256": "d0d25ca1d6d0806778b9f04422997b53c8d7cb5c5b9fb06219d6412b280cde03",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "زاد في رواية لمسلم: «وَإِنْ صَامَ وَصَلَّى وَزَعَمَ أَنَّهُ مُسلِمٌ»."
+  },
+  {
+   "id": "riyad-p216-l05",
+   "file": "riyad-216-l05.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    203,
+    580,
+    1068,
+    634
+   ],
+   "crop_size": [
+    865,
+    54
+   ],
+   "crop_sha256": "2e43b4a9fd3b1afec1686efa943a16f7239a0f9e1d6b5854d3d0b89a993bdad1",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "٦٩٠ - وعن عبد الله بن عمرو بن العاص رضي الله عنهما، أن رسول الله صلى الله عليه وسلم"
+  },
+  {
+   "id": "riyad-p216-l06",
+   "file": "riyad-216-l06.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    202,
+    634,
+    1071,
+    688
+   ],
+   "crop_size": [
+    869,
+    54
+   ],
+   "crop_sha256": "1c2227e4029fbf58ade0dca3d63eac1a22eab63f81d3adb8d0e2a77fa2824d57",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "قال : أَرْبَعُ مَنْ كُنَّ فِيهِ كَانَ مُنَافِقاً خَالِصاً. وَمَنْ كَانَتْ فِيهِ خَصْلَةٌ مِنْهَنَّ كَانَتْ فِيهِ"
+  },
+  {
+   "id": "riyad-p216-l07",
+   "file": "riyad-216-l07.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    202,
+    688,
+    1072,
+    744
+   ],
+   "crop_size": [
+    870,
+    56
+   ],
+   "crop_sha256": "4235f5e69c8db266c028b686733f6935f3d03bda32307cd77e02b3551e912054",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "خَصْلَةٌ مِنَ النِّفَاقِ حَتَّى يَدَعَهَا: إذا اؤْتُمِنَ خَانَ، وَإِذا حَدَّثَ كَذَبَ، وَإِذا عَاهَدَ"
+  },
+  {
+   "id": "riyad-p216-l08",
+   "file": "riyad-216-l08.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    694,
+    744,
+    1071,
+    801
+   ],
+   "crop_size": [
+    377,
+    57
+   ],
+   "crop_sha256": "148e42998b97a9982523fdc29676008066b64a211756ed2b18b97effec63855e",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "غدر، وإذا خَاصَمَ فَجَر» متفق عليه"
+  },
+  {
+   "id": "riyad-p216-l09",
+   "file": "riyad-216-l09.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    202,
+    806,
+    1068,
+    862
+   ],
+   "crop_size": [
+    866,
+    56
+   ],
+   "crop_sha256": "fbbed51a5559bd2374a97e6aca1e0ca6a32eab12007a617ceb3cd9454259cb65",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "٦٩١ - وعن جابر رضي الله عنه قال: قال لي النبي صلى الله عليه وسلم : «لَوْ قَدْ جاءَ مالُ"
+  },
+  {
+   "id": "riyad-p216-l10",
+   "file": "riyad-216-l10.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    202,
+    862,
+    1070,
+    916
+   ],
+   "crop_size": [
+    868,
+    54
+   ],
+   "crop_sha256": "edbae482367b06b07614aad2ff050c204bf5ba5785311475ee58a9267471e633",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "الْبَحْرَيْن أَعْطَيْتُكَ هكَذا وهكذا وَهكَذَا فَلَمْ يَجِيءُ مَالُ الْبَحْرَيْنِ حَتَّى قُبِضَ"
+  },
+  {
+   "id": "riyad-p216-l11",
+   "file": "riyad-216-l11.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    200,
+    916,
+    1070,
+    970
+   ],
+   "crop_size": [
+    870,
+    54
+   ],
+   "crop_sha256": "a5b6f88e5014b5be2e8064b264178469c54f00bd2a1e057532f62a2100d13232",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "النبيُّ ، فَلَمَّا جَاءَ مَالُ الْبَحْرَين أَمَر أَبُو بَكْر رضي الله عنه فَنَادَى : مَنْ كَانَ لَهُ"
+  },
+  {
+   "id": "riyad-p216-l12",
+   "file": "riyad-216-l12.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    212,
+    970,
+    1071,
+    1025
+   ],
+   "crop_size": [
+    859,
+    55
+   ],
+   "crop_sha256": "a1dce348482cca2f9ee8ba8b70a148391b2b9a82d0e36ec9551742b1601f198b",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "عند رسول الله عِدَة أَوْ دَيْنَ فَلْيَأْتِنَا . فَأَتَيْتُهُ وَقُلتُ لَهُ : إِنَّ النبي صلى الله عليه وسلم قال"
+  },
+  {
+   "id": "riyad-p216-l13",
+   "file": "riyad-216-l13.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    207,
+    1025,
+    1076,
+    1085
+   ],
+   "crop_size": [
+    869,
+    60
+   ],
+   "crop_sha256": "a065a66097e2d84b91bdd66a23429fec672ff27c3cfea5e465677a40232b30d1",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "لي كَذَا وَكَذَا، فَحَتَّى لي حَتْيَةً، فَعَدَدْتُهَا ، فَأذا هِيَ خَمْسُمِائَةٍ، فقال لي :"
+  },
+  {
+   "id": "riyad-p216-l14",
+   "file": "riyad-216-l14.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    864,
+    1085,
+    1076,
+    1142
+   ],
+   "crop_size": [
+    212,
+    57
+   ],
+   "crop_sha256": "2a8c3143a870ebc60f2625338a3a3305a6c64be2a20c596afbc6d8ffeea9c8e0",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "مثليها . متفق عليه"
+  },
+  {
+   "id": "riyad-p216-l15",
+   "file": "riyad-216-l15.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    342,
+    1170,
+    945,
+    1236
+   ],
+   "crop_size": [
+    603,
+    66
+   ],
+   "crop_sha256": "2bb29410f9db85f1caa517dd0ef564e1e20e002ce1abdbf88bf49b521f69a040",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "٨٧ - باب المحافظة على ما اعتاده من الخير"
+  },
+  {
+   "id": "riyad-p216-l16",
+   "file": "riyad-216-l16.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    204,
+    1239,
+    1005,
+    1298
+   ],
+   "crop_size": [
+    801,
+    59
+   ],
+   "crop_sha256": "26c50830304dfb1b83ef942378a4e829314d8f784f0ac2b6f689185a8770a74d",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "قال الله تعالى : ﴿ إِنَّ اللهَ لا يُغَيِّرُ مَا بِقَوْمٍ حَتَّى يُغَيِّرُوا مَا بِأَنْفُسِهِمْ"
+  },
+  {
+   "id": "riyad-p216-l17",
+   "file": "riyad-216-l17.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    203,
+    1298,
+    1071,
+    1354
+   ],
+   "crop_size": [
+    868,
+    56
+   ],
+   "crop_sha256": "46f6e58781c3d876c6211c4c32c42e2dc6f6bbcc199c4a1c7bb5ed86b23158c1",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "الرعد: ١١. وقال تعالى: ﴿وَلا تَكُونُوا كَالَّتي نَقَضَتْ غَزْلَهَا مِنْ بَعْدِ قُوَّةٍ"
+  },
+  {
+   "id": "riyad-p216-l18",
+   "file": "riyad-216-l18.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    846,
+    1354,
+    1072,
+    1408
+   ],
+   "crop_size": [
+    226,
+    54
+   ],
+   "crop_sha256": "90f5af4888b1a0f94402c3a777e18baadf50b7ac69d5af452c161e3dfc0fc7f6",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "أنكاثاً) النحل : ٩٢ ."
+  },
+  {
+   "id": "riyad-p216-l19",
+   "file": "riyad-216-l19.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    494,
+    1415,
+    1006,
+    1479
+   ],
+   "crop_size": [
+    512,
+    64
+   ],
+   "crop_sha256": "cd801291d7bc20f1f414e003e30e5b8349fac5b6f7906d3a82c037b92ba481dc",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "وَالأَنْكَاتُ : جَمْعُ ذِكْثٍ، وَهُوَ الْغَزْلُ المَنْقُوضُ."
+  },
+  {
+   "id": "riyad-p216-l20",
+   "file": "riyad-216-l20.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/216",
+   "page_number": 216,
+   "pageid": 305081,
+   "revid": 611909,
+   "rev_timestamp": "2026-07-13T13:36:26Z",
+   "quality": 3,
+   "crop_box": [
+    203,
+    1484,
+    1089,
+    1553
+   ],
+   "crop_size": [
+    886,
+    69
+   ],
+   "crop_sha256": "164ae0c417e601bb0f512e0d2f79ad4636bebb7b51ab2f8977c871974b14ca26",
+   "render_sha256": "871d775de5341ac666e99421e030188cdc8a8d6a4fdbb65c39e0b6f6fe513bd5",
+   "text": "وقال تعالى: ﴿وَلا يَكُونُوا كَالَّذِينَ أوتُوا الْكِتَابَ مِنْ قَبْلُ فَطَالَ عَلَيْهِمُ الْأَمَدُ"
+  },
+  {
+   "id": "riyad-p355-l00",
+   "file": "riyad-355-l00.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    209,
+    218,
+    1051,
+    273
+   ],
+   "crop_size": [
+    842,
+    55
+   ],
+   "crop_sha256": "f8fcff2fc6019165708dd24dda7060e7364f4340bb1f7df7f112ecc1ab75fd9c",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "١٢٩١ - وَعَنْ سَلْمَانَ، رَضِيَ اللَّهُ عَنْهُ ، قَالَ : سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ :"
+  },
+  {
+   "id": "riyad-p355-l01",
+   "file": "riyad-355-l01.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    206,
+    273,
+    1054,
+    327
+   ],
+   "crop_size": [
+    848,
+    54
+   ],
+   "crop_sha256": "e684e6fc29c90e0e654756d4839eb8f68c17d4f0a43032793de7e02660c94552",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "رِباطُ يَوْمٍ وَلَيْلَةٍ خَيْرٌ مِنْ صِيَامٍ شَهْرٍ وَقِيَامِهِ، وَإِنْ مَاتَ فِيهِ جَرَىٰ عَلَيْهِ عَمَلُهُ الَّذِي"
+  },
+  {
+   "id": "riyad-p355-l02",
+   "file": "riyad-355-l02.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    517,
+    327,
+    1055,
+    386
+   ],
+   "crop_size": [
+    538,
+    59
+   ],
+   "crop_sha256": "228bf11c6aa2d897468a1bb4b9ab99af91ef1ce69c0d52ce6104c5c1aec71d49",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "كانَ يَعْمَلُ، وَأُجْرِيَ رِزْقُهُ، وَأَمِنَ الفَتَّانَ» رواهُ مُسلم."
+  },
+  {
+   "id": "riyad-p355-l03",
+   "file": "riyad-355-l03.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    206,
+    393,
+    1054,
+    447
+   ],
+   "crop_size": [
+    848,
+    54
+   ],
+   "crop_sha256": "9e565c5d0111c015e3ffbca57418f483a63cceec1facf6dc4a9b23f434f1d0cd",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "١٢٩٢ - وعَنْ فضالة بن عُبَيْد رَضِي اللَّهُ عَنْهُ ، أَنَّ رَسُولَ اللَّهِ ، قَالَ : كُلُّ -"
+  },
+  {
+   "id": "riyad-p355-l04",
+   "file": "riyad-355-l04.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    206,
+    447,
+    1055,
+    503
+   ],
+   "crop_size": [
+    849,
+    56
+   ],
+   "crop_sha256": "35ca3ccd938c5796b7b64ba5eb68bd6a9ad950ef9e70e104843a61c9918208cc",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "مَيِّتٍ يُحْتَمُ عَلى عَمَلِهِ إِلَّا الْمُرَابِطَ في سَبيلِ اللَّهِ، فَإِنَّهُ يَنْمِي لَهُ عَمَلُهُ إِلَى يَوْمِ"
+  },
+  {
+   "id": "riyad-p355-l05",
+   "file": "riyad-355-l05.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    206,
+    503,
+    1053,
+    566
+   ],
+   "crop_size": [
+    847,
+    63
+   ],
+   "crop_sha256": "8bf6f568fecce0b89895651902a76f9a4b3caa7d564881b7d8535a06bf5c94f5",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "القِيامَةِ، وَيُؤَمَنُ من فِتْنَةِ القَبْرِ» رواه أبو داود والترمذي وَقَالَ: حديثٌ حَسَنٌ"
+  },
+  {
+   "id": "riyad-p355-l06",
+   "file": "riyad-355-l06.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    213,
+    621,
+    1056,
+    676
+   ],
+   "crop_size": [
+    843,
+    55
+   ],
+   "crop_sha256": "e04822c63327b601edaf071908efd0f99b913627da073fac6652c01f9e1f83a7",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "١٢٩٣ - وَعَنْ عُثْمَانَ، رَضِيَ اللهُ عَنْهُ، قَالَ: سَمِعْتُ رَسُولَ اللهِ ، يَقُولُ :"
+  },
+  {
+   "id": "riyad-p355-l07",
+   "file": "riyad-355-l07.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    207,
+    676,
+    1055,
+    733
+   ],
+   "crop_size": [
+    848,
+    57
+   ],
+   "crop_sha256": "c7b716b7b7194baee9bff9157706d489e6807f023a5ce24cfa7ba3588e9ba591",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "رباطُ يَوْم في سَبِيلِ اللهِ خَيْرٌ مِنْ أَلْفِ يَوْمٍ فِيمَا سِوَاهُ مِنَ المَنازِل » رواه"
+  },
+  {
+   "id": "riyad-p355-l08",
+   "file": "riyad-355-l08.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    656,
+    733,
+    1054,
+    789
+   ],
+   "crop_size": [
+    398,
+    56
+   ],
+   "crop_sha256": "bbfa151286c99cbaa6af8b1b609172372476aba35f45f0a646c94829b4dff02a",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "الترمذي وقال : حديثٌ حَسَنٌ صحيحٌ ."
+  },
+  {
+   "id": "riyad-p355-l09",
+   "file": "riyad-355-l09.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    208,
+    795,
+    1054,
+    851
+   ],
+   "crop_size": [
+    846,
+    56
+   ],
+   "crop_sha256": "cde103d9a9ceff2687e72df3f949b6d166464bb12584bdd32f5d3a33e71e80cd",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "١٢٩٤ - وَعَنْ أَبي هريرةَ رَضِيَ اللَّهُ عَنْهُ ، قَالَ : قَالَ رسولُ اللَّهِ صلى الله عليه وسلم : «تَضَمَّنَ"
+  },
+  {
+   "id": "riyad-p355-l10",
+   "file": "riyad-355-l10.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    208,
+    851,
+    1055,
+    904
+   ],
+   "crop_size": [
+    847,
+    53
+   ],
+   "crop_sha256": "e1697dcd0b20449cb30975f522c29570fc72a090e4f24c42db94958431b37f18",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "اللَّهُ لِمَنْ خَرَجَ في سَبيلِهِ، لا يُخْرِجُهُ إِلا جِهَادُ في سَبِيلي، وَإِيمان بي وَتَصْدِيقٌ"
+  },
+  {
+   "id": "riyad-p355-l11",
+   "file": "riyad-355-l11.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    208,
+    904,
+    1056,
+    957
+   ],
+   "crop_size": [
+    848,
+    53
+   ],
+   "crop_sha256": "042cd9510f57af666afb4e6ca544cf838a8e30090379fd544ec5a392ec64b160",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "بِرُسُلي ، فهو ضامن علي أن أُدْخِلَهُ الجَنَّةَ، أَوْ أُرْجِعَهُ إِلَى مَنْزِلِهِ الَّذِي خَرَجَ مِنْهُ"
+  },
+  {
+   "id": "riyad-p355-l12",
+   "file": "riyad-355-l12.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    209,
+    957,
+    1055,
+    1010
+   ],
+   "crop_size": [
+    846,
+    53
+   ],
+   "crop_sha256": "700b2c15fdce289c640ecb8a1bd03157b33b1cbc6aece53358dc346d4a417117",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "بما نَالَ مِنْ أَجْرٍ، أَوْ غَنِيمَةٍ. وَالَّذِي نَفْسُ مُحَمَّدٍ بِيَدِهِ مَا مِنْ كَلْمٍ يُعْلَمُ فِي سَبيل"
+  },
+  {
+   "id": "riyad-p355-l13",
+   "file": "riyad-355-l13.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    215,
+    1010,
+    1055,
+    1062
+   ],
+   "crop_size": [
+    840,
+    52
+   ],
+   "crop_sha256": "de7f1580a88f159d1fb8ab551a15ebabe52deb51ac4b3c4125191ee0febbf601",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "الله إلا جاءَ يَوْمَ القِيَامَةِ كَهَيْتَتِهِ يَوْمَ كُلِمَ، لَوْنُهُ لَوْنُ دَم ، وَرِيحُهُ رِيحُ مِسْكِ ."
+  },
+  {
+   "id": "riyad-p355-l14",
+   "file": "riyad-355-l14.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    211,
+    1062,
+    1056,
+    1115
+   ],
+   "crop_size": [
+    845,
+    53
+   ],
+   "crop_sha256": "12a1749a5e18878369853f628b962b835d62984aeae724e382fde5a592e9478f",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "وَالَّذِي نَفْسُ مُحَمَّدٍ بِيَدِهِ لَوْلا أَنْ أَشُقَّ عَلى المُسْلِمِينَ مَا فَعَدْتُ خِلَافَ سَرِيَّةٍ"
+  },
+  {
+   "id": "riyad-p355-l15",
+   "file": "riyad-355-l15.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    209,
+    1115,
+    1057,
+    1168
+   ],
+   "crop_size": [
+    848,
+    53
+   ],
+   "crop_sha256": "19fcaa9f1e046518369d9cd89b004254491062ee7e4322ab12e4928497b98e4f",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "تَغْزُو فِي سَبِيلِ اللَّهِ أَبَداً ، ولكِنْ لا أَجِدُ سَعَة فَأَحْمِلَهُمْ وَلَا يَجِدُونَ سَعَةً، وَيَشُقُ"
+  },
+  {
+   "id": "riyad-p355-l16",
+   "file": "riyad-355-l16.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    212,
+    1168,
+    1056,
+    1221
+   ],
+   "crop_size": [
+    844,
+    53
+   ],
+   "crop_sha256": "e249152621839818567994251139498de59bbb3d9f03021dd81285a30eb5d943",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "عَلَيْهِمْ أَن يَتَخَلَّفُوا عَنِّي . وَالَّذِي نَفْسُ مُحَمَّدٍ بِيَدِهِ. لَودِدْتُ أني أغزو في سَبِيل"
+  },
+  {
+   "id": "riyad-p355-l17",
+   "file": "riyad-355-l17.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    210,
+    1221,
+    1055,
+    1279
+   ],
+   "crop_size": [
+    845,
+    58
+   ],
+   "crop_sha256": "8515801fbb2764208e215ceaa15a61c9e104c9ef2c829f41282d6d757f130681",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "اللهِ، فَأَقْتَلَ، ثُمَّ أَغزو، فَأُقتل، ثُمَّ أَغزو، فَأَقتل» رواه مسلم وروى البخاري"
+  },
+  {
+   "id": "riyad-p355-l18",
+   "file": "riyad-355-l18.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    789,
+    1311,
+    1056,
+    1373
+   ],
+   "crop_size": [
+    267,
+    62
+   ],
+   "crop_sha256": "4411320fdc519a4b76e2cbad5274c5f173d574ed90863d4b4ad6065ab1baf439",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "الكَلَّمُ : الجرح."
+  },
+  {
+   "id": "riyad-p355-l19",
+   "file": "riyad-355-l19.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    211,
+    1379,
+    1058,
+    1435
+   ],
+   "crop_size": [
+    847,
+    56
+   ],
+   "crop_sha256": "26eed7de8c185b010d4146154e53bdf7e3ea433c36b4d54b8b440c95e1096ef3",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "١٢٩٥ - وَعَنْهُ قَالَ: قَالَ رَسُولُ الله صلى الله عليه وسلم: «ما مِنْ مَكلوم يُعْلَمُ في سَبِيلِ اللَّهِ"
+  },
+  {
+   "id": "riyad-p355-l20",
+   "file": "riyad-355-l20.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/355",
+   "page_number": 355,
+   "pageid": 305235,
+   "revid": 612213,
+   "rev_timestamp": "2026-07-15T13:40:16Z",
+   "quality": 3,
+   "crop_box": [
+    210,
+    1435,
+    1058,
+    1500
+   ],
+   "crop_size": [
+    848,
+    65
+   ],
+   "crop_sha256": "28cdb91fbadf223378e749b09b15a729600c26774bea272c199ee86f827b3363",
+   "render_sha256": "e31a9e162bfa0ecf0832966641a59e240150ebc1f2df37b7ff32b40569803e31",
+   "text": "إلا جاءَ يَوْمَ القِيامَةِ، وَكَلَّمُهُ يَدْمَى : اللوْنُ لونُ دَم ، والريحُ رِيحُ مِسْكٍ، متفق"
+  },
+  {
+   "id": "riyad-p426-l00",
+   "file": "riyad-426-l00.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    351,
+    194,
+    925,
+    259
+   ],
+   "crop_size": [
+    574,
+    65
+   ],
+   "crop_sha256": "f3511b79a70d37f9bf5e375a68e841f283dbc574d74b6948465b0fb09746fb1e",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "٢٦٣ ـ باب بیان غلظ تحريم شهادة الزور"
+  },
+  {
+   "id": "riyad-p426-l01",
+   "file": "riyad-426-l01.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    197,
+    263,
+    1005,
+    320
+   ],
+   "crop_size": [
+    808,
+    57
+   ],
+   "crop_sha256": "71c907906bcd87ae0f0cf2c40e9d5eca7406f3207d65c59e6a829fcb98505c1f",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "قَالَ اللهُ تَعَالَى : واجْتَنِبُوا قَوْلَ الرُّورِ الحج : ٣٠ وقال تعالى : ولا"
+  },
+  {
+   "id": "riyad-p426-l02",
+   "file": "riyad-426-l02.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    198,
+    320,
+    1074,
+    374
+   ],
+   "crop_size": [
+    876,
+    54
+   ],
+   "crop_sha256": "3c119734b04005c1f8ef8726b454a11971db07b59b0b5d7d5182f7d788de9d37",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلمٌ ) الإسراء : ٣٦ . وقالَ تَعَالَى: ﴿ما يَلْفِظُ مِنْ قَوْلٍ إِلَّا"
+  },
+  {
+   "id": "riyad-p426-l03",
+   "file": "riyad-426-l03.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    204,
+    374,
+    1073,
+    427
+   ],
+   "crop_size": [
+    869,
+    53
+   ],
+   "crop_sha256": "abf682b91bcca67292971fc2163d0252ebc6578959f8eb7113cd20d8853253a2",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "لدَيْهِ رَقِيبٌ عَتِيدٌ ) ق : ١٨ . وقالَ تَعَالَى: ﴿إِنَّ رَبَّكَ لَبِالْمِرْصَادِ الفجر: ١٤ ."
+  },
+  {
+   "id": "riyad-p426-l04",
+   "file": "riyad-426-l04.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    469,
+    427,
+    1072,
+    485
+   ],
+   "crop_size": [
+    603,
+    58
+   ],
+   "crop_sha256": "c16fde2d91d6b7c7737c9e6d913bf4899624744ce4784519e0509073018024e6",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "وقال تَعَالَى : ﴿وَالَّذِينَ لا يَشْهَدُونَ الزُّورَ الفرقان : ٧٢."
+  },
+  {
+   "id": "riyad-p426-l05",
+   "file": "riyad-426-l05.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    199,
+    493,
+    1067,
+    548
+   ],
+   "crop_size": [
+    868,
+    55
+   ],
+   "crop_sha256": "897ebe241ab3aa2c6ced1c028556ca92dfa9dc592c614066af47522772a48099",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "١٥٥٠ - وعن أبي بَكْرَةَ رضي اللهُ عَنْهُ قالَ : قال رسولُ اللهِ صلى الله عليه وسلم : «أَلَا أُنَبِّئُكُم"
+  },
+  {
+   "id": "riyad-p426-l06",
+   "file": "riyad-426-l06.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    199,
+    548,
+    1072,
+    601
+   ],
+   "crop_size": [
+    873,
+    53
+   ],
+   "crop_sha256": "30d907de7656a881904d44889f2ea2fd01074eb92137de3616c4ac04726fb3a7",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "بأكبر الكبائر؟ قُلْنَا : بلى يا رسولَ الله قَالَ: «الإشْرَاكُ بالله، وعُقُوقُ الوَالِدَيْنِ»"
+  },
+  {
+   "id": "riyad-p426-l07",
+   "file": "riyad-426-l07.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    199,
+    601,
+    1072,
+    658
+   ],
+   "crop_size": [
+    873,
+    57
+   ],
+   "crop_sha256": "78f661133c08a4ae550af3069427da85b4e78fc933cf78882e1d7a55672013c1",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "وكانَ مُتَّكِئاً فَجَلَسَ ، فقال : أَلا وقَوْلُ النُّورِ! فما زالَ يُكَرِّرُها حتى قلنا: لَيْتَهُ"
+  },
+  {
+   "id": "riyad-p426-l08",
+   "file": "riyad-426-l08.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    854,
+    658,
+    1072,
+    716
+   ],
+   "crop_size": [
+    218,
+    58
+   ],
+   "crop_sha256": "0afe7b8c904fbb51d84076913dc1cd5eaa0dfa801e55f531c92c03b65db4aa07",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "سَكَتَ . متفق عليه ."
+  },
+  {
+   "id": "riyad-p426-l09",
+   "file": "riyad-426-l09.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    349,
+    750,
+    924,
+    815
+   ],
+   "crop_size": [
+    575,
+    65
+   ],
+   "crop_sha256": "2b315114591e98f5bab2df72d0dd6ddca3f90c35b57dbd5504a3f2c59079aec0",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "٢٦٤ ـ باب تحريم لعن إنسان بعينه أو دابة"
+  },
+  {
+   "id": "riyad-p426-l10",
+   "file": "riyad-426-l10.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    199,
+    819,
+    1067,
+    876
+   ],
+   "crop_size": [
+    868,
+    57
+   ],
+   "crop_sha256": "3d4397981d3ef8f8840dbc4f09736675340034af0900995b758c9b15ce857893",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "١٥٥١ - عن أَبي زَيْدٍ ثابتِ بنِ الصَّحاكِ الأنصاري رضي اللهُ عَنْهُ، وهو من"
+  },
+  {
+   "id": "riyad-p426-l11",
+   "file": "riyad-426-l11.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    199,
+    876,
+    1070,
+    928
+   ],
+   "crop_size": [
+    871,
+    52
+   ],
+   "crop_sha256": "9d1709590b653aaaa1d1ba16a030a0fad3e8fcfcb315fc586b78ef0cabf8130f",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "بَيْعَةِ الرّضوانِ قال : قَالَ رَسُولُ اللهِ صلى الله عليه وسلم : مَن حَلَفَ عَلى يَمِين بِمِلَّةٍ غَيْرِ الإِسْلامِ"
+  },
+  {
+   "id": "riyad-p426-l12",
+   "file": "riyad-426-l12.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    198,
+    928,
+    1071,
+    982
+   ],
+   "crop_size": [
+    873,
+    54
+   ],
+   "crop_sha256": "7a12ea92dd906316ac009426bcbed2929527f45d795de1cc66777114c268d16e",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "كاذباً مُتَعَمِّداً، فَهُوَ كَمَا قَالَ، وَمَنْ قَتَلَ نَفْسَهُ بِشيءٍ، عُذْبَ بِهِ يَوْمَ القِيَامَةِ، وَلَيْسَ"
+  },
+  {
+   "id": "riyad-p426-l13",
+   "file": "riyad-426-l13.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    382,
+    982,
+    1071,
+    1046
+   ],
+   "crop_size": [
+    689,
+    64
+   ],
+   "crop_sha256": "a778ccc3eafaa07cdd25ee31fbec4385a641a8a714b660447068c406693fbc96",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "عَلى رَجُلٍ نَذْرُ فِيمَا لا يَمْلِكُهُ، وَلَعْنُ المُؤْمِنِ كَقَتْلِهِ» متفق عليه ."
+  },
+  {
+   "id": "riyad-p426-l14",
+   "file": "riyad-426-l14.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    201,
+    1072,
+    1072,
+    1129
+   ],
+   "crop_size": [
+    871,
+    57
+   ],
+   "crop_sha256": "fea6d744f8065e324ac19ee1474ccacf232394c76045919f2ac66bcaa4cf8596",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "١٥٥٢ - وعن أبي هُرَيْرَةَ رضي اللهُ عَنْهُ أَنَّ رَسُولَ اللهِ صلى الله عليه وسلم : قال : «لا يَنْبَغِي"
+  },
+  {
+   "id": "riyad-p426-l15",
+   "file": "riyad-426-l15.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    697,
+    1129,
+    1074,
+    1178
+   ],
+   "crop_size": [
+    377,
+    49
+   ],
+   "crop_sha256": "66497b44d544361adab7d34066f047c004827436cda4d3f600a20412fc690ba1",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "لِصِدِّيقٍ أَنْ يَكُونَ لَعَاناً» رواه مسلم ."
+  },
+  {
+   "id": "riyad-p426-l16",
+   "file": "riyad-426-l16.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    201,
+    1178,
+    1075,
+    1234
+   ],
+   "crop_size": [
+    874,
+    56
+   ],
+   "crop_sha256": "3874140af1d70981922345fda0755147eda35f83a33ea4026ca13e03849a2910",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "١٥٥٣ - وعن أبي الدَّرْدَاءِ رَضِيَ اللَّهُ عَنْهُ قالَ: قالَ رَسُولُ اللهِ صلى الله عليه وسلم: «لا يَكُونُ"
+  },
+  {
+   "id": "riyad-p426-l17",
+   "file": "riyad-426-l17.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    492,
+    1234,
+    1073,
+    1293
+   ],
+   "crop_size": [
+    581,
+    59
+   ],
+   "crop_sha256": "4fa795f080da6bcb0df4b323914cf051480726f81b841c58b35e5f6c2312b4c2",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "اللَّعَانُونَ شُفَعَاءَ ، وَلا شُهَدَاءَ يَوْمَ القِيَامَة» رواه مسلم ."
+  },
+  {
+   "id": "riyad-p426-l18",
+   "file": "riyad-426-l18.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    200,
+    1300,
+    1072,
+    1356
+   ],
+   "crop_size": [
+    872,
+    56
+   ],
+   "crop_sha256": "6d89a9601383909e2acb3092ddcc68376d1a9750dcaeade6faadf5c80bba8820",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "١٥٥٤ - وعَنْ سَمُرَةَ بْنِ جُندُبٍ رضيَ اللهُ عَنْهُ قَالَ: قالَ رَسُولُ اللهِ صلى الله عليه وسلم : لا"
+  },
+  {
+   "id": "riyad-p426-l19",
+   "file": "riyad-426-l19.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    199,
+    1356,
+    1075,
+    1413
+   ],
+   "crop_size": [
+    876,
+    57
+   ],
+   "crop_sha256": "dbda499497f496db6a9acda73209ebc547968d948a6fc18b32fb559d1b69916c",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "تَلاعَنُوا بِلَعْنَةِ الله، وَلا بِغَضَبِهِ، وَلا بِالنَّارِ» رواه أبو داود، والترمذي وقالا : حديث"
+  },
+  {
+   "id": "riyad-p426-l20",
+   "file": "riyad-426-l20.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    911,
+    1413,
+    1077,
+    1470
+   ],
+   "crop_size": [
+    166,
+    57
+   ],
+   "crop_sha256": "8fdaaf89ca5d08b95a18a4d8f93ffa682b2437466773e2e022f0c5245328908f",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "حَسَنٌ صَحِيحٌ."
+  },
+  {
+   "id": "riyad-p426-l21",
+   "file": "riyad-426-l21.png",
+   "book": "riyad",
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/426",
+   "page_number": 426,
+   "pageid": 305314,
+   "revid": 612361,
+   "rev_timestamp": "2026-07-16T13:38:34Z",
+   "quality": 3,
+   "crop_box": [
+    200,
+    1476,
+    1075,
+    1543
+   ],
+   "crop_size": [
+    875,
+    67
+   ],
+   "crop_sha256": "51255db5b5bae0153ae175a4e1e55dddb53f89a4af323fcf432ef43274029475",
+   "render_sha256": "87f8efb2cbd92b280479f8264a772254718befd7a3046872cc97c341cf779e39",
+   "text": "١٥٥٥ - وعن ابن مسعودٍ رَضِيَ اللَّهُ عَنْهُ قالَ: قالَ رَسُولُ اللهِ صلى الله عليه وسلم : «لَيْسَ"
+  },
+  {
+   "id": "araa-p101-l00",
+   "file": "araa-101-l00.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    200,
+    206,
+    1089,
+    262
+   ],
+   "crop_size": [
+    889,
+    56
+   ],
+   "crop_sha256": "8af36a31b89ee1ff590b9f63e6bc21969cd7217d35eba5315195364ddf617992",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "رعايتهم ؟ وكيف نأمل أن نرى في هؤلاء الموظفين خضوعا تاما والحكومة تنظر الى"
+  },
+  {
+   "id": "araa-p101-l01",
+   "file": "araa-101-l01.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    199,
+    262,
+    1084,
+    315
+   ],
+   "crop_size": [
+    885,
+    53
+   ],
+   "crop_sha256": "e5370d2f66a868456311f980d2b31b75f6adf32c5f22432bd98973eac3113584",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "جميع مساوئهم بعين الاعضاء حاسبة حساب كثير من النواب المشاغبين ؟ ثم قالت"
+  },
+  {
+   "id": "araa-p101-l02",
+   "file": "araa-101-l02.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    202,
+    315,
+    1090,
+    366
+   ],
+   "crop_size": [
+    888,
+    51
+   ],
+   "crop_sha256": "b03562ba2cf4d4d305c47027097e9f0ccd10f5484afb1c958fa8311326070a1c",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "تلك الجريدة مستنتجة : ننتظر من الدولة التي تخبط في ادارة خطوطها الحديدية خبط"
+  },
+  {
+   "id": "araa-p101-l03",
+   "file": "araa-101-l03.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    200,
+    366,
+    1088,
+    417
+   ],
+   "crop_size": [
+    888,
+    51
+   ],
+   "crop_sha256": "60928cb6cfb84ce1470cdc3144330f9b7ae99695afb6b77ea59612abc7ea6fc4",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "عشواء أن تسلك محجة الصواب فتترك الشركات حرة في ادارة خطوطها غير ملزمة"
+  },
+  {
+   "id": "araa-p101-l04",
+   "file": "araa-101-l04.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    202,
+    417,
+    1091,
+    471
+   ],
+   "crop_size": [
+    889,
+    54
+   ],
+   "crop_sha256": "5c93be3ecb91c9bfe7a1ef7050913c21a94b4ee75511814adbe0655a896aa1e9",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "إياها أموراً ممقوتة شاهدت هي بنفسها ماذا تجر هذه الامور وراءها من النتائج المضرة.»"
+  },
+  {
+   "id": "araa-p101-l05",
+   "file": "araa-101-l05.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    212,
+    471,
+    1029,
+    524
+   ],
+   "crop_size": [
+    817,
+    53
+   ],
+   "crop_sha256": "2606bf66bdeb455d21dbe3e1a4184b82eda1037671cd4fb26c92063986c5d248",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "ولكن هذا الأمل لاغ ، فالدولة – أي النواب المسيرون للدولة - ما فتئت تجور"
+  },
+  {
+   "id": "araa-p101-l06",
+   "file": "araa-101-l06.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    202,
+    524,
+    1086,
+    577
+   ],
+   "crop_size": [
+    884,
+    53
+   ],
+   "crop_sha256": "878f339e6ea23f3c92afa2aaa12743864b7c74aa373b127340244ba551c5c17c",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "علي الشركات وتحملها ما لا تطيق وتحث على عدم النظام وعلى زيادة مطاليب موظفيها"
+  },
+  {
+   "id": "araa-p101-l07",
+   "file": "araa-101-l07.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    202,
+    577,
+    1089,
+    627
+   ],
+   "crop_size": [
+    887,
+    50
+   ],
+   "crop_sha256": "35a3cfd6383d55b21a4e67c4ee2596daf128e8464bfabcd031741de9766741de",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "غير أن مقادير الأمور التي هي فوق الخطب أنت بدرس تجريبى جديد لا ريب في"
+  },
+  {
+   "id": "araa-p101-l08",
+   "file": "araa-101-l08.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    200,
+    627,
+    1088,
+    679
+   ],
+   "crop_size": [
+    888,
+    52
+   ],
+   "crop_sha256": "eaaacf8e4b2ea274fe7443a9d088206b3bd8b4074387fb95715f318317462df9",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "أنه. سيصبح مفهوما : فقد ذكرت منذ بضع سنين في مقالة نشرتها في احدى المجلات"
+  },
+  {
+   "id": "araa-p101-l09",
+   "file": "araa-101-l09.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    202,
+    679,
+    1088,
+    733
+   ],
+   "crop_size": [
+    886,
+    54
+   ],
+   "crop_sha256": "a954ecaadf5f10b24f96ce77e97f638ad7be8a237ca98997c9198f800f39d7b4",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "أن من نتائج مداخلة الحكومة الجائر في أمور الشركات هو هبوط قيم أسهم هذه"
+  },
+  {
+   "id": "araa-p101-l10",
+   "file": "araa-101-l10.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    200,
+    733,
+    1087,
+    784
+   ],
+   "crop_size": [
+    887,
+    51
+   ],
+   "crop_sha256": "688eb606910bbdffa827b2080a32d9a1fdbbddaa248d9e4e81299a4c298fa311",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "الشركات أي نزول أثمان عنصر ثابت من عناصر ثروة البلاد العامة ، وما لبث هذا"
+  },
+  {
+   "id": "araa-p101-l11",
+   "file": "araa-101-l11.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    208,
+    786,
+    1087,
+    842
+   ],
+   "crop_size": [
+    879,
+    56
+   ],
+   "crop_sha256": "af8e95040790e2992e7d15d5fc9f1392495b83d81aed3a984216ecca46a79999",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "التنبؤ أن تحقق بسرعة ، إذ إنه أصاب أكثر الأسهم سقوط عظيم حتى أنه بلغ ١٧"
+  },
+  {
+   "id": "araa-p101-l12",
+   "file": "araa-101-l12.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    202,
+    842,
+    1087,
+    894
+   ],
+   "crop_size": [
+    885,
+    52
+   ],
+   "crop_sha256": "f582cc26395cb64022d24a803a9939276c4b73636a7f07b880150657324f5efb",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "في المئة في شركة ( ليون ) ، فبعد أن كان سعر سهم هذه الشركة في المصفق"
+  },
+  {
+   "id": "araa-p101-l13",
+   "file": "araa-101-l13.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    201,
+    894,
+    1083,
+    944
+   ],
+   "crop_size": [
+    882,
+    50
+   ],
+   "crop_sha256": "7d9da8338785f3553941b09ccb1ca7ff80a592d440452ae0061e3d385ae1abc9",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "٣٨٥را فرنكا في شهر شباط سنة ١٩٠٩ صار ١٥ر١ فرنكا في شهر شباط سنة"
+  },
+  {
+   "id": "araa-p101-l14",
+   "file": "araa-101-l14.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    198,
+    944,
+    1080,
+    1000
+   ],
+   "crop_size": [
+    882,
+    56
+   ],
+   "crop_sha256": "5745e681d11b2474e482355114f8738def7d37470c8ea3a7f5bad106b60aa7ba",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "١٩١١ ، ولكي يكون هذا الدرس التجريبي ذا تأثير مفيد يجب أن يستمر الهبوط"
+  },
+  {
+   "id": "araa-p101-l15",
+   "file": "araa-101-l15.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    854,
+    1000,
+    1085,
+    1049
+   ],
+   "crop_size": [
+    231,
+    49
+   ],
+   "crop_sha256": "6cd1375f0d56211e73b8a3e79b6a5a7ac23ce745c7581106170dfb2b3bda0345",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "أكثر من ذي قبل."
+  },
+  {
+   "id": "araa-p101-l16",
+   "file": "araa-101-l16.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    197,
+    1049,
+    1024,
+    1102
+   ],
+   "crop_size": [
+    827,
+    53
+   ],
+   "crop_sha256": "a4e046812549307dbc6a3fe0883c4ee1c5f5e3e2e7a01730c508c2e1d3199e06",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "وتؤدي العلل الواحدة الى نتائج واحدة ، ولذلك لا نعجب مصادفتنا في"
+  },
+  {
+   "id": "araa-p101-l17",
+   "file": "araa-101-l17.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    197,
+    1102,
+    1083,
+    1154
+   ],
+   "crop_size": [
+    886,
+    52
+   ],
+   "crop_sha256": "9cf4f479e8300ce5dab96a3df8066e910737370ca2233467261ceca84c676731",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "اسطولنا الحربي فوضى كالتي في خطوط الدولة الحديدية ، واليك تقرير مقرر ميزانية"
+  },
+  {
+   "id": "araa-p101-l18",
+   "file": "araa-101-l18.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    554,
+    1154,
+    1084,
+    1206
+   ],
+   "crop_size": [
+    530,
+    52
+   ],
+   "crop_sha256": "4ce9806e0dbd37854bf43a2a0623b8bb3cb00ecec6dfbabc1c5fbc99a555d4c8",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "البحرية الذي نتخذه دليلا كافيًا على صحة قولنا :"
+  },
+  {
+   "id": "araa-p101-l19",
+   "file": "araa-101-l19.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    196,
+    1206,
+    1021,
+    1257
+   ],
+   "crop_size": [
+    825,
+    51
+   ],
+   "crop_sha256": "1237d1021c093aa5f2f6f41c32189a31b3d7902c5e251add654f744711b7d56a",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "« ولقد أنفقت المانيا منـذ سنة ١٨٩١ حتى سنة ١٩٠٦ على بحريتها ٢١٥٠٨"
+  },
+  {
+   "id": "araa-p101-l20",
+   "file": "araa-101-l20.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    194,
+    1257,
+    1081,
+    1308
+   ],
+   "crop_size": [
+    887,
+    51
+   ],
+   "crop_sha256": "98a77bd26fed4dcb372d93a301bd9c2edad1e4a07644fe848ff73ee8f7ae5371",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "ملايين وأنفقت فرنسا ٣٫٨٠٩ ملايين ، ومع أن الفرق ٣٠٠ر١ مليون فان المانيا"
+  },
+  {
+   "id": "araa-p101-l21",
+   "file": "araa-101-l21.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    192,
+    1308,
+    1080,
+    1362
+   ],
+   "crop_size": [
+    888,
+    54
+   ],
+   "crop_sha256": "30050f4fc85d67fd8bd57b32cf24232238be7ec8cf6ec98c045a3535254e4201",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "استطاعت أن تبنى لها أسطولاً أقوى من أسطول فرنسا. فهذه الارقام تكفى لانتقاد"
+  },
+  {
+   "id": "araa-p101-l22",
+   "file": "araa-101-l22.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    190,
+    1362,
+    1080,
+    1413
+   ],
+   "crop_size": [
+    890,
+    51
+   ],
+   "crop_sha256": "c379c65acbae6aea0ff03be522cb712e41e2ef7882e1f2226b9d6b306ca3b7c5",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "إدارتنا ، ولا يزال الرأي العام غير مبال بذلك، فيجب لتحريكه واثارة مجلس النواب"
+  },
+  {
+   "id": "araa-p101-l23",
+   "file": "araa-101-l23.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    190,
+    1413,
+    1081,
+    1467
+   ],
+   "crop_size": [
+    891,
+    54
+   ],
+   "crop_sha256": "f9914c8cddcad090fc1a732dac5e0cf01f9d5e050c7560d7557b7dd9e375fc0e",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "وقوع كوارث هائلة وحدوث نكبات عظيمة وسفك دماء كثيرة لا إلقاء خطب وتلاوة"
+  },
+  {
+   "id": "araa-p101-l24",
+   "file": "araa-101-l24.png",
+   "book": "araa",
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "crop_box": [
+    185,
+    1467,
+    1077,
+    1528
+   ],
+   "crop_size": [
+    892,
+    61
+   ],
+   "crop_sha256": "881a9613b03db418bd2bec7ad11b46040e25ca8bea4033786c3d76c5ff103b66",
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "text": "بيانات. ها إن المدرعتين (فارفاده) و ( لوتان ) تغرقان بعد غرق المدرعات (سوللی)"
+  },
+  {
+   "id": "adab-p50-l00",
+   "file": "adab-050-l00.png",
+   "book": "adab",
+   "page_title": "صفحة:الأدب الصغير لابن المقفع.pdf/50",
+   "page_number": 50,
+   "pageid": 303538,
+   "revid": 607914,
+   "rev_timestamp": "2026-04-22T05:52:36Z",
+   "quality": 3,
+   "crop_box": [
+    42,
+    393,
+    1188,
+    454
+   ],
+   "crop_size": [
+    1146,
+    61
+   ],
+   "crop_sha256": "2db004b9a1620edffd491893704b2d01190fb73994ed016e30353622db0c581b",
+   "render_sha256": "566dc71025d832fb1f3e6d36328aa9809db24fb737f0dafe64777146bbd887db",
+   "text": "والحَاجَةُ مَعَ الْمحَبَّةِ خَيْرٌ مِنَ الْغِنَى مَعَ الْبِغْضَةِ."
+  },
+  {
+   "id": "adab-p50-l01",
+   "file": "adab-050-l01.png",
+   "book": "adab",
+   "page_title": "صفحة:الأدب الصغير لابن المقفع.pdf/50",
+   "page_number": 50,
+   "pageid": 303538,
+   "revid": 607914,
+   "rev_timestamp": "2026-04-22T05:52:36Z",
+   "quality": 3,
+   "crop_box": [
+    42,
+    541,
+    1188,
+    600
+   ],
+   "crop_size": [
+    1146,
+    59
+   ],
+   "crop_sha256": "0e02264e74af7e5310cf2c69bc440fc0ee1289581d0c6adfc556cc7c9ddd641b",
+   "render_sha256": "566dc71025d832fb1f3e6d36328aa9809db24fb737f0dafe64777146bbd887db",
+   "text": "الدُّنْيا دُوَلٌ. فَمَا كانَ لَكَ مِنْها أَتاكَ عَلى ضَعْفِكَ ، وما"
+  },
+  {
+   "id": "adab-p50-l02",
+   "file": "adab-050-l02.png",
+   "book": "adab",
+   "page_title": "صفحة:الأدب الصغير لابن المقفع.pdf/50",
+   "page_number": 50,
+   "pageid": 303538,
+   "revid": 607914,
+   "rev_timestamp": "2026-04-22T05:52:36Z",
+   "quality": 3,
+   "crop_box": [
+    100,
+    629,
+    1188,
+    687
+   ],
+   "crop_size": [
+    1088,
+    58
+   ],
+   "crop_sha256": "52abf3278cd76cfd4de5756b1bc951284062414219b32e5d2919cdb8b3c8b5c5",
+   "render_sha256": "566dc71025d832fb1f3e6d36328aa9809db24fb737f0dafe64777146bbd887db",
+   "text": "كان عَلَيْكَ لَمْ تَدْفَعْهُ بِقُوَّتِكَ."
+  },
+  {
+   "id": "adab-p50-l03",
+   "file": "adab-050-l03.png",
+   "book": "adab",
+   "page_title": "صفحة:الأدب الصغير لابن المقفع.pdf/50",
+   "page_number": 50,
+   "pageid": 303538,
+   "revid": 607914,
+   "rev_timestamp": "2026-04-22T05:52:36Z",
+   "quality": 3,
+   "crop_box": [
+    42,
+    788,
+    1188,
+    858
+   ],
+   "crop_size": [
+    1146,
+    70
+   ],
+   "crop_sha256": "c3d6a44c8012738cf4521b46e17b05ff2a5061a0c362c1b01254fe702efeeaca",
+   "render_sha256": "566dc71025d832fb1f3e6d36328aa9809db24fb737f0dafe64777146bbd887db",
+   "text": "إِذَا جُعِلَ الْكَلَامُ مَثَلًا، كانَ ذَلِكَ أَوْضَحَ لِلْمَنْطقِ"
+  },
+  {
+   "id": "adab-p50-l04",
+   "file": "adab-050-l04.png",
+   "book": "adab",
+   "page_title": "صفحة:الأدب الصغير لابن المقفع.pdf/50",
+   "page_number": 50,
+   "pageid": 303538,
+   "revid": 607914,
+   "rev_timestamp": "2026-04-22T05:52:36Z",
+   "quality": 3,
+   "crop_box": [
+    42,
+    877,
+    1188,
+    949
+   ],
+   "crop_size": [
+    1146,
+    72
+   ],
+   "crop_sha256": "a3821f2433a359becd1800245a73b9c5cce34c7e00f4fff54e21f52128d0b316",
+   "render_sha256": "566dc71025d832fb1f3e6d36328aa9809db24fb737f0dafe64777146bbd887db",
+   "text": "وأَبْيَنَ في الْمَعْنَى وآنَقَ لِلسَّمْعِ وَأَوْسَعَ لِشُعُوبُ الْحَدِيثِ."
+  },
+  {
+   "id": "adab-p50-l05",
+   "file": "adab-050-l05.png",
+   "book": "adab",
+   "page_title": "صفحة:الأدب الصغير لابن المقفع.pdf/50",
+   "page_number": 50,
+   "pageid": 303538,
+   "revid": 607914,
+   "rev_timestamp": "2026-04-22T05:52:36Z",
+   "quality": 3,
+   "crop_box": [
+    69,
+    1048,
+    1188,
+    1106
+   ],
+   "crop_size": [
+    1119,
+    58
+   ],
+   "crop_sha256": "8ee9f6a099116951bd98fcd1ff91dd6e5ab5fe1e410766340c96525aacc53c82",
+   "render_sha256": "566dc71025d832fb1f3e6d36328aa9809db24fb737f0dafe64777146bbd887db",
+   "text": "أَشَدُّ الْفَاقَةِ عَدَمُ الْعَقْل، واشَدُّ الوَحْدَةِ وَحْدَة اللجُوجِ."
+  },
+  {
+   "id": "adab-p50-l06",
+   "file": "adab-050-l06.png",
+   "book": "adab",
+   "page_title": "صفحة:الأدب الصغير لابن المقفع.pdf/50",
+   "page_number": 50,
+   "pageid": 303538,
+   "revid": 607914,
+   "rev_timestamp": "2026-04-22T05:52:36Z",
+   "quality": 3,
+   "crop_box": [
+    96,
+    1135,
+    1188,
+    1197
+   ],
+   "crop_size": [
+    1092,
+    62
+   ],
+   "crop_sha256": "9a81c67e94a75e466cea47830dee8fe6095f0d8de6a1444180d224ae911aa3e5",
+   "render_sha256": "566dc71025d832fb1f3e6d36328aa9809db24fb737f0dafe64777146bbd887db",
+   "text": "ولَا مالَ أَفْضَلُ مِنَ الْعَقْل، ولَا أَنِيس آنَسُ مِنَ الٱسْتِشارَةِ."
+  },
+  {
+   "id": "adab-p50-l07",
+   "file": "adab-050-l07.png",
+   "book": "adab",
+   "page_title": "صفحة:الأدب الصغير لابن المقفع.pdf/50",
+   "page_number": 50,
+   "pageid": 303538,
+   "revid": 607914,
+   "rev_timestamp": "2026-04-22T05:52:36Z",
+   "quality": 3,
+   "crop_box": [
+    95,
+    1304,
+    1188,
+    1374
+   ],
+   "crop_size": [
+    1093,
+    70
+   ],
+   "crop_sha256": "bec95dbf2b03a272734ec77b2dfc4c3575204c2fa164000054829c6f093c02e6",
+   "render_sha256": "566dc71025d832fb1f3e6d36328aa9809db24fb737f0dafe64777146bbd887db",
+   "text": "مِمَّا يُعتَبَرُ بِهِ صَلَاحُ الصالِحِ وحُسْنُ نَظرِهِ لِلنَّاسِ،"
+  }
+ ]
+}

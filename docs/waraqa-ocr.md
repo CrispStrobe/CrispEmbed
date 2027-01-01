@@ -173,6 +173,142 @@ panel first.
 - `tests/test_waraqa.py`: offline wiring checks (stage selector, registry
   entries and pinned hashes, converter/runtime/diff contracts, env docs).
 
+## Real-scan Arabic print CER panel (1 January 2027)
+
+Frozen panel `wikisource-arabic-print-3books-v1`: 185 line crops from nine
+proofread `Page:` pages (namespace 104, quality level 3) of three Arabic
+Wikisource books whose scanned PDFs are on Wikimedia Commons. Receipts are in
+`tests/results/waraqa/20270101/` (`manifest.json`, `panel-summary.json`,
+`cer-panel-{f16,q6_k,q8_0}.json`, `cer-panel-tesseract-ara.json`); the 185
+grayscale PNG crops are committed under `tests/data/waraqa-panel/`.
+
+### Sources, revisions and licences
+
+Every page's text is CC-BY-SA-4.0 (Arabic Wikisource); the Commons scan files
+are public domain. Per-page `revid`, `pageid`, quality level, render URL and
+render SHA-256 are in `manifest.json`.
+
+| Book (Commons file) | Index | File licence | Selected pages (all quality 3, lines) |
+|---|---|---|---|
+| رياض الصالحين (دار الريان).pdf — al-Nawawi, دار الريان Cairo print, scan dated 1900 | فهرس:رياض الصالحين (دار الريان).pdf | Public domain, `PD-old-100` (author d. 1277) | 34 (22), 89 (22), 145 (23), 175 (21), 216 (21), 355 (21), 426 (22) = 152 lines |
+| الآراء والمعتقدات (1926) - غوستاف لوبون.pdf — Gustave Le Bon, Arabic translation, 1926 Cairo print | فهرس:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf | Public domain, `PD-two` (`PD-Egypt` + `PD-US-expired`) | 101 (25) = 25 lines |
+| الأدب الصغير لابن المقفع.pdf — Ibn al-Muqaffaʿ, ed. Ahmad Zaki Pasha, 1911 Egypt print (AUB/ACO scan) | فهرس:الأدب الصغير لابن المقفع.pdf | Public domain, `PD-old-70-expired` | 50 (8) = 8 lines |
+
+Text coverage of the 185 lines (15,506 characters): 8,566 Arabic letters, 3,886
+tashkeel marks (U+064B..U+0652), 8 ornate Quranic brackets (﴿ ﴾), one dagger
+alif (U+0670), 12 ﷺ ligatures, 162 Arabic-Indic digits, no Latin letters.
+Rows carry fully vocalized classical hadith with Quran quotations (riyad),
+modern unvocalized book print with punctuation and digits (araa) and a
+low-contrast microfilm-style 1911 scan (adab). Small-high Quranic annotation
+marks U+06D6..U+06ED happen not to occur in these pages.
+
+### Cropping and pairing
+
+Page renders are the 1280px Wikimedia PDF-page thumbnails (SHA-256 frozen in
+the manifest). A horizontal-projection cropper normalises the background
+(Gaussian blur sigma = 0.02 x width, diff > 28, 2x2 open, full-height dark
+border bars whitened) and segments lines either at row-profile peaks/valleys
+(`prominence` 0.03, valley cut capped at 0.62 x line pitch; riyad, araa) or with
+a row-density threshold and 4-row gap merge (0.025 threshold, minimum band
+height 0.028 x page height; the noisy adab scan). Each line is cropped to its
+band, trimmed horizontally to columns holding more than 2% of band height ink
+plus 8 px padding, and stored as grayscale PNG.
+
+Ground truth is the rendered page text (`action=parse`, which resolves the
+proofread templates — `{{خطأ}}` displays the printed wrong form) with lines
+keeping at least five Arabic letters (ornaments, rules, page numbers dropped).
+Bands are paired one-to-one with GT lines in reading order only when the band
+count equals the GT line count and per-line checks pass: band height between
+0.55x and 1.8x the median, non-space character count divided by band width
+within 0.5x-2.0x the median, and uniform right margin (x1 standard deviation
+<= 2% of width). Pages 216 and 426 also passed the count/height/width checks
+but contain a centred chapter heading and indented definition lines, so the
+margin rule was relaxed for them after Tesseract spot checks on six bands of
+each confirmed the pairing. 19 tested pages were rejected and recorded with the
+failing check in `manifest.json` (`rejected_pages`): mostly line-count
+mismatches between detected bands and proofread line breaks (including riyad
+174, where several printed lines carry two wikitext lines), plus width-ratio
+and margin outliers. No page was selected by OCR accuracy.
+
+### Normalisation variants
+
+All variants are implemented in `tools/bench_waraqa_panel.py` and recorded in
+the receipts: `raw` (NFC, whitespace collapsed, everything kept as printed);
+`nfkc` (NFKC, Unicode format characters such as bidi marks removed);
+`nfkc_nopunct` (also removes P* punctuation, keeps diacritics/Quranic marks);
+`nfkc_nomarks` (also removes tashkeel U+064B..U+0652/U+0653..U+065F, tatweel
+U+0640, U+0670, Quranic annotation U+0610..U+061A/U+06D6..U+06ED/U+08D3..U+08FF
+and ornate brackets U+FD3E/U+FD3F); `nfkc_nomarks_nopunct` (nomarks plus P*
+punctuation, the "norm" headline below); and
+`nfkc_nomarks_nopunct_nospace` (all whitespace removed). CER is Levenshtein over
+codepoints, WER over whitespace words; micro and macro (per-line mean) are both
+reported, as are exact lines.
+
+### Results (local CPU, 1 January 2027)
+
+Waraqa runs used `build/test-waraqa <gguf> <crop> --bench` (4 threads, greedy
+CTC; model SHA-256 checked against the published files:
+`1b3fe9b7…821d2`, `9ce8cb38…1a8c`, `a75689af…2f58`). Tesseract-LSTM
+`ara` is `/opt/homebrew/bin/tesseract` 5.5.2 with `-l ara --psm 13` (raw line)
+on the identical crops.
+
+| Model | raw CER micro / macro | norm CER micro / macro | raw WER micro / macro | norm WER micro / macro | exact (norm) | mean ms/line |
+|---|---|---|---|---|---|---|
+| Waraqa v1 F16 | 0.0861 / 0.0926 | 0.0226 / 0.0229 | 0.3797 / 0.4001 | 0.0556 / 0.0601 | 121/185 | 1191 |
+| Waraqa v1 `q6_k` | 0.0860 / 0.0926 | 0.0227 / 0.0230 | 0.3810 / 0.4012 | 0.0560 / 0.0606 | 120/185 | 1194 |
+| Waraqa v1 `q8_0` | 0.0860 / 0.0923 | 0.0226 / 0.0229 | 0.3789 / 0.3971 | 0.0556 / 0.0601 | 121/185 | 208 |
+| Tesseract-LSTM `ara` | 0.2420 / 0.2454 | 0.1383 / 0.1394 | 0.7040 / 0.7323 | 0.3402 / 0.3550 | 8/185 | 703 |
+
+CER micro across every normalisation variant (WER micro in parentheses):
+
+| Variant | F16 | `q6_k` | `q8_0` | Tesseract `ara` |
+|---|---|---|---|---|
+| raw | 0.0861 (0.3797) | 0.0860 (0.3810) | 0.0860 (0.3789) | 0.2420 (0.7040) |
+| nfkc | 0.0743 (0.3594) | 0.0742 (0.3607) | 0.0742 (0.3586) | 0.2486 (0.7076) |
+| nfkc_nopunct | 0.0652 (0.2742) | 0.0650 (0.2742) | 0.0651 (0.2737) | 0.2378 (0.6579) |
+| nfkc_nomarks | 0.0388 (0.1704) | 0.0391 (0.1720) | 0.0388 (0.1695) | 0.1579 (0.4443) |
+| nfkc_nomarks_nopunct | 0.0226 (0.0556) | 0.0227 (0.0560) | 0.0226 (0.0556) | 0.1383 (0.3402) |
+| nfkc_nomarks_nopunct_nospace | 0.0227 (0.3243) | 0.0228 (0.3297) | 0.0227 (0.3243) | 0.1492 (0.9459) |
+
+Per-book norm (`nfkc_nomarks_nopunct`) CER / WER and raw CER:
+
+| Subset (lines) | F16 norm CER / WER (raw CER) | `q6_k` norm CER / WER (raw CER) | `q8_0` norm CER / WER (raw CER) | Tesseract norm CER / WER (raw CER) |
+|---|---|---|---|---|
+| riyad vocalized hadith (152) | 0.0218 / 0.0405 (0.0904) | 0.0219 / 0.0410 (0.0902) | 0.0218 / 0.0405 (0.0902) | 0.1235 / 0.2873 (0.2371) |
+| araa modern print (25) | 0.0291 / 0.1401 (0.0374) | 0.0291 / 0.1401 (0.0380) | 0.0291 / 0.1401 (0.0380) | 0.1169 / 0.4459 (0.1311) |
+| adab 1911 microfilm scan (8) | 0.0124 / 0.0769 (0.1363) | 0.0124 / 0.0769 (0.1382) | 0.0124 / 0.0769 (0.1382) | 0.6615 / 1.3385 (0.7294) |
+
+Observations and limits:
+
+- On these 185 real-scan lines the three Waraqa recipes are within 0.0001 CER of
+  each other (14/185 hypotheses differ F16 vs `q6_k`, 10/185 F16 vs `q8_0`);
+  `q6_k` misses one line that F16/`q8_0` read exactly. No 4-bit recipe has a
+  real-scan CER yet, so 4-bit publication remains gated.
+- Raw CER is dominated by tashkeel/Quranic-mark placement and punctuation;
+  stripping marks and punctuation (`norm`) moves F16 from 0.0861 to 0.0226 and
+  Tesseract from 0.2420 to 0.1383. Tesseract emits bidi format characters, so
+  its `nfkc` CER is slightly above its raw CER.
+- The 8-line adab subset is a noisy 1911 microfilm scan; it carries
+  diacritics-heavy classical prose but is too small to rank models alone.
+- Timings are local wall-clock observations, not a controlled speed comparison:
+  the F16 and `q6_k` sweeps ran while other work shared the host (1191/1194 ms
+  per line mean, maxima 10.2/26.2 s), whereas `q8_0` ran idle (208 ms mean).
+  Each line spawns a fresh `test-waraqa` process (model load included in wall
+  time, excluded from `total_ms`). Tesseract's 703 ms per line includes process
+  start-up on every crop.
+- The panel is small (nine pages, three books, one modern book and one scan per
+  classical book), uses greedy CTC without an LM for Waraqa and single-line
+  `--psm 13` without LM tuning for Tesseract, and crops lines with a projection
+  heuristic rather than DBNet. It is a first frozen real-scan panel, not a
+  general quality claim, and it is not hosted CI.
+- Qari 2B was not run: the working public repos are
+  `NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct` (Apache-2.0, `qwen2_vl` 2B),
+  `NAMAA-Space/Qari-OCR-0.1-VL-2B-Instruct` and
+  `NAMAA-Space/Qari-OCR-0.2.2.1-VL-2B-Instruct` (both Apache-2.0 PEFT adapters);
+  the old `Qari/*` ids return 401. A Qwen2-VL 2B comparison needs a hosted GPU
+  (Colab/Kaggle) and its own image/prompt recipe, so Qari remains an explicit
+  open gate.
+
 ## Open gates
 
 - No hosted CI run and no WASM/browser build yet. The three GGUFs are
@@ -180,10 +316,13 @@ panel first.
   readback from the Hub and a local online smoke (`-m waraqa-v1`,
   `-m waraqa-v1-q6_k`, `-m waraqa-v1-q8_0`) on 31 December 2026, not by a
   hosted CI consumer test.
-- Arabic printing CER on real scans against Tesseract-LSTM `ara` and Qari 2B is
-  not measured; the single fixture and rendered lines are not a quality claim.
-  Inter-word spacing, diacritics and Quranic marks need an independent panel,
-  and any 4-bit quantized publication needs its own CER gate.
+- The 185-line real-scan panel above measures Waraqa F16/`q6_k`/`q8_0` against
+  Tesseract-LSTM `ara`; it is small and has no Qari 2B comparison yet. A 4-bit
+  quantized publication still needs its own real-scan CER gate (no 4-bit row
+  was measured here), and a larger hosted panel (more books, more modern print,
+  small-high Quranic annotation marks U+06D6..U+06ED, named-book held-out
+  split) is the next evidence step for any improvement claim.
 - The upstream page helper (line cropping, gentle contrast normalization) is not
-  part of this recognizer; callers supply the line crop (DBNet or BLLA).
+  part of this recognizer; callers supply the line crop (DBNet or BLLA). The
+  panel uses a committed projection cropper, not the DBNet pipeline.
 - v1-int8 ONNX conversion, a 4-bit publication and multi-line batching are open.
