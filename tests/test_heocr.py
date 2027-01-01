@@ -34,6 +34,9 @@ class HeocrWiring(unittest.TestCase):
             "heocr-handwriting-v1.4": "heocr-handwriting-v1.4-f16.gguf",
             "heocr-handwriting-v1.4-f16": "heocr-handwriting-v1.4-f16.gguf",
             "heocr-handwriting-v1.4-q8_0": "heocr-handwriting-v1.4-q8_0.gguf",
+            "heocr-handwriting-mobile": "heocr-handwriting-mobile-v1.0-f16.gguf",
+            "heocr-handwriting-mobile-f16": "heocr-handwriting-mobile-v1.0-f16.gguf",
+            "heocr-handwriting-mobile-q8_0": "heocr-handwriting-mobile-v1.0-q8_0.gguf",
         }
         for alias, filename in aliases.items():
             self.assertIn(f'{{ "{alias}", "{filename}"', mgr)
@@ -81,6 +84,53 @@ class HeocrWiring(unittest.TestCase):
             self.assertIn(key, converter)
         self.assertIn("--parity-image", converter)
         self.assertIn('name not in ("position_embedding", "head.weight")', converter)
+
+    def test_mobile_converter_contract(self):
+        converter = text("models/convert-heocr-to-gguf.py")
+        # per-channel int8 DequantizeLinear resolution (conv weights/biases) and
+        # per-column MatMulInteger weights, with variable encoder topology read
+        # from the graph instead of the v1.4 constants.
+        for key in ("_dequant_values", 'node.op_type == "DequantizeLinear"', 'op_type == "MatMulInteger"',
+                    "head_shapes", "attn_scales", "block_channels", "stem_channels",
+                    "heocr.stem_channels", '"--source"', '"--name"'):
+            self.assertIn(key, converter)
+        self.assertNotIn("if layers != 8:", converter)
+        runtime = text("src/heocr_ocr.cpp")
+        for key in ("c->head_dim", "c->attn_scale", "num_blocks", "cnn_channels.size()",
+                    "1.0f / std::sqrt((float)c->head_dim)"):
+            self.assertIn(key, runtime)
+        self.assertNotIn("expected head_dim 64", runtime)
+        # v1.4 byte compatibility: the topology keys beyond the v1.4 baseline are
+        # only written when they differ from it.
+        self.assertIn("if info[\"stem_channels\"] != STEM_CHANNELS:", converter)
+
+    def test_mobile_dequant_semantics(self):
+        """Per-channel/per-column int8 DequantizeLinear math matches ONNX."""
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("numpy not installed")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("convert_heocr", ROOT / "models/convert-heocr-to-gguf.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        # per-column MatMulInteger weight [in, out] (mobile onnx::MatMul_498 layout)
+        q = np.array([[1, 2], [3, 4]], dtype=np.int8)
+        scale = np.array([0.5, 0.25], dtype=np.float32)
+        zp = np.array([0, -1], dtype=np.int8)
+        out = mod._dequant_values(q, scale, zp, 1, "test")
+        np.testing.assert_allclose(out, np.array([[0.5, 0.75], [1.5, 1.25]], dtype=np.float32), rtol=0, atol=0)
+        # per-output-channel conv weight [out, in, kh, kw] (axis 0) with int32 bias
+        qc = np.arange(8, dtype=np.int8).reshape(2, 1, 2, 2)
+        out_c = mod._dequant_values(qc, np.array([0.125, 2.0], np.float32), np.array([0, 4], np.int8), 0, "test")
+        self.assertEqual(out_c[0].ravel().tolist(), [0.0, 0.125, 0.25, 0.375])
+        self.assertEqual(out_c[1].ravel().tolist(), [(v - 4) * 2.0 for v in (4, 5, 6, 7)])
+        qb = np.array([100, -20], dtype=np.int32)
+        out_b = mod._dequant_values(qb, np.array([0.01, 0.02], np.float32), np.array([0, 0], np.int32), 0, "bias")
+        np.testing.assert_allclose(out_b, np.array([1.0, -0.4], np.float32), rtol=0, atol=1e-7)
+        # per-tensor scalar
+        out_s = mod._dequant_values(np.array([2, -3], np.int8), np.float32(0.5), np.int8(1), 1, "t")
+        np.testing.assert_allclose(out_s, np.array([0.5, -2.0], np.float32), rtol=0, atol=0)
 
     def test_runtime_contract(self):
         runtime = text("src/heocr_ocr.cpp")
@@ -130,6 +180,50 @@ class HeocrWiring(unittest.TestCase):
         self.assertEqual(fixture["dataset"], "HeOCR/hebrew-handwriting-lines-v1")
         self.assertEqual(fixture["licence"], "CC0-1.0")
         self.assertTrue((ROOT / "tests/data/heocr" / fixture["file"]).exists())
+
+    def test_mobile_records(self):
+        d = ROOT / "tests/results/heocr/20270101"
+        for name in ("stage-parity-f32.txt", "stage-parity-f16.txt", "stage-parity-int8-reference-f32.txt",
+                     "quant-sweep.json", "cer-panel.json", "cer-panel-manifest.json", "publish.json"):
+            self.assertTrue((d / name).exists(), name)
+        sweep = json.loads(text("tests/results/heocr/20270101/quant-sweep.json"))
+        self.assertEqual(sweep["profile"], "heocr-reader-handwriting-mobile-v1.0")
+        self.assertEqual(sweep["recipes"]["f32"]["summary"]["lines_exact"], 9)
+        self.assertEqual(sweep["recipes"]["f16"]["summary"]["lines_exact"], 9)
+        self.assertEqual(sweep["recipes"]["f16"]["summary"]["argmax_mismatches"], 0)
+        self.assertIn("default", sweep["recommendation"])
+        parity = text("tests/results/heocr/20270101/stage-parity-f32.txt")
+        self.assertIn("cos_min=1.0000000", parity)
+        self.assertNotIn(" FAIL", parity)
+        self.assertIn("mismatches=0/", parity)
+        f16 = text("tests/results/heocr/20270101/stage-parity-f16.txt")
+        self.assertNotIn(" FAIL", f16)
+        doc = text("docs/heocr-ocr.md")
+        self.assertIn("heocr-reader-handwriting-mobile", doc)
+        self.assertIn("heocr-handwriting-mobile-v1.0", doc)
+        self.assertIn("20270101", doc)
+
+    def test_mobile_publish_record(self):
+        record = json.loads(text("tests/results/heocr/20270101/publish.json"))
+        self.assertEqual(record["upstream"], "HeOCR/heocr-reader-handwriting-mobile")
+        self.assertEqual(record["upstream_file_sha256"],
+                         "522e1cbad6f2c6501ba20c24e6717812b679bae66bd9db546d615b3d61f351f9")
+        self.assertEqual(record["upstream_license"], "apache-2.0")
+        self.assertEqual(record["destination"], "cstr/heocr-handwriting-mobile-v1.0-GGUF")
+        self.assertTrue(record["published"])
+        self.assertEqual(record["visibility_after_checks"], "public")
+        revision = record["hub_revision"]
+        self.assertRegex(revision, r"^[0-9a-f]{40}$")
+        mgr = text("examples/cli/model_mgr.cpp").replace('"\n      "', "")
+        hashes = text("examples/cli/model_hashes.h")
+        for row in record["files"].values():
+            self.assertIn(f'"{row["filename"]}"', mgr)
+            self.assertRegex(row["sha256"], r"^[0-9a-f]{64}$")
+            url = f"https://huggingface.co/cstr/heocr-handwriting-mobile-v1.0-GGUF/resolve/{revision}/{row['filename']}"
+            self.assertIn(url, mgr)
+            self.assertIn(f'"{url}",\n      "{row["sha256"]}"', hashes)
+        doc = text("docs/heocr-ocr.md")
+        self.assertIn(revision, doc)
 
     def test_env_docs(self):
         env = text("docs/environment-variables.md")

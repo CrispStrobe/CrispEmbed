@@ -156,6 +156,8 @@ def main():
     ap.add_argument("--binary", required=True, help="test-heocr binary")
     ap.add_argument("--out", required=True)
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--profile", default="heocr-reader-handwriting-v1.4",
+                    help="profile label recorded in the JSON (e.g. heocr-reader-handwriting-mobile-v1.0)")
     ap.add_argument("--timeout", type=float, default=600.0)
     args = ap.parse_args()
 
@@ -199,7 +201,7 @@ def main():
             subsets[key] = {"lines": len(sub), **{f"norm_{k}": v for k, v in summarize(sub, "norm").items()}}
 
     doc = {
-        "profile": "heocr-reader-handwriting-v1.4",
+        "profile": args.profile,
         "dataset": manifest["dataset"],
         "dataset_revision": manifest["dataset_revision"],
         "dataset_license": manifest["licence"],

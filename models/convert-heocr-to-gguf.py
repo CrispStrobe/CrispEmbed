@@ -56,13 +56,20 @@ from pathlib import Path
 
 import numpy as np
 
-# Fixed architecture of the heocr-reader-handwriting graph (verified from the
-# ONNX nodes and initializers; the converters asserts every one of these).
+# Default HTR-VT topology of heocr-reader-handwriting v1.4.  The converter now
+# reads the topology from the ONNX graph instead of asserting these: v1.4 is
+# the 8-layer / hidden 512 / 8-head model with float32 conv weights, while the
+# distilled mobile v1.0 sibling is 4 layers / hidden 256 / 4 heads with
+# per-output-channel int8 conv DequantizeLinear weights/biases and per-column
+# int8 MatMul weights.  The defaults below are only used as the v1.4 metadata
+# baseline (so a v1.4 conversion stays byte-identical) and for the decoder
+# hyperparameters the GGUF carries.
 STEM_CHANNELS = 80
 BLOCK_CHANNELS = (80, 160, 160, 320, 320)
 NUM_HEADS = 8
 HEAD_DIM = 64
 POOL_KERNELS = ((2, 2), (2, 2), (2, 1), (2, 1))
+ATTN_SCALE_PERMILLE = 125
 SCALES = (1.0, 0.9, 1.1)
 MIN_WIDTH = 4
 MAX_WIDTH = 2048
@@ -112,7 +119,7 @@ def transposed(a):
 
 
 def dequantize(wp, name):
-    """Reconstruct the float weight of an ONNX Runtime int8 MatMul weight."""
+    """Reconstruct the float weight of a per-tensor int8 MatMul weight."""
     base = name[: -len("_quantized")] if name.endswith("_quantized") else name
     q = wp[base + "_quantized"]
     scale = float(wp[base + "_scale"])
@@ -120,69 +127,144 @@ def dequantize(wp, name):
     return (q.astype(np.float32) - zp) * scale
 
 
+def _dequant_values(q, scale, zp, axis, what):
+    """ONNX DequantizeLinear semantics: (q - zp) * scale in float32.
+
+    ``scale``/``zp`` are either scalars (per-tensor) or 1-D with one entry per
+    output channel along ``axis`` (per-channel, mobile conv weights/biases and
+    per-column MatMul weights).
+    """
+    q = np.asarray(q)
+    scale = np.asarray(scale, dtype=np.float32)
+    if zp is None:
+        zp = np.zeros(1, dtype=np.float32)
+    zp = np.asarray(zp)
+    if scale.ndim == 0 or scale.size == 1:
+        out = (q.astype(np.float32) - float(zp.reshape(-1)[0])) * float(scale.reshape(-1)[0])
+        return np.ascontiguousarray(out.astype(np.float32))
+    nd = q.ndim
+    ax = axis if axis >= 0 else axis + nd
+    if ax < 0 or ax >= nd or scale.ndim != 1 or scale.shape[0] != q.shape[ax]:
+        raise ValueError(f"unsupported DequantizeLinear axis/scale for {what}: q {q.shape} axis {axis} scale {scale.shape}")
+    if zp.ndim == 1 and zp.shape[0] != scale.shape[0]:
+        raise ValueError(f"DequantizeLinear zp shape {zp.shape} != scale {scale.shape} for {what}")
+    bc = [1] * nd
+    bc[ax] = scale.shape[0]
+    out = (q.astype(np.float32) - zp.astype(np.float32).reshape(bc)) * scale.reshape(bc)
+    return np.ascontiguousarray(out.astype(np.float32))
+
+
 def build_tensors(wp, model):
-    """Map ONNX initializers to semantic GGUF tensor names and layouts."""
+    """Map ONNX initializers to semantic GGUF tensor names and layouts.
+
+    Handles both the v1.4 graph (float32 conv weights/biases, scalar-scaled
+    int8 MatMul weights) and the mobile v1.0 graph (per-output-channel int8
+    ``DequantizeLinear`` conv weights and int32 biases, per-column int8 MatMul
+    weights).  Topology (encoder depth, hidden width, heads, head dimension,
+    FFN width, stem and block channels, classes) is read from the graph.
+    """
     tensors = {}
-
-    def put(name, arr):
-        tensors[name] = as_f32(arr)
-
     nodes = list(model.graph.node)
     producers = {}
     for node in nodes:
         for output in node.output:
             producers[output] = node
+    consts = constant_tensors(model)
 
-    def node_named(name):
+    def resolved(name, what="initializer"):
+        """Float value of an initializer, Constant or DequantizeLinear output."""
+        if name in wp:
+            return wp[name]
+        if name in consts:
+            return consts[name]
+        node = producers.get(name)
+        if node is not None and node.op_type == "DequantizeLinear":
+            q = resolved(node.input[0], what)
+            scale = resolved(node.input[1], what)
+            zp = resolved(node.input[2], what) if len(node.input) > 2 and node.input[2] else None
+            axis = 1
+            for attr in node.attribute:
+                if attr.name == "axis":
+                    axis = attr.i
+            return _dequant_values(q, scale, zp, axis, what)
+        raise KeyError(f"cannot resolve {what} {name!r} (not an initializer, Constant or DequantizeLinear)")
+
+    def put(name, arr):
+        tensors[name] = as_f32(arr)
+
+    def node_named(name, required=True):
         for node in nodes:
             if node.name == name:
                 return node
-        raise KeyError(f"node {name} not found")
+        if required:
+            raise KeyError(f"node {name} not found")
+        return None
 
     def matmul_weight_for_bias(bias_name):
-        """Quantized MatMul weight feedings an Add that adds ``bias_name``."""
+        """Dequantized MatMul weight feeding an Add that adds ``bias_name``."""
         for node in nodes:
             if node.op_type == "Add" and bias_name in node.input:
                 tensor = next(n for n in node.input if n != bias_name)
                 while tensor in producers and producers[tensor].op_type != "MatMulInteger":
                     tensor = producers[tensor].input[0]
                 if tensor in producers and producers[tensor].op_type == "MatMulInteger":
-                    return dequantize(wp, producers[tensor].input[1])
+                    wname = producers[tensor].input[1]
+                    if wname in wp and wp[wname].dtype in (np.int8, np.uint8):
+                        base = wname[: -len("_quantized")] if wname.endswith("_quantized") else wname
+                        q = wp[wname]
+                        scale = resolved(base + "_scale", f"MatMul scale {base}")
+                        zp = resolved(base + "_zero_point", f"MatMul zero_point {base}")
+                        if np.asarray(scale).size == 1:
+                            return dequantize(wp, wname)
+                        # MatMulInteger B is [in, out]: per-column vectors run along axis 1.
+                        return _dequant_values(q, scale, zp, 1, f"MatMul weight {base}")
+                    return np.asarray(resolved(wname, "MatMul weight"), dtype=np.float32)
         raise KeyError(f"no MatMulInteger feeds bias {bias_name}")
 
     # --- convolutional stem and residual blocks ----------------------------
-    put("stem.0.weight", wp[node_named("/cnn/stem/stem.0/Conv").input[1]])
-    put("stem.0.bias", wp[node_named("/cnn/stem/stem.0/Conv").input[2]])
-    for b in range(5):
+    stem_node = node_named("/cnn/stem/stem.0/Conv")
+    stem_w = np.asarray(resolved(stem_node.input[1], "stem weight"), dtype=np.float32)
+    if stem_w.ndim != 4 or stem_w.shape[1] != 1 or stem_w.shape[2:] != (3, 3):
+        raise ValueError(f"unexpected stem conv shape {stem_w.shape}")
+    put("stem.0.weight", stem_w)
+    put("stem.0.bias", resolved(stem_node.input[2], "stem bias"))
+
+    block_channels = []
+    blocks = 0
+    while True:
+        b = blocks
         p = f"blk.{b}."
         for role, node_name in (
                 ("conv1", f"/cnn/blocks/blocks.{b}/conv1/Conv"),
                 ("conv2", f"/cnn/blocks/blocks.{b}/conv2/Conv"),
                 ("skip", f"/cnn/blocks/blocks.{b}/skip/skip.0/Conv")):
-            try:
-                node = node_named(node_name)
-            except KeyError:
-                if role == "skip":
-                    continue
-                raise
-            put(p + role + ".weight", wp[node.input[1]])
-            put(p + role + ".bias", wp[node.input[2]])
+            node = node_named(node_name, required=(role != "skip"))
+            if node is None:
+                continue
+            w = np.asarray(resolved(node.input[1], f"block {b} {role} weight"), dtype=np.float32)
+            put(p + role + ".weight", w)
+            put(p + role + ".bias", resolved(node.input[2], f"block {b} {role} bias"))
             if role == "conv2":
-                if wp[node.input[1]].shape[0] != BLOCK_CHANNELS[b]:
-                    raise ValueError(f"block {b} output channels unexpected: {wp[node.input[1]].shape}")
-    stem_shape = wp[node_named("/cnn/stem/stem.0/Conv").input[1]].shape
-    if stem_shape != (STEM_CHANNELS, 1, 3, 3):
-        raise ValueError(f"unexpected stem conv shape {stem_shape}")
+                block_channels.append(int(w.shape[0]))
+        if node_named(f"/cnn/blocks/blocks.{b + 1}/conv1/Conv", required=False) is None:
+            blocks += 1
+            break
+        blocks += 1
 
     # --- projection and positional table ------------------------------------
     proj_w = matmul_weight_for_bias("model.proj.bias")
     hidden = int(wp["model.proj.bias"].shape[0])
     proj_in = int(proj_w.shape[0])
+    if proj_in != int(block_channels[-1]) * 4:
+        raise ValueError(f"projection input {proj_in} does not match {block_channels[-1]} channels x 4 pooled rows")
     put("proj.weight", transposed(proj_w))
     put("proj.bias", wp["model.proj.bias"])
-    consts = constant_tensors(model)
-    pos_name = next(name for name in consts if name.startswith("/pos/Constant_") and consts[name].ndim == 2)
-    pos = consts[pos_name]
+    pos_names = [name for name in consts
+                 if name.startswith("/pos/Constant") and np.asarray(consts[name]).ndim == 2
+                 and np.asarray(consts[name]).dtype.kind == "f"]
+    if len(pos_names) != 1:
+        raise ValueError(f"expected one positional table constant, found {pos_names}")
+    pos = np.asarray(consts[pos_names[0]], dtype=np.float32)
     if pos.shape[1] != hidden:
         raise ValueError(f"positional table shape {pos.shape} does not match hidden {hidden}")
     # Stored as [frames, hidden] = ggml (hidden, frames). The name
@@ -194,15 +276,20 @@ def build_tensors(wp, model):
     layers = 0
     while f"model.encoder.layers.{layers}.norm1.weight" in wp:
         layers += 1
-    if layers != 8:
-        raise ValueError(f"expected 8 encoder layers, found {layers}")
+    if layers < 1:
+        raise ValueError("no encoder layers found")
     ffn = int(wp["model.encoder.layers.0.linear1.bias"].shape[0])
     for i in range(layers):
         p = f"model.encoder.layers.{i}."
         g = f"enc.blk.{i}."
+        if int(wp[p + "norm1.weight"].shape[0]) != hidden:
+            raise ValueError(f"layer {i} norm1 width {wp[p + 'norm1.weight'].shape} != hidden {hidden}")
         put(g + "norm1.weight", wp[p + "norm1.weight"])
         put(g + "norm1.bias", wp[p + "norm1.bias"])
-        put(g + "attn.qkv.weight", transposed(matmul_weight_for_bias(p + "self_attn.in_proj_bias")))
+        qkv = matmul_weight_for_bias(p + "self_attn.in_proj_bias")
+        if int(qkv.shape[1]) != 3 * hidden:
+            raise ValueError(f"layer {i} qkv width {qkv.shape} != 3 * hidden")
+        put(g + "attn.qkv.weight", transposed(qkv))
         put(g + "attn.qkv.bias", wp[p + "self_attn.in_proj_bias"])
         put(g + "attn.out.weight", transposed(matmul_weight_for_bias(p + "self_attn.out_proj.bias")))
         put(g + "attn.out.bias", wp[p + "self_attn.out_proj.bias"])
@@ -218,16 +305,63 @@ def build_tensors(wp, model):
     put("head.bias", wp["model.head.bias"])
 
     num_classes = int(wp["model.head.bias"].shape[0])
-    if hidden % NUM_HEADS != 0 or hidden // NUM_HEADS != HEAD_DIM:
-        raise ValueError(f"unexpected heads/dim for hidden {hidden}")
+
+    # --- topology detection (heads / head_dim / attention scale) -------------
+    head_shapes = set()
+    for arr in consts.values():
+        a = np.asarray(arr)
+        if a.dtype.kind in "iu" and a.ndim == 1 and a.size == 4 and int(a[0]) == 1 and int(a[1]) == -1:
+            heads_n, dim = int(a[2]), int(a[3])
+            if heads_n > 0 and dim > 0 and heads_n * dim == hidden:
+                head_shapes.add((heads_n, dim))
+    if len(head_shapes) != 1:
+        raise ValueError(f"cannot derive a unique (heads, head_dim) from the attention reshapes: {sorted(head_shapes)}")
+    found_heads, found_head_dim = head_shapes.pop()
+
+    attn_scales = set()
+    for node in nodes:
+        if node.op_type != "Softmax":
+            continue
+        mm = producers.get(node.input[0])
+        while mm is not None and mm.op_type != "MatMul":
+            mm = producers.get(mm.input[0])
+        if mm is None:
+            continue
+        mul = producers.get(mm.input[0])
+        if mul is None or mul.op_type != "Mul":
+            continue
+        for inp in mul.input:
+            if inp in consts and np.asarray(consts[inp]).size == 1:
+                attn_scales.add(round(float(np.asarray(consts[inp]).reshape(-1)[0]), 9))
+    if len(attn_scales) != 1:
+        raise ValueError(f"expected one attention q scale, found {sorted(attn_scales)}")
+    attn_scale = attn_scales.pop()
+    if abs(attn_scale - 1.0 / math.sqrt(found_head_dim)) > 1e-6:
+        raise ValueError(f"attention scale {attn_scale} != 1/sqrt({found_head_dim})")
+
+    has_dynamic = any(node.op_type == "DynamicQuantizeLinear" for node in nodes)
+    has_qdq = any(node.op_type == "QuantizeLinear" and node.input and node.input[0] not in wp and
+                  node.input[0] not in consts for node in nodes)
+    if has_dynamic and has_qdq:
+        activation_quant = "qdq-u8-conv+dynamic-u8-matmul"
+    elif has_dynamic:
+        activation_quant = "u8-per-tensor"
+    else:
+        activation_quant = "none"
+
     info = {
-        "dynamic_int8": any(node.op_type == "DynamicQuantizeLinear" for node in model.graph.node),
+        "dynamic_int8": has_dynamic,
+        "activation_quant": activation_quant,
         "hidden": hidden,
         "proj_in": proj_in,
         "ffn": ffn,
         "layers": layers,
-        "num_heads": NUM_HEADS,
-        "head_dim": HEAD_DIM,
+        "num_heads": found_heads,
+        "head_dim": found_head_dim,
+        "attn_scale": attn_scale,
+        "stem_channels": int(stem_w.shape[0]),
+        "blocks": blocks,
+        "block_channels": block_channels,
         "num_classes": num_classes,
     }
     return tensors, info
@@ -274,9 +408,9 @@ def write_gguf(output, tensors, meta, info, priors_text, priors_sha, fp16):
         raise ValueError(f"alphabet has {len(alphabet)} entries but model has {classes} classes")
 
     writer = gguf.GGUFWriter(str(output), arch="heocr")
-    writer.add_string("general.name", "heocr-reader-handwriting-v1.4-hebrew-line-ocr")
+    writer.add_string("general.name", meta.get("name", f"heocr-reader-handwriting-v{meta.get('version', '1.4')}-hebrew-line-ocr"))
     writer.add_string("general.license", "Apache-2.0")
-    writer.add_string("general.source", "HeOCR/heocr-reader-handwriting")
+    writer.add_string("general.source", meta.get("source", "HeOCR/heocr-reader-handwriting"))
     writer.add_uint32("heocr.format_version", 1)
     writer.add_string("heocr.version", meta.get("version", "1.4"))
     writer.add_uint32("heocr.line_height", int(meta.get("line_height", 64)))
@@ -292,7 +426,15 @@ def write_gguf(output, tensors, meta, info, priors_text, priors_sha, fp16):
     writer.add_uint32("heocr.num_layers", info["layers"])
     writer.add_uint32("heocr.num_heads", info["num_heads"])
     writer.add_uint32("heocr.head_dim", info["head_dim"])
-    writer.add_array("heocr.cnn_channels", [int(c) for c in BLOCK_CHANNELS])
+    writer.add_array("heocr.cnn_channels", [int(c) for c in info["block_channels"]])
+    # Topology beyond the v1.4 baseline is written only when it differs from
+    # the v1.4 values, so reconverting v1.4 stays byte-identical; the runtime
+    # defaults to stem 80, cnn channels (80,160,160,320,320), pools
+    # 2x2,2x2,2x1,2x1 and q scale 1/sqrt(head_dim) = 0.125.
+    if info["stem_channels"] != STEM_CHANNELS:
+        writer.add_uint32("heocr.stem_channels", info["stem_channels"])
+    if int(info["blocks"]) != len(info["block_channels"]):
+        raise ValueError("block count and cnn channel list disagree")
     # Integer-scaled constants so the native runtime reconstructs the exact
     # Python float64 values (a float32 0.9 * 15 rounds differently from 0.9).
     writer.add_array("heocr.width_scales_permille", [int(round(s * 1000)) for s in SCALES])
@@ -302,7 +444,7 @@ def write_gguf(output, tensors, meta, info, priors_text, priors_sha, fp16):
     writer.add_uint32("heocr.length_bonus_x10", int(round(LENGTH_BONUS * 10)))
     writer.add_uint32("heocr.word_weight_x100", int(round(WORD_WEIGHT * 100)))
     writer.add_uint32("heocr.lm_order", LM_ORDER)
-    writer.add_string("heocr.activation_quant", "u8-per-tensor" if info.get("dynamic_int8") else "none")
+    writer.add_string("heocr.activation_quant", info.get("activation_quant", "none"))
     writer.add_string("heocr.priors", priors_text)
     writer.add_string("heocr.priors_source_sha256", priors_sha)
 
@@ -394,6 +536,9 @@ def main():
     ap.add_argument("--output", required=True, help="Output GGUF path")
     ap.add_argument("--fp16", action="store_true", help="Store >=2-D tensors as F16 (1-D stays F32)")
     ap.add_argument("--version", default="1.4")
+    ap.add_argument("--source", default="HeOCR/heocr-reader-handwriting",
+                    help="Hugging Face source repo recorded as general.source")
+    ap.add_argument("--name", help="general.name (default: heocr-reader-handwriting-v<version>-hebrew-line-ocr)")
     ap.add_argument("--parity-image", help="Compare the ONNX + upstream decoder against the native CLI")
     ap.add_argument("--parity-json", help="Optional path to write parity results as JSON")
     ap.add_argument("--crispembed", help="CrispEmbed CLI binary for end-to-end parity text comparison")
@@ -410,7 +555,9 @@ def main():
             raise KeyError("ONNX metadata has no alphabet; pass --alphabet")
         alphabet = json.loads(meta["alphabet"])
     meta = {"alphabet": json.dumps(alphabet, ensure_ascii=False), "version": args.version,
-            "line_height": 64, "max_width": MAX_WIDTH}
+            "line_height": 64, "max_width": MAX_WIDTH, "source": args.source}
+    if args.name:
+        meta["name"] = args.name
     tensors, info = build_tensors(wp, model)
 
     priors_text = ""
@@ -424,6 +571,7 @@ def main():
         f"wrote {args.output}: {len(tensors)} tensors, {total} params, "
         f"{info['layers']} layers, hidden {info['hidden']}, heads {info['num_heads']}, "
         f"{info['num_classes']} classes, proj_in {info['proj_in']}, ffn {info['ffn']}, "
+        f"stem {info['stem_channels']}, blocks {info['block_channels']}, attn_scale {info['attn_scale']}, "
         f"priors {'embedded' if priors_text else 'none'}"
     )
 

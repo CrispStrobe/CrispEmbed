@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """Dump HeOCR handwriting reader ONNX intermediates as a crispembed-diff archive.
 
-The captures come from running the original ``heocr-reader-handwriting`` ONNX
-graph (dynamic int8) through ONNX Runtime with the intermediate tensors promoted
-to graph outputs; nothing is reimplemented in NumPy.  The input canvas is the
-upstream scale-1.0 canvas (Pillow bilinear resize to ``line_width`` x 64,
-``1 - gray/255``) from ``heocr.ocr.handwriting_reader.line_pixels``.  The
+Works for both HTR-VT siblings: ``heocr-reader-handwriting`` v1.4 (8 layers,
+hidden 512, dynamic int8 MatMuls) and ``heocr-reader-handwriting-mobile`` v1.0
+(4 layers, hidden 256, per-channel int8 DequantizeLinear conv weights/biases
+and QDQ activation rounding).  The captures come from running the original ONNX
+graph through ONNX Runtime with the intermediate tensors promoted to graph
+outputs; nothing is reimplemented in NumPy.  The input canvas is the upstream
+scale-1.0 canvas (Pillow bilinear resize to ``line_width`` x 64, ``1 -
+gray/255``) from ``heocr.ocr.handwriting_reader.line_pixels``.  The
 ``heocr.decoded`` metadata is the full upstream reader text (three width scales,
 CTC prefix beam search with the character six-gram LM and word prior, bidi
 logical order), produced with the upstream Python decoder modules.
+
+``--float-matmul`` rewrites the graph mechanically for the port-correctness
+gate: activation QDQ rounding is bypassed and every DynamicQuantizeLinear +
+MatMulInteger block becomes a float MatMul on the exactly dequantized weight.
+Without it the unmodified published graph (dynamic int8 / QDQ) is the
+reference, used to measure deployment parity.
 
 Usage:
   python tools/dump_heocr_reference.py \
@@ -107,16 +116,38 @@ def find_stage_tensors(model):
     return layers, stages
 
 
-def float_matmul_model(model):
-    """Same graph with every DynamicQuantizeLinear+MatMulInteger block replaced
-    by a float MatMul on the exactly dequantized int8 weight.
+def _dequant_weight(wp, wname):
+    """Exactly dequantize a MatMulInteger weight (per-tensor or per-column)."""
+    base = wname[: -len("_quantized")] if wname.endswith("_quantized") else wname
+    q = wp[wname]
+    scale = np.asarray(wp[base + "_scale"], dtype=np.float32)
+    zp = np.asarray(wp[base + "_zero_point"])
+    if scale.ndim == 0 or scale.size == 1:
+        return ((q.astype(np.float32) - float(zp.reshape(-1)[0])) * float(scale.reshape(-1)[0])).astype(np.float32)
+    if scale.ndim != 1 or scale.shape[0] != q.shape[1]:
+        raise ValueError(f"unsupported MatMul weight scale {scale.shape} for {q.shape}")
+    return ((q.astype(np.float32) - zp.astype(np.float32).reshape(1, -1)) *
+            scale.reshape(1, -1)).astype(np.float32)
 
-    This is a mechanical ONNX rewrite run through ONNX Runtime; it removes only
-    the reference's own per-tensor uint8 activation quantization so the
-    dequantized-weight float model can be used as the port-correctness gate
-    (the dynamic-int8 graph's activation rounding turns a 1e-6 upstream float
-    difference into several 1/255 steps, see docs/heocr-ocr.md).
+
+def float_matmul_model(model):
+    """Same graph with the quantized activation rounding removed.
+
+    Two mechanical ONNX rewrites, run through ONNX Runtime:
+
+    * every ``QuantizeLinear`` -> ``DequantizeLinear`` pair on an activation
+      (the mobile v1.0 graph's calibrated uint8 QDQ convolutions and input) is
+      replaced by the unquantized float activation;
+    * every ``DynamicQuantizeLinear`` + ``MatMulInteger`` block (v1.4 dynamic
+      int8 and mobile per-column weights) is replaced by a float ``MatMul`` on
+      the exactly dequantized int8 weight.
+
+    The result is the float model with the exact dequantized weights the native
+    runtime computes, so it is the port-correctness gate (the quantized graph's
+    own activation rounding turns a 1e-6 upstream float difference into
+    several 1/255 steps, see docs/heocr-ocr.md).
     """
+    import copy
     import onnx
     from onnx import numpy_helper
 
@@ -131,6 +162,22 @@ def float_matmul_model(model):
             consumers.setdefault(name, []).append(n)
     wp = {init.name: numpy_helper.to_array(init) for init in g.initializer}
 
+    # 1) activation QuantizeLinear -> DequantizeLinear pairs: bypass the
+    #    rounding by rewiring consumers to the float activation.
+    redirect = {}
+    skip_qdq = set()
+    for n in nodes:
+        if n.op_type != "DequantizeLinear":
+            continue
+        q = producers.get(n.input[0])
+        if q is None or q.op_type != "QuantizeLinear":
+            continue
+        if q.input[0] in wp:
+            continue  # weight/bias DQ (exact float dequantization, keep)
+        skip_qdq.update({id(q), id(n)})
+        redirect[n.output[0]] = q.input[0]
+
+    # 2) DynamicQuantizeLinear + MatMulInteger blocks -> float MatMul.
     skip = set()
     replacement = {}  # id(DynamicQuantizeLinear node) -> new MatMul node
     new_inits = []
@@ -150,24 +197,27 @@ def float_matmul_model(model):
         if len(scale_muls) != 1:
             raise ValueError(f"expected one activation-scale Mul for {dql.name}")
         base = n.input[1][: -len("_quantized")]
-        q = wp[n.input[1]]
-        wf = ((q.astype(np.float32) - float(wp[base + "_zero_point"])) * float(wp[base + "_scale"])).astype(np.float32)
+        wf = _dequant_weight(wp, n.input[1])
         wname = "deq_" + base.replace("::", "_")
         new_inits.append(numpy_helper.from_array(wf, wname))
         replacement[id(dql)] = onnx.helper.make_node(
             "MatMul", [dql.input[0], wname], [mul.output[0]], name=mul.name + "_float")
         skip.update({id(dql), id(n), id(cast), id(mul), id(scale_muls[0])})
-    if not replacement:
-        raise ValueError("no DynamicQuantizeLinear+MatMulInteger blocks found")
+    if not replacement and not redirect:
+        raise ValueError("no DynamicQuantizeLinear+MatMulInteger blocks or QDQ pairs found")
 
     kept_nodes = []
     for n in nodes:
         if id(n) in replacement:
             kept_nodes.append(replacement[id(n)])
-        elif id(n) in skip:
+        elif id(n) in skip or id(n) in skip_qdq:
             continue
         else:
-            kept_nodes.append(n)
+            node = copy.deepcopy(n)
+            for i, name in enumerate(node.input):
+                if name in redirect:
+                    node.input[i] = redirect[name]
+            kept_nodes.append(node)
     used = {name for n in kept_nodes for name in n.input}
     kept_inits = [init for init in g.initializer if init.name in used]
     graph = onnx.helper.make_graph(kept_nodes, g.name, g.input, g.output, initializer=kept_inits + new_inits)
@@ -186,8 +236,11 @@ def main():
     ap.add_argument("--image", required=True)
     ap.add_argument("--output", required=True)
     ap.add_argument("--label", help="optional ground-truth text stored as heocr.label")
+    ap.add_argument("--source", default="HeOCR/heocr-reader-handwriting",
+                    help="upstream HF repo recorded as general.source")
     ap.add_argument("--float-matmul", action="store_true",
-                    help="reference = the same graph with int8 activation quantization replaced by float MatMul")
+                    help="reference = the same graph with quantized activation rounding (QDQ convs and "
+                         "dynamic-int8 MatMul) replaced by float ops on the exactly dequantized weights")
     args = ap.parse_args()
 
     model = onnx.load(args.onnx)
@@ -259,7 +312,7 @@ def main():
 
     import gguf
     writer = gguf.GGUFWriter(args.output, arch="heocr-reference")
-    writer.add_string("general.source", "HeOCR/heocr-reader-handwriting")
+    writer.add_string("general.source", args.source)
     writer.add_string("general.license", "Apache-2.0")
     writer.add_string("heocr.decoded", ref["text"])
     writer.add_string("heocr.visual", best["visual"])

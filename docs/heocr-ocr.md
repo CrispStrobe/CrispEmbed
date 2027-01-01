@@ -338,6 +338,97 @@ What each sibling would need:
   converter, decoder and preprocessing, not a flag on engine 29.
 - **Table detector / UVDoc** are not line recognizers.
 
+## HeOCR handwriting-mobile v1.0 port (1 January 2027)
+
+Second model on engine 29: `HeOCR/heocr-reader-handwriting-mobile` v1.0
+(Apache-2.0, HF revision `6af35e973a04d0e2ae0d5c14c53d915e63863c2a`, ONNX
+`heocr-reader-handwriting-mobile-v1.0.onnx` 7,933,178 bytes, SHA-256
+`522e1cbad6f2c6501ba20c24e6717812b679bae66bd9db546d615b3d61f351f9`), the
+distilled HTR-VT sibling. Same alphabet (`d00ffb52…`) and priors (`5d68e803…`)
+as v1.4, 64 px line height, 55 classes, 3 width scales, but a smaller graph:
+
+| Property | Value |
+|---|---|
+| Parameters | 7,321,943 (81 tensors; F32 30,175,456 B, F16 15,853,376 B, Q8_0 13,047,328 B) |
+| Topology | stem 80 + 5 conv blocks 80/160/160/320/320 (pools 2x2,2x2,2x1,2x1), proj 1280->256, pos 512x256, 4 transformer layers 256d / 4 heads x 64 / FFN 768, head 55 |
+| ONNX quantization | per-channel int8 `DequantizeLinear` conv weights/biases, per-column int8 `MatMulInteger` weights (dyadic QDQ) |
+
+The converter (`models/convert-heocr-to-gguf.py`) was generalised: it resolves
+per-channel int8 `DequantizeLinear` weights and biases and per-column
+`MatMulInteger` weights, and reads the encoder depth, hidden width, head count,
+FFN and conv channel list from the graph instead of the v1.4 constants, writing
+only non-v1.4 topology keys to the GGUF metadata (v1.4 F16 still reproduces its
+published SHA-256 `29309a8e…` byte-for-byte). The runtime
+(`src/heocr_ocr.{h,cpp}`) uses those metadata fields (`heocr.cnn_channels`,
+`heocr.hidden_size`, `heocr.num_layers`, `heocr.num_heads`, `heocr.head_dim`,
+`heocr.ffn_size`), applies `attn_scale = 1/sqrt(head_dim)` as upstream, and keeps
+engine id 29 / gate `CRISPEMBED_HEOCR_OCR`; unified `-m` with the `heocr` arch
+accepts both models. v1.4 re-parity after the change: 86 stages PASS, same
+numbers as the 2026-12-31 record.
+
+Evidence (local CPU, 1 January 2027, files under
+`tests/results/heocr/20270101/`):
+
+- Step-by-step parity, 58 stages (float-MatMul ONNX Runtime reference on the
+  committed CC0 fixture row 480): F32 all PASS at cos_min = cos_global =
+  1.0000000, logits max_abs 1.526e-5, decoded text identical, 0/223 argmax
+  (`stage-parity-f32.txt`); F16 all PASS (logits cos_min 0.9999999, max_abs
+  5.454e-3, worst stage 0.9998719), 0/223 argmax (`stage-parity-f16.txt`).
+- Against the unmodified dynamic-int8 ONNX graph: logits cos_global 0.9997630,
+  max_abs 1.207, 2/223 argmax, one token differs; per-row cos_min dips to 0.986
+  from the reference's own uint8 activation rounding (the runtime computes the
+  float model with exactly dequantized weights; the same explanation as v1.4).
+- Quantization sweep (14 recipes, nine-line stress set; `quant-sweep.json`):
+  F16 9/9 lines, 0/2,274 argmax; `q8_0` 8/9, 0/2,274, logits cos_global min
+  0.9999973 (one stage row below 0.999 on the borderline `line1`); `q6_k` 8/9,
+  0/2,274, cos_global 0.999985; `q5_0` 9/9, 1/2,274 (67 stage rows);
+  `q5_k` 6/9, 3/2,274; `q4_k` 6/9, 4/2,274; `q4_0` 6/9, 3/2,274; `iq4_nl` 8/9,
+  4/2,274; `q8_0+head_f32` 8/9, 0/2,274 (larger); `q6_k+head_f32` 8/9, 2/2,274;
+  `q5_k+head_f32` 7/9, 3/2,274; `q4_k+head_f32` 6/9, 5/2,274;
+  `q4_k+head_f32+qkv_q8+out_q8` 7/9, 4/2,274. Recommendation: F16 default,
+  Q8_0 the only conservative quant; no Q6_K/4-bit publication.
+- Hebrew handwriting CER panel: same manifest as v1.4 (100 CC0-1.0 DEV rows of
+  `HeOCR/hebrew-handwriting-lines-v1` rev `031ab427…`, first 50 kids + first 50
+  staff_family with `text_past_edge != true`, row 480 included), decoded with
+  the mobile F16 GGUF via `tools/bench_heocr_handwriting_panel.py` + `test-heocr`:
+  100/100 decoded, 0 failures, 400.9 s wall (decode sum 1193.7 s, 3 workers).
+
+| Variant | CER micro | CER macro | WER micro | WER macro | Exact lines |
+|---|---:|---:|---:|---:|---:|
+| `raw` | 0.1882 (1010/5366) | 0.2241 | 0.5520 (552/1000) | 0.6203 | 0/100 |
+| `norm` | 0.1869 (1005/5378) | 0.2233 | 0.5520 | 0.6203 | 0/100 |
+| `norm_ns` | 0.2153 (964/4478) | 0.2573 | — | — | 0/100 |
+| `norm_np` | 0.1759 (905/5144) | 0.2130 | 0.5045 (502/995) | 0.5788 | 0/100 |
+
+On the same 100 rows v1.4 records norm CER micro 0.2694 / macro 0.2634 and WER
+0.7330, so the mobile model is better on this panel overall, but the split is
+mixed: mobile `staff_family` 0.0942 vs v1.4 0.2931 and `text_doubtful` 0.1182
+vs 0.3320, while mobile `kids` 0.3525 vs v1.4 0.2271 and `text_clear` 0.2863
+vs 0.1789 (mobile `phone_photo` 0.1938, `scanner` 0.1259). Both use the same
+decoder (beam + 6-gram char LM + word prior + 3 scales) and the same raw line
+crops; the dataset limits recorded for v1.4 still apply (no held-out TEST
+split; 50/100 rows `text_doubtful`; 3 writers; 93 phone / 7 scanner), so this is
+a comparison, not a population estimate, and the divergence on the `kids`
+subset is unexplained.
+
+Publication: `cstr/heocr-handwriting-mobile-v1.0-GGUF` revision
+`5965a41fb7a418ec125d8bb69778b87dd764cd83` — F16 15,853,376 B (SHA-256
+`1c170fdd284f15f63ccfc42c6f64d6b3b2523f8b4d1455991f44883f8c816769`), Q8_0
+13,047,328 B (SHA-256
+`f206e4e9168da1e0d7e6221d4f11b70cd017feed2cee833d150e4efad54c09e1`), uploaded
+private, read back and SHA-256 verified, then made public and re-verified
+anonymously (`tests/results/heocr/20270101/publish.json`; PR [#454](https://github.com/CrispStrobe/CrispEmbed/pull/454)). Registry aliases
+`heocr-handwriting-mobile` (default F16), `heocr-handwriting-mobile-f16` and
+`heocr-handwriting-mobile-q8_0` are pinned to that revision with SHA-256 pins
+in `examples/cli/model_hashes.h`.
+
+Mobile open gates: same CER-panel limits as v1.4 (no public held-out TEST
+split, 3 writers, 50 text_doubtful), no comparison against the published
+dynamic-int8 ONNX pipeline or Tesseract/`heocr`, no hosted CI auto-download
+consumer test or WASM build, and the 48 px CRNN siblings (`print`, `modern`,
+`pointed`, `literature`, `fullypointed`, `table`) are still a separate
+converter/runtime family.
+
 ## Open gates
 
 - No hosted CI consumer test of the auto-download path yet (local registry pin

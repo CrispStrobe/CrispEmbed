@@ -567,6 +567,53 @@ now 40.7). Time falls by about a fifth.
 `CRISPEMBED_WORD_ALIGN_SENTENCES=0` brings the older method back. Texts without
 sentence ends still use it. The original projects' output is not affected.
 
+## HeOCR handwriting-mobile v1.0 port — 1 January 2027
+
+- Ported the second engine-29 model: `HeOCR/heocr-reader-handwriting-mobile` v1.0
+  (Apache-2.0, rev `6af35e973a04d0e2ae0d5c14c53d915e63863c2a`, ONNX sha256
+  `522e1cbad6f2c6501ba20c24e6717812b679bae66bd9db546d615b3d61f351f9`, 7,933,178 B;
+  7,321,943 params, 81 tensors, stem 80 + 5 conv blocks 80/160/160/320/320, proj
+  1280->256, 4 transformer layers 256d/4h x 64/FFN 768, head 55, 64 px, same
+  alphabet/priors as v1.4).
+- Generalised `models/convert-heocr-to-gguf.py`: per-channel int8
+  `DequantizeLinear` conv weights/biases and per-column int8 `MatMulInteger`
+  weights resolved exactly, topology (depth, hidden, heads, FFN, conv channels)
+  read from the graph; v1.4 F16 reproduces published sha256 `29309a8e…`
+  byte-identically. `src/heocr_ocr.{h,cpp}` now reads those metadata fields and
+  uses `1/sqrt(head_dim)` attention scale; engine 29 / `CRISPEMBED_HEOCR_OCR`
+  unchanged, unified `-m` arch `heocr` accepts both models. v1.4 re-parity
+  86 stages PASS with the same numbers as the 2026-12-31 record.
+- Mobile parity (58 stages, float-MatMul ONNX Runtime reference, CC0 fixture row
+  480; `tests/results/heocr/20270101/`): F32 all PASS cos_min = cos_global =
+  1.0000000, logits max_abs 1.526e-5, 0/223 argmax, decoded identical; F16 all
+  PASS (logits cos_min 0.9999999, worst stage 0.9998719), 0/223 argmax;
+  dynamic-int8 ONNX reference: logits cos_global 0.9997630, max_abs 1.207,
+  2/223 argmax, one token differs (reference's own uint8 activation rounding;
+  same explanation as v1.4).
+- Quantization sweep (14 recipes x 9 stress lines): F16 9/9 lines 0/2,274
+  argmax; `q8_0` 8/9, 0/2,274, cos_global min 0.9999973 (1 stage row on
+  `line1`); `q6_k` 8/9 0 argmax but cos_global 0.999985; `q5_0` 9/9 1 argmax
+  (67 stage rows); q5_k/q4_k/q4_0/iq4_nl 6-8/9 lines and 3-4/2,274 argmax;
+  q8_0+head_f32 equivalent and larger. F16 default, Q8_0 the only conservative
+  quant; no Q6_K/4-bit publication.
+- Real Hebrew handwriting CER panel (same 100 CC0 DEV rows as v1.4, F16 GGUF,
+  `tools/bench_heocr_handwriting_panel.py`): 100/100 decoded, 400.9 s wall
+  (decode sum 1193.7 s, 3 workers). `raw` CER micro 0.1882 / macro 0.2241, WER
+  0.5520; `norm` 0.1869 / 0.2233, WER 0.5520; `norm_ns` 0.2153; `norm_np`
+  0.1759, WER 0.5045; 0/100 exact. v1.4 on the same rows: norm 0.2694 / 0.2634,
+  WER 0.7330 — mobile better overall but mixed per subset (staff_family 0.0942
+  vs 0.2931, text_doubtful 0.1182 vs 0.3320; kids 0.3525 vs 0.2271, text_clear
+  0.2863 vs 0.1789); limits unchanged (no held-out TEST split, 50 text_doubtful,
+  3 writers, 93 phone/7 scanner).
+- Published `cstr/heocr-handwriting-mobile-v1.0-GGUF` @
+  `5965a41fb7a418ec125d8bb69778b87dd764cd83`: F16 15,853,376 B (sha256
+  `1c170fdd…`), Q8_0 13,047,328 B (sha256 `f206e4e9…`), private upload ->
+  SHA-256 readback -> public -> anonymous readback; aliases
+  `heocr-handwriting-mobile{,-f16,-q8_0}` + `model_hashes.h` pins; evidence in
+  `tests/results/heocr/20270101/`.
+- Not run: hosted CI auto-download consumer smoke, WASM; the 48 px CRNN siblings
+  (print/modern/pointed/literature/fullypointed/table) remain a separate family.
+
 ## medieval-data TrOCR medieval-script recognizers — 1 January 2027
 
 - Landed in [#453](https://github.com/CrispStrobe/CrispEmbed/pull/453)
