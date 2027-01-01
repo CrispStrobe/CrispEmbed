@@ -3238,6 +3238,8 @@ pub const OCR_ENGINE_WARAQA: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_WARAQA;
 pub const OCR_ENGINE_HEOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_HEOCR;
 /// PyLaia HOME-Alcar medieval Latin line OCR (`CRISPEMBED_PYLAIA_OCR=1`).
 pub const OCR_ENGINE_PYLAIA: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_PYLAIA;
+/// Muharaf Arabic handwriting line OCR (`CRISPEMBED_MUHARAF_OCR=1`).
+pub const OCR_ENGINE_MUHARAF: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_MUHARAF;
 /// One past the highest stage selector this binding knows.
 pub const OCR_ENGINE_COUNT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_COUNT;
 

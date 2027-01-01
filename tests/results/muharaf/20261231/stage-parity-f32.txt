@@ -1,0 +1,94 @@
+== short_line (F32 GGUF vs PyTorch reference) ==
+crispembed_diff: loaded 42 tensors from ../htr09-prep/ref-short_line.gguf
+decoded=المنشيديق
+input_image          cos_min=1.0000000 cos_global=1.0000000 max_abs=0.000e+00 rms=0.000e+00 mine=144.2 ref=144.2 PASS
+stem0                cos_min=1.0000000 cos_global=1.0000000 max_abs=3.815e-06 rms=4.755e-07 mine=1009 ref=1009 PASS
+stem0_pool           cos_min=1.0000000 cos_global=1.0000000 max_abs=3.815e-06 rms=5.073e-07 mine=695.9 ref=695.9 PASS
+stem1                cos_min=0.9999781 cos_global=1.0000000 max_abs=8.106e-06 rms=2.987e-07 mine=277.7 ref=277.7 PASS
+stem1_pool           cos_min=0.9999750 cos_global=1.0000000 max_abs=8.106e-06 rms=3.515e-07 mine=196.2 ref=196.2 PASS
+stem2                cos_min=1.0000000 cos_global=1.0000000 max_abs=1.049e-05 rms=3.761e-07 mine=203.2 ref=203.2 PASS
+stem3                cos_min=1.0000000 cos_global=1.0000000 max_abs=1.168e-05 rms=5.951e-07 mine=287 ref=287 PASS
+ha_score             cos_min=1.0000000 cos_global=1.0000000 max_abs=1.013e-06 rms=2.465e-07 mine=13.95 ref=13.95 PASS
+ha_weights           cos_min=1.0000000 cos_global=1.0000000 max_abs=3.725e-08 rms=1.002e-08 mine=1.753 ref=1.753 PASS
+pooled               cos_min=1.0000000 cos_global=1.0000000 max_abs=1.192e-06 rms=1.979e-07 mine=27.34 ref=27.34 PASS
+proj                 cos_min=1.0000000 cos_global=1.0000000 max_abs=2.861e-06 rms=3.390e-07 mine=89.01 ref=89.01 PASS
+pos_add              cos_min=1.0000000 cos_global=1.0000000 max_abs=3.129e-06 rms=3.633e-07 mine=111.8 ref=111.8 PASS
+l0_norm1             cos_min=1.0000000 cos_global=1.0000000 max_abs=2.682e-06 rms=2.361e-07 mine=64.92 ref=64.92 PASS
+l0_qkv               cos_min=1.0000000 cos_global=1.0000000 max_abs=3.338e-06 rms=4.055e-07 mine=210.9 ref=210.9 PASS
+l0_attn_resid        cos_min=1.0000000 cos_global=1.0000000 max_abs=3.815e-06 rms=5.597e-07 mine=178.4 ref=178.4 PASS
+l0_norm2             cos_min=1.0000000 cos_global=1.0000000 max_abs=1.669e-06 rms=3.123e-07 mine=84.45 ref=84.45 PASS
+l0_ffn_gelu          cos_min=1.0000000 cos_global=1.0000000 max_abs=2.980e-06 rms=2.023e-07 mine=63.74 ref=63.74 PASS
+l0_ffn_linear        cos_min=1.0000000 cos_global=1.0000000 max_abs=7.629e-06 rms=7.683e-07 mine=131.3 ref=131.3 PASS
+l0_out               cos_min=1.0000000 cos_global=1.0000000 max_abs=7.629e-06 rms=9.600e-07 mine=255 ref=255 PASS
+l1_norm1             cos_min=1.0000000 cos_global=1.0000000 max_abs=2.533e-06 rms=4.226e-07 mine=103.2 ref=103.2 PASS
+l1_qkv               cos_min=1.0000000 cos_global=1.0000000 max_abs=7.153e-06 rms=8.833e-07 mine=433.3 ref=433.3 PASS
+l1_attn_resid        cos_min=1.0000000 cos_global=1.0000000 max_abs=1.049e-05 rms=1.701e-06 mine=335.4 ref=335.4 PASS
+l1_norm2             cos_min=1.0000000 cos_global=1.0000000 max_abs=2.861e-06 rms=6.199e-07 mine=118.7 ref=118.7 PASS
+l1_ffn_gelu          cos_min=1.0000000 cos_global=1.0000000 max_abs=5.960e-06 rms=3.823e-07 mine=76.5 ref=76.5 PASS
+l1_ffn_linear        cos_min=1.0000000 cos_global=1.0000000 max_abs=6.318e-06 rms=1.106e-06 mine=107.9 ref=107.9 PASS
+l1_out               cos_min=1.0000000 cos_global=1.0000000 max_abs=1.121e-05 rms=1.905e-06 mine=363.2 ref=363.2 PASS
+l2_norm1             cos_min=1.0000000 cos_global=1.0000000 max_abs=3.219e-06 rms=6.324e-07 mine=100.2 ref=100.2 PASS
+l2_qkv               cos_min=1.0000000 cos_global=1.0000000 max_abs=7.153e-06 rms=1.016e-06 mine=312.2 ref=312.2 PASS
+l2_attn_resid        cos_min=1.0000000 cos_global=1.0000000 max_abs=1.383e-05 rms=2.435e-06 mine=425.5 ref=425.5 PASS
+l2_norm2             cos_min=1.0000000 cos_global=1.0000000 max_abs=3.934e-06 rms=8.079e-07 mine=138.6 ref=138.6 PASS
+l2_ffn_gelu          cos_min=1.0000000 cos_global=1.0000000 max_abs=6.437e-06 rms=4.643e-07 mine=100.3 ref=100.3 PASS
+l2_ffn_linear        cos_min=1.0000000 cos_global=1.0000000 max_abs=1.025e-05 rms=1.551e-06 mine=168 ref=168 PASS
+l2_out               cos_min=1.0000000 cos_global=1.0000000 max_abs=1.431e-05 rms=2.803e-06 mine=465.1 ref=465.1 PASS
+l3_norm1             cos_min=1.0000000 cos_global=1.0000000 max_abs=3.815e-06 rms=7.484e-07 mine=110.7 ref=110.7 PASS
+l3_qkv               cos_min=1.0000000 cos_global=1.0000000 max_abs=7.868e-06 rms=1.192e-06 mine=329.7 ref=329.7 PASS
+l3_attn_resid        cos_min=1.0000000 cos_global=1.0000000 max_abs=2.193e-05 rms=3.779e-06 mine=484.8 ref=484.8 PASS
+l3_norm2             cos_min=1.0000000 cos_global=1.0000000 max_abs=5.186e-06 rms=1.073e-06 mine=140.2 ref=140.2 PASS
+l3_ffn_gelu          cos_min=1.0000000 cos_global=1.0000000 max_abs=1.049e-05 rms=6.622e-07 mine=121 ref=121 PASS
+l3_ffn_linear        cos_min=1.0000000 cos_global=1.0000000 max_abs=1.377e-05 rms=2.171e-06 mine=199.8 ref=199.8 PASS
+l3_out               cos_min=1.0000000 cos_global=1.0000000 max_abs=2.241e-05 rms=4.354e-06 mine=530.8 ref=530.8 PASS
+final_norm           cos_min=1.0000000 cos_global=1.0000000 max_abs=8.821e-06 rms=1.546e-06 mine=192.6 ref=192.6 PASS
+logits               cos_min=1.0000000 cos_global=1.0000000 max_abs=2.384e-05 rms=4.873e-06 mine=997.6 ref=997.6 PASS
+decoded_vs_ref      mine=المنشيديق ref=المنشيديق PASS
+logits_argmax       mismatches=0/72 PASS
+== long_line (F32 GGUF vs PyTorch reference) ==
+crispembed_diff: loaded 42 tensors from ../htr09-prep/ref-long_line.gguf
+decoded=في: السنوات الجمسى الاخيرة. ولهذا يجب ان نون المساحة المنصوص عليه
+input_image          cos_min=1.0000000 cos_global=1.0000000 max_abs=0.000e+00 rms=0.000e+00 mine=317.2 ref=317.2 PASS
+stem0                cos_min=1.0000000 cos_global=1.0000000 max_abs=4.768e-06 rms=4.643e-07 mine=2083 ref=2083 PASS
+stem0_pool           cos_min=1.0000000 cos_global=1.0000000 max_abs=4.530e-06 rms=4.943e-07 mine=1421 ref=1421 PASS
+stem1                cos_min=0.9999990 cos_global=1.0000000 max_abs=1.097e-05 rms=2.971e-07 mine=627.3 ref=627.3 PASS
+stem1_pool           cos_min=0.9999987 cos_global=1.0000000 max_abs=1.097e-05 rms=3.493e-07 mine=451.4 ref=451.4 PASS
+stem2                cos_min=1.0000000 cos_global=1.0000000 max_abs=8.106e-06 rms=3.799e-07 mine=494.4 ref=494.4 PASS
+stem3                cos_min=1.0000000 cos_global=1.0000000 max_abs=1.669e-05 rms=6.094e-07 mine=690.5 ref=690.5 PASS
+ha_score             cos_min=1.0000000 cos_global=1.0000000 max_abs=1.043e-06 rms=2.227e-07 mine=30.14 ref=30.14 PASS
+ha_weights           cos_min=1.0000000 cos_global=1.0000000 max_abs=3.725e-08 rms=9.334e-09 mine=4.053 ref=4.053 PASS
+pooled               cos_min=1.0000000 cos_global=1.0000000 max_abs=1.371e-06 rms=2.014e-07 mine=58.85 ref=58.85 PASS
+proj                 cos_min=1.0000000 cos_global=1.0000000 max_abs=4.053e-06 rms=3.569e-07 mine=208.2 ref=208.2 PASS
+pos_add              cos_min=1.0000000 cos_global=1.0000000 max_abs=1.556e-05 rms=7.800e-07 mine=260.3 ref=260.3 PASS
+l0_norm1             cos_min=1.0000000 cos_global=1.0000000 max_abs=1.633e-05 rms=6.597e-07 mine=157.9 ref=157.9 PASS
+l0_qkv               cos_min=1.0000000 cos_global=1.0000000 max_abs=7.749e-06 rms=7.914e-07 mine=512 ref=512 PASS
+l0_attn_resid        cos_min=1.0000000 cos_global=1.0000000 max_abs=1.597e-05 rms=9.203e-07 mine=438.1 ref=438.1 PASS
+l0_norm2             cos_min=1.0000000 cos_global=1.0000000 max_abs=9.716e-06 rms=4.705e-07 mine=209.4 ref=209.4 PASS
+l0_ffn_gelu          cos_min=1.0000000 cos_global=1.0000000 max_abs=5.722e-06 rms=2.345e-07 mine=145.2 ref=145.2 PASS
+l0_ffn_linear        cos_min=1.0000000 cos_global=1.0000000 max_abs=1.097e-05 rms=8.396e-07 mine=290 ref=290 PASS
+l0_out               cos_min=1.0000000 cos_global=1.0000000 max_abs=1.669e-05 rms=1.191e-06 mine=619.3 ref=619.3 PASS
+l1_norm1             cos_min=1.0000000 cos_global=1.0000000 max_abs=5.960e-06 rms=4.686e-07 mine=242.4 ref=242.4 PASS
+l1_qkv               cos_min=1.0000000 cos_global=1.0000000 max_abs=1.127e-05 rms=1.121e-06 mine=1340 ref=1340 PASS
+l1_attn_resid        cos_min=1.0000000 cos_global=1.0000000 max_abs=2.289e-05 rms=2.787e-06 mine=775.8 ref=775.8 PASS
+l1_norm2             cos_min=1.0000000 cos_global=1.0000000 max_abs=6.795e-06 rms=1.010e-06 mine=269.2 ref=269.2 PASS
+l1_ffn_gelu          cos_min=1.0000000 cos_global=1.0000000 max_abs=1.985e-05 rms=6.299e-07 mine=167.6 ref=167.6 PASS
+l1_ffn_linear        cos_min=1.0000000 cos_global=1.0000000 max_abs=1.389e-05 rms=1.849e-06 mine=252.5 ref=252.5 PASS
+l1_out               cos_min=1.0000000 cos_global=1.0000000 max_abs=2.700e-05 rms=3.229e-06 mine=813.9 ref=813.9 PASS
+l2_norm1             cos_min=1.0000000 cos_global=1.0000000 max_abs=8.851e-06 rms=1.100e-06 mine=244.4 ref=244.4 PASS
+l2_qkv               cos_min=1.0000000 cos_global=1.0000000 max_abs=1.740e-05 rms=1.844e-06 mine=896.7 ref=896.7 PASS
+l2_attn_resid        cos_min=1.0000000 cos_global=1.0000000 max_abs=3.171e-05 rms=4.160e-06 mine=1030 ref=1030 PASS
+l2_norm2             cos_min=1.0000000 cos_global=1.0000000 max_abs=1.216e-05 rms=1.327e-06 mine=319.8 ref=319.8 PASS
+l2_ffn_gelu          cos_min=1.0000000 cos_global=1.0000000 max_abs=3.362e-05 rms=9.160e-07 mine=269.6 ref=269.6 PASS
+l2_ffn_linear        cos_min=1.0000000 cos_global=1.0000000 max_abs=4.953e-05 rms=3.853e-06 mine=483.3 ref=483.3 PASS
+l2_out               cos_min=1.0000000 cos_global=1.0000000 max_abs=6.020e-05 rms=5.623e-06 mine=1172 ref=1172 PASS
+l3_norm1             cos_min=1.0000000 cos_global=1.0000000 max_abs=1.476e-05 rms=1.393e-06 mine=261.7 ref=261.7 PASS
+l3_qkv               cos_min=1.0000000 cos_global=1.0000000 max_abs=5.007e-05 rms=2.553e-06 mine=896.5 ref=896.5 PASS
+l3_attn_resid        cos_min=1.0000000 cos_global=1.0000000 max_abs=9.584e-05 rms=7.047e-06 mine=1228 ref=1228 PASS
+l3_norm2             cos_min=1.0000000 cos_global=1.0000000 max_abs=2.635e-05 rms=1.865e-06 mine=318 ref=318 PASS
+l3_ffn_gelu          cos_min=1.0000000 cos_global=1.0000000 max_abs=6.860e-05 rms=1.259e-06 mine=228.6 ref=228.6 PASS
+l3_ffn_linear        cos_min=1.0000000 cos_global=1.0000000 max_abs=9.739e-05 rms=4.537e-06 mine=382.9 ref=382.9 PASS
+l3_out               cos_min=1.0000000 cos_global=1.0000000 max_abs=1.068e-04 rms=8.589e-06 mine=1327 ref=1327 PASS
+final_norm           cos_min=1.0000000 cos_global=1.0000000 max_abs=3.527e-05 rms=2.835e-06 mine=433.4 ref=433.4 PASS
+logits               cos_min=1.0000000 cos_global=1.0000000 max_abs=1.717e-04 rms=9.995e-06 mine=2298 ref=2298 PASS
+decoded_vs_ref      mine=في: السنوات الجمسى الاخيرة. ولهذا يجب ان نون المساحة المنصوص عليه ref=في: السنوات الجمسى الاخيرة. ولهذا يجب ان نون المساحة المنصوص عليه PASS
+logits_argmax       mismatches=0/384 PASS

@@ -937,6 +937,7 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
     const bool is_gemma_decision = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "gemma_decision";
     const bool is_ppocrv6 = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "ppocrv6";
     const bool is_tesseract_lstm = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "tesseract_lstm";
+    const bool is_muharaf = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "muharaf";
     const bool is_internvl2 = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "internvl2";
     const bool is_teleocr = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "teleocr";
     const bool is_oxr = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "oxr";
@@ -1128,7 +1129,7 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
                 t->nb[2] = t->nb[1] * t->ne[1];
                 t->nb[3] = t->nb[2];
             }
-        } else if (ggml_n_dims(t) == 4 && t->type == GGML_TYPE_F32 && !patch_f16[i] && !is_oxr) {
+        } else if (ggml_n_dims(t) == 4 && t->type == GGML_TYPE_F32 && !patch_f16[i] && !is_oxr && !is_muharaf) {
             // OXR D-FINE layout: record the original conv shape so the loader
             // can restore it after dequantizing (src/layout_detect.cpp).
             if (is_dfine_layout) {
@@ -1325,12 +1326,13 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
         // second, unrelated ggml quantization error.
         const bool tesseract_keep =
             is_tesseract_lstm && (sname == "output.weight" || sname.find(".weight") != std::string::npos);
-        if (ppocr_keep || tesseract_keep || sname.find("patch_embed") != std::string::npos ||
-            sname.find("downsample") != std::string::npos || sname.find("downsampling") != std::string::npos ||
-            sname.find("dwconv") != std::string::npos || sname.find("enc.bb") != std::string::npos ||
-            sname.find("enc.proj") != std::string::npos || sname.find("enc.embed.patch") != std::string::npos ||
-            sname.find(".ds.conv") != std::string::npos || sname.find(".dw.") != std::string::npos ||
-            sname.find("positional") != std::string::npos || sname.find("merger") != std::string::npos) {
+        if (ppocr_keep || tesseract_keep || (is_muharaf && ggml_n_dims(t) == 4) ||
+            sname.find("patch_embed") != std::string::npos || sname.find("downsample") != std::string::npos ||
+            sname.find("downsampling") != std::string::npos || sname.find("dwconv") != std::string::npos ||
+            sname.find("enc.bb") != std::string::npos || sname.find("enc.proj") != std::string::npos ||
+            sname.find("enc.embed.patch") != std::string::npos || sname.find(".ds.conv") != std::string::npos ||
+            sname.find(".dw.") != std::string::npos || sname.find("positional") != std::string::npos ||
+            sname.find("merger") != std::string::npos) {
             size_t off = data_offset_in + gguf_get_tensor_offset(ctx_in, i);
 #ifdef _WIN32
             _fseeki64(fin, (int64_t)off, SEEK_SET);

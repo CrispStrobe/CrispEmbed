@@ -1773,8 +1773,9 @@ CRISPEMBED_API int crispembed_scan_cleanup_process_simple(void * ctx, const uint
 #define CRISPEMBED_OCR_ENGINE_WARAQA 28
 #define CRISPEMBED_OCR_ENGINE_HEOCR 29
 #define CRISPEMBED_OCR_ENGINE_PYLAIA 30
+#define CRISPEMBED_OCR_ENGINE_MUHARAF 31
 // One past the highest assigned selector (append-only; grows with new engines).
-#define CRISPEMBED_OCR_ENGINE_COUNT 31
+#define CRISPEMBED_OCR_ENGINE_COUNT 32
 
 /// One pipeline stage: engine + models + cleanup + engine params + accept-gate.
 typedef struct crispembed_ocr_stage {

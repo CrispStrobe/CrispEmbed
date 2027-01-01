@@ -260,6 +260,24 @@ by its GGUF architecture `pylaia`. `CRISPEMBED_PYLAIA_BENCH=1` prints
 preprocess/graph/decode timings to stderr. See
 [docs/pylaia-ocr.md](pylaia-ocr.md).
 
+### Muharaf Arabic handwriting line OCR (`muharaf`; orchestrator engine 31)
+
+Muharaf (`sdkv2/muharaf-arabic-ocr`, MIT, 4.25M parameters) reads one Arabic
+handwritten text line with a character-level CNN-Transformer-CTC backbone
+(attention height pooling, 4 encoder layers) and returns the upstream greedy
+CTC transcription in logical order. The registry aliases `muharaf-arabic-ocr`
+(F16 default), `muharaf-arabic-ocr-f16` and `muharaf-arabic-ocr-q8_0` download
+the pinned files from `cstr/muharaf-arabic-ocr-GGUF`; rebuild them with
+`python3 models/convert-muharaf-to-gguf.py --checkpoint models/ctc_backbone/model.pt --output muharaf-arabic-ocr-f16.gguf --fp16`
+(add `--parity-image line.png --crispembed build/crispembed --repo-dir <repo>` to
+compare with the upstream PyTorch model). The stage is opt-in:
+`CRISPEMBED_MUHARAF_OCR=1` is required for `--ocr-engine muharaf` and server
+engine 31 with a line GGUF in `--ocr-rec`; the line recognizer also loads
+through the unified `-m muharaf-arabic-ocr` OCR model path by its GGUF
+architecture `muharaf`. `CRISPEMBED_MUHARAF_BENCH=1` prints
+preprocess/graph/decode timings to stderr. See
+[docs/muharaf-ocr.md](muharaf-ocr.md).
+
 ### MiniCPM-OCR (`minicpm-ocr`, `minicpm-ocr-q8`; orchestrator engine 23)
 
 `--ocr-engine minicpm-ocr` without a model resolves the published `minicpm-ocr`

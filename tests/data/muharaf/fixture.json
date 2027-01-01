@@ -1,0 +1,23 @@
+{
+ "dataset": "sdkv2/muharaf-arabic-ocr (MIT model repository, data/demo_samples)",
+ "source_dataset": "Muharaf Arabic handwriting dataset (mirrored as aamijar/muharaf-public, CC-BY-NC-SA-4.0)",
+ "source_repo_revision": "e75d511257d6a0c0ffdede92308e8e022c79e1c5",
+ "source_license": "MIT (model repository code/weights); underlying line images come from the CC-BY-NC-SA-4.0 Muharaf dataset and are used here only as small evaluation fixtures, not for redistribution beyond the upstream demo samples",
+ "files": {
+  "short_line.png": {
+   "upstream_file": "data/demo_samples/sample_08_test-00000-of-00001_46.png",
+   "sample_id": "test-00000-of-00001:46",
+   "reference": "المنشدين"
+  },
+  "long_line.png": {
+   "upstream_file": "data/demo_samples/sample_01_test-00000-of-00001_891.png",
+   "sample_id": "test-00000-of-00001:891",
+   "reference": "في السنوات الخمس الاخيرة. ولهذا يجب ان تكون المساحة المنصوص عليها"
+  },
+  "remainder_line.png": {
+   "upstream_file": "sample_08_test-00000-of-00001_46.png resized to 181x60 (BILINEAR) to exercise a non-multiple-of-4 resized width (290 px, T=72)",
+   "sample_id": "test-00000-of-00001:46",
+   "reference": "المنشدين"
+  }
+ }
+}

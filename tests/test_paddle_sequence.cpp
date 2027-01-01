@@ -7,6 +7,7 @@
 #include "waraqa_ocr.h"
 #include "heocr_ocr.h"
 #include "pylaia_ocr.h"
+#include "muharaf_ocr.h"
 #include "gguf.h"
 
 #include <algorithm>
@@ -538,6 +539,117 @@ void exercise_pylaia() {
     pylaia_ocr_timing timing;
     require(pylaia_ocr_last_timing(ctx, &timing) && timing.total_ms >= 0.0, "PyLaia timing");
     pylaia_ocr_free(ctx);
+}
+
+// Synthetic Muharaf GGUF: tiny widths, same CNN -> attention height pooling ->
+// Transformer -> CTC head graph.  Zero weights leave the head bias as the only
+// signal (class 1 "A" wins at every frame; greedy CTC collapses repeats).
+void muharaf_fixture(const char * path) {
+    constexpr int H = 8, FFN = 16, PH = 4;
+    ggml_context * g = ggml_init({ 32u << 20, nullptr, false });
+    gguf_context * f = gguf_init_empty();
+    gguf_set_val_str(f, "general.architecture", "muharaf");
+    gguf_set_val_str(f, "general.name", "Muharaf synthetic graph check");
+    gguf_set_val_u32(f, "muharaf.format_version", 1);
+    gguf_set_val_str(f, "muharaf.version", "synthetic");
+    gguf_set_val_u32(f, "muharaf.line_height", 96);
+    gguf_set_val_u32(f, "muharaf.width_stride", 4);
+    gguf_set_val_u32(f, "muharaf.max_width", 4096);
+    gguf_set_val_u32(f, "muharaf.num_classes", 3);
+    gguf_set_val_u32(f, "muharaf.blank_id", 0);
+    const char * alphabet[] = { "A", " " };
+    gguf_set_arr_str(f, "muharaf.alphabet", alphabet, 2);
+    gguf_set_val_u32(f, "muharaf.hidden_size", H);
+    gguf_set_val_u32(f, "muharaf.ffn_size", FFN);
+    gguf_set_val_u32(f, "muharaf.num_layers", 1);
+    gguf_set_val_u32(f, "muharaf.num_heads", 2);
+    gguf_set_val_u32(f, "muharaf.head_dim", 4);
+    gguf_set_val_u32(f, "muharaf.pool_hidden", PH);
+    gguf_set_val_u32(f, "muharaf.positional_max_len", 8192);
+    gguf_set_val_u32(f, "muharaf.layer_norm_eps_x1e9", 1000000000u);
+    const uint32_t channels[] = { 2, 2, 4, 8 };
+    gguf_set_arr_data(f, "muharaf.conv_channels", GGUF_TYPE_UINT32, channels, 4);
+    gguf_set_val_str(f, "muharaf.height_pooling", "attention");
+    gguf_set_val_str(f, "muharaf.decode", "greedy_ctc");
+    auto tensor4 = [&](const char * name, int ne0, int ne1, int ne2, int ne3) {
+        auto * t = ggml_new_tensor_4d(g, GGML_TYPE_F32, ne0, ne1, ne2, ne3);
+        ggml_set_name(t, name);
+        std::fill_n(static_cast<float *>(t->data), (size_t)ne0 * ne1 * ne2 * ne3, 0.f);
+        gguf_add_tensor(f, t);
+        return t;
+    };
+    auto tensor2 = [&](const char * name, int ne0, int ne1) { return tensor4(name, ne0, ne1, 1, 1); };
+    auto tensor1 = [&](const char * name, int ne0) { return tensor4(name, ne0, 1, 1, 1); };
+    auto conv = [&](const std::string & base, int in, int out, int k = 3) {
+        tensor4((base + ".weight").c_str(), k, k, in, out);
+        tensor1((base + ".bias").c_str(), out);
+    };
+    conv("stem.0", 1, 2);
+    conv("stem.1", 2, 2);
+    conv("stem.2", 2, 4);
+    conv("stem.3", 4, 8);
+    tensor4("height_attention.score.0.weight", 1, 1, H, PH);
+    tensor1("height_attention.score.0.bias", PH);
+    tensor4("height_attention.score.2.weight", 1, 1, PH, 1);
+    tensor1("height_attention.score.2.bias", 1);
+    tensor2("projection.weight", H, H);
+    tensor1("projection.bias", H);
+    tensor1("enc.blk.0.norm1.weight", H);
+    tensor1("enc.blk.0.norm1.bias", H);
+    tensor2("enc.blk.0.attn.qkv.weight", H, 3 * H);
+    tensor1("enc.blk.0.attn.qkv.bias", 3 * H);
+    tensor2("enc.blk.0.attn.out.weight", H, H);
+    tensor1("enc.blk.0.attn.out.bias", H);
+    tensor1("enc.blk.0.norm2.weight", H);
+    tensor1("enc.blk.0.norm2.bias", H);
+    tensor2("enc.blk.0.ffn.up.weight", H, FFN);
+    tensor1("enc.blk.0.ffn.up.bias", FFN);
+    tensor2("enc.blk.0.ffn.down.weight", FFN, H);
+    tensor1("enc.blk.0.ffn.down.bias", H);
+    tensor1("enc.norm.weight", H);
+    tensor1("enc.norm.bias", H);
+    tensor2("head.weight", H, 3);
+    auto * head_bias = tensor1("head.bias", 3);
+    static_cast<float *>(head_bias->data)[1] = 2.f;
+    const bool ok = gguf_write_to_file(f, path, false);
+    gguf_free(f);
+    ggml_free(g);
+    require(ok, "writing synthetic Muharaf GGUF");
+}
+
+void exercise_muharaf() {
+    fixture_file file;
+    muharaf_fixture(file.path.c_str());
+    muharaf_ocr_context * ctx = muharaf_ocr_init(file.path.c_str(), 1);
+    require(ctx, "loading synthetic Muharaf GGUF");
+    require(muharaf_ocr_line_height(ctx) == 96 && muharaf_ocr_max_width(ctx) == 4096 &&
+                muharaf_ocr_num_classes(ctx) == 3,
+            "Muharaf metadata");
+    for (int w : { 16, 24 }) {
+        std::vector<uint8_t> gray((size_t)w * 96, 200);
+        int n = 0;
+        const char * text = muharaf_ocr_recognize_gray(ctx, gray.data(), w, 96, &n);
+        require(text && std::string(text) == "A", "Muharaf CTC single-character output");
+        require(n == 1, "Muharaf UTF-8 byte length");
+        require(muharaf_ocr_last_confidence(ctx) > 0.5f, "Muharaf confidence");
+        int steps = 0, classes = 0;
+        const float * logits = muharaf_ocr_last_logits(ctx, &steps, &classes);
+        require(logits && steps == w / 4 && classes == 3, "Muharaf logits shape");
+        require(logits[classes * (steps - 1) + 1] > logits[classes * (steps - 1) + 2], "Muharaf head bias signal");
+    }
+    // Height-96 source: no resize; RGB path (uniform grey keeps the result).
+    std::vector<uint8_t> rgb(32 * 96 * 3, 200);
+    int n = 0;
+    const char * text = muharaf_ocr_recognize(ctx, rgb.data(), 32, 96, 3, &n);
+    require(text && std::string(text) == "A", "Muharaf RGB recognize");
+    // Height 48 input resizes to height 96 with width round(w*2) = 104 -> T=26.
+    std::vector<uint8_t> tall(52 * 48, 200);
+    text = muharaf_ocr_recognize_gray(ctx, tall.data(), 52, 48, &n);
+    require(text && std::string(text) == "A", "Muharaf resize path");
+    int steps = 0, classes = 0;
+    muharaf_ocr_last_logits(ctx, &steps, &classes);
+    require(steps == 26, "Muharaf resized width strides");
+    muharaf_ocr_free(ctx);
 }
 
 void verify_placement(crispembed_paddle_batch * batch, uint64_t groups, uint64_t steps) {
@@ -1126,6 +1238,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         exercise_waraqa();
         exercise_heocr();
         exercise_pylaia();
+        exercise_muharaf();
         exercise_capacity();
         exercise_priority();
         exercise_admission();

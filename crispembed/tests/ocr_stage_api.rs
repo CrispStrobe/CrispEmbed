@@ -71,11 +71,17 @@ fn engine_selectors_cover_every_native_id() {
         OCR_ENGINE_TELEOCR,
         OCR_ENGINE_MINERU25_PRO,
         OCR_ENGINE_OXR,
+        OCR_ENGINE_LECTOR,
+        OCR_ENGINE_WARAQA,
+        OCR_ENGINE_HEOCR,
+        OCR_ENGINE_MUHARAF,
     ];
-    for (expected, id) in ids.iter().enumerate() {
-        assert_eq!(*id, expected as i32);
-    }
-    assert_eq!(OCR_ENGINE_COUNT as usize, ids.len());
+    let expected = [
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
+        29, 31,
+    ];
+    assert_eq!(ids, expected);
+    assert_eq!(OCR_ENGINE_COUNT, 32);
 }
 
 #[test]

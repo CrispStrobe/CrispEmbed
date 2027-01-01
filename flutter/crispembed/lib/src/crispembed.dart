@@ -4209,6 +4209,9 @@ const int crispOcrEngineHeocr = 29;
 /// PyLaia HOME-Alcar medieval Latin line reader (CRISPEMBED_PYLAIA_OCR=1, DBNet + line GGUF).
 const int crispOcrEnginePylaia = 30;
 
+/// Muharaf Arabic handwriting line CTC (CRISPEMBED_MUHARAF_OCR=1, DBNet + line GGUF).
+const int crispOcrEngineMuharaf = 31;
+
 /// Stage selection for the native explicit builder (cleanup disabled).
 class CrispOcrStageSpec {
   final int engine, sourceType, maxTokens, minChars;
