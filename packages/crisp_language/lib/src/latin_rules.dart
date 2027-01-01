@@ -85,6 +85,36 @@ String? agreementGender(Reading modifier, Iterable<Reading> nouns) {
   return permitted.single;
 }
 
+/// Index of the only compatible inflection of the leading modifier.
+/// Each neighbour contributes its full set of competing lexical readings.
+int? latinModifierAgreement(
+  List<Reading> ordered,
+  Iterable<Iterable<Reading>> neighbours,
+) {
+  if (ordered.length < 2) return null;
+  final lead = ordered.first;
+  if (lead.pos != 'adj' && lead.feature('VerbForm') != 'Part') return null;
+  final matches = <int>{};
+  for (final nouns in neighbours) {
+    if (nouns.isEmpty ||
+        nouns.any((x) => x.pos != 'noun' || x.source == 'spelling')) {
+      continue;
+    }
+    for (final (k, candidate) in ordered.indexed) {
+      if (candidate.lemma != lead.lemma ||
+          candidate.pos != lead.pos ||
+          candidate.feature('VerbForm') != lead.feature('VerbForm')) {
+        continue;
+      }
+      final g = agreementGender(candidate, nouns);
+      if (g != null && {g, 'Com', null}.contains(candidate.feature('Gender'))) {
+        matches.add(k);
+      }
+    }
+  }
+  return matches.singleOrNull;
+}
+
 final _variantSegments = RegExp(
   r'[ct]i(?=[aeou])|ae|oe|e|y|i|n(?=[pb])|ch|gi(?=[aeou])|u$',
 );
@@ -240,6 +270,32 @@ LanguageAnalysis _latin(
         top = 0;
         for (var j = 1; j < ordered.length; j++) {
           if (score(ordered[j]) > score(ordered[top])) top = j;
+        }
+        // Break a tie within the leading paradigm only. Inspect original
+        // readings so that left and right neighbours behave symmetrically.
+        final lead = ordered[top];
+        if (predictions == null &&
+            expected == null &&
+            lead.source == 'words' &&
+            ordered.length > 1 &&
+            (lead.pos == 'adj' || lead.feature('VerbForm') == 'Part')) {
+          final neighbours = <Iterable<Reading>>[];
+          for (final j in [i - 1, i + 1]) {
+            if (!(j < i ? adjacent(j, i) : adjacent(i, j))) continue;
+            final noun = tokens[j];
+            final selected = choices[noun.start];
+            final nouns = selected != null
+                ? noun.readings.where((x) => x.id == selected)
+                : supplied.containsKey(noun.start)
+                ? noun.readings.take(1)
+                : noun.readings;
+            neighbours.add(nouns);
+          }
+          final match = latinModifierAgreement(ordered, neighbours);
+          if (match != null && match != top) {
+            top = match;
+            evidence.add('noun.agreement');
+          }
         }
         if (p != null && ordered[top].pos == pos) evidence.add('model.pos');
         if (expected != null && ordered[top].feature('Case') == expected) {

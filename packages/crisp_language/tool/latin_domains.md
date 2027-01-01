@@ -41,3 +41,18 @@ To repeat the additional charter comparison after fetching the four files above,
 curl -fsSL https://raw.githubusercontent.com/UniversalDependencies/UD_Latin-LLCT/df63d06c5a7788b457f50bf37526146e9225c27d/la_llct-ud-dev.conllu -o "$dir/la_llct-ud-dev.conllu"
 dart tool/latin_domains.dart "$dir" --charter-check
 ```
+
+## Adjacent noun agreement
+
+The offline ranker only promotes an existing inflection of the leading adjective or participle when exactly one fits an adjacent noun. Explicit choices, edition readings, model predictions and preposition cues take precedence. No sentence parsing or sense choice is implied.
+
+The denominator includes every adjective or participle with one gold case, including missed analyses. The metric compares only the leading case. Gains and losses compare the promoted case with the preceding leader on the same tokens.
+
+| Test sample | Before | After | Gained | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Perseus | 655 / 1190 | 679 / 1190 | 27 | 3 |
+| Vulgate | 448 / 591 | 460 / 591 | 12 | 0 |
+| LLCT | 741 / 2398 | 758 / 2398 | 17 | 0 |
+| ITTB | 1876 / 2838 | 1909 / 2838 | 35 | 2 |
+
+These results describe the shared lexicon. Reader packs can contain different readings. WordNet suggestions use a separate two-term gloss overlap check, including simple English inflections. Its unit fixtures exercise ambiguity and abstention. These case scores do not estimate dictionary sense accuracy.

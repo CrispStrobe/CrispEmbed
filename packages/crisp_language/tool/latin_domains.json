@@ -4,6 +4,10 @@
   "classical": {
     "sentences": 939,
     "eligible": 9122,
+    "modifierCases": 1190,
+    "agreementCaseGains": 27,
+    "agreementCaseLosses": 3,
+    "modifierCaseCorrect": 679,
     "aligned": 9122,
     "lexical": 8852,
     "spellingOnly": 7,
@@ -15,6 +19,10 @@
   "biblical": {
     "sentences": 733,
     "eligible": 6922,
+    "modifierCases": 591,
+    "agreementCaseGains": 12,
+    "agreementCaseLosses": 0,
+    "modifierCaseCorrect": 460,
     "aligned": 6922,
     "lexical": 6821,
     "spellingOnly": 1,
@@ -26,6 +34,10 @@
   "medieval": {
     "sentences": 884,
     "eligible": 20713,
+    "modifierCases": 2398,
+    "agreementCaseGains": 17,
+    "agreementCaseLosses": 0,
+    "modifierCaseCorrect": 758,
     "aligned": 20713,
     "lexical": 17519,
     "spellingOnly": 754,
@@ -37,6 +49,10 @@
   "scholastic": {
     "sentences": 2101,
     "eligible": 25579,
+    "modifierCases": 2838,
+    "agreementCaseGains": 35,
+    "agreementCaseLosses": 2,
+    "modifierCaseCorrect": 1909,
     "aligned": 25502,
     "lexical": 25068,
     "spellingOnly": 1,

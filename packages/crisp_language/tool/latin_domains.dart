@@ -25,6 +25,7 @@ String fold(String s) =>
     s.toLowerCase().replaceAll('v', 'u').replaceAll('j', 'i');
 
 Map<String, int> measure(String conllu, {required bool biblical}) {
+  int cases = 0, correctCases = 0, gains = 0, losses = 0;
   int sentences = 0,
       eligible = 0,
       found = 0,
@@ -64,6 +65,24 @@ Map<String, int> measure(String conllu, {required bool biblical}) {
       }
       eligible++;
       final t = tokens[(start, end)];
+      final goldCase = RegExp(
+        r'(?:^|\|)Case=([A-Za-z]+)(?:\||$)',
+      ).firstMatch(row[5])?[1];
+      if (goldCase != null &&
+          (row[3] == 'ADJ' || row[5].contains('VerbForm=Part'))) {
+        cases++;
+        if (t != null && t.evidence.contains('noun.agreement')) {
+          // Promotion preserves the previous leader in second place.
+          final prior = t.readings[1].feature('Case');
+          final current = t.preferred?.feature('Case');
+          if (prior != goldCase && current == goldCase) gains++;
+          if (prior == goldCase && current != goldCase) losses++;
+        }
+        if (t?.preferred?.source != 'spelling' &&
+            t?.preferred?.feature('Case') == goldCase) {
+          correctCases++;
+        }
+      }
       if (t == null) continue;
       aligned++;
       final lemmas = {
@@ -88,6 +107,10 @@ Map<String, int> measure(String conllu, {required bool biblical}) {
   return {
     'sentences': sentences,
     'eligible': eligible,
+    'modifierCases': cases,
+    'agreementCaseGains': gains,
+    'agreementCaseLosses': losses,
+    'modifierCaseCorrect': correctCases,
     'aligned': aligned,
     'lexical': found,
     'spellingOnly': guessed,
