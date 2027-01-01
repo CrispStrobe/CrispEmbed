@@ -10,6 +10,27 @@ The review packet SHA-256 is `760e517f6626f320ddc17d8a36318397c8fb67fb5c717d0fbe
 
 Both partitions require independent annotation before use. Reviewers should tag the marked word in its Arabic context and record uncertain or disputed cases for adjudication. Use the passage ID and the target's start and end byte positions to join each annotation back to its source. Keep the two partitions separate when fitting or tuning. PADT and PUD are read only for normalized text overlap. The tool uses none of their labels.
 
+## Independent review in CrispFolio
+
+Export both partitions as blank CoNLL-U templates and a target index for each one. The index lists the sentence ID, one-based local token ID, zero-based pack token number and original UTF-8 byte range. It preserves the attribution and source for each marked word. Reviewers can work in separate directories for independent passes. [CrispFolio treebank editing guide](https://github.com/CrispStrobe/CrispFolio/blob/9e9eaaed6c9b951b5872c24c7fdb0f39b4770d23/docs/DH_WORKBENCH.md#3-universal-dependencies-conll-u-treebank-editing--external-nlp-bridges)
+
+```sh
+python tools/nlp/arabic_tatoeba_conllu.py export review
+folio import review/train.conllu --id=tat.ar.train --title="Arabic Tatoeba training review" --language=ar --licence=CC-BY-2.0-FR --attribution="Tatoeba contributors"
+folio import review/dev.conllu --id=tat.ar.dev --title="Arabic Tatoeba review" --language=ar --licence=CC-BY-2.0-FR --attribution="Tatoeba contributors"
+```
+
+In the study pane use **Edit UD treebank**, or call `folio correct-token tat.ar.dev --token=N --pos=VERB` with the pack token number from the corresponding index. Assign only NOUN or VERB to a marked token. Leave a blank UPOS for an unresolved case.
+
+```sh
+mkdir reviewed
+folio export tat.ar.dev --format=conllu --out=reviewed/dev.conllu
+folio export tat.ar.train --format=conllu --out=reviewed/train.conllu
+python tools/nlp/arabic_tatoeba_conllu.py collect reviewed reviewer.json --reviewer "Reviewer name"
+```
+
+The collector checks the complete sentence IDs, token order and exact written token forms before mapping the supplied tags back to the original spans. Retain the source packet and contributor credits alongside each review. Reconcile disagreements before fitting a new selector. The separate [provisional labels](../arabic-natural-pos/README.md) document a model-assisted experiment.
+
 ## Reproduce
 
 Restore the pinned Arabic replay at `ar.soft.jsonl`. The program verifies the source archive and uses the same normalized full-sentence and five-word screen as the earlier review. [Earlier replay source and checksums](../arabic-lexical-pos/README.md#reproduce)

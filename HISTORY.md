@@ -1,3 +1,14 @@
+## Natural Arabic POS and token-shape comparisons
+
+The generated ChainBank inflection repair recovers one correct tag in
+the independent classical passage audit. The contextual fit and token
+shape rules abstain. PADT stays at 22,348 correct and PUD at 16,448.
+The Tatoeba review packet can now be edited in CrispFolio and collected
+against the original contributor-separated byte spans.
+[Natural context and inflections](docs/validation/nlp/arabic-natural-pos/README.md) ·
+[Token shapes](docs/validation/nlp/arabic-shape-pos/README.md) ·
+[Treebank review](docs/validation/nlp/arabic-tatoeba-review/README.md#independent-review-in-crispfolio)
+
 ## Arabic POS tensor precision
 
 F16 POS matrices recover all but one F32 decision across 28,012

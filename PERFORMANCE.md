@@ -1,3 +1,15 @@
+## Arabic POS with natural contexts, inflections and token shapes
+
+The sealed natural and shape selectors both score 22,348 of 23,537
+supplied PADT tags (94.95%) and 16,448 of 20,747 supplied PUD tags
+(79.28%). Raw span and POS F1 is 94.91% and 62.29% respectively.
+The inflection rule raises the classical Al-Ansari audit from 2,484
+to 2,485 of 3,380 scored spans. The predictor offers the reference
+among its top three tags for all 68 model-assisted Tatoeba development
+labels, while the incumbent chooses it 49 times.
+[Natural context results](docs/validation/nlp/arabic-natural-pos/README.md) ·
+[Token shape results](docs/validation/nlp/arabic-shape-pos/README.md)
+
 ## Arabic POS precision
 
 The F16 POS recipe reaches 22,345 of 23,537 supplied PADT tags (94.94%)
