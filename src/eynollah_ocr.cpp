@@ -57,7 +57,9 @@ std::vector<int> beam_search(const float * p, int steps, int classes, float * lo
             return lp[(size_t)a] != lp[(size_t)b] ? lp[(size_t)a] > lp[(size_t)b] : a < b;
         });
         std::map<std::vector<int>, Score> next;
-        for (const auto & [prefix, s] : beams) {
+        for (const auto & beam : beams) {
+            const auto & prefix = beam.first;
+            const auto & s = beam.second;
             const float total = s.total();
             Score & same = next[prefix];
             same.blank = log_add(same.blank, total + lp[(size_t)blank]);
