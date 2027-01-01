@@ -11,9 +11,21 @@ Use the [pinned ByT5 checkpoint receipt](https://github.com/CrispStrobe/CrispEmb
 
 ## Graph and precision comparisons
 
-1. Build on a bounded remote worker with `GGML_NATIVE=OFF` and `CRISPEMBED_NATIVE=OFF`. Record the port commit, original checkpoint and processor revisions, GGML revision, file digests, exact commands, backend placement, threads, and peak memory. Verify that every arithmetic operation through the decisive output runs in a GGML graph. Profile prefill and subsequent decode steps separately for ByT5. For CANINE measure batch-one and repeated batches, including padding.
+1. Run heavyweight builds and model sweeps on Kaggle CPU or Colab, using `GGML_NATIVE=OFF` and `CRISPEMBED_NATIVE=OFF` for the portable CPU arm. Keep model weights, graph dumps and compiled artifacts on the worker, and retrieve the compact receipts. Record the port commit, original checkpoint and processor revisions, GGML revision, file digests, exact commands, backend placement, threads, and peak memory. Verify that every arithmetic operation through the decisive output runs in a GGML graph. Profile prefill and subsequent decode steps separately for ByT5. For CANINE measure batch-one and repeated batches, including padding.
 2. Bake upstream float references and replay the same inputs through the native F32 graph. Run actual `crispembed-diff` over the named stage taps. Keep the final-output cosine and strict absolute diagnostics separately. A single scalar CANINE logit has almost no cosine resolution. Compare the vector of raw logits across the complete panel alongside per-pair absolute errors, signs and threshold decisions.
 3. Use actual `crispembed-quantize` to compare F16, Q8_0 and Q4_K against the F32 baseline and the pinned original. Record storage type and raw payload digest for every tensor. Keep the complete list of eligibility fallbacks, including differently shaped embeddings or narrow heads. Include graph compute and cache precision separately.
 4. Restore one group at a time using `--tensor-type GLOB=TYPE` and replay the same panel. Candidate groups include embeddings, relative position bias, attention and FFN projections, norms, and the head. Pick groups based on the first measured divergence. Record decisions on individual tensor types, added bytes, latency, memory, final cosine and decoded agreement. Keep calibration and holdout results separate and retain failed alternatives.
 
 The precision policy uses minimum final-output cosine above 0.99 for F32, 0.98 for F16, 0.97 for Q8_0 and 0.94 for Q4_K. Also report the minimum stage cosine, absolute errors, decoded decisions and missed coverage. The ports qualify model execution separately from the editorial accuracy of the checkpoint.
+
+## Tensor storage receipts
+
+The read-only auditor hashes the stored payload without dequantizing it. For example, an isolated ByT5 encoder-embedding restoration trial can record its actual type and confirm that the original bytes survived the C quantizer.
+
+```sh
+crispembed-quantize source-f32.gguf trial-q8.gguf q8_0 --tensor-type 'enc_emb.weight=f32'
+python tools/salamanca_quant_audit.py source-f32.gguf trial-q8.gguf trial-tensors.json \
+  --expect-type 'enc_emb.weight=F32' --keep-exact 'enc_emb.weight'
+```
+
+Use the receipt beside the quantizer logs and model-specific diff. An unaligned GGML row can force a type fallback. A higher-precision storage type alone provides no evidence that restoring that tensor improves output. Use restoration pairs on the same inputs to measure the effect.

@@ -27,6 +27,16 @@ The tested one-pass runtime uses one third of the three-pass consensus
 elapsed time on the same WikiNews sample.
 [Fit, precision and held-out results](docs/validation/nlp/arabic-single-pass/README.md)
 
+## Salamanca quantizer audit
+
+The [shared audit](https://github.com/CrispStrobe/CrispEmbed/pull/470) records each
+GGUF tensor's actual type, shape and payload hash and checks declared type and
+byte-retention requirements. The [portable hosted C quantizer run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/53195072365)
+passed all three tests. The quantizer wrote a 256-wide matrix as Q4_K, used
+Q4_0 for 96 columns, and preserved the original bytes of a matrix kept at F32.
+The [Salamanca port lanes](docs/salamanca-ggml-qualification.md) use the audit
+with their own model-specific precision comparisons.
+
 ## Arabic literal clitic selection and annotation conventions
 
 A rule calibrated on permitted replay improves exact span and tag F1
