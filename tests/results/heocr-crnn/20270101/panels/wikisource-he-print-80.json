@@ -1,0 +1,2367 @@
+{
+ "label": "wikisource-he-print-2books-80",
+ "created": "2027-01-01",
+ "description": "Independent held-out Hebrew printed-page line panel from Hebrew Wikisource proofread Page: pages (ns=104, pagequality >= 3) of two public/accessible 20th-century Hebrew books; GT from the proofread page rendered through the MediaWiki parser; line crops from Wikimedia page renders with a horizontal-projection cropper.",
+ "dataset": "he.wikisource.org proofread Page: pages (ns=104, quality >= 3) + scanned book files (Commons public domain for Seligman Baer; local he.wikisource scan for Agadat)",
+ "revision": "frozen 2027-01-01 (per-page revision ids below; no page changed during the build)",
+ "split": "test",
+ "held_out": true,
+ "held_out_note": "Independent source (Hebrew Wikisource printed book scans) not known to be in the HeOCR training datasets; stated as an assumption because the HeOCR dataset cards do not enumerate every source.",
+ "licence": "Page transcriptions: CC-BY-SA-4.0 (Hebrew Wikisource). Seligman Baer scan: public domain (Commons). Agadat scan: licence not stated on the file page, so only hashes/URLs are committed (crops not redistributed); see sources.",
+ "attribution": "Text from he.wikisource.org (CC BY-SA 4.0); Seligman Baer 1901 scan public domain on Wikimedia Commons; Agadat edition from he.wikisource. See sources and pages for titles, revisions and licences.",
+ "sources": [
+  {
+   "book": "seligman",
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Seligman_Baer_-_Seder_Avodat_Yisroel_(1901_ed.).pdf",
+   "published": "Seligman Baer, Seder Avodat Yisroel (1901 edition); public-domain scan on Wikimedia Commons",
+   "script": "modern unvocalized square Hebrew prose print, single column",
+   "crop_committed": true,
+   "file_licence": "Public domain",
+   "file_usage_terms": "Public domain",
+   "file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+   "file_timestamp": "2012-10-09T23:09:59Z",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "page_text_licence": "CC-BY-SA-4.0 (Hebrew Wikisource proofread page transcription; attribution required)"
+  },
+  {
+   "book": "agadat",
+   "file": "AgadatHamelekhArtush recognized.pdf",
+   "file_page": "https://he.wikisource.org/wiki/File:AgadatHamelekhArtush_recognized.pdf",
+   "published": "Agadat Hamelekh Artush (modern square-Hebrew prose edition, Universitätsbibliothek Frankfurt scan)",
+   "script": "modern unvocalized square Hebrew prose print, single column",
+   "crop_committed": false,
+   "file_licence": "not stated on the he.wikisource file page (page description only); line crops not redistributed here — hashes/URLs only",
+   "file_sha1": "83c57f83d6aa324559c89ab40f39c7342659bd9d",
+   "file_timestamp": "2025-02-20T10:05:18Z",
+   "file_url": "https://upload.wikimedia.org/wikisource/he/2/2f/AgadatHamelekhArtush_recognized.pdf?utm_source=he.wikisource.org&utm_campaign=imageinfo&utm_content=original",
+   "file_page_description_len": 35,
+   "page_text_licence": "CC-BY-SA-4.0 (Hebrew Wikisource proofread page transcription; attribution required)"
+  }
+ ],
+ "cropping": {
+  "method": "background-normalised ink (Gaussian blur sigma=0.02*width, diff>28, 2x2 open), row-profile smoothed peaks (prominence 0.008, min distance 18 px), peak-centered line windows at 0.55 * median pitch, ink rows/columns trimming, 8 px horizontal and 2 px vertical padding, grayscale PNG",
+  "pairing": "one-to-one in reading order (top to bottom) only when detected band count equals rendered-GT line count (lines with >=5 Hebrew letters, footnote-marker lines excluded) and geometry checks pass (band height ratio 0.45-1.8x median, right margin x1 std <= 0.06*width, peak pitch within 0.55-1.6x median); one top running-header band may be dropped when the page has exactly one extra band with an above-pitch gap; accepted pages were spot-checked end-to-end with the print v1.1 model readings for line-order alignment",
+  "rejected_pages": [
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 7,
+    "reason": "rejected after geometry+alignment check: top running-header band separated by 1.89x median pitch; print-model spot check showed off-by-one line pairing"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 8,
+    "reason": "rejected after alignment check: geometry passed (34/34) but the GT transcription merged a wrapped bibliography continuation, so bands 31-33 were shifted by one GT line (print-model spot check); not used"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 2,
+    "reason": "count 52 detected bands vs 5 GT lines"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 3,
+    "reason": "count 7 detected bands vs 0 GT lines"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 4,
+    "reason": "count 26 detected bands vs 29 GT lines"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 6,
+    "reason": "right margin std 0.066 * width > 0.06 (count 27/27)"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 9,
+    "reason": "count 33 detected bands vs 31 GT lines"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 10,
+    "reason": "count 37 detected bands vs 41 GT lines"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 11,
+    "reason": "count 33 detected bands vs 35 GT lines"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 12,
+    "reason": "count 33 detected bands vs 36 GT lines"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 13,
+    "reason": "count 33 detected bands vs 34 GT lines"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 14,
+    "reason": "count 23 detected bands vs 24 GT lines"
+   },
+   {
+    "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+    "page": 15,
+    "reason": "count 45 detected bands vs 37 GT lines"
+   },
+   {
+    "file": "AgadatHamelekhArtush recognized.pdf",
+    "page": 3,
+    "reason": "geometry and print-model alignment passed (36 lines) but not selected (panel bounded; editorial bracket in GT line 19); scan file page has no explicit licence template"
+   },
+   {
+    "file": "AgadatHamelekhArtush recognized.pdf",
+    "page": 5,
+    "reason": "geometry and print-model alignment passed (36 lines) but not selected (panel bounded; scan file page has no explicit licence template)"
+   },
+   {
+    "file": "Hanokh-B.pdf",
+    "page": 1,
+    "reason": "count 28 detected bands vs 27 GT lines (two peaks on one line at bottom); public-domain scan but rejected"
+   },
+   {
+    "file": "Falaquera Sefer ha-Mevaqqesh Warsaw 1924.pdf",
+    "page": 9,
+    "reason": "count 10 detected bands vs 19 GT lines (low-res 500px render)"
+   },
+   {
+    "file": "Hut ameshulash basheharim.pdf",
+    "page": 2,
+    "reason": "count 37 detected bands vs 22 GT lines (multi-column page)"
+   },
+   {
+    "file": "SD Luzzatto - Commentary on Bereshit.pdf",
+    "page": 6,
+    "reason": "count 21 detected bands vs 9 GT lines (500px render, multi-column)"
+   },
+   {
+    "file": "Hebrewbooks org 19784.pdf",
+    "page": 18,
+    "reason": "reviewed render was two-column; not used"
+   },
+   {
+    "file": "Aaron Hyman. Toldoth Tannaim veAmoraim. II. 1910.pdf",
+    "page": 3,
+    "reason": "reviewed render was two-column; not used"
+   }
+  ]
+ },
+ "normalization": {
+  "raw": "NFC source and hypothesis, trailing whitespace stripped",
+  "norm": "NFC, Hebrew points/cantillation U+0591..U+05BD/U+05BF/U+05C1/U+05C2/U+05C4/U+05C5/U+05C7 removed, Unicode punctuation removed, whitespace collapsed"
+ },
+ "counts": {
+  "pages": 3,
+  "books": 2,
+  "lines": 80,
+  "lines_by_book": {
+   "seligman": 20,
+   "agadat": 60
+  }
+ },
+ "pages": [
+  {
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf/page5-1280px-Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1932
+   ],
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "source_file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+   "source_file_timestamp": "2012-10-09T23:09:59Z",
+   "cropper": "horizontal_projection_peaks",
+   "cropper_params": {
+    "diff_thresh": 28,
+    "prominence": 0.008,
+    "min_distance_px": 18,
+    "peak_window_frac": 0.55,
+    "width_frac_of_median": 0.7,
+    "header_band_dropped": false
+   },
+   "gt_lines": 20,
+   "detected_bands": 20,
+   "lines": 20,
+   "selection_note": "count/height/right-margin/pitch checks and print-model alignment spot check passed"
+  },
+  {
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "render_url": "https://thumb.wikimedia.org/wikisource/he/thumb/2/2f/AgadatHamelekhArtush_recognized.pdf/page1-960px-AgadatHamelekhArtush_recognized.pdf.jpg",
+   "render_size": [
+    960,
+    1343
+   ],
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "source_file_sha1": "83c57f83d6aa324559c89ab40f39c7342659bd9d",
+   "source_file_timestamp": "2025-02-20T10:05:18Z",
+   "cropper": "horizontal_projection_peaks",
+   "cropper_params": {
+    "diff_thresh": 28,
+    "prominence": 0.008,
+    "min_distance_px": 18,
+    "peak_window_frac": 0.55,
+    "width_frac_of_median": 0.7,
+    "header_band_dropped": false
+   },
+   "gt_lines": 24,
+   "detected_bands": 24,
+   "lines": 24,
+   "selection_note": "count/height/right-margin/pitch checks and print-model alignment spot check passed"
+  },
+  {
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "render_url": "https://thumb.wikimedia.org/wikisource/he/thumb/2/2f/AgadatHamelekhArtush_recognized.pdf/page4-960px-AgadatHamelekhArtush_recognized.pdf.jpg",
+   "render_size": [
+    960,
+    1354
+   ],
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "source_file_sha1": "83c57f83d6aa324559c89ab40f39c7342659bd9d",
+   "source_file_timestamp": "2025-02-20T10:05:18Z",
+   "cropper": "horizontal_projection_peaks",
+   "cropper_params": {
+    "diff_thresh": 28,
+    "prominence": 0.008,
+    "min_distance_px": 18,
+    "peak_window_frac": 0.55,
+    "width_frac_of_median": 0.7,
+    "header_band_dropped": true
+   },
+   "gt_lines": 36,
+   "detected_bands": 36,
+   "lines": 36,
+   "selection_note": "count/height/right-margin/pitch checks and print-model alignment spot check passed"
+  }
+ ],
+ "rejected_pages": [
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 7,
+   "reason": "rejected after geometry+alignment check: top running-header band separated by 1.89x median pitch; print-model spot check showed off-by-one line pairing"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 8,
+   "reason": "rejected after alignment check: geometry passed (34/34) but the GT transcription merged a wrapped bibliography continuation, so bands 31-33 were shifted by one GT line (print-model spot check); not used"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 2,
+   "reason": "count 52 detected bands vs 5 GT lines"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 3,
+   "reason": "count 7 detected bands vs 0 GT lines"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 4,
+   "reason": "count 26 detected bands vs 29 GT lines"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 6,
+   "reason": "right margin std 0.066 * width > 0.06 (count 27/27)"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 9,
+   "reason": "count 33 detected bands vs 31 GT lines"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 10,
+   "reason": "count 37 detected bands vs 41 GT lines"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 11,
+   "reason": "count 33 detected bands vs 35 GT lines"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 12,
+   "reason": "count 33 detected bands vs 36 GT lines"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 13,
+   "reason": "count 33 detected bands vs 34 GT lines"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 14,
+   "reason": "count 23 detected bands vs 24 GT lines"
+  },
+  {
+   "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+   "page": 15,
+   "reason": "count 45 detected bands vs 37 GT lines"
+  },
+  {
+   "file": "AgadatHamelekhArtush recognized.pdf",
+   "page": 3,
+   "reason": "geometry and print-model alignment passed (36 lines) but not selected (panel bounded; editorial bracket in GT line 19); scan file page has no explicit licence template"
+  },
+  {
+   "file": "AgadatHamelekhArtush recognized.pdf",
+   "page": 5,
+   "reason": "geometry and print-model alignment passed (36 lines) but not selected (panel bounded; scan file page has no explicit licence template)"
+  },
+  {
+   "file": "Hanokh-B.pdf",
+   "page": 1,
+   "reason": "count 28 detected bands vs 27 GT lines (two peaks on one line at bottom); public-domain scan but rejected"
+  },
+  {
+   "file": "Falaquera Sefer ha-Mevaqqesh Warsaw 1924.pdf",
+   "page": 9,
+   "reason": "count 10 detected bands vs 19 GT lines (low-res 500px render)"
+  },
+  {
+   "file": "Hut ameshulash basheharim.pdf",
+   "page": 2,
+   "reason": "count 37 detected bands vs 22 GT lines (multi-column page)"
+  },
+  {
+   "file": "SD Luzzatto - Commentary on Bereshit.pdf",
+   "page": 6,
+   "reason": "count 21 detected bands vs 9 GT lines (500px render, multi-column)"
+  },
+  {
+   "file": "Hebrewbooks org 19784.pdf",
+   "page": 18,
+   "reason": "reviewed render was two-column; not used"
+  },
+  {
+   "file": "Aaron Hyman. Toldoth Tannaim veAmoraim. II. 1910.pdf",
+   "page": 3,
+   "reason": "reviewed render was two-column; not used"
+  }
+ ],
+ "rows": [
+  {
+   "id": "seligman-p5-l00",
+   "file": "seligman-p005-l00.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    13,
+    185,
+    1223,
+    226
+   ],
+   "crop_size": [
+    1210,
+    41
+   ],
+   "crop_sha256": "341c10bec9096d653861abe1d5f25a618a2c7f78691e8ac679bf9213bee3b1ea",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "גם לקט הצבי, אשר לפני העברים הביא, וסדר הקינות, המה לאות, כי הוא איש"
+  },
+  {
+   "id": "seligman-p5-l01",
+   "file": "seligman-p005-l01.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    12,
+    217,
+    1226,
+    268
+   ],
+   "crop_size": [
+    1214,
+    51
+   ],
+   "crop_sha256": "d8794cfffa0dd2dc7e5be9f7cdfec12aefa18715314b5e29db7ff8a6adf0e0ee",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "תבונות, וידיו אמונות, והנה עתה גם על סדר התפלה ידו הדה. ויעמוס על שכמו זאת"
+  },
+  {
+   "id": "seligman-p5-l02",
+   "file": "seligman-p005-l02.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    12,
+    259,
+    1226,
+    310
+   ],
+   "crop_size": [
+    1214,
+    51
+   ],
+   "crop_sha256": "bfc4a4431fb46611a22a05369bf2dbef88350163e20cf8440e4d5794f9de73b2",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "העבודה, להישיר לשון עלגים, ולהשבית סיגים, ולבו עָר, ברוח משפט וברוח בָעַר, על"
+  },
+  {
+   "id": "seligman-p5-l03",
+   "file": "seligman-p005-l03.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    12,
+    301,
+    1233,
+    352
+   ],
+   "crop_size": [
+    1221,
+    51
+   ],
+   "crop_sha256": "2e30a7ff1098d8c151903ff45323138a1de1bfcb1a1a37ad41f8c92c211faa82",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "כל הנותר בשגיון, מבעלי לשון והגיון, חכמי לב אשר קדמוהו, כי רב מאוד מעשהו,"
+  },
+  {
+   "id": "seligman-p5-l04",
+   "file": "seligman-p005-l04.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    10,
+    343,
+    1237,
+    394
+   ],
+   "crop_size": [
+    1227,
+    51
+   ],
+   "crop_sha256": "d7c6f100fce1c5fca1c6dd73806479a07208d7fe0f172c1816ae8642a71ba647",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "לשום דבר דבור על אפניו, ככל הלכותיו ועניניו, הסר משם כל נקוד, אשר בכבלי הלשון"
+  },
+  {
+   "id": "seligman-p5-l05",
+   "file": "seligman-p005-l05.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    10,
+    385,
+    1239,
+    436
+   ],
+   "crop_size": [
+    1229,
+    51
+   ],
+   "crop_sha256": "2185700ed368a2b9f9809b85790a3ec73fb66c0a667066f6f359b265080dc364",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "איננו עקוד, ובכל זאת לא ישען על תכמתו, על שכלו ועל תבונתו, לשנות נוסחא"
+  },
+  {
+   "id": "seligman-p5-l06",
+   "file": "seligman-p005-l06.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    10,
+    426,
+    1239,
+    477
+   ],
+   "crop_size": [
+    1229,
+    51
+   ],
+   "crop_sha256": "1e3d28e00be8b99428f6a606105a8c04d420326d3a3830285e5958b88da3388b",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "או מלה, בכל סדר התפלה, מדאגה פן ישלח ידו בקדושים, במטבע אשר טבעו חכמי"
+  },
+  {
+   "id": "seligman-p5-l07",
+   "file": "seligman-p005-l07.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    9,
+    468,
+    1240,
+    519
+   ],
+   "crop_size": [
+    1231,
+    51
+   ],
+   "crop_sha256": "fbf1e2ad14636d498573948ab74705eb73a737d8265e3c60fd7da7019fcb5d88",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "חרשים, לכן לא ישפוט למראה עיניו, וכאשר ידמו רעיוניו, עד ימצא כרבריו הנכוחים"
+  },
+  {
+   "id": "seligman-p5-l08",
+   "file": "seligman-p005-l08.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    10,
+    510,
+    1241,
+    561
+   ],
+   "crop_size": [
+    1231,
+    51
+   ],
+   "crop_sha256": "d5f22910e3368c4e4dff28bd67cd2348a7631b89a94028a695415de2bd85a62d",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "והטובים, הנם בכתובים, או בדפוסים מדויקים, והמה עתיקים, ונם שגדולי עולם"
+  },
+  {
+   "id": "seligman-p5-l09",
+   "file": "seligman-p005-l09.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    9,
+    553,
+    1234,
+    604
+   ],
+   "crop_size": [
+    1225,
+    51
+   ],
+   "crop_sha256": "de0b3922e28d5ade7d184f3fed548a24b2a6e0ad98115ead47904b377ccaa8ad",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "אשר קדמוהו, אחזו בענין ההוא, ולא הרפוהו, אז יאמר מצאתי לי אונים, ויתדים"
+  },
+  {
+   "id": "seligman-p5-l10",
+   "file": "seligman-p005-l10.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    9,
+    594,
+    1231,
+    645
+   ],
+   "crop_size": [
+    1222,
+    51
+   ],
+   "crop_sha256": "51ec1f666868ad3d90de8a9f736e9961003dd8ad51919cc28c642c7550259f1a",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "נאמנים, לדובב שפתי ישנים, גם בעקבות אבודרהם זצ״ל ידרך, ומנהגים שונים יערך,"
+  },
+  {
+   "id": "seligman-p5-l11",
+   "file": "seligman-p005-l11.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    9,
+    636,
+    1232,
+    683
+   ],
+   "crop_size": [
+    1223,
+    47
+   ],
+   "crop_sha256": "342f86223286f225254d1add836aa10ac8310212a6d143dcd6a236725c986658",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "ופרושים נכונים, דברים כנים, ויבאר כל חמורה, בשפה ברורה, וכראותי כי טוב פעלו,"
+  },
+  {
+   "id": "seligman-p5-l12",
+   "file": "seligman-p005-l12.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    9,
+    687,
+    1077,
+    728
+   ],
+   "crop_size": [
+    1068,
+    41
+   ],
+   "crop_sha256": "e4caa3bf4a0125ec9fb48045f492a4b42c6872187e4296bb6ed5179005b3e4d2",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "אמרתי נוצר תאנה יאכל פרי עמלו, יישר כחו וחילו אף ידי תכון עמו, נגדה נא"
+  },
+  {
+   "id": "seligman-p5-l13",
+   "file": "seligman-p005-l13.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    8,
+    720,
+    1205,
+    771
+   ],
+   "crop_size": [
+    1197,
+    51
+   ],
+   "crop_sha256": "5ced91c455a6d88b2b89697bffa40e6ca99f37b1ed3fb3b29f2ca765e5e5a3b9",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "לכל עמו, כי טוב טעמו, כבוד מלאכתו אספרה, ותהלתה אבשרה, כי בסדורו המסלה"
+  },
+  {
+   "id": "seligman-p5-l14",
+   "file": "seligman-p005-l14.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    9,
+    761,
+    1216,
+    812
+   ],
+   "crop_size": [
+    1207,
+    51
+   ],
+   "crop_sha256": "e8f26f2f3be0341ea650bce06c4589dc016060541fe5fed7c40eacdc983c1da9",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "סקלה, והמתפללים מתוכו לא ישימו תְהִלה לתָהלה, מדרכי שפה נכונה לא ימוטו,"
+  },
+  {
+   "id": "seligman-p5-l15",
+   "file": "seligman-p005-l15.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    9,
+    804,
+    1214,
+    855
+   ],
+   "crop_size": [
+    1205,
+    51
+   ],
+   "crop_sha256": "53047033dc3d174a74a9c2910c68d6128dd710e60d4b0134e40de3bfc8124870",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "וממוקשי לשון ימלטו, דבריהם יורצו, כאשר לקדוש ישראל יעריצו, ותפלתם"
+  },
+  {
+   "id": "seligman-p5-l16",
+   "file": "seligman-p005-l16.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    9,
+    845,
+    1221,
+    896
+   ],
+   "crop_size": [
+    1212,
+    51
+   ],
+   "crop_sha256": "34fc9cee2fe1dd8bb3f93d90aefb188fe5c66b48289fbac751a607a1f463a8d8",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "תקובל ברצון, כזבחי בקר וצאן, וכחלב כרים, עד כי נכון יהיה בית ה' בראש כל"
+  },
+  {
+   "id": "seligman-p5-l17",
+   "file": "seligman-p005-l17.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    26,
+    885,
+    1212,
+    936
+   ],
+   "crop_size": [
+    1186,
+    51
+   ],
+   "crop_sha256": "44655559861c8924de737f2b46e3cee6079a202d131f8ad6b449f211bd609464",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "ההרים, בבי״א."
+  },
+  {
+   "id": "seligman-p5-l18",
+   "file": "seligman-p005-l18.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    54,
+    949,
+    1208,
+    1000
+   ],
+   "crop_size": [
+    1154,
+    51
+   ],
+   "crop_sha256": "10ad0d1df235356a4f5fb80e2fc846ced51f69e30cca2c8da83ecc830bfe6a85",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "כ״ד הכותב לכבוד ה׳ ולכבוד דורשיו והחותם פה קאלמאר יום עש״ק פ׳ בראשית תרכ״ד לפ״ק."
+  },
+  {
+   "id": "seligman-p5-l19",
+   "file": "seligman-p005-l19.png",
+   "book": "seligman",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "crop_box": [
+    10,
+    1001,
+    1204,
+    1052
+   ],
+   "crop_size": [
+    1194,
+    51
+   ],
+   "crop_sha256": "b528d5b231958cf0795a9bc7f503a38dec22055c68467d1e6c6926e39eb1cc0b",
+   "crop_committed": true,
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "text": "הק׳ שלמה זאב בן כ״ה ראובן משה קליין זצ\"ל רדקס״ט דג״ע רהיין ואגפי."
+  },
+  {
+   "id": "agadat-p1-l00",
+   "file": "agadat-p001-l00.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    320,
+    479,
+    863,
+    507
+   ],
+   "crop_size": [
+    543,
+    28
+   ],
+   "crop_sha256": "f739c682f0f42e21bd2d9de40e9a903907845f6e29c32d89aca500b45df61596",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "זה ספר השמד[1] הטבלה העגולה של המלך ארטוש ואני העתקתיו"
+  },
+  {
+   "id": "agadat-p1-l01",
+   "file": "agadat-p001-l01.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    320,
+    501,
+    828,
+    534
+   ],
+   "crop_size": [
+    508,
+    33
+   ],
+   "crop_sha256": "a5f6a792c12333a8bff7b26b5713efc6c4ce18bf2850e6a797200a082af4c2cf",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "בשנת ט\"ל לפרט מלשון לעז אל לשון עברי. ובהעתיקי אותו דילגתי"
+  },
+  {
+   "id": "agadat-p1-l02",
+   "file": "agadat-p001-l02.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    320,
+    527,
+    861,
+    560
+   ],
+   "crop_size": [
+    541,
+    33
+   ],
+   "crop_sha256": "2a89c8c3186604286c67e99e4a0b6c2964c35bf3ed8e5921453cc62a15a64154",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "קצת דברים שהיו בספר שהועתק זה ממנו. ועשיתי כן בעבור שאותם"
+  },
+  {
+   "id": "agadat-p1-l03",
+   "file": "agadat-p001-l03.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    321,
+    554,
+    860,
+    587
+   ],
+   "crop_size": [
+    539,
+    33
+   ],
+   "crop_sha256": "68dc88972669bf48b3044b976feb6bd1e253ad9761def36e3c674e0f5653a231",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "העניינים הם רק דברי שאילות ותשובות איש לרעהו או קינות או דברי"
+  },
+  {
+   "id": "agadat-p1-l04",
+   "file": "agadat-p001-l04.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    321,
+    580,
+    861,
+    613
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "9ac70d03b70a2f1946b7a1288e675f7d15dbfcdfea3cbe8babe7bdd04f64edc2",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "גדרות באו במקרה ואינם מעצם הסיפור ולכן דילגתים. והם דברים מעטים"
+  },
+  {
+   "id": "agadat-p1-l05",
+   "file": "agadat-p001-l05.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    321,
+    607,
+    861,
+    640
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "95e11b38741ea9d951d633a696a535c044697f059fe0d0e3588f760cca1d4683",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "שלא יעלו בין כולם לסכום ג׳ דפין קטנים. והשתדלתי בהעתקת אלה"
+  },
+  {
+   "id": "agadat-p1-l06",
+   "file": "agadat-p001-l06.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    322,
+    633,
+    860,
+    666
+   ],
+   "crop_size": [
+    538,
+    33
+   ],
+   "crop_sha256": "e51fb3a76c146c05a2f55db58915fa1857bf227e5215510bb5e548007ae16511",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "השיחות לשתי סיבות גדולות .הראשונה היתה על דרך שמירת בריאות"
+  },
+  {
+   "id": "agadat-p1-l07",
+   "file": "agadat-p001-l07.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    321,
+    659,
+    862,
+    692
+   ],
+   "crop_size": [
+    541,
+    33
+   ],
+   "crop_sha256": "a90c20900d10ede912b854edf81ba665a44bc4ec946ecd05ed72a7a59fac8378",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "גופי. כי בעוונותי רבו צרותיי ועצמו אנחותי והנני שקוע בנבכי ים"
+  },
+  {
+   "id": "agadat-p1-l08",
+   "file": "agadat-p001-l08.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    322,
+    686,
+    862,
+    719
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "40ebf939f19bc4899d9eb80229f1771eba090d31a0b5c69f26b6d76e86d218d9",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "המחשבות יושב ותוהא עומד ומשתומם על קורותיי ימים ולילות ויראתי"
+  },
+  {
+   "id": "agadat-p1-l09",
+   "file": "agadat-p001-l09.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    321,
+    713,
+    861,
+    746
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "9dc4f3b38c67a9096d38f4ea5a1a0d303dea6e2808c913b3187d48fbf1820a30",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "פן אפול בחולי השחורה שהוא חולי השטות אשר טוב ממנו המות. ולכן"
+  },
+  {
+   "id": "agadat-p1-l10",
+   "file": "agadat-p001-l10.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    322,
+    739,
+    861,
+    772
+   ],
+   "crop_size": [
+    539,
+    33
+   ],
+   "crop_sha256": "f7761d6ebcb52e03695e817b3bdd7de196c4afc6d644c4d5762ce52f1bbad144",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "העתקתי לעצמי אלה השיחות כדי להעביר בהם זמני הרע בקצת העתים"
+  },
+  {
+   "id": "agadat-p1-l11",
+   "file": "agadat-p001-l11.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    323,
+    766,
+    863,
+    799
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "7b3a581ed136d95c5f2aee4e29b8210cdb007235d09444bf16d589c7a978334f",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "ולהפיס דעתי ולהפיג צערי. ואין לשום משכיל שירניו עלי בזה כי"
+  },
+  {
+   "id": "agadat-p1-l12",
+   "file": "agadat-p001-l12.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    322,
+    792,
+    862,
+    825
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "e34d144a4b8e075614f54eb5018313ace089caa45e166105598b5cc74bbe9932",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "הנה ראינו לקצת מרבותינו ע\"ה כמו רבן יוחנן בן זכאי שלא מנע עצמו"
+  },
+  {
+   "id": "agadat-p1-l13",
+   "file": "agadat-p001-l13.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    296,
+    819,
+    863,
+    852
+   ],
+   "crop_size": [
+    567,
+    33
+   ],
+   "crop_sha256": "87212aab894834676e68b76a127ea864976edc2de53e179bbf5a2ec4a8de813e",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "מידיעת משלי שועלים ומשלי כובסים ושיחות דקלים. וזה בעבור שיניע"
+  },
+  {
+   "id": "agadat-p1-l14",
+   "file": "agadat-p001-l14.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    322,
+    845,
+    862,
+    876
+   ],
+   "crop_size": [
+    540,
+    31
+   ],
+   "crop_sha256": "26df61dab5d48a6e4218663fd7c73d2ac68baeef5011c9337f581a25ed038c59",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "לאדם מידיעת אותם הסיפורים שום הפגה ושום הנחה אל נפש העמלה"
+  },
+  {
+   "id": "agadat-p1-l15",
+   "file": "agadat-p001-l15.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    322,
+    871,
+    862,
+    904
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "3705f7faf54e49c884b8bf590266c545159a0b386aff46ffe3aa08b7113d4065",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "בעיסקי תורה או בעיסקי דרך ארץ. וכן אמר הנביא ועתה קחו לי מנגן"
+  },
+  {
+   "id": "agadat-p1-l16",
+   "file": "agadat-p001-l16.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    323,
+    898,
+    862,
+    929
+   ],
+   "crop_size": [
+    539,
+    31
+   ],
+   "crop_sha256": "e475481e91a5074a4c98b1e40008b9bc5e330a366d4c23ddd7550470dbd96011",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "וכו'. ורבותינו ע\"ה דרשו בזה מה שידעת.. ועוד כי איפשר ללמוד מהם"
+  },
+  {
+   "id": "agadat-p1-l17",
+   "file": "agadat-p001-l17.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    322,
+    924,
+    862,
+    957
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "17c8ec256606735a7437205a81d6182fa0fdb46c69ce497256130cf475ff07f7",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "חכמה ומוסר בהנהגת האדם את עצמו ואת זולתו. ולכן אינם שיחות"
+  },
+  {
+   "id": "agadat-p1-l18",
+   "file": "agadat-p001-l18.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    323,
+    951,
+    863,
+    984
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "15f12255e0c5a2d64a07b9182150027f886de9d2be7debd85eb62c5a6587f269",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "בטלות ולא שיחות חולין. והראיה על זה שאם היו שיחות חולין לא"
+  },
+  {
+   "id": "agadat-p1-l19",
+   "file": "agadat-p001-l19.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    322,
+    978,
+    862,
+    1009
+   ],
+   "crop_size": [
+    540,
+    31
+   ],
+   "crop_sha256": "cf4b997ce29a5c6702a525700c3f3b4faa69e4908038e80988e25aab8241bdc6",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "למדם רבן יוחנן בן זכאי בשכבר העידו אמרו עליו על רבן יוחנן בן זכאי שמימיו לא שח שיחת"
+  },
+  {
+   "id": "agadat-p1-l20",
+   "file": "agadat-p001-l20.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    323,
+    1004,
+    863,
+    1037
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "eb058e5b5582ec0f471b2d68172088a0572630427d45a6d33c60d1cc53587e35",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "חולין. אם כן משמ' משמע מיכאן שאותם אינם שיחות חולין. ואלה הסיפורים"
+  },
+  {
+   "id": "agadat-p1-l21",
+   "file": "agadat-p001-l21.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    323,
+    1030,
+    861,
+    1063
+   ],
+   "crop_size": [
+    538,
+    33
+   ],
+   "crop_sha256": "ddd3bd804f235df6ddbcbc89faf5e1e11416363fea3bea42aa733641ccca16d6",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "שלזה הספר שהעתקתי אינם פחותים ממשלי כובסים אדרבה הם"
+  },
+  {
+   "id": "agadat-p1-l22",
+   "file": "agadat-p001-l22.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    323,
+    1057,
+    863,
+    1089
+   ],
+   "crop_size": [
+    540,
+    32
+   ],
+   "crop_sha256": "1d929f05bcfc6c52b060caf38ba1fe0d8452cfbe05e8f478b40b8ac326add688",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "מעולים ונכבדים מהם עד מאד.. עוד מצאנו שהיו מדברים לפני כהן גדול בלילי"
+  },
+  {
+   "id": "agadat-p1-l23",
+   "file": "agadat-p001-l23.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "crop_box": [
+    323,
+    1083,
+    863,
+    1116
+   ],
+   "crop_size": [
+    540,
+    33
+   ],
+   "crop_sha256": "029f2b3d293fb376ec26cc850fb567b0c83df4d61d6450e02c0c08e461b6f560",
+   "crop_committed": false,
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "text": "יום הכיפורים שיחות מלכים קדמונים כדי שלא יישן ויעביר בהם את"
+  },
+  {
+   "id": "agadat-p4-l00",
+   "file": "agadat-p004-l00.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    65,
+    153,
+    752,
+    186
+   ],
+   "crop_size": [
+    687,
+    33
+   ],
+   "crop_sha256": "66740256a2594f1015bd4411662ad7bffcee60d3204a473cfafa00ce17649940",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "במטה אז נהרג הדוכוס בחיל. ולכן איני יודעת מה היה לי וממי אנכי"
+  },
+  {
+   "id": "agadat-p4-l01",
+   "file": "agadat-p004-l01.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    59,
+    180,
+    752,
+    213
+   ],
+   "crop_size": [
+    693,
+    33
+   ],
+   "crop_sha256": "59988761f3119f1c236289478462f168a1060ce4af142de38c6d82be3a8ebb1a",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "הרה. והמלך עצר בעצמו ולא רצה להגיד אליה שהוא היה הבא אליה."
+  },
+  {
+   "id": "agadat-p4-l02",
+   "file": "agadat-p004-l02.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    58,
+    208,
+    753,
+    241
+   ],
+   "crop_size": [
+    695,
+    33
+   ],
+   "crop_sha256": "da86432f8bfadb97d14fd229892127e9ef60cff449b6ef001810c3ac101e6c25",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "ויאמר אליה הואיל שאין את יודעת ממי את הרה כשתלדי ינתן הילד"
+  },
+  {
+   "id": "agadat-p4-l03",
+   "file": "agadat-p004-l03.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    62,
+    235,
+    753,
+    268
+   ],
+   "crop_size": [
+    691,
+    33
+   ],
+   "crop_sha256": "4897e456f047986f31093e109b562aca52f746db0bc03dfec7e2a6743dc561cd",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "אל מרלין שהוא יודע בחכמת השדים ויקרא שמו ארטושין כלומ' שנולד"
+  },
+  {
+   "id": "agadat-p4-l04",
+   "file": "agadat-p004-l04.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    64,
+    262,
+    752,
+    295
+   ],
+   "crop_size": [
+    688,
+    33
+   ],
+   "crop_sha256": "b3c7cfd4428574cd3febc266968e678fdd4b47db84b5b2743bbd11e40db063fb",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "בכח ארטי. וזה אמר המלך בעבור כי מרלין השביעו כשהביאו אל"
+  },
+  {
+   "id": "agadat-p4-l05",
+   "file": "agadat-p004-l05.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    65,
+    290,
+    752,
+    323
+   ],
+   "crop_size": [
+    687,
+    33
+   ],
+   "crop_sha256": "d85ddf275fcade69b368bafd49a1afd1337d080ee87dc092461e01b46c5af6c2",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "חדר הדוכסית שאם היא תתעבר מאותה ביאה שיתן לו את הילד"
+  },
+  {
+   "id": "agadat-p4-l06",
+   "file": "agadat-p004-l06.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    66,
+    317,
+    753,
+    350
+   ],
+   "crop_size": [
+    687,
+    33
+   ],
+   "crop_sha256": "696b7616a1e4de67da532315d35cbe1324d2af2049d2e4dad5531db5cd6bd0f4",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "היולד שיהיה שלו ויעשה ממנו כרצונו וכן נשבע לו וכן קיים לו"
+  },
+  {
+   "id": "agadat-p4-l07",
+   "file": "agadat-p004-l07.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    66,
+    344,
+    752,
+    377
+   ],
+   "crop_size": [
+    686,
+    33
+   ],
+   "crop_sha256": "03dc4991b63c5b1faa89161cb0b5eeada9569a588f3d41679b291047ea263a5b",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "כאשר תראה קרוב לסוף הספר. ובכן נולד ממנה ארטושין הוא היה"
+  },
+  {
+   "id": "agadat-p4-l08",
+   "file": "agadat-p004-l08.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    66,
+    372,
+    753,
+    405
+   ],
+   "crop_size": [
+    687,
+    33
+   ],
+   "crop_sha256": "cdec9a31ecaa11f74278ee74b6e35519ad7c529d1d5819c3d7fc341059ee7cb8",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "המלך הגדול שנקרא ארטוש. נמצא אם כן שכל אותם ד' הפרשים"
+  },
+  {
+   "id": "agadat-p4-l09",
+   "file": "agadat-p004-l09.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    65,
+    399,
+    753,
+    432
+   ],
+   "crop_size": [
+    688,
+    33
+   ],
+   "crop_sha256": "556ce7483c5d1f627d28e40435675c43aa2109d2b72f1842f81af9eee7aa4d89",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "האחים הנזכרים לעיל שהיו בני הבת הגדולה של הדוכסית איזרנא מן"
+  },
+  {
+   "id": "agadat-p4-l10",
+   "file": "agadat-p004-l10.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    65,
+    426,
+    753,
+    459
+   ],
+   "crop_size": [
+    688,
+    33
+   ],
+   "crop_sha256": "eceb26c4679fba777c7f8783e6363c07fe7e3f0165b554d46d3f9f4c2c075045",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "המלך לוט נכדים של המלך ארטוש מצד האם כלומ' בני אחותו מצד"
+  },
+  {
+   "id": "agadat-p4-l11",
+   "file": "agadat-p004-l11.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    65,
+    453,
+    753,
+    486
+   ],
+   "crop_size": [
+    688,
+    33
+   ],
+   "crop_sha256": "66fa25822eb08c58e47d4c25496d85091d7b445c868534d35697c9a8c9da8640",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "האם. גם מסיר איבן היה נכדו בזה העניין. ומורגנא היתה אחותו מצד"
+  },
+  {
+   "id": "agadat-p4-l12",
+   "file": "agadat-p004-l12.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    65,
+    480,
+    753,
+    513
+   ],
+   "crop_size": [
+    688,
+    33
+   ],
+   "crop_sha256": "966dad80eb9ee79a441babcb8bc3b21324b9b791b387a887463e3fb78ee49fa9",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "האם. אבל מורדניט הרשע המסור עמד בחזקת נכדו שנים רבות וכן"
+  },
+  {
+   "id": "agadat-p4-l13",
+   "file": "agadat-p004-l13.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    64,
+    508,
+    753,
+    541
+   ],
+   "crop_size": [
+    689,
+    33
+   ],
+   "crop_sha256": "d0ddef066a23a911052972ea62b92c0f7c3d70fc52e7c928a3a3afd2e413dac6",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "היה המלך עצמו אומר עליו אמנם באחרית נודע שהיה בנו ממזר"
+  },
+  {
+   "id": "agadat-p4-l14",
+   "file": "agadat-p004-l14.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    63,
+    535,
+    682,
+    568
+   ],
+   "crop_size": [
+    619,
+    33
+   ],
+   "crop_sha256": "971f78af2b6d61494421f7c306656c2cf0e85e86e466e4daad8e7d39dd8dcdf8",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "כאשר תראה כתוב בספר ההשמד.."
+  },
+  {
+   "id": "agadat-p4-l15",
+   "file": "agadat-p004-l15.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    63,
+    562,
+    752,
+    595
+   ],
+   "crop_size": [
+    689,
+    33
+   ],
+   "crop_sha256": "ccfc3394433f10a6029a4b68f58ab188021efbe2447b72e6edebd59e39255880",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "ויהי כאשר שב גודש אל החצר בעיר קמלוט מארץ רחוקה כמו מירושלם"
+  },
+  {
+   "id": "agadat-p4-l16",
+   "file": "agadat-p004-l16.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    59,
+    590,
+    710,
+    623
+   ],
+   "crop_size": [
+    651,
+    33
+   ],
+   "crop_sha256": "b375898bef0c3d90a203c63b9a4272967bc1b715fbf9754bfd59a2d8a2ad18de",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "נתקבל בחצר המלך בכבוד גדול ובצהלה רבה. וכאשר סיפר פטירת"
+  },
+  {
+   "id": "agadat-p4-l17",
+   "file": "agadat-p004-l17.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    63,
+    617,
+    752,
+    650
+   ],
+   "crop_size": [
+    689,
+    33
+   ],
+   "crop_sha256": "95098126e9c1783c770a11e36b30ba599aac6462c88a349b5023907eec15b8cf",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "גלאץ ומיתת פרנציבל נתעצבו מאד כל בני החצר. אז צוה המלך ארטוש"
+  },
+  {
+   "id": "agadat-p4-l18",
+   "file": "agadat-p004-l18.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    62,
+    644,
+    752,
+    677
+   ],
+   "crop_size": [
+    690,
+    33
+   ],
+   "crop_sha256": "96776c9ef35393403d7c30926f68428259954a6541e325fd027c10260c83e989",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "שכל הקורות אשר חלו על הפרשים שהלכו אל חיפוש התמחוי יכתבו"
+  },
+  {
+   "id": "agadat-p4-l19",
+   "file": "agadat-p004-l19.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    63,
+    672,
+    752,
+    705
+   ],
+   "crop_size": [
+    689,
+    33
+   ],
+   "crop_sha256": "840c0515624dd8470f53c361cd7393e69f6d6fb1c682793174c20391d707d811",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "ויושמו בספר למזכרת ויעש ואותו הוא הסיפור של הספר התמחוי"
+  },
+  {
+   "id": "agadat-p4-l20",
+   "file": "agadat-p004-l20.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    63,
+    699,
+    643,
+    732
+   ],
+   "crop_size": [
+    580,
+    33
+   ],
+   "crop_sha256": "b2d6defce24315d4337abb8173a07f2cfb94ff78b6553beee11ee0a5c8884de2",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "נקרא ליברו די לא קשטא דיל סנגראאל[1].."
+  },
+  {
+   "id": "agadat-p4-l21",
+   "file": "agadat-p004-l21.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    63,
+    726,
+    752,
+    759
+   ],
+   "crop_size": [
+    689,
+    33
+   ],
+   "crop_sha256": "4cacaa331b049e0b3f02b5dd9c141ef11602d87a5d6d5f9352745e9a822423c8",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "אחר זה אמר המלך אל פקידיו תנו לב לדעת כמה נפקדו מפרשי"
+  },
+  {
+   "id": "agadat-p4-l22",
+   "file": "agadat-p004-l22.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    63,
+    754,
+    879,
+    787
+   ],
+   "crop_size": [
+    816,
+    33
+   ],
+   "crop_sha256": "3f3c5b59fafa26595e8cbb5104cd8a25ecffba0ba5bf1ba1ee855de767875560",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "הטבלא בזה החיפוש וימצאו שנפקדו מהם מ\"ב שמתו במלחמת"
+  },
+  {
+   "id": "agadat-p4-l23",
+   "file": "agadat-p004-l23.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    63,
+    781,
+    879,
+    814
+   ],
+   "crop_size": [
+    816,
+    33
+   ],
+   "crop_sha256": "ac7f5c4460f55868394aff845fd9aa5de2d41176e16f4ad6c5d004778b25739a",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "החיפוש בגבורת כלי זיין ופרשות. וישבע המלך ארטוש את מסיר גלוון"
+  },
+  {
+   "id": "agadat-p4-l24",
+   "file": "agadat-p004-l24.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    62,
+    808,
+    751,
+    841
+   ],
+   "crop_size": [
+    689,
+    33
+   ],
+   "crop_sha256": "5d313fdf7987e517c50f427d069701f853d30bed2a7338a3a2d1a07103d1bfff",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "נכדו שיאמר אליו באמת כמה הרג בחרבו ויאמר מסיר גלוון בשבועתו"
+  },
+  {
+   "id": "agadat-p4-l25",
+   "file": "agadat-p004-l25.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    62,
+    836,
+    751,
+    869
+   ],
+   "crop_size": [
+    689,
+    33
+   ],
+   "crop_sha256": "f8800005cf2bbd3e15fcd087bad6ffabdd1b903382d4e21ad3a3a7691fba91c4",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "כי הרג מהם בידו י\"ח פרשים טובים וישאלהו המלך אם היה בכלל"
+  },
+  {
+   "id": "agadat-p4-l26",
+   "file": "agadat-p004-l26.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    62,
+    863,
+    752,
+    896
+   ],
+   "crop_size": [
+    690,
+    33
+   ],
+   "crop_sha256": "a3a25c8dd2f28c9e671b07929dcd278bbbce156927ca85f92bd6f078d0e82ce6",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "הי\"ח מלך בנו ממאגוץ. ויאמר כן היה ועליו דוה לב וידווה כל הימים"
+  },
+  {
+   "id": "agadat-p4-l27",
+   "file": "agadat-p004-l27.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    62,
+    890,
+    752,
+    923
+   ],
+   "crop_size": [
+    690,
+    33
+   ],
+   "crop_sha256": "5c787664c3d2b0bdb2a51aaeffcb4c8c9d1e1d22cc7b55bc056b393e8de2d388",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "אמנם לא הכרתיו במלחמה. ענה המלך וכן אנכי דוה ונעצב עליו עד"
+  },
+  {
+   "id": "agadat-p4-l28",
+   "file": "agadat-p004-l28.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    62,
+    918,
+    751,
+    951
+   ],
+   "crop_size": [
+    689,
+    33
+   ],
+   "crop_sha256": "e6cf06298d4ce7e970cd04f07536ad9fe23651fac3631923cbcde0805d04c326",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "מאד כי היה חבירי ואוהבי נאמני.. וכאשר ידע המלך כמה חסרו מפרשי"
+  },
+  {
+   "id": "agadat-p4-l29",
+   "file": "agadat-p004-l29.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    60,
+    945,
+    751,
+    978
+   ],
+   "crop_size": [
+    691,
+    33
+   ],
+   "crop_sha256": "351132cd03e4090d8003ac27a34cd79b1a838fca94b5fddcf79ae4bf0abb401d",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "הטבלא במלחמת התמחוי ציוה לבחור אחרים תחתיהם במספרם כדי"
+  },
+  {
+   "id": "agadat-p4-l30",
+   "file": "agadat-p004-l30.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    61,
+    972,
+    751,
+    1005
+   ],
+   "crop_size": [
+    690,
+    33
+   ],
+   "crop_sha256": "e66653033430fd4603bc9da4e7d2d5fcd7f05be5bdf69a1fdc5f53720434268d",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "להשלים מספר הטבלא. ויבחרו מ\"ב פרשים טובים וגיבורים אמנם היו"
+  },
+  {
+   "id": "agadat-p4-l31",
+   "file": "agadat-p004-l31.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    60,
+    999,
+    751,
+    1032
+   ],
+   "crop_size": [
+    691,
+    33
+   ],
+   "crop_sha256": "59ee6c9c7d1d8d62f768a3977305afe1bb6ca208e635d2a068ceeb9eab45373b",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "בחורים לא ניסו עצמם עדיין הטב ולא למדו דרכי מלחמת שדה כמספיקא."
+  },
+  {
+   "id": "agadat-p4-l32",
+   "file": "agadat-p004-l32.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    60,
+    1027,
+    751,
+    1060
+   ],
+   "crop_size": [
+    691,
+    33
+   ],
+   "crop_sha256": "69acf0e84fb444fbda24db3d7df514cc275e22992ccf942f6d25d38cc54904c5",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "ויצו לעשות סיבוב אחד באחו של עיר ווינצשטרי ליום נועד למען למד"
+  },
+  {
+   "id": "agadat-p4-l33",
+   "file": "agadat-p004-l33.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    60,
+    1054,
+    750,
+    1087
+   ],
+   "crop_size": [
+    690,
+    33
+   ],
+   "crop_sha256": "52c9fca5619b6d9c7ec852b3be69c96c4852e570656859f4b47a187ce88ec367",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "דרכי מלחמה וגבורות פרשות אל אלו הפרשים החדשים ויקרב יום"
+  },
+  {
+   "id": "agadat-p4-l34",
+   "file": "agadat-p004-l34.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    60,
+    1081,
+    751,
+    1114
+   ],
+   "crop_size": [
+    691,
+    33
+   ],
+   "crop_sha256": "8a573b6015c9b5682cbca0fa854d0a66ae1bbbf82828371e93191ed47ee93d88",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "המלחמה. ועתה נתחיל לדבר מאודות הפרש הנעלה מסיר לנצולוט"
+  },
+  {
+   "id": "agadat-p4-l35",
+   "file": "agadat-p004-l35.png",
+   "book": "agadat",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "crop_box": [
+    195,
+    1109,
+    751,
+    1142
+   ],
+   "crop_size": [
+    556,
+    33
+   ],
+   "crop_sha256": "bb4b160c740a14597e449c34542adf2404c128753932671bd891a726dcc51b8e",
+   "crop_committed": false,
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "text": "דללק בן מלך בנו דבנואוקי. יש לדעת כי כאשר הלכו הפרשים של"
+  }
+ ]
+}

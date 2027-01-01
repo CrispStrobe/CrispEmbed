@@ -1,0 +1,375 @@
+{
+ "label": "heocr-crnn-panels-20270101",
+ "created": "2027-01-01",
+ "table_panel": {
+  "manifest": "tests/results/heocr-crnn/20270101/panels/cbs-table-scan-lines-150.json",
+  "dataset": "HeOCR/hebrew-table-scan-lines",
+  "config": "default",
+  "split": "train",
+  "held_out": false,
+  "note": "TRAIN-only development-distribution sample, not held-out",
+  "models": {
+   "f16": {
+    "lines": 150,
+    "raw_cer": [
+     0.0189,
+     0.0166
+    ],
+    "norm_cer": [
+     0.0055,
+     0.0011
+    ],
+    "raw_wer": [
+     0.0637,
+     0.0428
+    ],
+    "norm_wer": [
+     0.023,
+     0.0052
+    ],
+    "norm_exact": 147,
+    "mean_ms": 149.4,
+    "mean_conf": 0.9739,
+    "accepted": 138,
+    "subsets": {
+     "hebrew_letters": {
+      "lines": 63,
+      "norm_cer": 0.0092,
+      "raw_cer": 0.0264,
+      "norm_exact": 60,
+      "norm_wer": 0.0403
+     },
+     "numbers_other": {
+      "lines": 87,
+      "norm_cer": 0.0,
+      "raw_cer": 0.0086,
+      "norm_exact": 87,
+      "norm_wer": 0.0
+     },
+     "capture:copy-shop scanner": {
+      "lines": 50,
+      "norm_cer": 0.0016,
+      "norm_exact": 49
+     },
+     "capture:home scanner": {
+      "lines": 25,
+      "norm_cer": 0.0305,
+      "norm_exact": 24
+     },
+     "capture:office scanner": {
+      "lines": 25,
+      "norm_cer": 0.0045,
+      "norm_exact": 24
+     },
+     "capture:phone photo, straight": {
+      "lines": 25,
+      "norm_cer": 0.0,
+      "norm_exact": 25
+     },
+     "capture:phone scanning app": {
+      "lines": 25,
+      "norm_cer": 0.0,
+      "norm_exact": 25
+     },
+     "printed_from:first print": {
+      "lines": 94,
+      "norm_cer": 0.0021,
+      "norm_exact": 92
+     },
+     "printed_from:first print, scribbled on and creased": {
+      "lines": 50,
+      "norm_cer": 0.0181,
+      "norm_exact": 49
+     },
+     "printed_from:photocopy": {
+      "lines": 6,
+      "norm_cer": 0.0,
+      "norm_exact": 6
+     }
+    }
+   },
+   "q8_0": {
+    "lines": 150,
+    "raw_cer": [
+     0.0189,
+     0.0166
+    ],
+    "norm_cer": [
+     0.0055,
+     0.0011
+    ],
+    "raw_wer": [
+     0.0637,
+     0.0428
+    ],
+    "norm_wer": [
+     0.023,
+     0.0052
+    ],
+    "norm_exact": 147,
+    "mean_ms": 139.5,
+    "mean_conf": 0.9743,
+    "accepted": 139,
+    "subsets": {
+     "hebrew_letters": {
+      "lines": 63,
+      "norm_cer": 0.0092,
+      "raw_cer": 0.0264,
+      "norm_exact": 60,
+      "norm_wer": 0.0403
+     },
+     "numbers_other": {
+      "lines": 87,
+      "norm_cer": 0.0,
+      "raw_cer": 0.0086,
+      "norm_exact": 87,
+      "norm_wer": 0.0
+     },
+     "capture:copy-shop scanner": {
+      "lines": 50,
+      "norm_cer": 0.0016,
+      "norm_exact": 49
+     },
+     "capture:home scanner": {
+      "lines": 25,
+      "norm_cer": 0.0305,
+      "norm_exact": 24
+     },
+     "capture:office scanner": {
+      "lines": 25,
+      "norm_cer": 0.0045,
+      "norm_exact": 24
+     },
+     "capture:phone photo, straight": {
+      "lines": 25,
+      "norm_cer": 0.0,
+      "norm_exact": 25
+     },
+     "capture:phone scanning app": {
+      "lines": 25,
+      "norm_cer": 0.0,
+      "norm_exact": 25
+     },
+     "printed_from:first print": {
+      "lines": 94,
+      "norm_cer": 0.0021,
+      "norm_exact": 92
+     },
+     "printed_from:first print, scribbled on and creased": {
+      "lines": 50,
+      "norm_cer": 0.0181,
+      "norm_exact": 49
+     },
+     "printed_from:photocopy": {
+      "lines": 6,
+      "norm_cer": 0.0,
+      "norm_exact": 6
+     }
+    }
+   }
+  }
+ },
+ "heldout_panel": {
+  "manifest": "tests/results/heocr-crnn/20270101/panels/wikisource-he-print-80.json",
+  "dataset": "he.wikisource.org proofread Page: pages (ns=104, quality>=3), 2 books, 3 pages",
+  "held_out": true,
+  "note": "independent source; assumption not in HeOCR training (cards do not enumerate sources)",
+  "models": {
+   "print": {
+    "lines": 80,
+    "raw_cer": [
+     0.0329,
+     0.0324
+    ],
+    "norm_cer": [
+     0.0177,
+     0.0159
+    ],
+    "raw_wer": [
+     0.1242,
+     0.1274
+    ],
+    "norm_wer": [
+     0.0572,
+     0.0556
+    ],
+    "norm_exact": 47,
+    "raw_exact": 20,
+    "mean_ms": 571.9,
+    "mean_conf": 0.9687,
+    "accepted": 79,
+    "conventions": {
+     "0": 80
+    },
+    "by_book": {
+     "seligman": {
+      "lines": 20,
+      "norm_cer": 0.0093,
+      "norm_exact": 12
+     },
+     "agadat": {
+      "lines": 60,
+      "norm_cer": 0.0209,
+      "norm_exact": 35
+     }
+    }
+   },
+   "literature": {
+    "lines": 80,
+    "raw_cer": [
+     0.0322,
+     0.0318
+    ],
+    "norm_cer": [
+     0.0175,
+     0.0157
+    ],
+    "raw_wer": [
+     0.122,
+     0.1251
+    ],
+    "norm_wer": [
+     0.0562,
+     0.0545
+    ],
+    "norm_exact": 47,
+    "raw_exact": 18,
+    "mean_ms": 1834.0,
+    "mean_conf": 0.9678,
+    "accepted": 80,
+    "conventions": {
+     "0": 80
+    },
+    "by_book": {
+     "seligman": {
+      "lines": 20,
+      "norm_cer": 0.0093,
+      "norm_exact": 11
+     },
+     "agadat": {
+      "lines": 60,
+      "norm_cer": 0.0206,
+      "norm_exact": 36
+     }
+    }
+   },
+   "pointed": {
+    "lines": 80,
+    "raw_cer": [
+     0.0335,
+     0.0331
+    ],
+    "norm_cer": [
+     0.0179,
+     0.0162
+    ],
+    "raw_wer": [
+     0.1242,
+     0.1278
+    ],
+    "norm_wer": [
+     0.0572,
+     0.0558
+    ],
+    "norm_exact": 46,
+    "raw_exact": 17,
+    "mean_ms": 685.1,
+    "mean_conf": 0.968,
+    "accepted": 80,
+    "conventions": {
+     "0": 80
+    },
+    "by_book": {
+     "seligman": {
+      "lines": 20,
+      "norm_cer": 0.0093,
+      "norm_exact": 11
+     },
+     "agadat": {
+      "lines": 60,
+      "norm_cer": 0.0212,
+      "norm_exact": 35
+     }
+    }
+   },
+   "fullypointed": {
+    "lines": 80,
+    "raw_cer": [
+     0.0329,
+     0.0324
+    ],
+    "norm_cer": [
+     0.0177,
+     0.0159
+    ],
+    "raw_wer": [
+     0.1242,
+     0.1274
+    ],
+    "norm_wer": [
+     0.0572,
+     0.0556
+    ],
+    "norm_exact": 47,
+    "raw_exact": 20,
+    "mean_ms": 1091.2,
+    "mean_conf": 0.9687,
+    "accepted": 80,
+    "conventions": {
+     "0": 80
+    },
+    "by_book": {
+     "seligman": {
+      "lines": 20,
+      "norm_cer": 0.0093,
+      "norm_exact": 12
+     },
+     "agadat": {
+      "lines": 60,
+      "norm_cer": 0.0209,
+      "norm_exact": 35
+     }
+    }
+   },
+   "modern": {
+    "lines": 80,
+    "raw_cer": [
+     0.0335,
+     0.0329
+    ],
+    "norm_cer": [
+     0.019,
+     0.0171
+    ],
+    "raw_wer": [
+     0.1253,
+     0.1282
+    ],
+    "norm_wer": [
+     0.0605,
+     0.0586
+    ],
+    "norm_exact": 45,
+    "raw_exact": 21,
+    "mean_ms": 977.8,
+    "mean_conf": 0.968,
+    "accepted": 79,
+    "conventions": {
+     "0": 80
+    },
+    "by_book": {
+     "seligman": {
+      "lines": 20,
+      "norm_cer": 0.0131,
+      "norm_exact": 10
+     },
+     "agadat": {
+      "lines": 60,
+      "norm_cer": 0.0212,
+      "norm_exact": 35
+     }
+    }
+   }
+  }
+ }
+}

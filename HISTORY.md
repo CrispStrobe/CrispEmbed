@@ -1065,6 +1065,61 @@ sentence ends still use it. The original projects' output is not affected.
   (`publish.json`); registry aliases `heocr-{print,modern,literature,pointed,
   fullypointed,table}` and `model_hashes.h` pins.
 
+## HeOCR CRNN table and held-out Wikisource CER panels — 1 January 2027
+
+- Closed the two CRNN panel gates on `feat/heocr-crnn-panels-20270101` from
+  `ce864afc1` (lane HTR-06 CRNN panels). No runtime, registry or model bytes
+  changed; evidence, builders, docs and offline tests only.
+- Table v1.2: `tools/build_heocr_crnn_table_panel.py` builds a deterministic
+  150-row sample of `HeOCR/hebrew-table-scan-lines` (public, TRAIN-only; CBS
+  use licence content + CC0-1.0 pictures/labels; credit CBS / הלשכה המרכזית
+  לסטטיסטיקה) from 12 fixed 100-row HF datasets-server windows across both
+  parquet shards (offsets 0, 6598, …, 72579), picking 12 Hebrew-letter + 13
+  other rows per capture kind evenly in `row_idx` order.  Manifest
+  `tests/results/heocr-crnn/20270101/panels/cbs-table-scan-lines-150.json`
+  records declared parquet and served-JPEG sha256 (the datasets-server
+  re-encodes images), 63 Hebrew-letter / 87 number-other rows, 50
+  scribbled/creased v1.1 rows, 100+50 shard split and 5 of 6 capture kinds
+  (no `phone photo, at an angle` rows in the sampled windows).  Because the
+  dataset is TRAIN-only and used to train HeOCR, this is a bounded
+  development-distribution sample, not a held-out quality claim.  F16
+  (`cer-panel-table.json`): raw CER 0.0189 / 0.0166 (micro/macro), norm CER
+  0.0055 / 0.0011, raw WER 0.0637 / 0.0428, norm WER 0.0230 / 0.0052, norm
+  exact 147/150, 149 ms/line, mean conf 0.9739 (12/150 below min_confidence).
+  Q8_0 (`cer-panel-table-q8_0.json`, quantized from the F16 GGUF) identical
+  CER/WER, 139.5 ms/line, 139/150 accepted.  Subsets: Hebrew-letter 63 lines
+  norm CER 0.0092 / norm WER 0.0403 / exact 60/63; number-other 87 lines
+  norm CER 0.0000 / exact 87/87; scribbled 50 lines 0.0181 vs first print 94
+  lines 0.0021; home scanner 0.0305, office 0.0045, copy-shop 0.0016, phone
+  straight/scanning app 0.0000.
+- Independent held-out Hebrew print panel: `tools/build_heocr_crnn_pages_panel.py`
+  builds 80 line crops over 3 pages / 2 books from `he.wikisource.org`
+  proofread Page: pages (ns=104, pagequality >= 3) whose transcriptions keep
+  printed line breaks: Seligman Baer *Seder Avodat Yisroel* (1901) page 5
+  (20 lines, Commons public-domain scan, crops committed under
+  `tests/data/heocr-crnn-panel/wikisource-he/`) and *Agadat Hamelekh Artush*
+  pages 1 and 4 (24+36 lines; the he.wikisource file page has no explicit
+  licence template, so only hashes/URLs are committed and crops are not
+  redistributed).  Page text CC BY-SA 4.0; pageid/revid/timestamp, render
+  sha256, crop boxes and crop sha256 are frozen in
+  `panels/wikisource-he-print-80.json`; rejected pages and reasons (including
+  Seligman p7 running-header and p8 wrapped-GT-line misalignments caught by
+  the end-to-end print-model order check, and other two-column/count
+  failures) are recorded.  Assumption: independent source not in HeOCR
+  training (cards do not enumerate sources).  Results (`cer-panel-heldout-*.json`,
+  all 80 lines auto convention 0): print v1.1 raw 0.0329/0.0324, norm
+  0.0177/0.0159, norm WER 0.0572/0.0556, exact 47/80, 572 ms/line, mean conf
+  0.9687; literature v1.0 raw 0.0322/0.0318, norm 0.0175/0.0157, norm WER
+  0.0562/0.0545, exact 47/80, 1834 ms/line; pointed v2.0 raw 0.0335/0.0331,
+  norm 0.0179/0.0162, exact 46/80, 685 ms/line; fullypointed v1.0 raw
+  0.0329/0.0324, norm 0.0177/0.0159, exact 47/80, 1091 ms/line; modern v1.1
+  raw 0.0335/0.0329, norm 0.0190/0.0171, exact 45/80, 978 ms/line.  By book
+  (print): Seligman 20 lines norm CER 0.0093, Agadat 60 lines 0.0209.
+  `panel-summary.json` carries the panel/subset metrics, `docs/heocr-crnn.md`
+  the tables and remaining open gates, `tests/test_heocr_crnn.py` the offline
+  manifest/receipt contracts (including committed crops only for the
+  public-domain Seligman scan).
+
 ## medieval-data TrOCR medieval-script recognizers — 1 January 2027
 
 - Landed in [#453](https://github.com/CrispStrobe/CrispEmbed/pull/453)
