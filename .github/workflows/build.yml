@@ -219,6 +219,16 @@ jobs:
           ./build/crispembed --help 2>&1 || true
           ./build/test-backend-smoke
 
+      - name: ByT5 synthetic CLI, graph and quantizer compatibility
+        if: runner.os == 'Linux' && env.NATIVE != 'false' && env.NATIVE_TESTS != 'false'
+        env:
+          PYTHON: ${{ steps.numpy-python.outputs.python-path }}
+          CRISPEMBED_BYT5_TEST_BIN: build
+        run: |
+          "$PYTHON" -m pip install -q gguf==0.19.0 safetensors==0.6.2
+          "$PYTHON" tests/test_byt5_converter.py -v
+          "$PYTHON" tests/test_byt5_quantizer.py build/crispembed-quantize
+
       # Model-free correctness tests. They need no weights and no network, so
       # they belong on every push rather than in the artifact-gated tiers.
       # The provenance ones in particular guard claims we make in POLICY.md:

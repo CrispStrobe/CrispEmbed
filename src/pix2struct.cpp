@@ -290,8 +290,10 @@ static pix2struct_context * init_seq2seq(const char * model_path, int n_threads,
     ctx->row_emb = g("enc_emb.row_emb.weight");
     ctx->col_emb = g("enc_emb.col_emb.weight");
     ctx->enc_tok_emb = g("enc_emb.weight");
-    ctx->enc_rel_bias = g("enc.0.attention.relative_position_embedding.weight");
-    if (byt5 && !ctx->enc_rel_bias) ctx->enc_rel_bias = g("enc.0.attention.rel_bias.weight");
+    if (byt5) {
+        ctx->enc_rel_bias = g("enc.0.attention.relative_position_embedding.weight");
+        if (!ctx->enc_rel_bias) ctx->enc_rel_bias = g("enc.0.attention.rel_bias.weight");
+    }
 
     ctx->enc.resize(ctx->enc_layers);
     for (int i = 0; i < ctx->enc_layers; i++) {

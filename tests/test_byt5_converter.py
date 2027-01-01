@@ -1,8 +1,11 @@
 import json
+import os
 from pathlib import Path
 import runpy
+import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import gguf
 import numpy as np
@@ -10,6 +13,7 @@ from safetensors.numpy import save_file
 
 
 MODULE = runpy.run_path(str(Path(__file__).resolve().parents[1] / "models/convert-byt5-to-gguf.py"))
+NATIVE_BIN = os.environ.get("CRISPEMBED_BYT5_TEST_BIN")
 
 
 class ByT5ConverterTest(unittest.TestCase):
@@ -75,6 +79,67 @@ class ByT5ConverterTest(unittest.TestCase):
             save_file(arrays, path / "model.safetensors")
             with self.assertRaisesRegex(ValueError, "lm_head.weight must have shape"):
                 MODULE["convert"](path, path / "invalid.gguf")
+
+    @unittest.skipUnless(NATIVE_BIN, "requires the native ByT5 CLI, probe and quantizer")
+    def test_native_tensor_aliases_and_quantizer(self):
+        build = Path(NATIVE_BIN).resolve()
+        config = self.config | {"d_model": 32, "d_ff": 64, "d_kv": 16}
+        rng = np.random.default_rng(42)
+        specs = list(MODULE["expected_tensors"](config))
+        arrays = {
+            key: np.ones(shape, dtype=np.float32) if len(shape) == 1 else
+            rng.normal(0, 0.02, size=shape).astype(np.float32)
+            for key, _, shape in specs
+        }
+        # With small residual projections, these two embedding directions
+        # give a stable greedy path from the start token to 'a' and then EOS.
+        byte_a = ord("a") + 3
+        arrays["decoder.embed_tokens.weight"][0] = 0
+        arrays["decoder.embed_tokens.weight"][0, 0] = 1
+        arrays["decoder.embed_tokens.weight"][byte_a] = 0
+        arrays["decoder.embed_tokens.weight"][byte_a, 1] = 1
+        arrays["lm_head.weight"].fill(0)
+        arrays["lm_head.weight"][byte_a, 0] = 1
+        arrays["lm_head.weight"][1, 1] = 1
+
+        def legacy_tensors(config):
+            for source, target, shape in MODULE["expected_tensors"](config):
+                target = target.replace(".relative_position_embedding.", ".rel_bias.")
+                if target.startswith("dec."):
+                    target = target.replace(".mlp.", ".mlp.dense.")
+                yield source, target, shape
+
+        def run(binary, *args):
+            output = subprocess.run([build / binary, *args], capture_output=True, timeout=30)
+            self.assertEqual(output.returncode, 0, output.stderr.decode(errors="replace"))
+            return output.stdout
+
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work)
+            (path / "config.json").write_text(json.dumps(config))
+            save_file(arrays, path / "model.safetensors")
+            canonical, legacy, quantized = [path / f"{name}.gguf" for name in ("current", "legacy", "q8")]
+            convert = MODULE["convert"]
+            convert(path, canonical)
+            with patch.dict(convert.__globals__, {"expected_tensors": legacy_tensors}):
+                convert(path, legacy)
+            run("crispembed-quantize", canonical, quantized, "q8_0")
+            tensors = {tensor.name: tensor for tensor in gguf.GGUFReader(quantized).tensors}
+            for source, target, _ in specs:
+                if target.endswith(".relative_position_embedding.weight"):
+                    self.assertEqual(tensors[target].tensor_type, gguf.GGMLQuantizationType.F32)
+                    self.assertEqual(tensors[target].data.tobytes(), arrays[source].tobytes())
+                if target.startswith("dec.") and ".mlp." in target:
+                    self.assertEqual(tensors[target].tensor_type, gguf.GGMLQuantizationType.Q8_0)
+
+            input_path = path / "input.txt"
+            input_path.write_text("aīam ſuã", encoding="utf-8")
+            for model in (canonical, legacy, quantized):
+                self.assertEqual(run("crispembed-byt5", model, input_path), b"a")
+            for model in (canonical, legacy):
+                run("test-byt5-diff", model, input_path, path / model.stem, "2")
+            for tap in ("inputs.i32", "encoder.f32", "step0.f32", "generated.i32", "output.txt"):
+                self.assertEqual((path / canonical.stem / tap).read_bytes(), (path / legacy.stem / tap).read_bytes(), tap)
 
 
 if __name__ == "__main__":
