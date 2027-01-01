@@ -1,0 +1,155 @@
+{
+  "repositories": {
+    "trocr-medieval-base": {
+      "profile": "trocr-medieval-base (medieval-data/trocr-medieval-base, MIT, TrOCR-base VisionEncoderDecoderModel, 333,921,792 params)",
+      "upstream": "medieval-data/trocr-medieval-base",
+      "upstream_revision": "2b54c9eba9966d12e7cfe9ac7f033648897d0561",
+      "upstream_license": "mit",
+      "base_model": "microsoft/trocr-base-handwritten",
+      "base_model_license": "mit",
+      "training_dataset": {
+        "name": "CATMuS/medieval",
+        "revision": "e11965909ba89dea89476f665fc4d8541b0bf7a1",
+        "license": "cc-by-4.0"
+      },
+      "converter": "models/convert-trocr-to-gguf.py",
+      "destination": "cstr/trocr-medieval-base-GGUF",
+      "hub_revision": "5e3e90c7fcad2a62570e10f7b253aa94c1b23efe",
+      "private_during_upload": true,
+      "visibility_after_checks": "public",
+      "files": {
+        "f16": {
+          "filename": "trocr-medieval-base-f16.gguf",
+          "bytes": 669301280,
+          "sha256": "f7f8c9d7cdd587b6ed5ead573d91ef481e5e2822fc731470ba905c1da182bef3"
+        },
+        "q8_0": {
+          "filename": "trocr-medieval-base-q8_0.gguf",
+          "bytes": 417801504,
+          "sha256": "d9b0c6beb6b5fff67eaf48028d4f4ce076031bc3f6991a9de1bb09e16f0a8fec"
+        }
+      },
+      "commands": [
+        "python3 models/convert-trocr-to-gguf.py --model-dir trocr-medieval-base --output trocr-medieval-base-f16.gguf --fp16 --name trocr-medieval-base --license MIT --source https://huggingface.co/medieval-data/trocr-medieval-base",
+        "build/crispembed-quantize trocr-medieval-base-f16.gguf trocr-medieval-base-q8_0.gguf q8_0"
+      ],
+      "registry": {
+        "aliases": {
+          "trocr-medieval-base": "trocr-medieval-base-f16.gguf",
+          "trocr-medieval-base-f16": "trocr-medieval-base-f16.gguf",
+          "trocr-medieval-base-q8_0": "trocr-medieval-base-q8_0.gguf"
+        }
+      },
+      "readback": "uploaded private; read back both GGUF SHA-256 matched local bytes; flipped public via update_repo_settings(private=False); revision 5e3e90c7fcad2a62570e10f7b253aa94c1b23efe; anonymous (no-token) resolve download of both files after the public flip matched the same SHA-256 digests",
+      "q8_0_reproducible_from_f16": true,
+      "evidence": {
+        "stage_parity_f32": "tests/results/trocr-medieval/20270101/stage-parity-base-f32.txt",
+        "stage_parity_f16": "tests/results/trocr-medieval/20270101/stage-parity-base-f16.txt",
+        "quant_sweep": "tests/results/trocr-medieval/20270101/quant-sweep-base.json",
+        "cer_panel": "tests/results/trocr-medieval/20270101/cer-panel-base-f16.json"
+      },
+      "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/453"
+    },
+    "trocr-medieval-print": {
+      "profile": "trocr-medieval-print (medieval-data/trocr-medieval-print, MIT, TrOCR-base VisionEncoderDecoderModel, 333,921,792 params)",
+      "upstream": "medieval-data/trocr-medieval-print",
+      "upstream_revision": "e15c028415041fd1d48f03ba48a2b2559b896191",
+      "upstream_license": "mit",
+      "base_model": "microsoft/trocr-base-handwritten",
+      "base_model_license": "mit",
+      "training_dataset": {
+        "name": "CATMuS/medieval",
+        "revision": "e11965909ba89dea89476f665fc4d8541b0bf7a1",
+        "license": "cc-by-4.0"
+      },
+      "converter": "models/convert-trocr-to-gguf.py",
+      "destination": "cstr/trocr-medieval-print-GGUF",
+      "hub_revision": "50ec3edbc4d76fbce3eac112f92f7d8badb7e611",
+      "private_during_upload": true,
+      "visibility_after_checks": "public",
+      "files": {
+        "f16": {
+          "filename": "trocr-medieval-print-f16.gguf",
+          "bytes": 669301280,
+          "sha256": "431102e77c799809527b36ddd935cd3ce85315f9fdedbdf89b396fc2cb4b3541"
+        },
+        "q8_0": {
+          "filename": "trocr-medieval-print-q8_0.gguf",
+          "bytes": 417801504,
+          "sha256": "35f175feed90bd82643a917553d86530fe4ffe338634bbce37ac972e428cc4c5"
+        }
+      },
+      "commands": [
+        "python3 models/convert-trocr-to-gguf.py --model-dir trocr-medieval-print --output trocr-medieval-print-f16.gguf --fp16 --name trocr-medieval-print --license MIT --source https://huggingface.co/medieval-data/trocr-medieval-print",
+        "build/crispembed-quantize trocr-medieval-print-f16.gguf trocr-medieval-print-q8_0.gguf q8_0"
+      ],
+      "registry": {
+        "aliases": {
+          "trocr-medieval-print": "trocr-medieval-print-f16.gguf",
+          "trocr-medieval-print-f16": "trocr-medieval-print-f16.gguf",
+          "trocr-medieval-print-q8_0": "trocr-medieval-print-q8_0.gguf"
+        }
+      },
+      "readback": "uploaded private; read back both GGUF SHA-256 matched local bytes; flipped public via update_repo_settings(private=False); revision 50ec3edbc4d76fbce3eac112f92f7d8badb7e611; anonymous (no-token) resolve download of both files after the public flip matched the same SHA-256 digests",
+      "q8_0_reproducible_from_f16": true,
+      "evidence": {
+        "stage_parity_f32": "tests/results/trocr-medieval/20270101/stage-parity-print-f32.txt",
+        "stage_parity_f16": "tests/results/trocr-medieval/20270101/stage-parity-print-f16.txt",
+        "quant_sweep": "tests/results/trocr-medieval/20270101/quant-sweep-print.json",
+        "cer_panel": "tests/results/trocr-medieval/20270101/cer-panel-print-f16.json"
+      },
+      "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/453"
+    },
+    "trocr-medieval-textualis": {
+      "profile": "trocr-medieval-textualis (medieval-data/trocr-medieval-textualis, MIT, TrOCR-base VisionEncoderDecoderModel, 333,921,792 params)",
+      "upstream": "medieval-data/trocr-medieval-textualis",
+      "upstream_revision": "ac8495f9960fde66e3923e1334303469d4e9b3e1",
+      "upstream_license": "mit",
+      "base_model": "microsoft/trocr-base-handwritten",
+      "base_model_license": "mit",
+      "training_dataset": {
+        "name": "CATMuS/medieval",
+        "revision": "e11965909ba89dea89476f665fc4d8541b0bf7a1",
+        "license": "cc-by-4.0"
+      },
+      "converter": "models/convert-trocr-to-gguf.py",
+      "destination": "cstr/trocr-medieval-textualis-GGUF",
+      "hub_revision": "611db8a96acd440be297b1f660ec675c0808f9cf",
+      "private_during_upload": true,
+      "visibility_after_checks": "public",
+      "files": {
+        "f16": {
+          "filename": "trocr-medieval-textualis-f16.gguf",
+          "bytes": 669301280,
+          "sha256": "9c4ba59ef52c805aa0e5764662685f2e58d099a30e75f8a203408ed8dcdb02e6"
+        },
+        "q8_0": {
+          "filename": "trocr-medieval-textualis-q8_0.gguf",
+          "bytes": 417801504,
+          "sha256": "d61c8038529d621aa76aa106ac27a1a6d50d739e4d2689882870bd4f87440444"
+        }
+      },
+      "commands": [
+        "python3 models/convert-trocr-to-gguf.py --model-dir trocr-medieval-textualis --output trocr-medieval-textualis-f16.gguf --fp16 --name trocr-medieval-textualis --license MIT --source https://huggingface.co/medieval-data/trocr-medieval-textualis",
+        "build/crispembed-quantize trocr-medieval-textualis-f16.gguf trocr-medieval-textualis-q8_0.gguf q8_0"
+      ],
+      "registry": {
+        "aliases": {
+          "trocr-medieval-textualis": "trocr-medieval-textualis-f16.gguf",
+          "trocr-medieval-textualis-f16": "trocr-medieval-textualis-f16.gguf",
+          "trocr-medieval-textualis-q8_0": "trocr-medieval-textualis-q8_0.gguf"
+        }
+      },
+      "readback": "uploaded private; read back both GGUF SHA-256 matched local bytes; flipped public via update_repo_settings(private=False); revision 611db8a96acd440be297b1f660ec675c0808f9cf; anonymous (no-token) resolve download of both files after the public flip matched the same SHA-256 digests",
+      "q8_0_reproducible_from_f16": true,
+      "evidence": {
+        "stage_parity_f32": "tests/results/trocr-medieval/20270101/stage-parity-textualis-f32.txt",
+        "stage_parity_f16": "tests/results/trocr-medieval/20270101/stage-parity-textualis-f16.txt",
+        "quant_sweep": "tests/results/trocr-medieval/20270101/quant-sweep-textualis.json",
+        "cer_panel": "tests/results/trocr-medieval/20270101/cer-panel-textualis-f16.json"
+      },
+      "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/453"
+    }
+  },
+  "profile": "medieval-data/trocr-medieval-{base,print,textualis} (MIT, TrOCR-base fine-tunes)"
+}

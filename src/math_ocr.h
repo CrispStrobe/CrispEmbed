@@ -132,6 +132,14 @@ bool math_ocr_encode_batch_raw(math_ocr_context * ctx, const uint8_t * const * c
 /// call.  Returns NULL on error or if encode has not been called.
 const char * math_ocr_decode_batch_crop(math_ocr_context * ctx, int crop_idx, int * out_len);
 
+/// Compare the last recognition's captured stages with a crispembed-diff
+/// reference archive produced by tools/dump_trocr_medieval_reference.py.
+/// Requires MATH_OCR_DIFF_REF to have been set when the context was loaded so
+/// per-layer encoder/decoder stages were exposed with ggml_set_output.
+/// Prints one line per stage plus decoded-text/token/argmax checks and returns
+/// the number of failed stages/checks (0 = all PASS).
+int math_ocr_diff(math_ocr_context * ctx, const char * ref_path);
+
 #ifdef __cplusplus
 }
 #endif

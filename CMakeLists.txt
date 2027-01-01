@@ -741,6 +741,10 @@ add_executable(test-pylaia-diff tests/test_pylaia_diff.cpp)
 target_include_directories(test-pylaia-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-pylaia-diff PRIVATE crispembed)
 
+add_executable(test-trocr-diff tests/test_trocr_diff.cpp)
+target_include_directories(test-trocr-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-trocr-diff PRIVATE crispembed)
+
 add_executable(test-muharaf tests/test_muharaf.cpp)
 target_include_directories(test-muharaf PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-muharaf PRIVATE crispembed)

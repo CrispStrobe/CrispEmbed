@@ -26,9 +26,11 @@ Verifies:
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
+import unittest
 from pathlib import Path
 
 import gguf
@@ -461,6 +463,9 @@ def run_test_case(name: str, tmp: Path, **kwargs):
         assert kv["trocr.byte_level_bpe"] is True
         assert kv["tokenizer.ggml.model"] == "gpt2"
         assert kv["encoder.rgb_input"] is True
+        # preprocessor_config.json in the synthetic case ships resample: 2
+        # (Pillow bilinear), the value the medieval-data cards use.
+        assert kv["encoder.resample"] == 2, f"resample wrong: {kv.get('encoder.resample')}"
         assert abs(kv["encoder.layer_norm_eps"] - 1e-12) < 1e-15
         assert abs(kv["decoder.layer_norm_eps"] - 1e-5) < 1e-9
         assert kv["general.license"] == "MIT"
@@ -552,6 +557,142 @@ def run_test_case(name: str, tmp: Path, **kwargs):
     assert diff > 0.05, f"Expected RGB path to distinguish iso-luminant red/green (diff={diff})"
     print(f"  [RGB preservation] iso-luminant max_abs(rgb - gray) = {diff:.4f} (PASS)")
 
+
+
+
+class MedievalTrocrLane(unittest.TestCase):
+    """Offline wiring/evidence checks for the HTR-11 medieval-data TrOCR lane."""
+
+    MODELS = ("base", "print", "textualis")
+
+    def test_converter_resample_metadata(self):
+        conv = (ROOT / "models" / "convert-trocr-to-gguf.py").read_text()
+        for key in ('if "resample" in proc_cfg and proc_cfg["resample"] is not None:',
+                    'writer.add_uint32("encoder.resample", int(proc_cfg["resample"]))',
+                    'pick_special_id("decoder_start_token_id", 2)',
+                    'pick_special_id("eos_token_id", 2)',
+                    'pick_special_id("pad_token_id", 1)',
+                    'writer.add_bool("encoder.rgb_input", True)',
+                    'writer.add_bool("trocr.byte_level_bpe", True)',
+                    'writer.add_string("tokenizer.ggml.model", "gpt2")'):
+            self.assertIn(key, conv)
+
+    def test_runtime_contract(self):
+        runtime = (ROOT / "src" / "math_ocr.cpp").read_text()
+        for key in ("image_preproc::resize_bilinear_pil_u8_hwc",
+                    'core_gguf::kv_u32(gctx, "encoder.resample", 3)',
+                    "sanitize_utf8(out)",
+                    "math_ocr_diff(math_ocr_context * ctx, const char * ref_path)",
+                    '"step%zu_logits"', '"step%zu_dec%d"',
+                    "diff_capture = core_env::value(\"MATH_OCR_DIFF_REF\") != nullptr"):
+            self.assertIn(key, runtime)
+        header = (ROOT / "src" / "math_ocr.h").read_text()
+        self.assertIn("int math_ocr_diff(math_ocr_context * ctx, const char * ref_path);", header)
+        pre_h = (ROOT / "src" / "image_preprocess.h").read_text()
+        pre_c = (ROOT / "src" / "image_preprocess.cpp").read_text()
+        self.assertIn("void resize_bilinear_pil_u8_hwc(", pre_h)
+        self.assertIn("pil_bilinear_filter", pre_c)
+        self.assertIn("resize_pil_u8_hwc(", pre_c)
+        resize_test = (ROOT / "tests" / "test_pil_resize.cpp").read_text()
+        for key in ("kBilinear5x5", "kBilinear7x4", "kBilinear16x16", "check_bilinear",
+                    "resize_bilinear_pil_u8_hwc"):
+            self.assertIn(key, resize_test)
+
+    def test_diff_harness_and_tools(self):
+        cmake = (ROOT / "CMakeLists.txt").read_text()
+        self.assertIn("add_executable(test-trocr-diff tests/test_trocr_diff.cpp)", cmake)
+        driver = (ROOT / "tests" / "test_trocr_diff.cpp").read_text()
+        for key in ("setenv(\"MATH_OCR_DIFF_REF\"", "math_ocr_recognize_raw", "math_ocr_diff(ctx, argv[2])",
+                    "core_util::clean_exit"):
+            self.assertIn(key, driver)
+        dumper = (ROOT / "tools" / "dump_trocr_medieval_reference.py").read_text()
+        for key in ("VisionEncoderDecoderModel", "TrOCRProcessor", "register_forward_hook",
+                    "enc_layer_{i}", "step{s}_logits", "step{s}_dec{i}", "cross_k_{i}", "trocr.decoded",
+                    "trocr.tokens", "--output-dir", "model.generate"):
+            self.assertIn(key, dumper)
+        sweep = (ROOT / "tools" / "sweep_trocr_medieval_quant.py").read_text()
+        for key in ("test-trocr-diff", "stage_fail_stages", "tensor_types", "--local-cache"):
+            self.assertIn(key, sweep)
+        bench = (ROOT / "tools" / "bench_trocr_medieval_panel.py").read_text()
+        for key in ("NFKC", "levenshtein", "cer_norm_micro", "Recognized text", "errors=\"replace\""):
+            self.assertIn(key, bench)
+
+    def test_results_and_evidence_files(self):
+        base_dir = ROOT / "tests" / "results" / "trocr-medieval" / "20270101"
+        for model in self.MODELS:
+            for dt in ("f32", "f16"):
+                text = (base_dir / f"stage-parity-{model}-{dt}.txt").read_text()
+                self.assertNotIn(" FAIL", text)
+                self.assertIn("input_image", text)
+                self.assertIn("cos_min=1.0000000", text)
+                self.assertIn("decoded_vs_ref", text)
+                self.assertIn("tokens_vs_ref", text)
+                self.assertRegex(text, r"logits_argmax\s+mismatches=0/\d+ PASS")
+            manifest = json.loads((base_dir / f"cer-panel-manifest-{model}.json").read_text())
+            self.assertEqual(manifest["dataset"], "CATMuS/medieval")
+            self.assertEqual(manifest["dataset_revision"], "e11965909ba89dea89476f665fc4d8541b0bf7a1")
+            self.assertEqual(manifest["dataset_license"], "cc-by-4.0")
+            self.assertEqual(manifest["split"], "test")
+            self.assertEqual(len(manifest["rows"]), 60)
+            panel = json.loads((base_dir / f"cer-panel-{model}-f16.json").read_text())
+            self.assertEqual(panel["lines"], 60)
+            a = panel["aggregate"]
+            self.assertGreater(a["cer_norm_micro"], 0.05)
+            self.assertLess(a["cer_norm_micro"], 0.25)
+            self.assertTrue(0 < a["exact_norm"] < 60)
+            sweep = json.loads((base_dir / f"quant-sweep-{model}.json").read_text())
+            self.assertIn("q8_0", sweep["recipes"])
+            self.assertEqual(sweep["recipes"]["f16"]["summary"]["lines_exact"], 3)
+            self.assertEqual(sweep["recipes"]["f16"]["summary"]["argmax_mismatches"], 0)
+            self.assertIn("recommendation", sweep)
+        fixture = json.loads((ROOT / "tests" / "data" / "trocr-medieval" / "fixture.json").read_text())
+        for model in self.MODELS:
+            row = fixture["fixtures"][model]
+            self.assertEqual(row["dataset"], "CATMuS/medieval")
+            self.assertEqual(row["dataset_license"], "cc-by-4.0")
+            self.assertTrue((ROOT / "tests" / "data" / "trocr-medieval" / row["image_file"]).exists())
+        doc = (ROOT / "docs" / "trocr-medieval.md").read_text()
+        for key in ("crispembed-diff", "crispembed-quantize", "quant-sweep.json", "argmax", "0.0835",
+                    "0.1810", "0.1320", "resample", "CATMuS/medieval", "CC-BY-4.0"):
+            self.assertIn(key, doc)
+
+
+    def test_publication_records_and_registry(self):
+        base_dir = ROOT / "tests" / "results" / "trocr-medieval" / "20270101"
+        combined = json.loads((base_dir / "publish.json").read_text())
+        mm = re.sub(r'"\s*\n\s*"', '', (ROOT / "examples" / "cli" / "model_mgr.cpp").read_text())
+        hashes = (ROOT / "examples" / "cli" / "model_hashes.h").read_text()
+        for model in self.MODELS:
+            rec = json.loads((base_dir / f"publish-{model}.json").read_text())
+            self.assertEqual(rec["destination"], f"cstr/trocr-medieval-{model}-GGUF")
+            self.assertEqual(rec["upstream"], f"medieval-data/trocr-medieval-{model}")
+            self.assertEqual(rec["upstream_license"], "mit")
+            self.assertEqual(rec["base_model"], "microsoft/trocr-base-handwritten")
+            self.assertEqual(rec["training_dataset"]["license"], "cc-by-4.0")
+            self.assertRegex(rec["hub_revision"], r"^[0-9a-f]{40}$")
+            self.assertTrue(rec["private_during_upload"])
+            self.assertEqual(rec["visibility_after_checks"], "public")
+            self.assertTrue(rec["q8_0_reproducible_from_f16"])
+            self.assertIn(f"trocr-medieval-{model}", combined["repositories"])
+            for tag in ("f16", "q8_0"):
+                f = rec["files"][tag]
+                self.assertRegex(f["sha256"], r"^[0-9a-f]{64}$")
+                url = f"https://huggingface.co/{rec['destination']}/resolve/{rec['hub_revision']}/{f['filename']}"
+                self.assertIn(f'{{ "{url}",\n      "{f["sha256"]}" }}', hashes)
+                self.assertIn(url, mm)
+            for alias in (f"trocr-medieval-{model}", f"trocr-medieval-{model}-f16", f"trocr-medieval-{model}-q8_0"):
+                self.assertIn(f'{{ "{alias}",', mm)
+            self.assertTrue((ROOT / "tests" / "data" / "trocr-medieval" / f"{model}-panel000.png").exists())
+        doc = (ROOT / "docs" / "trocr-medieval.md").read_text()
+        for model in self.MODELS:
+            self.assertIn(f"cstr/trocr-medieval-{model}-GGUF", doc)
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn("**TrOCR medieval**", readme)
+        plan = (ROOT / "PLAN.md").read_text()
+        self.assertIn("HTR-11 |", plan)
+        self.assertIn("HTR-07 | Blocked, licence gate", plan)
+        history = (ROOT / "HISTORY.md").read_text()
+        self.assertIn("medieval-data TrOCR medieval-script recognizers", history)
 
 def main():
     if not TEST_BIN.exists():
