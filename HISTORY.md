@@ -17,6 +17,16 @@ The optional OCR-D integration and PDF replay need additional dependencies.
 C++17 syntax checks covered the dispatcher, orchestrator, CLI, server,
 BLLA, Nuqta and both Eynollah engines. No fresh model inference was run.
 
+## Arabic POS adaptation on native splitter output
+
+Added a native UPOS activation diagnostic and fitted two classifier heads
+on 67,999 permissive replay words. Both preserved most of the distilled
+splitter's literal F1 gains. The head fitted on distilled activations gained
+four PADT tags and lost three PUD tags against the frozen distilled head.
+The diagnostic and three native tests passed on Kaggle CPU. The fitted
+heads remain experimental.
+[Sealed benchmark and precision verification](docs/validation/nlp/arabic-native-pos/README.md)
+
 ## Single-pass Arabic clitic distillation
 
 Trained a gold-only control and a consensus-distilled splitter on 99,997

@@ -222,8 +222,8 @@ public:
         affine("upos_clf", width, int(tags.size()));
     }
     void run(const crisparabic::Doc & doc, crisparabic::Sentence s, crisparabic::Scores & out,
-             std::vector<crisparabic::PosSpan> * spans = nullptr,
-             std::vector<crisparabic::PosTrace> * trace = nullptr) const {
+             std::vector<crisparabic::PosSpan> * spans = nullptr, std::vector<crisparabic::PosTrace> * trace = nullptr,
+             crisparabic::PosActivations * activations = nullptr) const {
         Words surface, expanded;
         std::vector<size_t> indices;
         for (size_t i = s.begin; i < s.end; ++i) {
@@ -274,10 +274,22 @@ public:
             }
             x.swap(y);
         }
-        auto classify = [&](size_t i, const std::string * word, bool collect = false) {
+        auto pos_hidden = [&](size_t i) {
             auto h = linear("upos_hid", x.at(i));
             for (float & v : h) v = std::max(v, 0.f);
-            auto scores = linear("upos_clf", std::move(h));
+            return h;
+        };
+        if (activations) {
+            for (size_t i = 0; i < x.size(); ++i) {
+                auto h = pos_hidden(i);
+                append(activations->hidden, h);
+                append(activations->logits, linear("upos_clf", std::move(h)));
+            }
+            activations->representatives = std::move(indices);
+            return;
+        }
+        auto classify = [&](size_t i, const std::string * word, bool collect = false) {
+            auto scores = linear("upos_clf", pos_hidden(i));
             for (float v : scores)
                 if (!std::isfinite(v)) throw std::runtime_error("nonfinite POS score");
             if (collect) append(out.pos_logits, scores);
