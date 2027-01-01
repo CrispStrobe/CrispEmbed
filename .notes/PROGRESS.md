@@ -1,17 +1,41 @@
-# HTR-06 HeOCR handwriting lane — progress
+# HTR-06 CRNN lane — progress (feat/heocr-crnn-20270101)
 
-- Branch feat/heocr-handwriting-20261231, claim pushed to main at 7bce124cb.
-- Model HeOCR/heocr-reader-handwriting v1.4 ONNX (repo 59621c84, 47,218,690 bytes, sha 8cc46e52...) in /Volumes/PortableSSD/mac-offload/work/heocr-models
-- Graph: 1 conv stem 80ch + 5 residual blocks (80/160/160/320/320, pool 2x2,2x2,2x1,2x1), proj 1280->512, pos table (2048,512) constant, 8 encoder layers 512d/8h/2048ff, head 55, LogSoftmax.
-- Weights: convs float32; MatMul weights int8 (scale/zp) -> dequantize (q-zp)*scale, transpose to (out,in).
-- Upstream decode: PIL bilinear resize width rule, scales (1.0,0.9,1.1), top-k beam 12/8 + char 6-gram LM (0.25, len 0.6, backoff 0.4) + word prior (0.10), greedy confidence picks scale, logical_with_order bidi.
-- Priors: char_lm total 1512734, counts lens [0,51,797,4868,13153,21994,28073]; word total 290316, oov -14, discount -2.5; embed as GGUF metadata text heocr.priors.
-- Pillow Resample.c algorithm captured (PRECISION 22, horizontal then vertical 8bpc).
-- DONE: converter (31.17M params, 129 tensors, priors text embedded), runtime heocr_ocr.{h,cpp}, dump_heocr_reference.py (--float-matmul rewrite), test-heocr/diff binaries.
-- F32 native vs float(dequantized-weight) ONNX ref: all 86 stages cos_min 1.0000000, logits max_abs 4.4e-5, argmax 0/223, decoded identical.
-- F32 native vs real dynamic-int8 ONNX ref: cos_global >=0.9999, argmax 0/223, decoded identical, per-row cos_min dips to 0.986 at late stages (reference's own uint8 activation quant noise).
-- F16 vs float ref: all stages pass (logits cos_min 0.9999974), argmax 0/223. F16 vs int8: cos_global 0.9999676, argmax 0/223, decoded identical.
-- input_image matches PIL bit-exact (max_abs 0).
-- Runtime does NOT emulate ORT activation quant (tried: 1e-6 upstream diff flips ~50 uint8 steps, chaotic, worse).
-- Fixture: HeOCR/hebrew-handwriting-lines-v1 row 480 (CC0, DEV, writer w7839e868, physical_line a5d5ec79c6, 2129x153), GT: כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה, ורועדת בצללי הליל…
-- TODO: render_heocr_lines.py + quant sweep, engine wiring, synthetic tests, docs, HF publish, PR.
+- Claimed in PLAN.md (HTR-06 CRNN row), worktree wt-heocr-crnn from origin/main 46e1b8afb.
+- Upstream source of truth: PyPI heocr 0.4.31 wheel extracted at
+  /Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/heocr-pkg (ocr/crnn.py, convention.py, settle.py, pointed_hint.py).
+- Graph facts (verified ORT shapes): 6 convs 32/64/128/128/192/192 (pools 2x2,2x2,2x1,2x1 after conv 0,1,3,5) height 48->3;
+  collapse conv 3x1 -> hidden + Relu -> height 1; depthwise 1D pos conv k7 pad3 (+bias) residual add; transpose [1,T,h].
+  Attention Reshape [1,T,3,heads,hd] (heads=8, hd=hidden/heads: 48 for 384d, 40 for 320d), q scale 1/sqrt(head_dim).
+  LN eps 1e-5, GELU erf, final LN, head.
+- Weights: fp16 storage cast->f32 except literature float32; print v1.1 + pointed/fullypointed use per-output-channel int8
+  MatMulInteger (dequant (q-zp)*scale) with DynamicQuantizeLinear activations. print v1.1 alphabet missing -> from v1.0.
+- Decode (upstream): input_width=ceil(w*H/h) rounded up to multiple 4 clamped [4,2048]; PIL resize BILINEAR/LANCZOS to H=48;
+  input 1-gray/255. argmax tokens; softmax per frame; confidence = mean max-prob over nonblank frames; CTC collapse with
+  U+05BA->U+05B9; wide-gap space >= 4/3*H/4 frames (16); round_letters; logical_with_order; samekh_in_words; canonical mark
+  ordering for print/pointed/fullypointed; min_confidence gates (below -> upstream returns None, caller keeps Tesseract).
+- Pointed/fullypointed: convention input 0 modern/1 biblical/2 liturgical; post-head 2-stage correction MLP per convention
+  (stage1 gated by eligible_conventions [False,True,True], stage2 full1216 always), cpoints/cfloor/cmargin guard math;
+  cantillation_router JSON only for auto convention selection when no convention/evidence (upstream convention.py).
+- margin_y 0.05 is page-level Tesseract line-box margin (CROP_MARGIN_Y), not part of line tensor path.
+- Scratch: heocr-crnn-scratch/{graph-summary.json, meta-*.json}; venv /Volumes/PortableSSD/mac-offload/work/htr11-venv.
+
+## Checklist
+- [ ] claim commit pushed
+- [ ] converter models/convert-heocr-crnn-to-gguf.py
+- [ ] runtime src/heocr_crnn_ocr.{h,cpp} (arch heocr_crnn, engine 32)
+- [ ] wiring + CMake + bindings + synthetic test
+- [ ] reference dumper + stage parity per model
+- [ ] quant sweep per model
+- [ ] CER panels per model
+- [ ] docs/README/PLAN/HISTORY/env vars
+- [ ] HF publication + registry pins
+- [ ] tests, format, PR
+
+## 2027-01-01 progress (post resume)
+- All six models converted F32+F16; stage parity F32/F16 all-PASS (see tests/results/heocr-crnn/20270101/stage-parity-*).
+- Quant sweep 11 recipes x 6 Rivok lines done (tests/results/heocr-crnn/20270101/quant-sweep.json).
+- Panels: print/literature on ia_commons-100, modern on Rivok dev-100, pointed/fullypointed on pointed-synth-cc0-100 (cer-panel-*.json).
+- Router check: native auto convention == upstream CantillationRouter on 100/100 pointed-synth lines (router-check.json).
+- Wiring, synthetic test, env var docs done; format.sh --fix/--check OK; registry suites pass.
+- HF publish: 6 repos staged, uploads + readbacks done, publish.json pending final rerun (anon readback done in publish8).
+- Remaining: registry entries + model_hashes pins, docs PUBLISH fill, pytest suites, commit, push, PR.

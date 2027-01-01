@@ -1685,6 +1685,7 @@ int main(int argc, char ** argv) {
             if (n == "heocr") return 29;
             if (n == "pylaia") return 30;
             if (n == "muharaf") return 31;
+            if (n == "heocr-crnn" || n == "heocr_crnn") return 32;
             if (n == "minicpm-ocr" || n == "minicpm_ocr") return 23;
             if (n == "teleocr") return 24;
             return 0; // dbnet_trocr
@@ -1717,6 +1718,11 @@ int main(int argc, char ** argv) {
         }
         if (eid == 31 && !core_env::on("CRISPEMBED_MUHARAF_OCR")) {
             fprintf(stderr, "error: muharaf needs CRISPEMBED_MUHARAF_OCR=1 (DBNet + Muharaf Arabic line CTC)\n");
+            return 1;
+        }
+        if (eid == 32 && !core_env::on("CRISPEMBED_HEOCR_CRNN_OCR")) {
+            fprintf(stderr, "error: heocr-crnn needs CRISPEMBED_HEOCR_CRNN_OCR=1 (DBNet + HeOCR 48 px CRNN Hebrew "
+                            "print line readers)\n");
             return 1;
         }
         if (eid == 24) {
@@ -1830,6 +1836,7 @@ int main(int argc, char ** argv) {
                                  : (eid == 29) ? "heocr-handwriting-v1.4"
                                  : (eid == 30) ? "pylaia-home-alcar"
                                  : (eid == 31) ? "muharaf-arabic-ocr"
+                                 : (eid == 32) ? "heocr-print-v1.1"
                                                : "qwen2vl-ocr";
             mb = resolve(ocr_rec_model_path.empty() ? rdflt : ocr_rec_model_path);
             if (!ocr_cls_model_path.empty()) mc = resolve(ocr_cls_model_path);

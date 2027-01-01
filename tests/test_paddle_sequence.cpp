@@ -6,6 +6,7 @@
 #include "qwen2vl_ocr.h"
 #include "waraqa_ocr.h"
 #include "heocr_ocr.h"
+#include "heocr_crnn_ocr.h"
 #include "pylaia_ocr.h"
 #include "muharaf_ocr.h"
 #include "gguf.h"
@@ -26,6 +27,8 @@ namespace {
 void require(bool ok, const char * what) {
     if (!ok) throw std::runtime_error(what);
 }
+
+void exercise_heocr_crnn();
 
 struct fixture_file {
     std::string path =
@@ -1237,6 +1240,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         exercise(true);
         exercise_waraqa();
         exercise_heocr();
+        exercise_heocr_crnn();
         exercise_pylaia();
         exercise_muharaf();
         exercise_capacity();
@@ -1251,6 +1255,168 @@ static int crispembed_test_main(int argc, char ** argv) {
         return 1;
     }
 }
+
+
+namespace {
+// Synthetic HeOCR 48 px CRNN GGUF: tiny widths, same six-conv / collapse /
+// positional-conv / transformer / head graph.  Zero weights leave the head
+// bias as the only signal (class 1 "א" wins at every timestep; CTC collapses
+// repeats to one character).  The second fixture adds the pointed/fullypointed
+// convention metadata and a zero-weight correction stage.
+void heocr_crnn_fixture(const char * path, bool with_convention) {
+    constexpr int H = 4, FFN = 8;
+    ggml_context * g = ggml_init({ 16u << 20, nullptr, false });
+    gguf_context * f = gguf_init_empty();
+    gguf_set_val_str(f, "general.architecture", "heocr_crnn");
+    gguf_set_val_str(f, "general.name", "HeOCR CRNN synthetic graph check");
+    gguf_set_val_u32(f, "heocr.format_version", 1);
+    gguf_set_val_str(f, "heocr.version", "synthetic");
+    gguf_set_val_u32(f, "heocr.line_height", 48);
+    gguf_set_val_u32(f, "heocr.max_width", 2048);
+    gguf_set_val_u32(f, "heocr.min_width", 4);
+    gguf_set_val_u32(f, "heocr.stride", 4);
+    gguf_set_val_u32(f, "heocr.height_stride", 16);
+    gguf_set_val_u32(f, "heocr.num_classes", 3);
+    const char * alphabet[] = { "\xd7\x90", " " }; // א, space
+    gguf_set_arr_str(f, "heocr.alphabet", alphabet, 2);
+    gguf_set_val_f32(f, "heocr.min_confidence", 0.0f);
+    gguf_set_val_str(f, "heocr.resample", "bilinear");
+    gguf_set_val_f32(f, "heocr.margin_y", 0.05f);
+    gguf_set_val_u32(f, "heocr.canonical_marks", 0);
+    gguf_set_val_u32(f, "heocr.hidden_size", H);
+    gguf_set_val_u32(f, "heocr.ffn_size", FFN);
+    gguf_set_val_u32(f, "heocr.num_layers", 1);
+    gguf_set_val_u32(f, "heocr.num_heads", 1);
+    gguf_set_val_u32(f, "heocr.head_dim", H);
+    const uint32_t channels[] = { 2, 2, 2, 2, 2, 2 };
+    gguf_set_arr_data(f, "heocr.cnn_channels", GGUF_TYPE_UINT32, channels, 6);
+    const int32_t pool_kh[] = { 2, 2, 0, 2, 0, 2 };
+    const int32_t pool_kw[] = { 2, 2, 0, 1, 0, 1 };
+    gguf_set_arr_data(f, "heocr.cnn_pool_kh", GGUF_TYPE_INT32, pool_kh, 6);
+    gguf_set_arr_data(f, "heocr.cnn_pool_kw", GGUF_TYPE_INT32, pool_kw, 6);
+    gguf_set_val_u32(f, "heocr.collapse_kernel_h", 3);
+    gguf_set_val_u32(f, "heocr.collapse_kernel_w", 1);
+    gguf_set_val_u32(f, "heocr.pos_kernel", 7);
+    gguf_set_val_u32(f, "heocr.pos_pad", 3);
+    gguf_set_val_str(f, "heocr.activation_quant", "none");
+    if (with_convention) {
+        gguf_set_val_str(f, "heocr.conventions", "[\"modern\", \"biblical\", \"liturgical\"]");
+        gguf_set_val_u32(f, "heocr.num_conventions", 3);
+        gguf_set_val_u32(f, "heocr.router.nconv", 3);
+        const int mid = 2;
+        std::vector<float> zeros(3 * H * mid, 0.f);
+        gguf_set_arr_data(f, "heocr.router.w1", GGUF_TYPE_FLOAT32, zeros.data(), (int)zeros.size());
+        std::vector<float> b1(3 * mid, 0.f);
+        gguf_set_arr_data(f, "heocr.router.b1", GGUF_TYPE_FLOAT32, b1.data(), (int)b1.size());
+        std::vector<float> w2(3 * mid * 3, 0.f);
+        gguf_set_arr_data(f, "heocr.router.w2", GGUF_TYPE_FLOAT32, w2.data(), (int)w2.size());
+        std::vector<float> b2(3 * 3, 0.f);
+        gguf_set_arr_data(f, "heocr.router.b2", GGUF_TYPE_FLOAT32, b2.data(), (int)b2.size());
+        const int32_t cpoints[] = { 0, 0, 0 };
+        gguf_set_arr_data(f, "heocr.router.cpoints", GGUF_TYPE_INT32, cpoints, 3);
+        gguf_set_val_f32(f, "heocr.router.cfloor", -1000000.f);
+        gguf_set_val_f32(f, "heocr.router.cmargin", 0.2f);
+        const int32_t eligible[] = { 0, 1, 1 };
+        gguf_set_arr_data(f, "heocr.router.eligible", GGUF_TYPE_INT32, eligible, 3);
+    }
+    auto tensor4 = [&](const char * name, int ne0, int ne1, int ne2, int ne3) {
+        auto * t = ggml_new_tensor_4d(g, GGML_TYPE_F32, ne0, ne1, ne2, ne3);
+        ggml_set_name(t, name);
+        std::fill_n(static_cast<float *>(t->data), (size_t)ne0 * ne1 * ne2 * ne3, 0.f);
+        gguf_add_tensor(f, t);
+        return t;
+    };
+    auto tensor2 = [&](const char * name, int ne0, int ne1) { return tensor4(name, ne0, ne1, 1, 1); };
+    auto tensor1 = [&](const char * name, int ne0) { return tensor4(name, ne0, 1, 1, 1); };
+    for (int i = 0; i < 6; i++) {
+        const std::string p = "cnn." + std::to_string(i) + ".";
+        const int in_ch = i == 0 ? 1 : 2;
+        tensor4((p + "weight").c_str(), 3, 3, in_ch, 2); // ggml [kw,kh,ic,oc]
+        tensor1((p + "bias").c_str(), 2);
+    }
+    tensor4("collapse.weight", 1, 3, 2, H);
+    tensor1("collapse.bias", H);
+    tensor2("positional.pos.weight", H, 7); // ggml [hidden, 7]
+    tensor1("positional.pos.bias", H);
+    auto norm = [&](const char * name) {
+        auto * w = tensor1((std::string(name) + ".weight").c_str(), H);
+        std::fill_n(static_cast<float *>(w->data), H, 1.f);
+        tensor1((std::string(name) + ".bias").c_str(), H);
+    };
+    norm("enc.blk.0.norm1");
+    tensor2("enc.blk.0.attn.qkv.weight", H, 3 * H);
+    tensor1("enc.blk.0.attn.qkv.bias", 3 * H);
+    tensor2("enc.blk.0.attn.out.weight", H, H);
+    tensor1("enc.blk.0.attn.out.bias", H);
+    norm("enc.blk.0.norm2");
+    tensor2("enc.blk.0.ffn.up.weight", H, FFN);
+    tensor1("enc.blk.0.ffn.up.bias", FFN);
+    tensor2("enc.blk.0.ffn.down.weight", FFN, H);
+    tensor1("enc.blk.0.ffn.down.bias", H);
+    norm("enc.norm");
+    tensor2("head.weight", H, 3);
+    auto * head_bias = tensor1("head.bias", 3);
+    static_cast<float *>(head_bias->data)[1] = 2.f;
+    static_cast<float *>(head_bias->data)[2] = -20.f;
+    const bool ok = gguf_write_to_file(f, path, false);
+    gguf_free(f);
+    ggml_free(g);
+    require(ok, "writing synthetic HeOCR CRNN GGUF");
+}
+
+void exercise_heocr_crnn() {
+    fixture_file file;
+    heocr_crnn_fixture(file.path.c_str(), false);
+    heocr_crnn_context * ctx = heocr_crnn_init(file.path.c_str(), 1);
+    require(ctx, "loading synthetic HeOCR CRNN GGUF");
+    require(heocr_crnn_line_height(ctx) == 48 && heocr_crnn_max_width(ctx) == 2048 &&
+                heocr_crnn_num_classes(ctx) == 3 && heocr_crnn_convention_count(ctx) == 0,
+            "HeOCR CRNN metadata");
+    for (int w : { 24, 32 }) {
+        std::vector<uint8_t> gray((size_t)w * 48, 200);
+        int n = 0;
+        const char * text = heocr_crnn_recognize_gray(ctx, gray.data(), w, 48, &n);
+        require(text && std::string(text) == "\xd7\x90", "HeOCR CRNN greedy CTC output");
+        require(n == 2, "HeOCR CRNN UTF-8 byte length");
+        require(heocr_crnn_last_confidence(ctx) > 0.5f, "HeOCR CRNN softmax confidence");
+        require(heocr_crnn_last_accepted(ctx), "HeOCR CRNN confidence gate");
+        require(std::string(heocr_crnn_last_visual(ctx)) == "\xd7\x90", "HeOCR CRNN visual text");
+        int steps = 0, classes = 0;
+        const float * logits = heocr_crnn_last_logits(ctx, &steps, &classes);
+        require(logits && steps == w / 4 && classes == 3, "HeOCR CRNN logits shape");
+        require(logits[classes * (steps - 1) + 1] > logits[classes * (steps - 1) + 2], "HeOCR CRNN head bias signal");
+    }
+    std::vector<uint8_t> rgb(32 * 48 * 3, 200);
+    int n = 0;
+    const char * text = heocr_crnn_recognize(ctx, rgb.data(), 32, 48, 3, &n);
+    require(text && std::string(text) == "\xd7\x90", "HeOCR CRNN RGB recognize");
+    require(std::string(heocr_crnn_logical_from_visual("\xd7\x9d\xd7\x95\xd7\x9c\xd7\xa9 123")) ==
+                "123 \xd7\xa9\xd7\x9c\xd7\x95\xd7\x9d",
+            "HeOCR CRNN logical_with_order digits stay left");
+    require(std::string(heocr_crnn_round_letters("o\xd7\x90o")) == "\xd7\xa1\xd7\x90\xd7\xa1",
+            "HeOCR CRNN round letters between Hebrew");
+    heocr_crnn_free(ctx);
+
+    fixture_file conv_file;
+    heocr_crnn_fixture(conv_file.path.c_str(), true);
+    heocr_crnn_context * cctx = heocr_crnn_init(conv_file.path.c_str(), 1);
+    require(cctx, "loading synthetic HeOCR CRNN convention GGUF");
+    require(heocr_crnn_convention_count(cctx) == 3, "HeOCR CRNN convention count");
+    require(std::string(heocr_crnn_convention_name(cctx, 1)) == "biblical", "HeOCR CRNN convention name");
+    require(heocr_crnn_set_convention(cctx, 1) == 0, "HeOCR CRNN set convention");
+    require(heocr_crnn_set_convention(cctx, 9) != 0, "HeOCR CRNN reject bad convention");
+    std::vector<uint8_t> gray(32 * 48, 200);
+    int cn = 0;
+    const char * ctext = heocr_crnn_recognize_gray(cctx, gray.data(), 32, 48, &cn);
+    require(ctext && std::string(ctext) == "\xd7\x90", "HeOCR CRNN convention decode");
+    require(heocr_crnn_last_convention(cctx) == 1, "HeOCR CRNN last convention");
+    require(heocr_crnn_set_convention(cctx, -1) == 0, "HeOCR CRNN auto convention");
+    ctext = heocr_crnn_recognize_gray(cctx, gray.data(), 32, 48, &cn);
+    require(ctext && std::string(ctext) == "\xd7\x90", "HeOCR CRNN auto convention decode");
+    heocr_crnn_free(cctx);
+}
+
+} // namespace
 
 int main(int argc, char ** argv) {
     core_util::clean_exit(crispembed_test_main(argc, argv));

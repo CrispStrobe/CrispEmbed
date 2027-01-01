@@ -1,0 +1,1011 @@
+{
+ "dataset": "HeOCR/pointed-synthetic-train",
+ "config": "v2_cc0",
+ "split": "train",
+ "licence": "CC0-1.0",
+ "selection": "first 100 rows (row_idx 0..99) of config v2_cc0 fetched 2027-01-01; pointed text in the text field (text_pointed)",
+ "note": "synthetic rendered lines (fonts OFL-1.1, text Project Ben-Yehuda CC0), NOT held-out (HeOCR pointed-synthetic-train is a training dataset for the pointed family); reported as a development panel with the caveat stated",
+ "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org); HeOCR synthetic renderer (rubik/miriam-libre fonts, OFL-1.1)",
+ "rows": [
+  {
+   "row_idx": 0,
+   "id": "psv2-0121410512f3e7d4",
+   "file": "row0000.jpg",
+   "text": "בְהַדְרַת וַאֲבַקְּשֶׁנָּה, כִּי תִתְּנֵנוּ לְטַיֵּל הַיּוֹם אַחַר הַצָּהֳרַיִם, יַעַן כִּי הַיּוֹם בָּהִיר וְהָאַוִּיר נֶחְמָד מְאֹד.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 1,
+   "id": "psv2-0ae1e1a06a62760a",
+   "file": "row0001.jpg",
+   "text": "אַךְ הַמְּקַנֵּא (עֵינוֹ מִכַּעַס תֵּכַהּ) אָמַר: מַה בֶּצַע?",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 2,
+   "id": "psv2-0ef5859e1a941f9c",
+   "file": "row0002.jpg",
+   "text": "תִּרְעֲבִי מִנָּעֳרֵךְ בָּזִית בְּכָל־מַלְבּוּשׁ יְקָר תִּבְזִי בְלִבֵּךְ כָּל־עֲדִי וּתְתַעֲבִי",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 3,
+   "id": "psv2-1663b986de22338d",
+   "file": "row0003.jpg",
+   "text": "כָּל מַעְגְּלֵי ישֶׁר, \"לֶאֱהוֹב אֵל, לֶאֱהוֹב מִשְׁפַּט שָׁלוֹם, לֶאֱהוֹב רֵעַ,",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 4,
+   "id": "psv2-16ddd232b9528c3d",
+   "file": "row0004.jpg",
+   "text": "הַמֶּרְכָּבָה, בְּרָקִים וּרְעָמִים יוֹצְאִין לָעוֹלָם.",
+   "licence": "CC0-1.0",
+   "credit": "Sefaria (https://www.sefaria.org); per-version credit in source_row",
+   "source": "htext sefaria-v3.1-cc0 (CC0-1.0; Sefaria versions marked Public Domain or CC0)",
+   "work_or_edition": "HeOCR/htext-sefaria (releases/sefaria-v3.1-cc0/)"
+  },
+  {
+   "row_idx": 5,
+   "id": "psv2-1a1a2c6d2b8a92d8",
+   "file": "row0005.jpg",
+   "text": "אִם גַּם־שְׁאוֹל חַטָּאתְךָ הֶעֱמִיקָה, הֲלֹא אָדָם",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 6,
+   "id": "psv2-1e308cd90f39e06e",
+   "file": "row0006.jpg",
+   "text": "וּנְשָׂאוּם בְּקַרְנֵיהֶם לְעֵת עֶרֶב הָעִירָה. וַיָּחָן יְיָ אוֹתוֹ, וַיִּתֶּן לוֹ שִׁבְעָה בָּנִים, גִּבּוֹרֵי חַיִל, וְשָׁלֹשׁ",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 7,
+   "id": "psv2-2196c548d159aaa7",
+   "file": "row0007.jpg",
+   "text": "מֵעַל הַחוֹמָה וְעַצְמוֹתֵיהֶם נִפְזְרוּ בְנָפְלָם אָרְצָה. וּבַר־כֹּכְבָא גוֹזֵר עַל",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 8,
+   "id": "psv2-23ab066eb0255a14",
+   "file": "row0008.jpg",
+   "text": "וּדְזשִׁים מֻבְטָח הָיָה, שֶׁיַעֲשֶׂה עוֹד עֹשֶׁר, כָּל כַּךְ הָיָה בָטוּחַ, כְּמוֹ",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 9,
+   "id": "psv2-282f9cb958043d4f",
+   "file": "row0009.jpg",
+   "text": "לוֹ כּוֹס שֵּכָר, שָׁתָה וְנָפַל מֵת. שֵׁכָר זֶה הוּא",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 10,
+   "id": "psv2-30b481c522e8e231",
+   "file": "row0010.jpg",
+   "text": "בְּמוֹ־פִי אֶתְחַנֵּן לְדוֹרֵשׁ הָעֲשׁוּקִים בְּעוֹד נִשְׁמָתִי",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 11,
+   "id": "psv2-31ea510e75a96b82",
+   "file": "row0011.jpg",
+   "text": "לְהַחֲלוֹתֵנוּ בְּדִבְרֵיכֶם אַתֶּם חֲפֵצִים? כְּדֵי שֶׁאָמוּת? אֲבָל דְּעוּ לָכֶם, נוֹכְלִים:",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 12,
+   "id": "psv2-32e054c3bc38bcfb",
+   "file": "row0012.jpg",
+   "text": "בִּקְצָת אֲצִילִים, קָנָה עֻגַת מִכְּפָרִי אֶחָד, וַיִּדְקְרֶנָּה וַיְחַלְּלֶנָּה, וַיְחַלְּקֶנָּה",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 13,
+   "id": "psv2-35f6ecfa9329fe47",
+   "file": "row0013.jpg",
+   "text": "אֶחֱרֹזָה, וּבַאֲנָחַה אוֹדֶה: אַחֲרָיו חוֹזֵר אֲנִי",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 14,
+   "id": "psv2-3a35a6a3354f401e",
+   "file": "row0014.jpg",
+   "text": "רוּסְיָה הָאֵרוֹפִּית. כֵּוָן שֶׁאַחַד הַנּוֹסְעִים נִרְאָה חָשׁוּד, מִיָד הוֹלִיכוּהוּ אֶל",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 15,
+   "id": "psv2-466d3b13dab52531",
+   "file": "row0015.jpg",
+   "text": "בְּאִבּוֹ, וְלֹא נָעָה וְלֹא זָעָה. – הַאִם לֵב אֵין בָּךְ?",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 16,
+   "id": "psv2-4b253929f83732c6",
+   "file": "row0016.jpg",
+   "text": "שֶׁהֵם יַהַרְגוּ אוֹתָנוּ אֶחָד, אֶחָד? אִם מְיוּלְרֶדִי כְּבָר נִרְצַח, הֲלֹא לֹא",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 17,
+   "id": "psv2-4b39ba9476b807f1",
+   "file": "row0017.jpg",
+   "text": "הַגְּדוֹלָה הַזֹּאת וּרְחַקְתָּם מִיִּצְחָק בְּנִי, כִּי לֹא יִנָּקֶה כָּל הַנּוֹגֵעַ בּוֹ! וַיֹּאמְרוּ בְנֵי קְטוּרָה:",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 18,
+   "id": "psv2-4b6e265f825e07ba",
+   "file": "row0018.jpg",
+   "text": "וְאָמְנָם גַּם בְּעֵינֵי הַמֶּלֶךְ הָיָה רַע, כִּי יַעַזְבוּ",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 19,
+   "id": "psv2-54d77a044d9737af",
+   "file": "row0019.jpg",
+   "text": "הָשֵׁב נָשִׁיב לָכֶם כָּל-אֲשֶׁר לֻקַּח מִכֶּם, אַךְ",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 20,
+   "id": "psv2-554a9e977dfcb471",
+   "file": "row0020.jpg",
+   "text": "וַתַּעַן הָאוֹרְשֵׁנָה וַתֹּאמַר: הִנֵּה רָאִיתִי אֶת עֲמָלְךָ",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 21,
+   "id": "psv2-5eea5c623c49933e",
+   "file": "row0021.jpg",
+   "text": "נִפְתְּחוּ, נָבְלוּ וַיִּיבָשׁוּ. –שׁוֹשָׁן אֻמְלָל! – אָמַר הַיֶּלֶד, – קָחֵהוּ נָא אִתָּנוּ, שָׁם יִצְמַח וְיִפְרַח פֶּרַח",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 22,
+   "id": "psv2-67c7feaec154ec85",
+   "file": "row0022.jpg",
+   "text": "אֶפְשָׁרִי, מְדֻקְדָּק אוֹ לֹא מְדֻקְדָּק. יח הַמֻכְרָח הוּא שֶׁיִּהְיֶה אֱמֶת שֶׁאִי",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 23,
+   "id": "psv2-6af4f657bdb39438",
+   "file": "row0023.jpg",
+   "text": "הֵם יוּכָלוּ, הוֹעִיל לְאַחֵינוּ לוּ יָדְעוּ סִפְרָתֵנוּ.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 24,
+   "id": "psv2-6be1b400d6c24d43",
+   "file": "row0024.jpg",
+   "text": "הֵן אִישׁ דֶּענְמַארְק יָחֹג יָנוּעַ וְיִפֹּל כַּמֵּת אִישׁ אֶרֶץ אַשְׁכְּנַז יִתְגֹּלֵל",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 25,
+   "id": "psv2-785de66891818812",
+   "file": "row0025.jpg",
+   "text": "שֶׁקִּבֵּל בְּפִנְקָסוֹ הַנֶּחְמָד לְהַפְלִיא, הַמְכֹרָךְ בִּכְרִיכָה שֶׁל זָהָב. וַיַּעַן שֶׁהָיָה בֶּזֶק קָטָן מֵחֶזֶק, הָיָה",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 26,
+   "id": "psv2-7f243886e9f3b7ae",
+   "file": "row0026.jpg",
+   "text": "הוֹנָאָה עַצְמִית. אֲבָל נֶפֶשׁ הָאָדָם הָעֲלוּבָה הִיא נֶפֶשׁ חַיָּה, הִיא אֵינָהּ יְכוֹלָה לִחְיוֹת בְּתוֹךּ",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 27,
+   "id": "psv2-801d4a8f8468dc9c",
+   "file": "row0027.jpg",
+   "text": "יְשַׁוְּעוּ וְאֵין מוֹשִׁיעַ. רַבַּת צְרָרוּם, מִמְּחִתָּה הִנָּם חֲרֵדִים, וְאַתָּה אֵל מִסְתַּתֵּר, אֱלֹהֵי יִשְׂרָאֵל מוֹשִׁיעַ.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 28,
+   "id": "psv2-8170dcf6ff8db9bf",
+   "file": "row0028.jpg",
+   "text": "שָׁנָה אַחַת קֹדֶם לָכֵן. מַנְהִיגָהּ שֶׁל \"דּוּנְקַן\" הָיָה הַקַּפִּיטַן מַנְגְלֶס וּמִסְפַּר מַלָחֶיהָ חֲמִשָּׁה־עָשָׂר.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 29,
+   "id": "psv2-818b1c30d00162e1",
+   "file": "row0029.jpg",
+   "text": "עַל כִּסֵּא מַלְכוּתוֹ וְהָאֲרִי כוֹרֵעַ עַל כַּפּוֹת רַגְלָיו",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 30,
+   "id": "psv2-8aca350b18a51152",
+   "file": "row0030.jpg",
+   "text": "כַּחוֹלְמָה רַגְלֶיהָ הֹלְכוֹת הִנָּמוֹ, עַד לִפְנֵי הָאַרְמוֹן נִצְּבוּ עָמָדוּ. אֶל קוֹל צִלְצְלֵי שָׁמַע שָׁמָּה",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 31,
+   "id": "psv2-8b7ee64f20f7f29b",
+   "file": "row0031.jpg",
+   "text": "הִתְהַלַּכְתִּי לֹא אַחַת וּמַרְאוֹת מַזְהִירִים רָאִיתִי, שֶׁשָּׁמָּה בִּתְמוּנוֹת תִּפְאֶרֶת וָנַחַת לִי אשֶׁר הֶעָתִיד",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 32,
+   "id": "psv2-95a8a5ae71bb2827",
+   "file": "row0032.jpg",
+   "text": "יג \"תְּנָה בְנִי לִבְּךָ לִי וְעֵינֶיךָ דְרָכַי תִּצֹּרְנָה\"",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 33,
+   "id": "psv2-96c5ca3b56efd4b3",
+   "file": "row0033.jpg",
+   "text": "מָשָׁל, לְמָה הַדָּבָר דּוֹמֶה? לְמֶלֶךְ בָּשָׂר־וָדָם שֶׁאָמַר לְעַבְדּוֹ לְבַשֵּׁל לוֹ תַבְשִׁיל, וְהוּא לֹא בִשֵּׁל לוֹ תַבְשִׁיל",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 34,
+   "id": "psv2-96f426d9d17b3b92",
+   "file": "row0034.jpg",
+   "text": "אלדֵּיֶה – כְּפָר הַטּוּפִּי עִם עֶרֶב, אֲחֲרֵי הֲלִיכָה מְיַגַּעַת וּמְמֻשֶׁכֶת מְאֹד דֶרֶךְ יַעַר־הָעַד, הִגִּיעוּ שְׁנֵי",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 35,
+   "id": "psv2-9a2ca849608945b4",
+   "file": "row0035.jpg",
+   "text": "וְאִם לֹא מָחַל לוֹ. יָבוֹא לְפָנָיו שֵׁנִית עִם חֲבוּרָה אַחֶרֶת. וְכֵן יַעֲשֶׂה פַּעַם שָׁוָה לִי. פֵּרוּשׁ – הָאִישׁ",
+   "licence": "CC0-1.0",
+   "credit": "Sefaria (https://www.sefaria.org); per-version credit in source_row",
+   "source": "htext sefaria-v3.2-cc0 (CC0-1.0; adds to v3.1: Sefaria editions released by the 2026-12-16 over-caution ruling)",
+   "work_or_edition": "HeOCR/htext-sefaria (releases/sefaria-v3.2-cc0/)"
+  },
+  {
+   "row_idx": 36,
+   "id": "psv2-9b4187a911d0d64d",
+   "file": "row0036.jpg",
+   "text": "כִּי נָגִיד שַׂמְתִּיךָ, וָאֲצַוֶּה אוֹתוֹ כִּי לֵאלֹהִים לוֹ",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 37,
+   "id": "psv2-9c58a34c484ad31f",
+   "file": "row0037.jpg",
+   "text": "כִּסֵּא הָרַבָּנוּת. וַיְהִי דְבָרוֹ עִם חֲשׁוּבֵי הַקְּהִלָּה וְכֻלָּם, מֵאַהֲבָה אוֹ מִיִּרְאָה, הִסְכִּימוּ לְדַעְתּוֹ.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 38,
+   "id": "psv2-9dd774b4b6a63596",
+   "file": "row0038.jpg",
+   "text": "נָתַן לוֹ רֹאשׁ שֶׁל בְּהֵמָה. אָמַר לוֹ רַ' יְהוֹשֻׁעַ: אֲנִי רֹאשׁ שֶׁל בְּהֵמָה אָמָרְתִּי?",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 39,
+   "id": "psv2-9f2283504b601643",
+   "file": "row0039.jpg",
+   "text": "בְּבֵאוּר מִדַּת הָעֲנָוָה וַחֲלָקֶיהָ הִנֵּה כְּבָר דִּבַּרְנוּ",
+   "licence": "CC0-1.0",
+   "credit": "Sefaria (https://www.sefaria.org); per-version credit in source_row",
+   "source": "htext sefaria-v3.2-cc0 (CC0-1.0; adds to v3.1: Sefaria editions released by the 2026-12-16 over-caution ruling)",
+   "work_or_edition": "HeOCR/htext-sefaria (releases/sefaria-v3.2-cc0/)"
+  },
+  {
+   "row_idx": 40,
+   "id": "psv2-a1c425fb4cb6eb4a",
+   "file": "row0040.jpg",
+   "text": "יְיָ הַצַּדִּיק וְאָנֹכִי חָטָאתִי לוֹ, וְאֶל משֶׁה וְאֶל אַהֲרֹן יֹאמַר: קוּמוּ צְאוּ מִתּוֹךְ עַמִּי גַּם אַתֶּם",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 41,
+   "id": "psv2-a2fe147f25b85e5d",
+   "file": "row0041.jpg",
+   "text": "בַּת כֹּל בְּחֵן וּבְרַחְשִׁי טוּבוֹ בְּכָל מָקוֹם מְמֻלָּא",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 42,
+   "id": "psv2-a3f5aa20d61ca9ee",
+   "file": "row0042.jpg",
+   "text": "כַּלַּת בְּנֶךָ? – לֹא מֵחָכְמָה שָּׁאַלְתָּ עַל זֶה,",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 43,
+   "id": "psv2-a526ec1edf0e46f2",
+   "file": "row0043.jpg",
+   "text": "וֶהֱבִיאוֹ אֶל שׁוֹלְחָיו, לְמַעַן יִשְׁקְלוּ עַל יָדוֹ אֶת שְׂכָרוֹ עֲשֶׂרֶת אֲלָפִים שָׁמְעוּ חֲסִידָיו וְלֹא",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 44,
+   "id": "psv2-a6b6ff310e46e71b",
+   "file": "row0044.jpg",
+   "text": "לוֹ פְּרוֹקְסִימָה (בְּרוֹמִית – הַקָּרוֹב). אָכֵן, כּוֹכָב 1.א וְכוֹכָב 1.ב רְחוֹקִים מֵאִתָּנוּ 4.3 שְׁנוֹת",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 45,
+   "id": "psv2-a884e5d9f7feed95",
+   "file": "row0045.jpg",
+   "text": "הָרִאשׁוֹן הָיָה לְבַטָּלָה. פֶּנְקְרוֹף לֹא הִסְמִיךְ אֶת הַגַּפְרוּר כָּל צָרְכּוֹ,",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 46,
+   "id": "psv2-b208fea9d683e850",
+   "file": "row0046.jpg",
+   "text": "וַיֵּעָתְרוּ הַיְדִידִים אֵלָיו פַּעַם פַּעֲמַיִם, וּבַפַּעַם הַשְּׁלִישִׁית הִסְתִּירוּ פְנֵיהֶם מִמֶּנּוּ כְּמִתְנַכְּרִים.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 47,
+   "id": "psv2-b66cbf2bda523362",
+   "file": "row0047.jpg",
+   "text": "לַהֲתָךְ וּלְחַרְבוֹנָה שֶׁיֵּלְכוּ עִמּוֹ. אָמַר לָהֶם:",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 48,
+   "id": "psv2-b7f316cbe3bb96e1",
+   "file": "row0048.jpg",
+   "text": "(פִּתָּךְ מְדֻמָּע הוּא – אֲלַמֵּד לָךְ זְכוּת – עַל",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 49,
+   "id": "psv2-c3e4fbb95f8bd3e5",
+   "file": "row0049.jpg",
+   "text": "לְמַטָּה מִן וּבַלַּיְלָה לְמַעְלָה מִן הָרָקִיעַ; וְחַכְמֵי אֻמּוֹת־הָעוֹלָם אוֹמְרִים: בַּיּוֹם חַמָּה מְהַלֶּכֶת לְמַטָּה מִן",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 50,
+   "id": "psv2-c8b61da98dc35198",
+   "file": "row0050.jpg",
+   "text": "— — מָה? רַק אַרְבָּעָה שְׁזִיפִים? — קָרְאָה הָאֵם — הוֹי, בַּת בְּלִיַּעַל, אֶל",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 51,
+   "id": "psv2-caa6b7bed075b81e",
+   "file": "row0051.jpg",
+   "text": "זָכַר רַחֲמָיו וַחֲסָדָיו לְזֶרַע שְׁנֵי יְדִידָיו זְכוּת",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 52,
+   "id": "psv2-cd13a4586c6799a0",
+   "file": "row0052.jpg",
+   "text": "נִגּוּן, כְּמִתְפַּלֶּלֶת, נָשְׂאָה חָזוֹן: – נְאוּם הַנַּעֲרָה אַנָּה יֶרֶמֵיבְנָה",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 53,
+   "id": "psv2-d42a267e1a9bb2e1",
+   "file": "row0053.jpg",
+   "text": "רְנָנָיו נֶהְדְּרוּ: יְדַלֵּג נָא צְבִי לְהַמְשִׁיךְ אָהֳבִי וְיַפְרִיד אוֹיְבִי זְאֵב",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 54,
+   "id": "psv2-dcacaa3a7688d202",
+   "file": "row0054.jpg",
+   "text": "וַתֹּאמַר: עֲשִׂי בִּי, גְּבִרְתִּי, כַּטּוֹב בְּעֵינַיִךְ.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 55,
+   "id": "psv2-dd05416a119f6fb3",
+   "file": "row0055.jpg",
+   "text": "תֵּהָפַכְנָה וְנָפַלְנוּ כֻלָנוּ אֶל הַמָיִם!.. הַמַלָחִים עָצְרוּ בַסְפִינוֹת,",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 56,
+   "id": "psv2-e027bf38acbf026f",
+   "file": "row0056.jpg",
+   "text": "הַתַּלְמוּד כְּנֶגֶד מְחָרְפָיו כָּתַב אֶת סְפָרָיו הַנּוֹדָעִים ״בֵּית יְהוּדָה״",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 57,
+   "id": "psv2-ea0dbe1871c02302",
+   "file": "row0057.jpg",
+   "text": "אִלּוּ נִסְּתָה לַעֲשׂוֹת כָּךְ לֹא הָיְתָה מַצְלִיחָה. אַךְ לֹא זוֹ הָיְתָה דַרְכָּהּ.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 58,
+   "id": "psv2-ef785c879f86c947",
+   "file": "row0058.jpg",
+   "text": "פָנִים לוֹהֲטוֹת, שֶׁעָבְדוּ בִכְלֵי עֲבוֹדָה אַדִּירִים. אֲחָדִים מֵהֶם הִשְׂתָּרְעוּ עַל",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 59,
+   "id": "psv2-f3cdc534d163fef3",
+   "file": "row0059.jpg",
+   "text": "רַם יַשְׁלִיךְ בִּמְצוּלוֹת תְּהוֹמָה כָּל פֶּשַׁע וְכָל חַטֹּאות אֲיֻמָּה נָשׁוּבָה בִתְשׁוּבָה",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 60,
+   "id": "psv2-f899890ba7dc386f",
+   "file": "row0060.jpg",
+   "text": "הָעִיר לְפִי חָרֶב. וַיַּעֲנוּ עַבְדֵי דָוִד אֵלָיו וַיּאמֵרוּ: כְּכֹל אֲשֶׁר יִבְחַר אֲדוֹנִי הַמֶּלֶךְ הִנֵּה עֲבָדֶיךָ.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 61,
+   "id": "psv2-fe3fbae3cc2cca80",
+   "file": "row0061.jpg",
+   "text": "לֶאֱמוּנָה שָׁם הִנֶּהָ חִישׁ! – כִּי הִיא לֹא נֻחָמָה,",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 62,
+   "id": "psv2-00cf996057a563e6",
+   "file": "row0062.jpg",
+   "text": "וּבִתָּהּ תֵּאָנַח דּוּמִיָּה,- לְדוֹדָהּ תְּפַחֵד, כִּי רַךְ הוּא וְדֶרֶךְ מִלְחָמָה לוֹ זָרָה,",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 63,
+   "id": "psv2-0462600455e38543",
+   "file": "row0063.jpg",
+   "text": "שִׁירִים סַפִּירִים גִּזְרָתָם שַׁעֲשׁוּעִים הֵם אֶל־כָּל־בָּשָׂר דָּמוּ חִידוֹת אַךְ",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 64,
+   "id": "psv2-075bfc4781380683",
+   "file": "row0064.jpg",
+   "text": "מִן הַצָבָא וְעָמְדוּ עַל הַמִשְמָר מִסָבִיב לְמִטָתִי.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 65,
+   "id": "psv2-0b3400487547fc81",
+   "file": "row0065.jpg",
+   "text": "עַל כֵּן נֹאמַר שֶׁהַמִּקְרֶה תָּלוּי בָּעֶצֶם בַּהֲוָיָה.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 66,
+   "id": "psv2-0b64cb61cb42fd09",
+   "file": "row0066.jpg",
+   "text": "לִכְתּוֹב, אַךְ לְאַט לְאַט. וְאוּלָם הַדָּבָר הַטּוֹב בְּעֵינַי מִכֹּל הֲלֹא הוּא הַמַּרְאֶה אֲשֶׁר רָאִיתִי, וְהִנֵּה עַל",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 67,
+   "id": "psv2-20b43d0829fd25cb",
+   "file": "row0067.jpg",
+   "text": "כְּהִדּוּשׁ מַתְבֵּן בְּמוֹ מַדְמֵנָה, פירש רש\"י מתבן יב) הֵשַׁח הִשְׁפִּיל הִגִּיעַ",
+   "licence": "CC0-1.0",
+   "credit": "Sefaria (https://www.sefaria.org); per-version credit in source_row",
+   "source": "htext sefaria-v3.2-cc0 (CC0-1.0; adds to v3.1: Sefaria editions released by the 2026-12-16 over-caution ruling)",
+   "work_or_edition": "HeOCR/htext-sefaria (releases/sefaria-v3.2-cc0/)"
+  },
+  {
+   "row_idx": 68,
+   "id": "psv2-24d6a60fdba83f83",
+   "file": "row0068.jpg",
+   "text": "בֵין גֵּאִים, וְשָׁפָל בֵּין שְׁפָלֶיהָ, מַזֶּה וּבֶן מַזִּים וּמַעְמִידֵי רָאוּ בְאַרְצוֹ כִּי גְּדֻלָּתָהּ רַבָּה, וּבִלְתּוֹ לֹא",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 69,
+   "id": "psv2-25c304406039baa9",
+   "file": "row0069.jpg",
+   "text": "מַאֲכִיל\". אַךְ הַמַּאֲמָרִים שֶׁאֵין לָהֶם יַחַס",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 70,
+   "id": "psv2-2655c550b898f6c3",
+   "file": "row0070.jpg",
+   "text": "לְמַדַּי תוֹסִיף חֵטְא וָרֶשַׁע. — וְאַבְשָלוֹם בָּרַח גְּשׁוּרָה אֶל תַּלְמַי הַמֶּלֶךְ.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 71,
+   "id": "psv2-2dabfcb4f06c9d0a",
+   "file": "row0071.jpg",
+   "text": "הַפַּעַם כִּי אַךְ־לַשָּׁוְא יַשְׁחִית דְּבָרָיו, וְכִי לֹא־יָשׁוּב",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 72,
+   "id": "psv2-343b5c2759cf7e94",
+   "file": "row0072.jpg",
+   "text": "בֹּאִי לִבָּתִי, בֹּאִי אֶל דּוֹדָתֵךְ! כְּלוּם תִּשְׁתִּי",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 73,
+   "id": "psv2-34ce4f05776395dd",
+   "file": "row0073.jpg",
+   "text": "מֵאוֹת פְּסִיעוֹת. כְּכָל אֲשֶׁר שִׁעֲרוּ מֵרֹאשׁ כֵּן הָיָה:",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 74,
+   "id": "psv2-35fe0edc67cb5444",
+   "file": "row0074.jpg",
+   "text": "וַאְשַׁבְּחָה לָאֵל בִּדְבַר תְּהִלָּה וּשְׁמִי בְרֹאשׁ בָּתִים וְאָבִי מְמֻלָּא תָּמִיד אֲנִי צוֹפֶה יוֹם הַגְּאֻלָּה:",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 75,
+   "id": "psv2-36c39bd64c42a0a1",
+   "file": "row0075.jpg",
+   "text": "וַיִּצְעַק יְהוּדָה צְעָקָה גְדוֹלָה עַד מְאֹד וַתִּרְעַשׁ כָּל אֶרֶץ מִצְרַיִם, וַתִּפֹלְנָה הַחוֹמוֹת, וַתְּשְׁכֵּלְנָה הַחַיּוֹת,",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 76,
+   "id": "psv2-459afdc25a747f00",
+   "file": "row0076.jpg",
+   "text": "כְּנֶגֶד מְחָרְפוֹ, אֶת מִשְׁנֵהוּ לֵאמֹר: אֶתְפַּלֵּא",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 77,
+   "id": "psv2-49edc90c093f2057",
+   "file": "row0077.jpg",
+   "text": "לִפְנֵי יָמִים רַבִּים, רַבִּים מְאֹד, חַי בְּאֶרֶץ הַמִּזְרָח עוֹבֵד אֲדָמָה אֶחָד,",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 78,
+   "id": "psv2-4a5c63be5e0ca367",
+   "file": "row0078.jpg",
+   "text": "וַיֶּאֱהַב מַהֲתַלּוֹת שְׂפָתַיִם וְכַפָּיִם. אֶת-מַהֲתַלוֹתָיו",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 79,
+   "id": "psv2-4bb4be49ded3f5d3",
+   "file": "row0079.jpg",
+   "text": "שָׁם לֹא צָמַח אֲפִילוּ אִילָן אֶחָד וְלֹא נִמְצָא שׁוּם מָסָךְ קוֹדֵר שֶׁל שִׁפְעַת עֲנָפִים, וּמִשּׁוּם כָּךְ",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 80,
+   "id": "psv2-50ed29e298a04a4d",
+   "file": "row0080.jpg",
+   "text": "הַמָּשָׁל לָזֶה: וְיָצָא חֹטֶר מִגֶּזַע יִשָׁי וְנֵצֶר",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 81,
+   "id": "psv2-52ace4ca9f7f8793",
+   "file": "row0081.jpg",
+   "text": "אֶל דּוֹר עִקֵּשׁ לֹא יוּכַל עַל - זֹאת נִקָּיוֹן, יִקַּח",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 82,
+   "id": "psv2-5aeaf3d413fd5d5d",
+   "file": "row0082.jpg",
+   "text": "מֶה הָמוּ רִגְשׁוֹתַי בְּקִרְבִּי בְשָׁעָה שֶׁהֵצַצְתִּי",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 83,
+   "id": "psv2-5d054367730e9fbb",
+   "file": "row0083.jpg",
+   "text": "הִכִּירָה וּמָצָא בַּבַּיִת צָרְכֵי אֹכֶל נֶפֶשׁ שׁוֹנִים. גִּדְעוֹן סְפִּילֶט נָטַל סֻכָּר",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 84,
+   "id": "psv2-60e695d5168eea77",
+   "file": "row0084.jpg",
+   "text": "הַזָּקֵן הֵנִיעַ בְּרֹאשׁוֹ. אָז הִכָּה בְאֶגְרוֹפוֹ עַל מִצְחוֹ. – אֲהָהּ, אֵלִי!",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 85,
+   "id": "psv2-6b81d4ab9a9b6cc8",
+   "file": "row0085.jpg",
+   "text": "וּלְחֵיק אֶרֶץ כִּמְעַט רוּחוֹ נִשְׁפָּכָה. וּדְמָעוֹת כַּיָּם מֵעֵינָיו נָהָרוּ מִנְּשִׁיקוֹת פִּיהוּ יִשַּׁק הָאֲדָמָה;",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 86,
+   "id": "psv2-74d5d7a7d212edbe",
+   "file": "row0086.jpg",
+   "text": "כַּקָּטוֹן כַּגָּדוֹל, אֵין עוֹד צָרָתָה; נָס הַיָּגוֹן,",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 87,
+   "id": "psv2-7c24e85159d1a660",
+   "file": "row0087.jpg",
+   "text": "בִּלְעֲדֵיהֶם אֵין צֶמַח וּבַעַל־חַי יָכוֹל לְהִתְקַיֵּם. יֶחֶרְבוּ הַמַּיִם – וְנָבְלוּ הַדְּשָׁאִים וְהָאִילָנוֹת,",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 88,
+   "id": "psv2-82d973838a1cc35c",
+   "file": "row0088.jpg",
+   "text": "הֲגָדְלָה? הֲגָּבְהָה בְקוֹמָה? הַגֶּד-נָא לִי, הֲגָבְהָה בְקוֹמָה? הֲטוֹב לִבָּה עָלֶיהָ? וָאֹמַר לוֹ בְּמַהֲרִי לָלֶכֶת:",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 89,
+   "id": "psv2-8584c8b06f45f106",
+   "file": "row0089.jpg",
+   "text": "הַיְּבוּל יְשֻׁלַּח לְחוּץ־לָאָרֶץ יִגְבּוּ מִמֶּנּוּ רַק אֶת מַס הַמֶּכֶס בִּלְבָד. כָּל הַדְּבָרִים שֶׁיּוּבְאוּ מִחוּץ־לָאָרֶץ",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 90,
+   "id": "psv2-8d2dec8067c0e2f2",
+   "file": "row0090.jpg",
+   "text": "שֶׁהָרְשׁוּת בְּיָדִי לְהוֹסִיף לְהִתְבּוֹנֵן בְּמִינֵי הָאֹסֶף בְּנַחַת וּבִמְתִינוּת, וְאוּלָם הַגִּיעִי בְּעַצְמֵךְ.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 91,
+   "id": "psv2-920ef9ff8c99d7ca",
+   "file": "row0091.jpg",
+   "text": "הָעֶלְיוֹנִים נָהָרוּ. וְאוּלָם פִּתְאֹם קָדְרוּ הַשָמָיִם. בְּטִיסָה אַחַת עָלָה",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 92,
+   "id": "psv2-92c80c6e524bc255",
+   "file": "row0092.jpg",
+   "text": "גְלֶנֶרְוַן – אֲבָל לְשֵׁם זֶה עָלֵינוּ לְהַמְתִּין עַד שֶׁיְתַקְנוּ אֶת – וְכִי נִתְקַלְקְלָה",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 93,
+   "id": "psv2-975cc832a29f4993",
+   "file": "row0093.jpg",
+   "text": "לָלוּשׁ אַף אוֹתָהּ בַּפַּטִּישׁ, כַּאֲשֶׁר עָשִׂיתִי לְקֻבְיַת הָעֹפֶרֶת, וַיִּתְקוֹמֵם כֹּחַ הַתַּאֲחִיזָה אֲשֶׁר בָּהּ לְמוּלִי",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 94,
+   "id": "psv2-98ae79cd5ed59d26",
+   "file": "row0094.jpg",
+   "text": "נֶצַח, כֵּן חֶרְפַּת רָעָב נֶצַח לֹא אֶסְבּוֹלָה, עָלַי",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 95,
+   "id": "psv2-9a177fde87a8c0d0",
+   "file": "row0095.jpg",
+   "text": "וְהֵמִית אֶת אַנַּבֶּל־לִי. אַך יָדַעתִּי אָהוֹב מִכֻּלָּם, מִכֻּלָּם שֶׁרַבּוּ שְׁנוֹתָם מִגִּילִי",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 96,
+   "id": "psv2-9ba663b145e38129",
+   "file": "row0096.jpg",
+   "text": "וּלְטוֹבַת בָּתֵּי־הַסֵּפֶר הָעִבְרִים. וְהִנֵּה בָּאָה מִלְחֶמֶת הָעוֹלָם בִּשְׁנַת 1914.",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 97,
+   "id": "psv2-9c1045d104f551f4",
+   "file": "row0097.jpg",
+   "text": "6 בַּשָׂדֶה בְּלִילוֹ יִקְצֹרוּ וְכֶרֶם רָשָע יְלַקֵּשוּ:",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 98,
+   "id": "psv2-9cd85ed15f3b2442",
+   "file": "row0098.jpg",
+   "text": "נְקָמָה – וְהֵם רַבִּים מְאֹד כְּעֶשְׂרִים אִישׁ וָמָעְלָה, וַאֲנַחְנוּ רַק שְׁנֵי אֲנָשִׁים הִנֶּנּוּ, אוֹ אִישׁ וּמֶחֱצָה!\"",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  },
+  {
+   "row_idx": 99,
+   "id": "psv2-9d7196b9b4d14ad1",
+   "file": "row0099.jpg",
+   "text": "הִיא נִשְׁמַעַת, וְשָׂמְחָה שֶׁאֵין אִיש עַל יָדָהּ). אֶשְׁאֲלָה אֶת פִיהֶם, מַה",
+   "licence": "CC0-1.0",
+   "credit": "Project Ben-Yehuda volunteers (https://benyehuda.org)",
+   "source": "htext pby-v3.4 (CC0-1.0; Project Ben-Yehuda public_domain_dump 5e4277fe, works public domain in Israel: the `il` files)",
+   "work_or_edition": "HeOCR/htext-pby@pby-v3.4 (releases/pby-v3.4/)"
+  }
+ ]
+}

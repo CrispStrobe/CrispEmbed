@@ -614,6 +614,45 @@ sentence ends still use it. The original projects' output is not affected.
 - Not run: hosted CI auto-download consumer smoke, WASM; the 48 px CRNN siblings
   (print/modern/pointed/literature/fullypointed/table) remain a separate family.
 
+## HeOCR 48 px CRNN print family port — 1 January 2027
+
+- Ported all six `heocr.crnn.line.v1` siblings of engine 29: `HeOCR/heocr-reader-print`
+  v1.1, `heocr-reader-modern` v1.1, `heocr-reader-literature` v1.0,
+  `heocr-reader-pointed` v2.0, `heocr-reader-fullypointed` v1.0 and
+  `heocr-reader-table` v1.2 (Apache-2.0). New `models/convert-heocr-crnn-to-gguf.py`
+  (graph-derived topology, exact dequantization of the dynamic-int8
+  `MatMulInteger` weights, per-convention correction heads into GGUF metadata)
+  and metadata-driven `src/heocr_crnn_ocr.{h,cpp}` on engine 32
+  (`--ocr-engine heocr-crnn`, `CRISPEMBED_HEOCR_CRNN_OCR`, unified `-m` arch
+  `heocr_crnn`); DBNet + line-reader orchestrator, CLI/server stage selector,
+  Rust/Python/Dart constants and a synthetic 1-layer graph check in
+  `tests/test_paddle_sequence.cpp`.
+- Preprocessing/decoding mirror upstream `heocr.ocr.crnn` 0.4.31 exactly:
+  Pillow 8bpc bilinear or Lanczos resize (width clamp 4..2048, multiple of 4),
+  `1 - gray/255`, greedy CTC, softmax confidence over nonblank frames,
+  `min_confidence` gate (below the limit upstream returns None and the page
+  reader keeps Tesseract), round-letter/samekh clean-up, logical_with_order
+  bidi and canonical mark ordering; the visual cantillation router chooses the
+  pointed/fullypointed convention (modern/biblical) exactly like upstream.
+- Evidence (`tests/results/heocr-crnn/20270101/`): F32/F16 all-stage parity
+  against real ONNX Runtime intermediates for all six (75-76 named stages per
+  model, cos_min = cos_global = 1.0000000, decoded `(תהלה לאל)` identical,
+  0/38 argmax; pointed convention 1 / fullypointed convention 2 re-verified);
+  quantization sweep (11 recipes x 6 Rivok dev lines): F16/Q8_0 keep every
+  decoded line (Q8_0 frame argmax flips 0-2/953), IQ4_NL drops literature
+  (5/6) and table (3/6) and is not recommended; bounded 100-line CER panels:
+  modern v1.1 on the held-out Rivok dev/milhamot split norm CER 0.0201
+  (raw 0.0538, WER 0.0983/0.1522), print v1.1 and literature v1.0 on
+  `lines100_ia_commons` (training data; norm CER 0.0000/0.0006), pointed v2.0
+  and fullypointed v1.0 on `pointed-synthetic-train v2_cc0` (training data;
+  norm CER 0.0002) with the visual router agreeing with upstream on 100/100
+  lines; table v1.2 has no panel (CBS data fetch incomplete).
+- Published F16 + Q8_0 for all six: `cstr/heocr-{print-v1.1,modern-v1.1,
+  literature-v1.0,pointed-v2.0,fullypointed-v1.0,table-v1.2}-GGUF` with private
+  upload, SHA-256 readback, public flip and anonymous readback
+  (`publish.json`); registry aliases `heocr-{print,modern,literature,pointed,
+  fullypointed,table}` and `model_hashes.h` pins.
+
 ## medieval-data TrOCR medieval-script recognizers — 1 January 2027
 
 - Landed in [#453](https://github.com/CrispStrobe/CrispEmbed/pull/453)

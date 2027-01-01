@@ -1,0 +1,55 @@
+{
+ "label": "pointed-v2.0-pointed-synthetic-cc0-100",
+ "model": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/gguf/heocr-pointed-v2.0-f16.gguf",
+ "manifest": "tests/results/heocr-crnn/20270101/panels/pointed-synthetic-cc0-100.json",
+ "dataset": "HeOCR/pointed-synthetic-train",
+ "dataset_revision": "v2_cc0",
+ "licence": "CC0-1.0",
+ "split": "train",
+ "lines": 100,
+ "normalization": {
+  "raw": "NFC source and hypothesis, trailing whitespace stripped",
+  "norm": "NFC, Hebrew points/cantillation U+0591..U+05BD/U+05BF/U+05C1/U+05C2/U+05C4/U+05C5/U+05C7 removed, Unicode punctuation removed, whitespace collapsed"
+ },
+ "raw": {
+  "lines": 100,
+  "exact": 84,
+  "exact_rate": 0.84,
+  "char_edits": 22,
+  "ref_chars": 8777,
+  "cer_micro": 0.0025065512133986556,
+  "cer_macro": 0.002587166953115019,
+  "word_edits": 21,
+  "ref_words": 1056,
+  "wer_micro": 0.019886363636363636,
+  "wer_macro": 0.020207070707070708
+ },
+ "norm": {
+  "lines": 100,
+  "exact": 99,
+  "exact_rate": 0.99,
+  "char_edits": 1,
+  "ref_chars": 5105,
+  "cer_micro": 0.0001958863858961802,
+  "cer_macro": 0.00017857142857142857,
+  "word_edits": 1,
+  "ref_words": 1034,
+  "wer_micro": 0.0009671179883945841,
+  "wer_macro": 0.001
+ },
+ "timing": {
+  "wall_s": 149.3852219581604,
+  "total_ms_sum": 147471.836,
+  "mean_ms_per_line": 1474.71836,
+  "max_ms": 8328.784
+ },
+ "confidence": {
+  "mean": 0.96889032603,
+  "accepted": 100,
+  "rejected_below_min_confidence": 0
+ },
+ "conventions": {
+  "0": 98,
+  "1": 2
+ }
+}

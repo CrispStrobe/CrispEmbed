@@ -1569,6 +1569,7 @@ static int cli_main(int argc, char ** argv) {
             if (n == "heocr") return 29;
             if (n == "pylaia") return 30;
             if (n == "muharaf") return 31;
+            if (n == "heocr-crnn" || n == "heocr_crnn") return 32;
             if (n == "lfm2-vl" || n == "lfm2_vl") return 19;
             return 0; // dbnet_trocr
         };
@@ -1632,6 +1633,11 @@ static int cli_main(int argc, char ** argv) {
             }
             if (eid == 31 && !core_env::on("CRISPEMBED_MUHARAF_OCR")) {
                 fprintf(stderr, "error: muharaf needs CRISPEMBED_MUHARAF_OCR=1 (DBNet + Muharaf Arabic line CTC)\n");
+                return 1;
+            }
+            if (eid == 32 && !core_env::on("CRISPEMBED_HEOCR_CRNN_OCR")) {
+                fprintf(stderr, "error: heocr-crnn needs CRISPEMBED_HEOCR_CRNN_OCR=1 (DBNet + HeOCR 48 px CRNN Hebrew "
+                                "print line readers)\n");
                 return 1;
             }
             if (eid == 24) {
@@ -1757,6 +1763,7 @@ static int cli_main(int argc, char ** argv) {
                                      : (eid == 29) ? "heocr-handwriting-v1.4"
                                      : (eid == 30) ? "pylaia-home-alcar"
                                      : (eid == 31) ? "muharaf-arabic-ocr"
+                                     : (eid == 32) ? "heocr-print-v1.1"
                                                    : "qwen2vl-ocr";
                 mb = resolve(ocr_rec_path.empty() ? rdflt : ocr_rec_path);
                 if ((eid == 0 || eid == 1) && (ma.empty() || mb.empty())) {
@@ -2509,7 +2516,8 @@ static int cli_main(int argc, char ** argv) {
                 const std::string arch = core_gguf::kv_str(meta, "general.architecture", "");
                 const bool line_recognizer =
                     arch == "tesseract_lstm" || arch == "waraqa" || arch == "heocr" || arch == "muharaf" ||
-                    arch == "pylaia" || (arch == "ppocrv6" && core_gguf::kv_str(meta, "ppocrv6.kind", "") == "rec");
+                    arch == "pylaia" || arch == "heocr_crnn" ||
+                    (arch == "ppocrv6" && core_gguf::kv_str(meta, "ppocrv6.kind", "") == "rec");
                 core_gguf::free_metadata(meta);
                 int iw = 0, ih = 0, ic = 0;
                 if (line_recognizer && ocr_rec_path.empty() && stbi_info(ocr_path.c_str(), &iw, &ih, &ic) && ih > 100) {

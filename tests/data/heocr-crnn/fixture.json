@@ -1,0 +1,14 @@
+{
+  "dataset": "Rivok/tesseract-heb-rivok-v2-lines",
+  "dataset_revision": "ec1c76b0170c6defd02a00a8d8c8600c90a197f0",
+  "licence": "CC-BY-SA-4.0",
+  "credit": "Rivok Labs (heb_rivok 2.0 training lines, https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines, https://github.com/RivoksLab/tesseract-heb-rivok), with transcriptions by Hebrew Wikisource contributors (CC BY-SA 4.0) of public-domain scans from Wikimedia Commons",
+  "split": "dev/milhamot",
+  "row_path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l001.png",
+  "label_path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l001.gt.txt",
+  "file": "tests/data/heocr-crnn/line.png",
+  "sha256": "31d49a816dee479609ec783b5d7efce88d0639fe11f51dc1b097d03ac00e460b",
+  "bytes": 576,
+  "label": "(תהלה לאל)",
+  "note": "Port-correctness fixture only (printed line, bilinear path for five models; auto convention modern for pointed/fullypointed). Not a quality panel row; the 100-line panel manifests are in tests/results/heocr-crnn/20270101/."
+}

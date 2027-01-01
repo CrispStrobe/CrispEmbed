@@ -1,0 +1,1719 @@
+{
+ "stress_set": {
+  "lines": 6,
+  "images": [
+   "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l001.png",
+   "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l003.png",
+   "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l008.png",
+   "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l009.png",
+   "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l011.png",
+   "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l014.png"
+  ],
+  "reference": "ONNX Runtime on the float-MatMul rewritten graph (dynamic-int8 weights exactly dequantized)",
+  "decoded_reference": "upstream heocr 0.4.31 CrnnReader.read_many(gated=False)"
+ },
+ "models": {
+  "print": {
+   "F16": {
+    "bytes": 30778240,
+    "sha256": "6a5f07bacb9e3a2c71d8ae8b4fea2682c8b706ef12f8cea6c2ce122bd2809418",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 39
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "F16",
+     "enc.blk.0.ffn.down.weight": "F16",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999999991473433,
+    "logits_cos_global_mean": 0.999999999214391,
+    "logits_cos_row_min": 0.999999996222588,
+    "decoded_mismatches": []
+   },
+   "q8_0": {
+    "bytes": 17324544,
+    "sha256": "5943d0c872475550e2577bb4dc47384fe482f4b9a25f7caeb2c4898683779167",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q8_0": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999958263290961,
+    "logits_cos_global_mean": 0.9999960968329421,
+    "logits_cos_row_min": 0.9999899242058817,
+    "decoded_mismatches": []
+   },
+   "q6_k": {
+    "bytes": 16181760,
+    "sha256": "3aea82c1d8052c15eecbcef08f29166c7bdbd9e87b11a22ecb03e4b9112a5e5a",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q8_0": 25,
+     "Q6_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 1,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999897798128332,
+    "logits_cos_global_mean": 0.9999921893051287,
+    "logits_cos_row_min": 0.999976419525748,
+    "decoded_mismatches": []
+   },
+   "q5_k": {
+    "bytes": 11992800,
+    "sha256": "16d421d465a943038e6ff3055c1d66561e75558bf789b84b06a0f60785c72dd6",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q5_0": 25,
+     "Q5_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q5_0",
+     "enc.blk.0.ffn.down.weight": "Q5_K",
+     "head.weight": "Q5_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 4,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998942357071389,
+    "logits_cos_global_mean": 0.9999051831844707,
+    "logits_cos_row_min": 0.9991002510716933,
+    "decoded_mismatches": []
+   },
+   "q4_k": {
+    "bytes": 10215552,
+    "sha256": "f4a05b874e2a8cd059704716c359b3844b74a54fcbb07247c5ea6bebeaa39c7f",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q4_0": 25,
+     "Q4_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 3,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9996201894418956,
+    "logits_cos_global_mean": 0.9996484990861997,
+    "logits_cos_row_min": 0.997860520157165,
+    "decoded_mismatches": []
+   },
+   "q4_0": {
+    "bytes": 10215552,
+    "sha256": "34a44ddfe2040e7aaaa84e3fda2cbfba15bc3802f9c441a2a43232ea259263bf",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q4_0": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_0",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 2,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9996034733521253,
+    "logits_cos_global_mean": 0.9996374652660255,
+    "logits_cos_row_min": 0.996826114992963,
+    "decoded_mismatches": []
+   },
+   "iq4_nl": {
+    "bytes": 10215552,
+    "sha256": "91206ad00a12e7c90f56b21a4c011d7e079d8068d4061cd99221766aa56ac65d",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "IQ4_NL": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "IQ4_NL",
+     "enc.blk.0.ffn.down.weight": "IQ4_NL",
+     "head.weight": "IQ4_NL",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 1,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9997103064504544,
+    "logits_cos_global_mean": 0.9997354197356755,
+    "logits_cos_row_min": 0.9990711895427822,
+    "decoded_mismatches": []
+   },
+   "q8_0+head_f32": {
+    "bytes": 17507264,
+    "sha256": "d278b7c3f26703d685b1b6beaf4b713ee729ca10eefe170255b58cf67bf7995a",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 32
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999975356378518,
+    "logits_cos_global_mean": 0.9999977481383501,
+    "logits_cos_row_min": 0.9999923138238069,
+    "decoded_mismatches": []
+   },
+   "q6_k+head_f32": {
+    "bytes": 16364480,
+    "sha256": "bd8f5052838fb272652408181f808994464c74402f6a903eb8e6474e79455165",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 24,
+     "Q6_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999913929704194,
+    "logits_cos_global_mean": 0.9999938669966636,
+    "logits_cos_row_min": 0.9999776966752947,
+    "decoded_mismatches": []
+   },
+   "q4_k+head_f32": {
+    "bytes": 10429376,
+    "sha256": "51ec315ed1d9c649e733cde5002f75384a27822e0adfff1a36d81adfe17ed341",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q4_0": 24,
+     "Q4_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 3,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998344560978837,
+    "logits_cos_global_mean": 0.9998511156475712,
+    "logits_cos_row_min": 0.9983495199195869,
+    "decoded_mismatches": []
+   },
+   "q4_k+head_f32+qkv_q8+out_q8": {
+    "bytes": 12788672,
+    "sha256": "b767b600a6fb11ff42553e179843d362e3594e56551db45d07d8832f05f8150f",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 16,
+     "Q4_K": 8,
+     "Q4_0": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 2,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998544029906393,
+    "logits_cos_global_mean": 0.9998856416934578,
+    "logits_cos_row_min": 0.9973282735687927,
+    "decoded_mismatches": []
+   }
+  },
+  "modern": {
+   "F16": {
+    "bytes": 17044608,
+    "sha256": "4d6e79c0cd1ffa57437f1e4d189ebd8c3873fa7c4de4f96f71c94f232a16c352",
+    "tensor_types": {
+     "F32": 61,
+     "F16": 31
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "F16",
+     "enc.blk.0.ffn.down.weight": "F16",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999999999999584,
+    "logits_cos_global_mean": 0.9999999999999599,
+    "logits_cos_row_min": 0.9999999999999417,
+    "decoded_mismatches": []
+   },
+   "q8_0": {
+    "bytes": 9971968,
+    "sha256": "db1cd8da2f1f9623fd4a82a0ede8771940f1b7564d50e57b2b4a47ba48ad0a03",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "Q8_0": 25
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 2,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999944103921009,
+    "logits_cos_global_mean": 0.9999949256529277,
+    "logits_cos_row_min": 0.9999859417410906,
+    "decoded_mismatches": []
+   },
+   "q6_k": {
+    "bytes": 9376768,
+    "sha256": "9b1751ed364183c0e669b158a66cf8d7bf8d655f439717ed39736f9befe9e381",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "Q8_0": 19,
+     "Q6_K": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 2,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999894805148287,
+    "logits_cos_global_mean": 0.9999904795884565,
+    "logits_cos_row_min": 0.9999817041050832,
+    "decoded_mismatches": []
+   },
+   "q5_k": {
+    "bytes": 7186656,
+    "sha256": "8da2694a7e5a105391b1f248466e11ac1b3481eee0a80c36b7e49d170f285fb0",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "Q5_0": 19,
+     "Q5_K": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q5_0",
+     "enc.blk.0.ffn.down.weight": "Q5_K",
+     "head.weight": "Q5_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 4,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998837636937862,
+    "logits_cos_global_mean": 0.9998858734549813,
+    "logits_cos_row_min": 0.9996658518919046,
+    "decoded_mismatches": []
+   },
+   "q4_k": {
+    "bytes": 6258208,
+    "sha256": "5b1e7a7b30b68e38625803f6475b7b20c810c8645acb34547f8d038e7d3277ff",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "Q4_0": 19,
+     "Q4_K": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 10,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.999566164595903,
+    "logits_cos_global_mean": 0.999583736750507,
+    "logits_cos_row_min": 0.999083306406959,
+    "decoded_mismatches": []
+   },
+   "q4_0": {
+    "bytes": 6258208,
+    "sha256": "807bcf0d136fd832d517c4a2091510686eeaa609501c1f37e7361f0c8f4cbd05",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "Q4_0": 25
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_0",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 9,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9995394140933007,
+    "logits_cos_global_mean": 0.9995866080290104,
+    "logits_cos_row_min": 0.9990773466974412,
+    "decoded_mismatches": []
+   },
+   "iq4_nl": {
+    "bytes": 6258208,
+    "sha256": "4a139ca79af11f7f1dd5f897d0941d8f80297ee50ff0631c92deff455da94338",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "IQ4_NL": 25
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "IQ4_NL",
+     "enc.blk.0.ffn.down.weight": "IQ4_NL",
+     "head.weight": "IQ4_NL",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 4,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9996293247448239,
+    "logits_cos_global_mean": 0.9996578943539344,
+    "logits_cos_row_min": 0.9993084953102693,
+    "decoded_mismatches": []
+   },
+   "q8_0+head_f32": {
+    "bytes": 10132704,
+    "sha256": "443482ebd735b993babbbcebf84744e64b0f6f4c7b633055548af742eb20da54",
+    "tensor_types": {
+     "F32": 61,
+     "F16": 7,
+     "Q8_0": 24
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 1,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999964802737589,
+    "logits_cos_global_mean": 0.9999969492754445,
+    "logits_cos_row_min": 0.9999892708285065,
+    "decoded_mismatches": []
+   },
+   "q6_k+head_f32": {
+    "bytes": 9537504,
+    "sha256": "2740f3279dade73f6c7114f420a1daec5fe8911054b7c493c00a03746d471aad",
+    "tensor_types": {
+     "F32": 61,
+     "F16": 7,
+     "Q8_0": 18,
+     "Q6_K": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 1,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999921327261346,
+    "logits_cos_global_mean": 0.9999927285998162,
+    "logits_cos_row_min": 0.9999820613174679,
+    "decoded_mismatches": []
+   },
+   "q4_k+head_f32": {
+    "bytes": 6446304,
+    "sha256": "90ae7cd2550bce3179599de7e2ad37aaa7c947c589c76f62be135cf0568f4d56",
+    "tensor_types": {
+     "F32": 61,
+     "F16": 7,
+     "Q4_0": 18,
+     "Q4_K": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 9,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9997814947328757,
+    "logits_cos_global_mean": 0.9998033211422533,
+    "logits_cos_row_min": 0.9993945370759783,
+    "decoded_mismatches": []
+   },
+   "q4_k+head_f32+qkv_q8+out_q8": {
+    "bytes": 7675104,
+    "sha256": "157323d83a4d17431d3b96d6818d65f0b8943d6443730edd5b627adb4e397d75",
+    "tensor_types": {
+     "F32": 61,
+     "F16": 7,
+     "Q8_0": 12,
+     "Q4_K": 6,
+     "Q4_0": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 10,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998482274606028,
+    "logits_cos_global_mean": 0.9998567609251375,
+    "logits_cos_row_min": 0.9996179552972146,
+    "decoded_mismatches": []
+   }
+  },
+  "literature": {
+   "F16": {
+    "bytes": 30778240,
+    "sha256": "159da859d11b5d4689fbafdda5f0d9d610b8b1687db2797f340d3a4d74067005",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 39
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "F16",
+     "enc.blk.0.ffn.down.weight": "F16",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999999619462929,
+    "logits_cos_global_mean": 0.9999999904544631,
+    "logits_cos_row_min": 0.9999980981888332,
+    "decoded_mismatches": []
+   },
+   "q8_0": {
+    "bytes": 17324544,
+    "sha256": "90d1d035e06aba9777c2c17c268cbc548e7863d63a386e30ab11d139be5c94bc",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q8_0": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999941705348097,
+    "logits_cos_global_mean": 0.9999950959020021,
+    "logits_cos_row_min": 0.9999775995039731,
+    "decoded_mismatches": []
+   },
+   "q6_k": {
+    "bytes": 16181760,
+    "sha256": "07e3687f8179a1a0f38d9d0854c923e41d372ee8c6bb94cb188723307c2315f0",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q8_0": 25,
+     "Q6_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999904272014518,
+    "logits_cos_global_mean": 0.9999917993648508,
+    "logits_cos_row_min": 0.9999784499042738,
+    "decoded_mismatches": []
+   },
+   "q5_k": {
+    "bytes": 11992800,
+    "sha256": "dbe666fcccffdfc7746e4f24adf9bbb77e75ef385131250f88aa6d433fbebfc0",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q5_0": 25,
+     "Q5_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q5_0",
+     "enc.blk.0.ffn.down.weight": "Q5_K",
+     "head.weight": "Q5_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 2,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9997801030488022,
+    "logits_cos_global_mean": 0.9998731019866786,
+    "logits_cos_row_min": 0.9939732888679025,
+    "decoded_mismatches": []
+   },
+   "q4_k": {
+    "bytes": 10215552,
+    "sha256": "3983fe370bc5d9e426e251e6d956f7c68212b2f6b6b27c28e4f418c8f7c45be9",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q4_0": 25,
+     "Q4_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 5,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9995446183483766,
+    "logits_cos_global_mean": 0.9996065201912322,
+    "logits_cos_row_min": 0.9985653815449946,
+    "decoded_mismatches": []
+   },
+   "q4_0": {
+    "bytes": 10215552,
+    "sha256": "eca7f481d447683e9a850cf9bb5b02ed1cb232a3136c5d194129b9c5317b3005",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q4_0": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_0",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 6,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9995727913211413,
+    "logits_cos_global_mean": 0.9996162458765275,
+    "logits_cos_row_min": 0.9987230703776642,
+    "decoded_mismatches": []
+   },
+   "iq4_nl": {
+    "bytes": 10215552,
+    "sha256": "dbe4f549a631e57940f89ec01e2d3fecc11cca35e6dca3bb88fdd1ecdfc22d3a",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "IQ4_NL": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "IQ4_NL",
+     "enc.blk.0.ffn.down.weight": "IQ4_NL",
+     "head.weight": "IQ4_NL",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 5,
+    "lines_total": 6,
+    "argmax_mismatches": 4,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9996006367479217,
+    "logits_cos_global_mean": 0.9996583853771032,
+    "logits_cos_row_min": 0.9988565987586946,
+    "decoded_mismatches": [
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l009.png",
+      "native": "למען עשה כיום הזה מעשהו על פני חכל ארצה. ולהשביע לכל",
+      "ref": "למען עשה כיום הזה מעשהו על פני חבל ארצה. ולהשביע לכל"
+     }
+    ]
+   },
+   "q8_0+head_f32": {
+    "bytes": 17507264,
+    "sha256": "2d0473d8051b96b04ab349b052ee0f85307f77b6e55e232cdebc21ec65279e4e",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 32
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999966374082434,
+    "logits_cos_global_mean": 0.9999973467985596,
+    "logits_cos_row_min": 0.9999814215153285,
+    "decoded_mismatches": []
+   },
+   "q6_k+head_f32": {
+    "bytes": 16364480,
+    "sha256": "0757c47ae03eab21dddbd2e65ed2530b9d7d7e3b55bcc447ade3f644a4c06385",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 24,
+     "Q6_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999930114498938,
+    "logits_cos_global_mean": 0.9999941254394317,
+    "logits_cos_row_min": 0.9999834470107515,
+    "decoded_mismatches": []
+   },
+   "q4_k+head_f32": {
+    "bytes": 10429376,
+    "sha256": "f1e85172f0acd96194fe1ece494259271cf46cd4c687d9d0bd59b86e55bf56e6",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q4_0": 24,
+     "Q4_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 5,
+    "lines_total": 6,
+    "argmax_mismatches": 7,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9997699058410278,
+    "logits_cos_global_mean": 0.9998289821827241,
+    "logits_cos_row_min": 0.998819861593881,
+    "decoded_mismatches": [
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l009.png",
+      "native": "למען עשה כיום הזה מעשהו על פני חכל ארצה. ולהשביע לכל",
+      "ref": "למען עשה כיום הזה מעשהו על פני חבל ארצה. ולהשביע לכל"
+     }
+    ]
+   },
+   "q4_k+head_f32+qkv_q8+out_q8": {
+    "bytes": 12788672,
+    "sha256": "f94255f49e489a1f1efb644c9c324f43c7410f0f5888b65e0c5686af651e8f7a",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 16,
+     "Q4_K": 8,
+     "Q4_0": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 5,
+    "lines_total": 6,
+    "argmax_mismatches": 6,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998271679925214,
+    "logits_cos_global_mean": 0.9998633897313223,
+    "logits_cos_row_min": 0.9992982163952514,
+    "decoded_mismatches": [
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l009.png",
+      "native": "למען עשה כיום הזה מעשהו על פני חכל ארצה. ולהשביע לכל",
+      "ref": "למען עשה כיום הזה מעשהו על פני חבל ארצה. ולהשביע לכל"
+     }
+    ]
+   }
+  },
+  "pointed": {
+   "F16": {
+    "bytes": 32465344,
+    "sha256": "b1896af785b8bd1e8641a92b8c7b8a21ffec54d98aeda6c73e4a802d69f853fc",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 39
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "F16",
+     "enc.blk.0.ffn.down.weight": "F16",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999999990389791,
+    "logits_cos_global_mean": 0.9999999991688456,
+    "logits_cos_row_min": 0.9999999974847978,
+    "decoded_mismatches": []
+   },
+   "q8_0": {
+    "bytes": 19011648,
+    "sha256": "156cc0fa1a7a6722987f7d9e1d67b026f61eaa1172eb4c903fac5c8ba12570fd",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q8_0": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.999995210994588,
+    "logits_cos_global_mean": 0.9999956825002885,
+    "logits_cos_row_min": 0.9999739319481196,
+    "decoded_mismatches": []
+   },
+   "q6_k": {
+    "bytes": 17868864,
+    "sha256": "0dcb4181c3cea6cce355f7554d975355ea67c953d0aaa448223e460e5a8bcdac",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q8_0": 25,
+     "Q6_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999905573976907,
+    "logits_cos_global_mean": 0.9999916385041,
+    "logits_cos_row_min": 0.9999628003680229,
+    "decoded_mismatches": []
+   },
+   "q5_k": {
+    "bytes": 13679904,
+    "sha256": "80493123e6b6cbfcb389e9e2970047bf5549191d5b3ebd4ec4f317e993a5f930",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q5_0": 25,
+     "Q5_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q5_0",
+     "enc.blk.0.ffn.down.weight": "Q5_K",
+     "head.weight": "Q5_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 5,
+    "lines_total": 6,
+    "argmax_mismatches": 3,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999027544529764,
+    "logits_cos_global_mean": 0.999909928519345,
+    "logits_cos_row_min": 0.9996944511420809,
+    "decoded_mismatches": [
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l008.png",
+      "native": "תהו ואבני כהו. וישם אפל צלמות אבן שלמה. יבשת ידיו יצרו.",
+      "ref": "תהו ואבני כהו. וישם אפל צלמות אבן שלמה. יכשת ידיו יצרו."
+     }
+    ]
+   },
+   "q4_k": {
+    "bytes": 11902656,
+    "sha256": "bc7d7d01423acfc49d29c8758f29296bd9c19c41bc4033f41fd7a6c85402dbc5",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q4_0": 25,
+     "Q4_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 5,
+    "lines_total": 6,
+    "argmax_mismatches": 5,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9996134176233572,
+    "logits_cos_global_mean": 0.9996362384750452,
+    "logits_cos_row_min": 0.9991523908815552,
+    "decoded_mismatches": [
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l008.png",
+      "native": "תהו ואבני בהו. וישם אפל צלמות אבן שלמה. יבשת ידיו יצרו.",
+      "ref": "תהו ואבני כהו. וישם אפל צלמות אבן שלמה. יכשת ידיו יצרו."
+     }
+    ]
+   },
+   "q4_0": {
+    "bytes": 11902656,
+    "sha256": "f121952b51b82a5f372d9f47924e7948525933264ac1ceacb2a7b5261a96d659",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q4_0": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_0",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 5,
+    "lines_total": 6,
+    "argmax_mismatches": 4,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9995851868188452,
+    "logits_cos_global_mean": 0.9996155765056112,
+    "logits_cos_row_min": 0.9989408310662627,
+    "decoded_mismatches": [
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l008.png",
+      "native": "תהו ואבני בהו. וישם אפל צלמות אבן שלמה. יבשת ידיו יצרו.",
+      "ref": "תהו ואבני כהו. וישם אפל צלמות אבן שלמה. יכשת ידיו יצרו."
+     }
+    ]
+   },
+   "iq4_nl": {
+    "bytes": 11902656,
+    "sha256": "23e539debc696f84d0342e6d79de535a5712c2919a648bc8e6e6968ed9913b17",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "IQ4_NL": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "IQ4_NL",
+     "enc.blk.0.ffn.down.weight": "IQ4_NL",
+     "head.weight": "IQ4_NL",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 4,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9996741907046703,
+    "logits_cos_global_mean": 0.9996905040189358,
+    "logits_cos_row_min": 0.9978652412111103,
+    "decoded_mismatches": []
+   },
+   "q8_0+head_f32": {
+    "bytes": 19194368,
+    "sha256": "334fffcbc6b7152dbbb14d1ebcde7288306bca8b56b7891f3d76905baa5add8a",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 32
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999969003943001,
+    "logits_cos_global_mean": 0.9999972812388437,
+    "logits_cos_row_min": 0.9999777101906405,
+    "decoded_mismatches": []
+   },
+   "q6_k+head_f32": {
+    "bytes": 18051584,
+    "sha256": "4baeb6f896f28a8990b1fb96f069233383c72eec6302e1b7a7ca9f94ae43441c",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 24,
+     "Q6_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999921542606434,
+    "logits_cos_global_mean": 0.9999931831701133,
+    "logits_cos_row_min": 0.9999635249485254,
+    "decoded_mismatches": []
+   },
+   "q4_k+head_f32": {
+    "bytes": 12116480,
+    "sha256": "eb88595c5d2c8a146a2e599234d8b231caf75de4e13c1b07a0bd7cbd07f72ee2",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q4_0": 24,
+     "Q4_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 5,
+    "lines_total": 6,
+    "argmax_mismatches": 4,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998160411515452,
+    "logits_cos_global_mean": 0.9998390977435238,
+    "logits_cos_row_min": 0.9995155449297607,
+    "decoded_mismatches": [
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l008.png",
+      "native": "תהו ואבני בהו. וישם אפל צלמות אבן שלמה. יכשת ידיו יצרו.",
+      "ref": "תהו ואבני כהו. וישם אפל צלמות אבן שלמה. יכשת ידיו יצרו."
+     }
+    ]
+   },
+   "q4_k+head_f32+qkv_q8+out_q8": {
+    "bytes": 14475776,
+    "sha256": "2b7688d33864c219f875188fe6922c0cc26f655642aacb74296af079671b837b",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 16,
+     "Q4_K": 8,
+     "Q4_0": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 5,
+    "lines_total": 6,
+    "argmax_mismatches": 4,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998634630623237,
+    "logits_cos_global_mean": 0.9998787563241921,
+    "logits_cos_row_min": 0.9986650854255321,
+    "decoded_mismatches": [
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l008.png",
+      "native": "תהו ואבני בהו. וישם אפל צלמות אבן שלמה. יבשת ידיו יצרו.",
+      "ref": "תהו ואבני כהו. וישם אפל צלמות אבן שלמה. יכשת ידיו יצרו."
+     }
+    ]
+   }
+  },
+  "fullypointed": {
+   "F16": {
+    "bytes": 32465344,
+    "sha256": "01d08acd3780a69bca6925e655755f5ec2b69cc6133238679998a93e0d9c18dd",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 39
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "F16",
+     "enc.blk.0.ffn.down.weight": "F16",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999999991465901,
+    "logits_cos_global_mean": 0.9999999992080487,
+    "logits_cos_row_min": 0.999999996222588,
+    "decoded_mismatches": []
+   },
+   "q8_0": {
+    "bytes": 19011680,
+    "sha256": "8e0957836cfb79792c1ff0b62f262305c1999f6059a3da8f7df9a43f6c4943d8",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q8_0": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999958194481605,
+    "logits_cos_global_mean": 0.9999960826338085,
+    "logits_cos_row_min": 0.9999899242058817,
+    "decoded_mismatches": []
+   },
+   "q6_k": {
+    "bytes": 17868896,
+    "sha256": "59639bb5575961f34ff81959834251cbf7712c1d09292f58c52fe4cdb53e5a38",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q8_0": 25,
+     "Q6_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 1,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999888469546244,
+    "logits_cos_global_mean": 0.9999913194862721,
+    "logits_cos_row_min": 0.9992676706591943,
+    "decoded_mismatches": []
+   },
+   "q5_k": {
+    "bytes": 13679936,
+    "sha256": "f0d2e1f4abfb58c9814aed119906389bbafe4791a845ea5645b8a9c6b2440106",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q5_0": 25,
+     "Q5_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q5_0",
+     "enc.blk.0.ffn.down.weight": "Q5_K",
+     "head.weight": "Q5_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 4,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998939395644746,
+    "logits_cos_global_mean": 0.999903745838684,
+    "logits_cos_row_min": 0.9991259884699254,
+    "decoded_mismatches": []
+   },
+   "q4_k": {
+    "bytes": 11902688,
+    "sha256": "56b45de90a373b25c80c08dbcfc859c3a867dbd7534981ae31da59103e6127a9",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q4_0": 25,
+     "Q4_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 3,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9996187219200762,
+    "logits_cos_global_mean": 0.9996461851599815,
+    "logits_cos_row_min": 0.9978850491857516,
+    "decoded_mismatches": []
+   },
+   "q4_0": {
+    "bytes": 11902688,
+    "sha256": "80cf5c888dda5325fb07f7e8bd90c3049170ff102adad7fdb1bfbd86f42a2612",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "Q4_0": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_0",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 2,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9996014748058055,
+    "logits_cos_global_mean": 0.9996345177148861,
+    "logits_cos_row_min": 0.9968982028614495,
+    "decoded_mismatches": []
+   },
+   "iq4_nl": {
+    "bytes": 11902688,
+    "sha256": "17f477500bbc030aa3b63bddf28f449008de93b8ad676735e4a00b5f1b1e8399",
+    "tensor_types": {
+     "F32": 76,
+     "F16": 7,
+     "IQ4_NL": 33
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "IQ4_NL",
+     "enc.blk.0.ffn.down.weight": "IQ4_NL",
+     "head.weight": "IQ4_NL",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 1,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9997096107699619,
+    "logits_cos_global_mean": 0.9997339432539295,
+    "logits_cos_row_min": 0.9990711895427822,
+    "decoded_mismatches": []
+   },
+   "q8_0+head_f32": {
+    "bytes": 19194400,
+    "sha256": "e40082e96a0dce90c7c774fe26023d21f605cd71f8e00dbca62d2198e9804316",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 32
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999975337400517,
+    "logits_cos_global_mean": 0.9999977373188842,
+    "logits_cos_row_min": 0.9999923138238069,
+    "decoded_mismatches": []
+   },
+   "q6_k+head_f32": {
+    "bytes": 18051616,
+    "sha256": "b4778dd4cc8e92e658e7ced203113cd7d32bd8bd6db3f92b93f7a0f9bdf3bed5",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 24,
+     "Q6_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999914302359328,
+    "logits_cos_global_mean": 0.9999938513401392,
+    "logits_cos_row_min": 0.999977725716099,
+    "decoded_mismatches": []
+   },
+   "q4_k+head_f32": {
+    "bytes": 12116512,
+    "sha256": "9ab19dc381dc1b6103db52c98ef5716f16b6f7110990f6f0c188f819853672ed",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q4_0": 24,
+     "Q4_K": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 3,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998337597247385,
+    "logits_cos_global_mean": 0.9998492190267338,
+    "logits_cos_row_min": 0.9983946052599956,
+    "decoded_mismatches": []
+   },
+   "q4_k+head_f32+qkv_q8+out_q8": {
+    "bytes": 14475808,
+    "sha256": "d644afb475bf9a0ebbc3b8ace48e67294e4dcaf9190b59d7b126a4823f8fbf58",
+    "tensor_types": {
+     "F32": 77,
+     "F16": 7,
+     "Q8_0": 16,
+     "Q4_K": 8,
+     "Q4_0": 8
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 2,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998534212138166,
+    "logits_cos_global_mean": 0.9998841079860358,
+    "logits_cos_row_min": 0.997393755524277,
+    "decoded_mismatches": []
+   }
+  },
+  "table": {
+   "F16": {
+    "bytes": 17044608,
+    "sha256": "bcb6b536e9a9f58cb63d26880aefbd0db4a7be76bd9c94769657cc3d636169f8",
+    "tensor_types": {
+     "F32": 61,
+     "F16": 31
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "F16",
+     "enc.blk.0.ffn.down.weight": "F16",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 0,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999999999999586,
+    "logits_cos_global_mean": 0.9999999999999613,
+    "logits_cos_row_min": 0.9999999999998564,
+    "decoded_mismatches": []
+   },
+   "q8_0": {
+    "bytes": 9971968,
+    "sha256": "8536a5c1df6613dba25455fdb987b6ad9ed583b0fc2a6860ae6384a5213c796e",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "Q8_0": 25
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 1,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999921147678776,
+    "logits_cos_global_mean": 0.9999942532346328,
+    "logits_cos_row_min": 0.9999827246806189,
+    "decoded_mismatches": []
+   },
+   "q6_k": {
+    "bytes": 9376768,
+    "sha256": "8a4bb341f5e6232fc704e4f8131fab6f0baaf189e520b0052190f456bd14f444",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "Q8_0": 19,
+     "Q6_K": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "Q8_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 2,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999875444449621,
+    "logits_cos_global_mean": 0.9999899505869578,
+    "logits_cos_row_min": 0.9999717276461667,
+    "decoded_mismatches": []
+   },
+   "q5_k": {
+    "bytes": 7186656,
+    "sha256": "a9c22c7829234aed1b2e1bd1766fc15dbe8e511201c6c59554cba4f33615ebe3",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "Q5_0": 19,
+     "Q5_K": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q5_0",
+     "enc.blk.0.ffn.down.weight": "Q5_K",
+     "head.weight": "Q5_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 6,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998549348902811,
+    "logits_cos_global_mean": 0.9998783674498034,
+    "logits_cos_row_min": 0.9997057152838349,
+    "decoded_mismatches": []
+   },
+   "q4_k": {
+    "bytes": 6258208,
+    "sha256": "c7cd12ad50fd814c1defb94ce2636a82dbd9e27f9964049b81c5a49ef3744803",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "Q4_0": 19,
+     "Q4_K": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 8,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.999429277851612,
+    "logits_cos_global_mean": 0.999522858003274,
+    "logits_cos_row_min": 0.9991196434454646,
+    "decoded_mismatches": []
+   },
+   "q4_0": {
+    "bytes": 6258208,
+    "sha256": "73ddb4fb10955df8581b35045b0a07524e4aefe3581f02a3bb6d9a4a7f7510ee",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "Q4_0": 25
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_0",
+     "head.weight": "Q4_0",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 8,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9994093464970748,
+    "logits_cos_global_mean": 0.9994990731907908,
+    "logits_cos_row_min": 0.9989832661981983,
+    "decoded_mismatches": []
+   },
+   "iq4_nl": {
+    "bytes": 6258208,
+    "sha256": "a5e86d3af1a868a77276b2eeb6ae8960f5bc18189ff88e8d0987ff17de0f0901",
+    "tensor_types": {
+     "F32": 60,
+     "F16": 7,
+     "IQ4_NL": 25
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "IQ4_NL",
+     "enc.blk.0.ffn.down.weight": "IQ4_NL",
+     "head.weight": "IQ4_NL",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 3,
+    "lines_total": 6,
+    "argmax_mismatches": 11,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9994857735622229,
+    "logits_cos_global_mean": 0.9995818210969122,
+    "logits_cos_row_min": 0.9991569687702787,
+    "decoded_mismatches": [
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l008.png",
+      "native": "תהו ואבני כהו. וישם אפל צלמות אבן שלמה. יכשת ידיו יצרו.",
+      "ref": "תהו ואבני בהו. וישם אפל צלמות אבן שלמה. יכשת ידיו יצרו."
+     },
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l009.png",
+      "native": "למען עשה כיום הזה מעשהו על פני תכל ארצה. ולהשכיע לכל",
+      "ref": "למען עשה כיום הזה מעשהו על פני תכל ארצה. ולהשביע לכל"
+     },
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l014.png",
+      "native": "חי. ואם המשחית הציכו באישיהם .על נדיבותו יקומו מיניתם: יבחר",
+      "ref": "חי. ואם המשחית הציבו באישיהם .על נדיבותו יקומו מיניתם: יבחר"
+     }
+    ]
+   },
+   "q8_0+head_f32": {
+    "bytes": 10132704,
+    "sha256": "0f3829a789c45f26b30f7e224cf80a26cca251f7d89ab84b5f5d1914de3614ac",
+    "tensor_types": {
+     "F32": 61,
+     "F16": 7,
+     "Q8_0": 24
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q8_0",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 1,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999950713935233,
+    "logits_cos_global_mean": 0.9999966949739703,
+    "logits_cos_row_min": 0.9999878020323771,
+    "decoded_mismatches": []
+   },
+   "q6_k+head_f32": {
+    "bytes": 9537504,
+    "sha256": "f78caff6e0b6b2fc9a16f2974bf6cdc014bb83b5f0159d72fc3a30efdbfa4846",
+    "tensor_types": {
+     "F32": 61,
+     "F16": 7,
+     "Q8_0": 18,
+     "Q6_K": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q6_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 2,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9999903982266682,
+    "logits_cos_global_mean": 0.9999924516205807,
+    "logits_cos_row_min": 0.9999741254765047,
+    "decoded_mismatches": []
+   },
+   "q4_k+head_f32": {
+    "bytes": 6446304,
+    "sha256": "4983a5de0d6ecaca762d7d2d1cf8b1a8032bb1a2d9337173137ff3ba696e20ef",
+    "tensor_types": {
+     "F32": 61,
+     "F16": 7,
+     "Q4_0": 18,
+     "Q4_K": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q4_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 6,
+    "lines_total": 6,
+    "argmax_mismatches": 8,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9997408909800133,
+    "logits_cos_global_mean": 0.9997912500233014,
+    "logits_cos_row_min": 0.9995096146120864,
+    "decoded_mismatches": []
+   },
+   "q4_k+head_f32+qkv_q8+out_q8": {
+    "bytes": 7675104,
+    "sha256": "8df78c3e83e8e38ed51964d72f3d39acdfab2f256ba844c38ea3ef1437ed0265",
+    "tensor_types": {
+     "F32": 61,
+     "F16": 7,
+     "Q8_0": 12,
+     "Q4_K": 6,
+     "Q4_0": 6
+    },
+    "key_tensor_types": {
+     "cnn.0.weight": "F16",
+     "enc.blk.0.attn.qkv.weight": "Q8_0",
+     "enc.blk.0.ffn.down.weight": "Q4_K",
+     "head.weight": "F32",
+     "positional.pos.weight": "F32"
+    },
+    "lines_equal": 5,
+    "lines_total": 6,
+    "argmax_mismatches": 5,
+    "total_steps": 953,
+    "logits_cos_global_min": 0.9998245091679522,
+    "logits_cos_global_mean": 0.9998534025613134,
+    "logits_cos_row_min": 0.9996326826147149,
+    "decoded_mismatches": [
+     {
+      "image": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/panels/rivok_dev/p0005_l008.png",
+      "native": "תהו ואבני כהו. וישם אפל צלמות אבן שלמה. יכשת ידיו יצרו.",
+      "ref": "תהו ואבני בהו. וישם אפל צלמות אבן שלמה. יכשת ידיו יצרו."
+     }
+    ]
+   }
+  }
+ }
+}
