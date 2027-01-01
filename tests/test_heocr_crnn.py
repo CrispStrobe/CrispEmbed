@@ -98,6 +98,14 @@ class HeocrCrnnWiring(unittest.TestCase):
         bench = text("tools/bench_heocr_crnn_panel.py")
         for key in ("cer_micro", "wer_micro", "normalization", "POINTS"):
             self.assertIn(key, bench)
+        table_builder = text("tools/build_heocr_crnn_table_panel.py")
+        for key in ("datasets-server", "hebrew-table-scan-lines", "TRAIN-only", "CBS use licence",
+                    "Central Bureau of Statistics", "WINDOW", "QUOTA_TOTAL", "window_row_indices"):
+            self.assertIn(key, table_builder)
+        pages_builder = text("tools/build_heocr_crnn_pages_panel.py")
+        for key in ("he.wikisource.org", "Seligman Baer", "CC-BY-SA-4.0", "rejected_pages",
+                    "crop_committed", "held_out", "find_peaks"):
+            self.assertIn(key, pages_builder)
 
     def test_stage_parity_evidence(self):
         for name, _, _ in MODELS:
@@ -135,6 +143,71 @@ class HeocrCrnnWiring(unittest.TestCase):
             self.assertGreater(doc["lines"], 50)
             self.assertIn("cer_micro", doc["norm"])
             self.assertIn("licence", doc)
+
+    def test_table_panel_evidence(self):
+        manifest = json.loads(text(f"{RESULTS}/panels/cbs-table-scan-lines-150.json"))
+        self.assertEqual(manifest["dataset"], "HeOCR/hebrew-table-scan-lines")
+        self.assertEqual(manifest["config"], "default")
+        self.assertEqual(manifest["split"], "train")
+        self.assertFalse(manifest["held_out"])
+        self.assertIn("Central Bureau of Statistics", manifest["credit"])
+        self.assertIn("CBS use licence", manifest["licence"])
+        self.assertIn("TRAIN-only", manifest["held_out_note"])
+        self.assertEqual(manifest["counts"]["rows"], 150)
+        self.assertEqual(len(manifest["rows"]), 150)
+        self.assertEqual(len(manifest["selection"]["windows"]), 12)
+        self.assertGreaterEqual(len(manifest["selection"]["window_row_indices"]), 150)
+        for row in manifest["rows"]:
+            self.assertRegex(row["served_image_sha256"], r"^[0-9a-f]{64}$")
+            self.assertRegex(row["image_sha256_declared"], r"^[0-9a-f]{64}$")
+            self.assertIn("CBS use licence", row["licence"])
+            self.assertIn(row["shard"], ("data/train-00000.parquet", "data/train-00001.parquet"))
+            self.assertTrue((ROOT / "tests/data/heocr-crnn-panel/cbs-table" / row["file"]).exists(), row["file"])
+        for name in ("table", "table-q8_0"):
+            doc = json.loads(text(f"{RESULTS}/cer-panel-{name}.json"))
+            self.assertEqual(doc["lines"], 150)
+            self.assertIn("cer_micro", doc["raw"])
+            self.assertIn("cer_micro", doc["norm"])
+            self.assertIn("CBS", doc["licence"])
+            self.assertLess(doc["norm"]["cer_micro"], 0.05)
+
+    def test_heldout_panel_evidence(self):
+        manifest = json.loads(text(f"{RESULTS}/panels/wikisource-he-print-80.json"))
+        self.assertTrue(manifest["held_out"])
+        self.assertIn("CC-BY-SA-4.0", manifest["licence"])
+        self.assertIn("assumption", manifest["held_out_note"])
+        self.assertEqual(manifest["counts"]["lines"], 80)
+        self.assertEqual(manifest["counts"]["books"], 2)
+        self.assertEqual(len(manifest["rows"]), 80)
+        srcs = {s["book"]: s for s in manifest["sources"]}
+        self.assertEqual(srcs["seligman"]["file_licence"], "Public domain")
+        self.assertTrue(srcs["seligman"]["crop_committed"])
+        self.assertFalse(srcs["agadat"]["crop_committed"])
+        self.assertIn("not stated", srcs["agadat"]["file_licence"])
+        for p in manifest["pages"]:
+            self.assertRegex(str(p["revid"]), r"^\d+$")
+            self.assertGreaterEqual(p["quality"], 3)
+            self.assertRegex(p["render_sha256"], r"^[0-9a-f]{64}$")
+        for row in manifest["rows"]:
+            self.assertRegex(row["crop_sha256"], r"^[0-9a-f]{64}$")
+            self.assertGreaterEqual(row["quality"], 3)
+            if row["book"] == "seligman":
+                self.assertTrue(row["crop_committed"])
+                self.assertTrue((ROOT / "tests/data/heocr-crnn-panel/wikisource-he" / row["file"]).exists(), row["file"])
+            else:
+                self.assertFalse(row["crop_committed"])
+        self.assertGreaterEqual(len(manifest["rejected_pages"]), 3)
+        for name in ("print", "literature", "pointed", "fullypointed"):
+            doc = json.loads(text(f"{RESULTS}/cer-panel-heldout-{name}.json"))
+            self.assertEqual(doc["lines"], 80)
+            self.assertIn("cer_micro", doc["raw"])
+            self.assertIn("cer_micro", doc["norm"])
+            self.assertGreater(doc["norm"]["exact"], 0)
+        modern_path = ROOT / f"{RESULTS}/cer-panel-heldout-modern.json"
+        if modern_path.exists():
+            doc = json.loads(modern_path.read_text())
+            self.assertEqual(doc["lines"], 80)
+            self.assertIn("cer_micro", doc["norm"])
 
     def test_publish_record_and_registry(self):
         record = json.loads(text(f"{RESULTS}/publish.json"))

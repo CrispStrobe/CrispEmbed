@@ -1,0 +1,1256 @@
+{
+ "label": "table-v1.2-cbs-150-f16",
+ "model": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/gguf/heocr-table-v1.2-f16.gguf",
+ "manifest": "tests/results/heocr-crnn/20270101/panels/cbs-table-scan-lines-150.json",
+ "dataset": "HeOCR/hebrew-table-scan-lines",
+ "dataset_revision": "default",
+ "licence": "CBS use licence (content; https://www.cbs.gov.il/he/Pages/רישיון-שימוש.aspx) — copying, distribution, adaptation and derivative works permitted with credit; dataset pictures, labels and manifest CC0-1.0 per HeOCR/hebrew-table-scan-lines row licence and sibling cbs-pages README",
+ "split": "train",
+ "lines": 150,
+ "normalization": {
+  "raw": "NFC source and hypothesis, trailing whitespace stripped",
+  "norm": "NFC, Hebrew points/cantillation U+0591..U+05BD/U+05BF/U+05C1/U+05C2/U+05C4/U+05C5/U+05C7 removed, Unicode punctuation removed, whitespace collapsed"
+ },
+ "raw": {
+  "lines": 150,
+  "exact": 138,
+  "exact_rate": 0.92,
+  "char_edits": 26,
+  "ref_chars": 1374,
+  "cer_micro": 0.018922852983988356,
+  "cer_macro": 0.016616662702376987,
+  "word_edits": 17,
+  "ref_words": 267,
+  "wer_micro": 0.06367041198501873,
+  "wer_macro": 0.04278114478114478
+ },
+ "norm": {
+  "lines": 150,
+  "exact": 147,
+  "exact_rate": 0.98,
+  "char_edits": 7,
+  "ref_chars": 1267,
+  "cer_micro": 0.0055248618784530384,
+  "cer_macro": 0.001083836050143328,
+  "word_edits": 6,
+  "ref_words": 261,
+  "wer_micro": 0.022988505747126436,
+  "wer_macro": 0.005212121212121211
+ },
+ "timing": {
+  "wall_s": 22.689911127090454,
+  "total_ms_sum": 22408.796,
+  "mean_ms_per_line": 149.3919733333333,
+  "max_ms": 1047.597
+ },
+ "confidence": {
+  "mean": 0.97393292606,
+  "accepted": 138,
+  "rejected_below_min_confidence": 12
+ },
+ "conventions": {
+  "0": 150
+ },
+ "per_line": [
+  {
+   "hop": "למ\"ס, כלי רכב מנועיים2022",
+   "ref": "למ\"ס, כלי רכב מנועיים 2022",
+   "confidence": 0.988439441,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 323.159
+  },
+  {
+   "hop": "CBS, Motor Vehicles 2022",
+   "ref": "CBS, Motor Vehicles 2022",
+   "confidence": 0.968481004,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 721.533
+  },
+  {
+   "hop": "לוח 16. כלי רכב מנועיים להסעת 10 נוסעים ויותר)1),",
+   "ref": "לוח 16. כלי רכב מנועיים להסעת 10 נוסעים ויותר(1),",
+   "confidence": 0.946149707,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 1047.597
+  },
+  {
+   "hop": "TABLE 16. MOTOR VEHICLES DESIGNED TO TRANSPORT",
+   "ref": "TABLE 16. MOTOR VEHICLES DESIGNED TO TRANSPORT",
+   "confidence": 0.997140348,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 405.099
+  },
+  {
+   "hop": "לפי סוג, תוצר, מספר מקומות ישיבה",
+   "ref": "לפי סוג, תוצר, מספר מקומות ישיבה",
+   "confidence": 0.981285095,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 277.518
+  },
+  {
+   "hop": "ושנת עלייה לכביש",
+   "ref": "ושנת עלייה לכביש",
+   "confidence": 0.982257187,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 182.361
+  },
+  {
+   "hop": "MANUFACTURER, NUMBER OF SEATS",
+   "ref": "MANUFACTURER, NUMBER OF SEATS",
+   "confidence": 0.967322409,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 677.561
+  },
+  {
+   "hop": "AND YEAR OF FIRST USE",
+   "ref": "AND YEAR OF FIRST USE",
+   "confidence": 0.971800625,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 315.813
+  },
+  {
+   "hop": "2022",
+   "ref": "2022",
+   "confidence": 0.999995351,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 216.497
+  },
+  {
+   "hop": "מספרים מוחלטים, למעט גיל ממוצע (שנים)",
+   "ref": "מספרים מוחלטים, למעט גיל ממוצע (שנים)",
+   "confidence": 0.954212368,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 1011.661
+  },
+  {
+   "hop": "Absolute numbers, except average age (years",
+   "ref": "Absolute numbers, except average age (years)",
+   "confidence": 0.943306923,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 423.801
+  },
+  {
+   "hop": "שנת עלייה לכביש",
+   "ref": "שנת עלייה לכביש",
+   "confidence": 0.98478055,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 164.072
+  },
+  {
+   "hop": "Year of first use",
+   "ref": "Year of first use",
+   "confidence": 0.967624903,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 186.154
+  },
+  {
+   "hop": "גיל",
+   "ref": "גיל",
+   "confidence": 0.96977514,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 70.248
+  },
+  {
+   "hop": "סך הכל",
+   "ref": "סך הכל",
+   "confidence": 0.999995112,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 73.373
+  },
+  {
+   "hop": "סוג, תוצר",
+   "ref": "סוג, תוצר",
+   "confidence": 0.998681605,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 131.562
+  },
+  {
+   "hop": "ממוצע",
+   "ref": "ממוצע",
+   "confidence": 0.999997675,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 83.959
+  },
+  {
+   "hop": "עד",
+   "ref": "עד",
+   "confidence": 0.999993205,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 31.558
+  },
+  {
+   "hop": "Type, manufacturer",
+   "ref": "Type, manufacturer",
+   "confidence": 0.998556435,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 147.375
+  },
+  {
+   "hop": "ומספר מקומות",
+   "ref": "ומספר מקומות",
+   "confidence": 0.99938184,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 180.229
+  },
+  {
+   "hop": "Up to",
+   "ref": "Up to",
+   "confidence": 0.999197602,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 85.112
+  },
+  {
+   "hop": "and number of seats",
+   "ref": "and number of seats",
+   "confidence": 0.990787506,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 311.584
+  },
+  {
+   "hop": "ישיבה",
+   "ref": "ישיבה",
+   "confidence": 0.992765844,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 140.269
+  },
+  {
+   "hop": "Average",
+   "ref": "Average",
+   "confidence": 0.94050467,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 199.842
+  },
+  {
+   "hop": "Total",
+   "ref": "Total",
+   "confidence": 0.995543659,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 85.729
+  },
+  {
+   "hop": "2011",
+   "ref": "2011",
+   "confidence": 0.999988198,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 112.248
+  },
+  {
+   "hop": "2012",
+   "ref": "2012",
+   "confidence": 0.999994218,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 156.884
+  },
+  {
+   "hop": "2015",
+   "ref": "2015",
+   "confidence": 0.999980807,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 72.088
+  },
+  {
+   "hop": "-",
+   "ref": "-",
+   "confidence": 0.99024117,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 67.796
+  },
+  {
+   "hop": "גולדן דרגון",
+   "ref": "גולדן דרגון",
+   "confidence": 0.948528767,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 107.555
+  },
+  {
+   "hop": "-",
+   "ref": "-",
+   "confidence": 0.989350259,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 42.45
+  },
+  {
+   "hop": "בנכסים קבועים",
+   "ref": "בנכסים קבועים",
+   "confidence": 0.956644654,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 355.694
+  },
+  {
+   "hop": "ההוצאות וההשקעות למו\"פ)1(",
+   "ref": "ההוצאות וההשקעות למו\"פ(1)",
+   "confidence": 0.956950724,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 456.83
+  },
+  {
+   "hop": "25.0",
+   "ref": "25.0",
+   "confidence": 0.999989927,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 45.457
+  },
+  {
+   "hop": "מוצרי עור ואביזרים נלווים ועיבוד",
+   "ref": "מוצרי עור ואביזרים נלווים ועיבוד",
+   "confidence": 0.973605156,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 235.726
+  },
+  {
+   "hop": "112,562",
+   "ref": "112,562",
+   "confidence": 0.999762833,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 120.562
+  },
+  {
+   "hop": "2021",
+   "ref": "2021",
+   "confidence": 0.999989152,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 69.558
+  },
+  {
+   "hop": "-",
+   "ref": "-",
+   "confidence": 0.982748032,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 33.15
+  },
+  {
+   "hop": "261,029",
+   "ref": "261,029",
+   "confidence": 0.999994636,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 81.14
+  },
+  {
+   "hop": "צרפת",
+   "ref": "צרפת",
+   "confidence": 0.999984562,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 56.835
+  },
+  {
+   "hop": "8,070",
+   "ref": "8,070",
+   "confidence": 0.999993384,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 62.463
+  },
+  {
+   "hop": "לטבייה",
+   "ref": "לטבייה",
+   "confidence": 0.97068727,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 100.15
+  },
+  {
+   "hop": "675",
+   "ref": "675",
+   "confidence": 0.999423385,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 77.864
+  },
+  {
+   "hop": "מונקו",
+   "ref": "מונקו",
+   "confidence": 0.999871731,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 44.013
+  },
+  {
+   "hop": "705",
+   "ref": "705",
+   "confidence": 0.999978483,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 82.97
+  },
+  {
+   "hop": "כפר סבא",
+   "ref": "כפר סבא",
+   "confidence": 0.999929428,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 230.143
+  },
+  {
+   "hop": "883",
+   "ref": "883",
+   "confidence": 0.999994397,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 88.778
+  },
+  {
+   "hop": "מודיעין-מכבים- רעות",
+   "ref": "מודיעין-מכבים- רעות",
+   "confidence": 0.977673948,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 269.861
+  },
+  {
+   "hop": "294",
+   "ref": "294",
+   "confidence": 0.953944087,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 38.925
+  },
+  {
+   "hop": "שיטפונות",
+   "ref": "שיטפונות",
+   "confidence": 0.976117611,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 82.519
+  },
+  {
+   "hop": "9,957,335",
+   "ref": "9,957,335",
+   "confidence": 0.999987006,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 114.586
+  },
+  {
+   "hop": "290,297",
+   "ref": "290,297",
+   "confidence": 0.999994457,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 92.304
+  },
+  {
+   "hop": "47,809",
+   "ref": "47,809",
+   "confidence": 0.99999547,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 76.956
+  },
+  {
+   "hop": "I-III",
+   "ref": "I-III",
+   "confidence": 0.95831722,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 44.646
+  },
+  {
+   "hop": ")2בעקבות מבצע \"עם כלביא\" (מתקפת איראן) חלה ירידה בחודש זה",
+   "ref": "(2) בעקבות מבצע \"עם כלביא\" (מתקפת איראן) חלה ירידה בחודש זה.",
+   "confidence": 0.945158064,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 424.826
+  },
+  {
+   "hop": "סך כולל",
+   "ref": "סך כולל",
+   "confidence": 0.998001218,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 77.667
+  },
+  {
+   "hop": "מתקציב",
+   "ref": "מתקציב",
+   "confidence": 0.983078718,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 65.209
+  },
+  {
+   "hop": "Private financing",
+   "ref": "Private financing",
+   "confidence": 0.975691259,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 137.22
+  },
+  {
+   "hop": "סך הכל",
+   "ref": "סך הכל",
+   "confidence": 0.916505039,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 65.734
+  },
+  {
+   "hop": "ישירים",
+   "ref": "ישירים",
+   "confidence": 0.961070597,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 60.244
+  },
+  {
+   "hop": "6,123",
+   "ref": "6,123",
+   "confidence": 0.988415718,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 63.921
+  },
+  {
+   "hop": "7,874",
+   "ref": "7,874",
+   "confidence": 0.999956071,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 65.218
+  },
+  {
+   "hop": "מחוז ומועצה אזורית",
+   "ref": "מחוז ומועצה אזורית",
+   "confidence": 0.969720483,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 145.264
+  },
+  {
+   "hop": "Allona",
+   "ref": "Allona",
+   "confidence": 0.969898641,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 66.424
+  },
+  {
+   "hop": "גולן",
+   "ref": "גולן",
+   "confidence": 0.964158773,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 54.973
+  },
+  {
+   "hop": "Zevulun",
+   "ref": "Zevulun",
+   "confidence": 0.941397667,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 82.794
+  },
+  {
+   "hop": "מבואות החרמון",
+   "ref": "מבואות החרמון",
+   "confidence": 0.977456331,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 129.393
+  },
+  {
+   "hop": "-",
+   "ref": "-",
+   "confidence": 0.988959253,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 47.195
+  },
+  {
+   "hop": "מרום הגליל",
+   "ref": "מרום הגליל",
+   "confidence": 0.99837929,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 102.882
+  },
+  {
+   "hop": "3,638",
+   "ref": "3,638",
+   "confidence": 0.999934316,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 44.149
+  },
+  {
+   "hop": "אזור רמת גן",
+   "ref": "אזור רמת גן",
+   "confidence": 0.967973471,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 83.545
+  },
+  {
+   "hop": "אזור אשקלון",
+   "ref": "אזור אשקלון",
+   "confidence": 0.971387446,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 86.642
+  },
+  {
+   "hop": "444",
+   "ref": "444",
+   "confidence": 0.99998939,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 42.679
+  },
+  {
+   "hop": "משך שהייה",
+   "ref": "משך שהייה",
+   "confidence": 0.960160911,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 135.584
+  },
+  {
+   "hop": "85.3",
+   "ref": "85.3",
+   "confidence": 0.999975085,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 40.606
+  },
+  {
+   "hop": "2.32",
+   "ref": "2.32",
+   "confidence": 0.999977231,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 53.378
+  },
+  {
+   "hop": "31.9",
+   "ref": "31.9",
+   "confidence": 0.999990404,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 53.459
+  },
+  {
+   "hop": "דתיות",
+   "ref": "דתיות",
+   "confidence": 0.99998796,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 75.945
+  },
+  {
+   "hop": "46.8",
+   "ref": "46.8",
+   "confidence": 0.999993205,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 59.474
+  },
+  {
+   "hop": "104.3",
+   "ref": "104.3",
+   "confidence": 0.999977887,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 58.869
+  },
+  {
+   "hop": "175.5",
+   "ref": "175.5",
+   "confidence": 0.99998343,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 59.417
+  },
+  {
+   "hop": "לא דתיות, חילוניות",
+   "ref": "לא דתיות, חילוניות",
+   "confidence": 0.980085433,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 132.679
+  },
+  {
+   "hop": "9.2",
+   "ref": "9.2",
+   "confidence": 0.999994934,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 36.418
+  },
+  {
+   "hop": "לפיתוח מתוך",
+   "ref": "לפיתוח מתוך",
+   "confidence": 0.999739051,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 203.665
+  },
+  {
+   "hop": "לפיתוח מתוך",
+   "ref": "לפיתוח מתוך",
+   "confidence": 0.999693632,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 281.427
+  },
+  {
+   "hop": "לפיתוח - סך",
+   "ref": "לפיתוח – סך",
+   "confidence": 0.97023958,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 401.373
+  },
+  {
+   "hop": "הלאומית",
+   "ref": "הלאומית",
+   "confidence": 0.949965477,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 110.553
+  },
+  {
+   "hop": "הכל (מיליוני",
+   "ref": "הכל (מיליוני",
+   "confidence": 0.998850465,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 114.4
+  },
+  {
+   "hop": "הגולמית",
+   "ref": "הגולמית",
+   "confidence": 0.99999696,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 82.357
+  },
+  {
+   "hop": "(אחוזים)",
+   "ref": "(אחוזים)",
+   "confidence": 0.999614418,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 130.387
+  },
+  {
+   "hop": "304",
+   "ref": "304",
+   "confidence": 0.993017375,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 87.168
+  },
+  {
+   "hop": "הממלכה המאוחדת",
+   "ref": "הממלכה המאוחדת",
+   "confidence": 0.998653114,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 312.199
+  },
+  {
+   "hop": "0.51",
+   "ref": "0.51",
+   "confidence": 0.999942005,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 84.341
+  },
+  {
+   "hop": "360",
+   "ref": "360",
+   "confidence": 0.999955177,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 94.357
+  },
+  {
+   "hop": "לוקסמבורג",
+   "ref": "לוקסמבורג",
+   "confidence": 0.99999398,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 121.622
+  },
+  {
+   "hop": "0.99",
+   "ref": "0.99",
+   "confidence": 0.999848247,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 74.928
+  },
+  {
+   "hop": "5,550",
+   "ref": "5,550",
+   "confidence": 0.992519975,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 102.173
+  },
+  {
+   "hop": "0.36",
+   "ref": "0.36",
+   "confidence": 0.999922335,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 59.712
+  },
+  {
+   "hop": "ניו זילנד",
+   "ref": "ניו זילנד",
+   "confidence": 0.999668181,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 127.535
+  },
+  {
+   "hop": "515",
+   "ref": "515",
+   "confidence": 0.999966919,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 81.697
+  },
+  {
+   "hop": "ענף כלכלי",
+   "ref": "ענף כלכלי",
+   "confidence": 0.978099287,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 126.892
+  },
+  {
+   "hop": "לוח 4. משקי בית, לֵפי מחוז, נפה וקבוצת אוכלוֹסי2026g,",
+   "ref": "לוח 4. משקי בית, לפי מחוז, נפה וקבוצת אוכלוסייה 2025",
+   "confidence": 0.933032811,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 373.15
+  },
+  {
+   "hop": "ערבים",
+   "ref": "ערבים",
+   "confidence": 0.9617576,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 84.681
+  },
+  {
+   "hop": "משקי בית",
+   "ref": "משקי בית",
+   "confidence": 0.994213521,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 81.744
+  },
+  {
+   "hop": "של נפשות",
+   "ref": "של נפשות",
+   "confidence": 0.957896173,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 79.856
+  },
+  {
+   "hop": "(אֵלְפִים)",
+   "ref": "(אלפים)",
+   "confidence": 0.851921678,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 80.131
+  },
+  {
+   "hop": "206.9",
+   "ref": "206.9",
+   "confidence": 0.999542952,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 52.927
+  },
+  {
+   "hop": "94.7",
+   "ref": "94.7",
+   "confidence": 0.999995947,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 46.95
+  },
+  {
+   "hop": "3.10",
+   "ref": "3.10",
+   "confidence": 0.997882187,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 38.266
+  },
+  {
+   "hop": "השרון",
+   "ref": "השרון",
+   "confidence": 0.938432992,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 44.576
+  },
+  {
+   "hop": "162.1",
+   "ref": "162.1",
+   "confidence": 0.999977171,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 60.817
+  },
+  {
+   "hop": "3.11",
+   "ref": "3.11",
+   "confidence": 0.999990225,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 60.119
+  },
+  {
+   "hop": "118.5",
+   "ref": "118.5",
+   "confidence": 0.999969602,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 74.145
+  },
+  {
+   "hop": "רחובות",
+   "ref": "רחובות",
+   "confidence": 0.998976827,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 61.309
+  },
+  {
+   "hop": "218.3",
+   "ref": "218.3",
+   "confidence": 0.999979556,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 57.356
+  },
+  {
+   "hop": "",
+   "ref": "..",
+   "confidence": 0.0,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 27.698
+  },
+  {
+   "hop": "7.9",
+   "ref": "7.9",
+   "confidence": 0.999995112,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 33.58
+  },
+  {
+   "hop": "6.1",
+   "ref": "6.1",
+   "confidence": 0.888657928,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 38.946
+  },
+  {
+   "hop": "רמת גן",
+   "ref": "רמת גן",
+   "confidence": 0.915659547,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 189.763
+  },
+  {
+   "hop": "3.03",
+   "ref": "3.03",
+   "confidence": 0.999975085,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 103.126
+  },
+  {
+   "hop": "118.1",
+   "ref": "118.1",
+   "confidence": 0.999985814,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 151.911
+  },
+  {
+   "hop": "מחוז ונפה",
+   "ref": "מחוז ונפה",
+   "confidence": 0.945338011,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 115.965
+  },
+  {
+   "hop": "למַשק בית(2)",
+   "ref": "למשק בית(2)",
+   "confidence": 0.921563208,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 138.332
+  },
+  {
+   "hop": "רמלה",
+   "ref": "רמלה",
+   "confidence": 0.999975562,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 86.784
+  },
+  {
+   "hop": "2020R",
+   "ref": "2020R",
+   "confidence": 0.996916056,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 99.617
+  },
+  {
+   "hop": "1.0",
+   "ref": "1.0",
+   "confidence": 0.99999392,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 47.655
+  },
+  {
+   "hop": "משך שהייה",
+   "ref": "משך שהייה",
+   "confidence": 0.999908805,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 113.407
+  },
+  {
+   "hop": "2020",
+   "ref": "2020",
+   "confidence": 0.99974966,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 99.098
+  },
+  {
+   "hop": "סך הכל",
+   "ref": "סך הכל",
+   "confidence": 0.999368191,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 119.217
+  },
+  {
+   "hop": "380.1",
+   "ref": "380.1",
+   "confidence": 0.99997282,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 127.714
+  },
+  {
+   "hop": "2,597.3",
+   "ref": "2,597.3",
+   "confidence": 0.999991119,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 174.985
+  },
+  {
+   "hop": "4,333.8",
+   "ref": "4,333.8",
+   "confidence": 0.999956787,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 126.724
+  },
+  {
+   "hop": "4,504.8",
+   "ref": "4,504.8",
+   "confidence": 0.999984324,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 232.522
+  },
+  {
+   "hop": "פחות מחודש",
+   "ref": "פחות מחודש",
+   "confidence": 0.955335855,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 217.366
+  },
+  {
+   "hop": "234.6",
+   "ref": "234.6",
+   "confidence": 0.99234587,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 92.119
+  },
+  {
+   "hop": "0",
+   "ref": "0",
+   "confidence": 0.49028483,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 116.494
+  },
+  {
+   "hop": "363.4",
+   "ref": "363.4",
+   "confidence": 0.999886274,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 497.46
+  },
+  {
+   "hop": "85.3",
+   "ref": "85.3",
+   "confidence": 0.999973118,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 137.511
+  },
+  {
+   "hop": "5-9",
+   "ref": "5–9",
+   "confidence": 0.856452525,
+   "accepted": false,
+   "convention": 0,
+   "total_ms": 86.737
+  },
+  {
+   "hop": "1,933.6",
+   "ref": "1,933.6",
+   "confidence": 0.999985158,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 109.596
+  },
+  {
+   "hop": "34.7",
+   "ref": "34.7",
+   "confidence": 0.999988794,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 88.052
+  },
+  {
+   "hop": "563.8",
+   "ref": "563.8",
+   "confidence": 0.999980092,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 126.081
+  },
+  {
+   "hop": "157.7",
+   "ref": "157.7",
+   "confidence": 0.999986947,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 234.835
+  },
+  {
+   "hop": "116.4",
+   "ref": "116.4",
+   "confidence": 0.999986947,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 560.39
+  },
+  {
+   "hop": "141.5",
+   "ref": "141.5",
+   "confidence": 0.99958533,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 167.006
+  },
+  {
+   "hop": "חודש ויותר",
+   "ref": "חודש ויותר",
+   "confidence": 0.987971723,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 170.34
+  },
+  {
+   "hop": "261.1",
+   "ref": "261.1",
+   "confidence": 0.999984145,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 105.636
+  },
+  {
+   "hop": "53.8",
+   "ref": "53.8",
+   "confidence": 0.999985337,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 82.097
+  },
+  {
+   "hop": "91-364",
+   "ref": "91–364",
+   "confidence": 0.999147654,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 215.946
+  },
+  {
+   "hop": "83.0",
+   "ref": "83.0",
+   "confidence": 0.99991554,
+   "accepted": true,
+   "convention": 0,
+   "total_ms": 115.648
+  }
+ ]
+}

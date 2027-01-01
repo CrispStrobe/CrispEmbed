@@ -188,6 +188,12 @@ matters; IQ4_NL loses decoded lines on literature (5/6) and table (3/6) and is n
 | `cer-panel-literature.json` | literature v1.0 | 100 | same ia_commons rows | no (Rivok/dev split is also in its training data) | 0.0030 / 0.0030 | 0.0006 | 0.0144 / 0.0150 | 0.0026 | 98/100 | 730 | 0.9730 |
 | `cer-panel-pointed.json` | pointed v2.0 | 100 | `HeOCR/pointed-synthetic-train` `v2_cc0` rows 0–99, CC0-1.0 | no (HeOCR training dataset) | 0.0025 / 0.0026 | 0.0002 | 0.0199 / 0.0202 | 0.0010 | 99/100 | 1475 | 0.9689 |
 | `cer-panel-fullypointed.json` | fullypointed v1.0 | 100 | same pointed-synthetic rows | no (HeOCR training dataset) | 0.0017 / 0.0017 | 0.0002 | 0.0133 / 0.0124 | 0.0010 | 99/100 | 1775 | 0.9706 |
+| `cer-panel-table.json` | table v1.2 | 150 | `HeOCR/hebrew-table-scan-lines` via 12 deterministic rows-API windows, stratified 5 capture kinds x Hebrew/other, CBS use licence + CC0-1.0 pictures (`panels/cbs-table-scan-lines-150.json`) | no (TRAIN-only development-distribution sample, not held-out) | 0.0189 / 0.0166 | 0.0055 | 0.0637 / 0.0428 | 0.0230 | 147/150 | 149 | 0.9739 |
+| `cer-panel-heldout-print.json` | print v1.1 | 80 | he.wikisource.org proofread Page: pages (ns=104, quality>=3), 2 books/3 pages (Seligman Baer 1901 p5 + Agadat p1/p4), page text CC BY-SA 4.0; scans PD / licence-not-stated (`panels/wikisource-he-print-80.json`) | **yes (independent Wikisource source; assumption not in HeOCR training)** | 0.0329 / 0.0324 | 0.0177 | 0.1242 / 0.1274 | 0.0572 | 47/80 | 572 | 0.9687 |
+| `cer-panel-heldout-literature.json` | literature v1.0 | 80 | same Wikisource held-out panel | **yes (same)** | 0.0322 / 0.0318 | 0.0175 | 0.1220 / 0.1251 | 0.0562 | 47/80 | 1834 | 0.9678 |
+| `cer-panel-heldout-pointed.json` | pointed v2.0 | 80 | same Wikisource held-out panel | **yes (same)** | 0.0335 / 0.0331 | 0.0179 | 0.1242 / 0.1278 | 0.0572 | 46/80 | 685 | 0.9680 |
+| `cer-panel-heldout-fullypointed.json` | fullypointed v1.0 | 80 | same Wikisource held-out panel | **yes (same)** | 0.0329 / 0.0324 | 0.0177 | 0.1242 / 0.1274 | 0.0572 | 47/80 | 1091 | 0.9687 |
+| `cer-panel-heldout-modern.json` | modern v1.1 | 80 | same Wikisource held-out panel | **yes (same)** | 0.0335 / 0.0329 | 0.0190 | 0.1253 / 0.1282 | 0.0605 | 45/80 | 978 | 0.9680 |
 
 Normalization and CER/WER definitions are recorded in each JSON
 (`tools/bench_heocr_crnn_panel.py`): NFC, Hebrew points/cantillation and Unicode
@@ -196,21 +202,82 @@ lines fall below `min_confidence` 0.932 (mean 0.9543) — the upstream page read
 would keep Tesseract's text there; the other four models gate 0–2 lines.  The
 visual cantillation router picked `biblical` on 2/100 pointed-synthetic lines
 (native auto == upstream `CantillationRouter.classify(crop, "")` on all 100,
-`tests/results/heocr-crnn/20270101/router-check.json`).  Table v1.2 has no panel
-(see open gates).
-- **Hub publication**: @@PUBLISH@@
+`tests/results/heocr-crnn/20270101/router-check.json`).
+
+**Table v1.2 panel (bounded development-distribution sample).** The manifest
+`panels/cbs-table-scan-lines-150.json` is built deterministically by
+`tools/build_heocr_crnn_table_panel.py` from `HeOCR/hebrew-table-scan-lines`
+(public, TRAIN-only: 72,679 single table-cell/line images from 139 CBS printed
+pages; row licence CBS use licence for content + CC0-1.0 for pictures/labels;
+credit Israel Central Bureau of Statistics / הלשכה המרכזית לסטטיסטיקה, the CBS
+did not make changes, dataset from HeOCR).  12 fixed 100-row windows of the HF
+datasets-server rows API cover both parquet shards (offsets 0, 6598, …, 72579);
+per capture kind it picks 12 Hebrew-letter rows and 13 other rows evenly spaced
+in `row_idx` order, 150 rows total: 63 Hebrew-letter rows, 87 number/other rows,
+50 scribbled/creased v1.1 rows, 100 from shard 00000 and 50 from shard 00001.
+The sampled windows contained no `phone photo, at an angle` rows (5 of 6
+capture kinds represented: copy-shop 50, office 25, home 25, phone straight 25,
+phone scanning app 25).  The HF datasets-server serves a re-encoded JPEG of
+each image; the builder verifies decoded dimensions equal the declared
+width/height and records both the declared parquet `image_sha256` and the
+downloaded `served_image_sha256`.  Because the dataset is TRAIN-only and HeOCR
+trains on it, this is a bounded development-distribution sample, **not** a
+held-out quality claim.  F16: raw 0.0189 / 0.0166 CER (micro/macro), norm
+0.0055 / 0.0011, raw WER 0.0637 / 0.0428, norm WER 0.0230 / 0.0052, norm exact
+147/150, 12/150 below `min_confidence` 0.944 (mean 0.9739).  Q8_0 on the same
+150 rows (`cer-panel-table-q8_0.json`) measured identical CER/WER (norm exact
+147/150, mean conf 0.9743, 149 ms/line, 139/150 accepted).  Subsets (F16 and
+Q8_0 identical): Hebrew-letter 63 lines norm CER 0.0092, norm WER 0.0403,
+exact 60/63; number/other 87 lines norm CER 0.0000, exact 87/87; scribbled rows
+50 lines 0.0181, first print 94 lines 0.0021, photocopy 6 lines 0.0000; by
+capture: copy-shop 0.0016, office 0.0045, home 0.0305, phone straight 0.0000,
+phone scanning app 0.0000.  Numbers are also in `panel-summary.json`.
+
+**Held-out Hebrew print panel (Hebrew Wikisource).** The manifest
+`panels/wikisource-he-print-80.json` is built by
+`tools/build_heocr_crnn_pages_panel.py` from `he.wikisource.org` proofread
+`עמוד:` (Page:, ns=104) pages with pagequality >= 3 whose transcriptions
+preserve printed line breaks: 3 pages / 2 books / 80 lines — Seligman Baer,
+*Seder Avodat Yisroel* (1901) page 5 (20 lines; Commons public-domain scan,
+crops committed under `tests/data/heocr-crnn-panel/wikisource-he/`) and
+*Agadat Hamelekh Artush* (recognized.pdf) pages 1 and 4 (24 + 36 lines; the
+he.wikisource file page has no explicit licence template, so only hashes/URLs
+are committed and crops are not redistributed).  Page transcriptions are CC
+BY-SA 4.0; pageid/revid/timestamp, 1280 px render URL/sha256 and crop sha256
+are recorded per page/row.  Cropping uses a horizontal-projection peak
+segmenter (Gaussian background subtraction, smoothed row-profile peaks at
+median line pitch, peak-centered band windows, ink trimming, 8 px horizontal
+padding); bands pair one-to-one with parser-rendered GT lines only when band
+count equals GT count and height/right-margin/pitch checks pass.  Rejected
+pages (Seligman Baer p2–4, p6–15; Hanokh-B p1; two-column scans; Agadat p3/p5
+not selected) and reasons, including the Seligman p7 running-header and p8
+wrapped-GT-line misalignments caught by an end-to-end print-model spot check,
+are recorded in `rejected_pages`.  This is an independent source not used in
+HeOCR training — recorded as an assumption because HeOCR cards do not
+enumerate every source.  All 80 lines auto-selected convention 0 (modern);
+print/literature/pointed/fullypointed norm CER are 0.0175–0.0179 (norm exact
+46–47/80, norm WER 0.0562–0.0572, mean conf 0.9678–0.9687); by book, Seligman
+20 lines norm CER 0.0093 and Agadat 60 lines 0.0206–0.0212.  modern v1.1
+measured norm CER 0.0190 (norm exact 45/80).
+- **Hub publication**: F16 + Q8_0 published for all six in `cstr/heocr-<name>-<version>-GGUF` (private upload, SHA-256 readback, public flip, anonymous readback; revisions and file hashes in `tests/results/heocr-crnn/20270101/publish.json`).
 
 ## Open gates
 
-- Table v1.2 has no bounded CER panel yet (the CBS table-line evaluation
-  download was incomplete and its licence is the CBS use licence; the 16 cached
-  images have no paired manifest).  Parity and quant sweep cover the model.
-- Literature v1.0 and fullypointed v1.0 panels are development panels on the
-  same openly licensed data as print/pointed (synthetic pointed lines for
-  fullypointed), not held-out sets.
+- The table v1.2 CBS panel is a bounded development-distribution sample
+  (150 rows from 5 of 6 capture kinds; the sampled rows-API windows contained
+  no `phone photo, at an angle` rows) on a TRAIN-only dataset HeOCR trains on,
+  not a held-out quality claim; the full 72,679-row set was not scored.  The
+  HF datasets-server image bytes are re-encoded JPEGs, not the parquet
+  originals (both hashes are recorded).
+- The held-out Wikisource panel is small (80 lines, 3 pages, 2 books) and its
+  Agadat crops are not committed because the file page has no explicit licence
+  template (hashes/URLs only); "not in HeOCR training" is an assumption.  A
+  larger independent held-out panel (more books/editions, more capture noise)
+  would tighten the literature v1.0 / fullypointed v1.0 held-out estimates.
 - `liturgical` convention selection from evidence text is API-only; the page
   pipeline has no Tesseract fallback or convention evidence text yet, so it
-  always auto-selects with the visual router.
+  always auto-selects with the visual router (all 80 held-out lines auto-picked
+  convention 0).
 - The cantillation router visual classifier and `samekh_in_words`/
   `round_letters` edge cases were tested against upstream on the fixture and
   synthetic strings, not on a large annotated run.
