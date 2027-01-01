@@ -446,6 +446,32 @@ def evaluate(rows, vectors, constrain=False):
     return counts
 
 
+def model_examples(rows, vectors, ids, query, winner):
+    """Two distinct reviewed model inputs, never the reader's raw query."""
+    if winner.get("reviewed") is not True:
+        return []
+    examples = []
+    seen = set()
+    for i, score in sorted(zip(ids, vectors[ids] @ query), key=lambda x: -x[1]):
+        row = rows[i]
+        if row["id"] != winner["id"] or row.get("reviewed") is not True:
+            continue
+        ctx = row.get("ctx")
+        if not isinstance(ctx, (list, tuple)) or len(ctx) != 3 or not ctx[1]:
+            continue
+        text = " ".join(part for part in ctx if part)
+        key = normalize(text)
+        if not key or key in seen or len(text) > 320 or not np.isfinite(score):
+            continue
+        seen.add(key)
+        examples.append(
+            dict(id=winner["id"], text=text, cosine=float(np.clip(score, -1, 1)))
+        )
+        if len(examples) == 2:
+            return examples
+    return []
+
+
 def load_predictor(root, index, *, diagnostics=False, citation_mean=False):
     rows, vectors = load(index)
     by_key = inventory(rows)
@@ -507,6 +533,9 @@ def load_predictor(root, index, *, diagnostics=False, citation_mean=False):
                         **{k: t[k] for k in ("start", "end", "text", "lemma")},
                         **{k: best[k] for k in ("id", "definition", "url", "reviewed")},
                         "gap": gap,
+                        "model_examples": model_examples(
+                            rows, vectors, ids, query, best
+                        ),
                         "alternatives": [
                             {k: r[k] for k in ("id", "definition", "reviewed")}
                             for r in ordered[1:4]

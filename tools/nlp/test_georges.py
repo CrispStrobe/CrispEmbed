@@ -13,6 +13,7 @@ from georges import (
     context,
     evaluate,
     load_predictor,
+    model_examples,
     rank,
     records,
     supported_frame,
@@ -209,6 +210,29 @@ class GeorgesTest(unittest.TestCase):
                 np.ones(1),
             )
             self.assertEqual(rank(*args), rank(*args, citation_mean=True))
+
+    def test_support_uses_only_distinct_compatible_reviewed_inputs(self):
+        rows = [
+            dict(id="a", reviewed=True, ctx=[x, "lux", ""])
+            for x in ("nova", "noua", "clara", "alba", "magna", "vera")
+        ]
+        rows[3]["reviewed"] = False
+        rows[4]["id"] = "b"
+        vectors = np.array([[0.4], [0.7], [0.6], [0.9], [0.95], [1.0]])
+
+        def examples(ids):
+            return model_examples(rows, vectors, ids, np.ones(1), rows[0])
+
+        self.assertEqual(
+            examples([0, 1, 2, 3, 4]),
+            [
+                dict(id="a", text="noua lux", cosine=0.7),
+                dict(id="a", text="clara lux", cosine=0.6),
+            ],
+        )
+        self.assertEqual(examples([0, 1, 3, 4]), [])
+        rows[0]["reviewed"] = False
+        self.assertEqual(examples([0, 1, 2]), [])
 
     def test_source_and_byte_identity(self):
         rows = [

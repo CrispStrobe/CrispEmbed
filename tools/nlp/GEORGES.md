@@ -322,3 +322,22 @@ The [recorded run](georges_word_links_results.json) used 7,707 verse pairs for L
 | Span with neighbours | 19 | 18 | 13.658 |
 
 Luther supplied 40 links and Elberfelder 42 among 49 eligible cases. Only 37 had both, including 20 for *amo*. The secondary sample had both links for 8 of 16 cases, all *saltus* with the same provisional meaning. Whole verses scored 8/8 and each shorter view scored 5/8. Substituting another verse yielded identical expected counts there. Neighbouring words look promising for review, but both the omissions and the small, skewed sample limit the conclusions. The serving path remains unchanged.
+
+## Alignment with morphology
+
+The [optional Folio export](https://github.com/CrispStrobe/CrispFolio/blob/main/tool/GEORGES.md#optional-latin-and-german-morphology) uses unambiguous WORDS lemmas and German form families. Run the two word-link commands above with morph-links.json as the last positional argument. The same models, references, score thresholds and provisional labels produced these [results](georges_morphology_results.json).
+
+| Lexical anchors | Default | With morphology |
+| --- | ---: | ---: |
+| Luther | 8 correct, 1 wrong, 2 abstentions | 10 correct, 0 wrong, 1 abstention |
+| Elberfelder | 6 correct, 2 wrong, 4 abstentions | 10 correct, 1 wrong, 1 abstention |
+
+A span containing the expected token counts as correct even if it includes an extra word. The 23 checks come from 12 passages and share vocabulary. They measure anchor recovery only.
+
+The main sample supplied paired links in 35/49 cases, down from 37. The additional noun sample rose from 8/16 to 15/16. Eligible subsets differ across runs. Among the 35 main cases the German mean matched 12 provisional senses for whole verses, 17 for aligned tokens and 19 for the short window. Among 33 with same-lemma controls the short window matched 18 versus an expected 14.4 after substitution. Among the 15 additional noun cases it matched 10, exactly the substitution expectation. Keep morphology optional and avoid automatic dictionary choices.
+
+## Inspecting model evidence
+
+For an accepted reviewed suggestion the local helper returns an optional model_examples list with two distinct examples from the winning sense. Each carries its sense ID, normalized input text and cosine similarity to the user's target occurrence. The inputs may include synthetically completed dictionary fragments. Consult the scan for the printed wording. Cosines compare example vectors, while the separate margin compares competing senses. Neither is calibrated as a probability.
+
+The reader validates the pair against the returned sense before offering **Why this meaning?**. Expanding it uses the existing response. Older responses and unreviewed OCR suggestions show no examples. This field does not change ranking, thresholds or abstentions.
