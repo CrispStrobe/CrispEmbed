@@ -1056,6 +1056,38 @@ sentence ends still use it. The original projects' output is not affected.
   and no language model, not a general quality claim, and not comparable to the
   upstream mixed-test Latin 9.12% figure. No quantization published.
 
+## Waraqa panel Qari 2B comparison — 1 January 2027
+
+- Added `--engine predictions` to `tools/bench_waraqa_panel.py` (scores per-line
+  JSONL/JSON predictions keyed by line id with an engine-metadata JSON) and
+  `tools/bench_waraqa_panel_qari.py` (hosted-GPU runner for the Qari OCR
+  `NAMAA-Space/Qari-OCR-*` Qwen2-VL-2B models using the verbatim model-card
+  prompt, the card chat template, greedy decoding and `max_new_tokens=2000`;
+  PEFT adapters are loaded on `Qwen/Qwen2-VL-2B-Instruct` with the
+  transformers 5.x `model.language_model`/`model.visual` key remap). Receipts
+  `cer-panel-qari-0.2.2.1.json` and `cer-panel-qari-v0.3.json`,
+  `panel-summary.json`, `docs/waraqa-ocr.md` and `tests/test_waraqa.py`
+  updated.
+- Measured on a hosted Google Colab Tesla T4 (Colab session stopped after
+  download; ~1 compute unit) on the identical 185 frozen crops.
+  Qari-OCR-0.2.2.1-VL-2B-Instruct (rev `6a3fe1f0`, Apache-2.0 LoRA adapter on
+  Qwen2-VL-2B-Instruct rev `1860c46f`) scored norm (`nfkc_nomarks_nopunct`) CER
+  micro/macro 0.1907/0.1779, WER 0.1690/0.1565, 65/185 exact, raw CER 0.3479;
+  per-book norm CER riyad (152) 0.2172, araa (25) 0.0818, adab (8) 0.0093; it
+  had 4 empty outputs and two 2000-token degenerations (repeated digits and
+  repeated tatweel, ~70 s each). Qari-OCR-v0.3-VL-2B-Instruct (rev `dabe11e3`,
+  full checkpoint) emits HTML `<p>/<b>/<i>/<u>/<h2>` markup on every line, so
+  the frozen variants score norm CER 0.8261/0.7833, raw CER 0.9360 and 0 exact
+  lines; stripping tags is an exploratory diagnostic only (norm CER 0.2686,
+  58 exact) and is not a receipt variant.
+- Limits: Qari v0.1 was not run (its card disclaims tashkeel and it is
+  superseded); the Qari cards describe synthetic digital-font, full-page
+  training data, unlike this real-scan line panel. Qari 0.2.2.1 beats
+  Tesseract-LSTM `ara` on WER and exact lines but is behind Waraqa v1 F16
+  (norm CER 0.0226) on norm CER. `tests/test_waraqa.py` passes; no C++ changed.
+  Open gates: 4-bit publication CER, larger hosted panel (U+06D6..U+06ED marks,
+  held-out books), hosted CI auto-download consumer test.
+
 ## Waraqa v1 real-scan Arabic print CER panel — 1 January 2027
 
 - Frozen panel `wikisource-arabic-print-3books-v1` in

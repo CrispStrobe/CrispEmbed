@@ -26,6 +26,11 @@ Usage:
   python3 tools/bench_waraqa_panel.py --manifest tests/results/waraqa/20270101/manifest.json \
       --image-root tests/data/waraqa-panel --engine tesseract --lang ara --psm 13 \
       --label tesseract-lstm-ara --output tests/results/waraqa/20270101/cer-panel-tesseract-ara.json --per-line
+  # score externally produced predictions (JSONL/JSON records keyed by line id)
+  python3 tools/bench_waraqa_panel.py --manifest tests/results/waraqa/20270101/manifest.json \
+      --engine predictions --predictions preds.jsonl --engine-meta engine.json \
+      --label qari-ocr-0.2.2.1-vl-2b-instruct \
+      --output tests/results/waraqa/20270101/cer-panel-qari-0.2.2.1.json --per-line
 """
 
 import argparse
@@ -200,11 +205,46 @@ def run_tesseract(rows, image_root, binary, lang, psm):
     return preds, metas, engine_info
 
 
+def run_predictions(rows, predictions_path, engine_meta_path):
+    """Score externally produced predictions (JSONL or JSON list keyed by row id)."""
+    raw = Path(predictions_path).read_text()
+    stripped = raw.lstrip()
+    if stripped.startswith("["):
+        recs_list = json.loads(raw)
+    else:
+        recs_list = [json.loads(line) for line in raw.splitlines() if line.strip()]
+    recs = {}
+    for r in recs_list:
+        if "id" in r:
+            recs[r["id"]] = r
+    preds, metas, missing = [], [], []
+    for row in rows:
+        r = recs.get(row["id"])
+        if r is None:
+            missing.append(row["id"])
+            continue
+        preds.append(r.get("hyp", ""))
+        meta = {k: v for k, v in r.items() if k not in ("id", "hyp", "ref")}
+        meta.setdefault("wall_ms", meta.get("total_ms", 0.0))
+        meta.setdefault("total_ms", meta.get("wall_ms", 0.0))
+        metas.append(meta)
+    if missing:
+        raise SystemExit(f"missing predictions for {len(missing)} rows: {missing[:5]}")
+    if engine_meta_path:
+        engine_info = json.loads(Path(engine_meta_path).read_text())
+    else:
+        engine_info = {"engine": "predictions", "predictions": Path(predictions_path).name}
+    engine_info.setdefault("engine", "predictions")
+    return preds, metas, engine_info
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--image-root")
-    ap.add_argument("--engine", choices=["waraqa", "tesseract"], required=True)
+    ap.add_argument("--engine", choices=["waraqa", "tesseract", "predictions"], required=True)
+    ap.add_argument("--predictions", help="JSONL/JSON per-line predictions for --engine predictions")
+    ap.add_argument("--engine-meta", help="Engine metadata JSON for --engine predictions")
     ap.add_argument("--model", help="Waraqa GGUF path")
     ap.add_argument("--test-bin", default="build/test-waraqa")
     ap.add_argument("--tesseract", default="/opt/homebrew/bin/tesseract")
@@ -225,6 +265,10 @@ def main():
         if not args.model:
             raise SystemExit("--model is required for --engine waraqa")
         preds, metas, engine_info = run_waraqa(rows, image_root, args.model, args.test_bin)
+    elif args.engine == "predictions":
+        if not args.predictions:
+            raise SystemExit("--predictions is required for --engine predictions")
+        preds, metas, engine_info = run_predictions(rows, args.predictions, args.engine_meta)
     else:
         preds, metas, engine_info = run_tesseract(rows, image_root, args.tesseract, args.lang, args.psm)
 
