@@ -7,9 +7,12 @@
 extern "C" {
 #endif
 
-// HeOCR Hebrew handwriting line reader (HeOCR/heocr-reader-handwriting v1.4,
-// Apache-2.0, HTR-VT + CTC).  Input is a single cropped text line (grayscale
-// or RGB/RGBA pixels).  Preprocessing mirrors upstream
+// HeOCR Hebrew handwriting line reader (HeOCR/heocr-reader-handwriting v1.4
+// and its distilled sibling heocr-reader-handwriting-mobile v1.0, Apache-2.0,
+// HTR-VT + CTC; engine id 29).  Topology (layers, hidden, heads, head_dim, FFN,
+// conv channels, classes) comes from the GGUF metadata, defaults = v1.4.
+// Input is a single cropped text line (grayscale or RGB/RGBA pixels).
+// Preprocessing mirrors upstream
 // heocr.ocr.handwriting_reader.line_pixels: PIL grayscale -> bilinear resize
 // to (line_width(image, scale), 64) where line_width = clamp(round(
 // ceil(width*64/height) * scale) rounded up to a multiple of 4, 4, max_width),

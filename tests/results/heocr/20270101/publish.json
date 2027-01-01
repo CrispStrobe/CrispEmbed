@@ -1,0 +1,53 @@
+{
+  "profile": "heocr-reader-handwriting-mobile-v1.0",
+  "upstream": "HeOCR/heocr-reader-handwriting-mobile",
+  "upstream_revision": "6af35e973a04d0e2ae0d5c14c53d915e63863c2a",
+  "upstream_file": "heocr-reader-handwriting-mobile-v1.0.onnx",
+  "upstream_file_sha256": "522e1cbad6f2c6501ba20c24e6717812b679bae66bd9db546d615b3d61f351f9",
+  "upstream_aux": {
+    "alphabet": "heocr_lines_handwriting.alphabet.json",
+    "alphabet_sha256": "d00ffb524423761a8aebeccce8be07ecda30cedbfb198c4b89428ef2526f5668",
+    "priors": "heocr_lines_handwriting.priors.json.gz",
+    "priors_sha256": "5d68e8035eed29985d57ce0ee7a6382851083e25cd6a689ac648f0cfabd2e4cc"
+  },
+  "upstream_license": "apache-2.0",
+  "converter": "models/convert-heocr-to-gguf.py",
+  "destination": "cstr/heocr-handwriting-mobile-v1.0-GGUF",
+  "hub_revision": "5965a41fb7a418ec125d8bb69778b87dd764cd83",
+  "published": true,
+  "private_during_upload": true,
+  "visibility_after_checks": "public",
+  "files": {
+    "f16": {
+      "filename": "heocr-handwriting-mobile-v1.0-f16.gguf",
+      "bytes": 15853376,
+      "sha256": "1c170fdd284f15f63ccfc42c6f64d6b3b2523f8b4d1455991f44883f8c816769"
+    },
+    "q8_0": {
+      "filename": "heocr-handwriting-mobile-v1.0-q8_0.gguf",
+      "bytes": 13047328,
+      "sha256": "f206e4e9168da1e0d7e6221d4f11b70cd017feed2cee833d150e4efad54c09e1"
+    }
+  },
+  "commands": [
+    "python3 models/convert-heocr-to-gguf.py --onnx heocr-reader-handwriting-mobile-v1.0.onnx --alphabet heocr_lines_handwriting.alphabet.json --priors heocr_lines_handwriting.priors.json.gz --output heocr-handwriting-mobile-v1.0-f16.gguf --fp16 --source HeOCR/heocr-reader-handwriting-mobile --name heocr-handwriting-mobile-v1.0",
+    "build/crispembed-quantize heocr-handwriting-mobile-v1.0-f16.gguf heocr-handwriting-mobile-v1.0-q8_0.gguf q8_0"
+  ],
+  "registry": {
+    "aliases": {
+      "heocr-handwriting-mobile": "heocr-handwriting-mobile-v1.0-f16.gguf",
+      "heocr-handwriting-mobile-f16": "heocr-handwriting-mobile-v1.0-f16.gguf",
+      "heocr-handwriting-mobile-q8_0": "heocr-handwriting-mobile-v1.0-q8_0.gguf"
+    }
+  },
+  "readback": "uploaded private; read back both GGUF SHA-256 matched local bytes; flipped public via update_repo_settings(private=False); revision 5965a41fb7a418ec125d8bb69778b87dd764cd83; anonymous (no-token) resolve download of both files after the public flip matched the same SHA-256 digests",
+  "q8_0_reproducible_from_f16": true,
+  "evidence": {
+    "stage_parity_f32": "tests/results/heocr/20270101/stage-parity-f32.txt",
+    "stage_parity_f16": "tests/results/heocr/20270101/stage-parity-f16.txt",
+    "stage_parity_dynamic_int8_reference": "tests/results/heocr/20270101/stage-parity-int8-reference-f32.txt",
+    "quant_sweep": "tests/results/heocr/20270101/quant-sweep.json",
+    "cer_panel": "tests/results/heocr/20270101/cer-panel.json"
+  },
+  "pr": "pending PR link"
+}

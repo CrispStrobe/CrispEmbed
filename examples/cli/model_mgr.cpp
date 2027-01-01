@@ -1753,6 +1753,29 @@ static const ModelEntry k_registry[] = {
       "heocr-handwriting-v1.4-q8_0.gguf",
       "HeOCR Hebrew handwriting line reader v1.4 Q8_0 (--ocr-engine heocr)", "41 MB", "apache-2.0",
       "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF" },
+    // HeOCR Hebrew handwriting mobile line reader (HeOCR/heocr-reader-handwriting-mobile
+    // v1.0, 7.32M, Apache-2.0, HTR-VT + CTC, 4 layers 256d): converted by the
+    // generalised models/convert-heocr-to-gguf.py (per-channel int8 DequantizeLinear
+    // conv weights + per-column MatMulInteger, topology read from the graph) and
+    // quantized with crispembed-quantize; F16 and Q8_0 published on the Hub
+    // (cstr/heocr-handwriting-mobile-v1.0-GGUF rev 5965a41f).
+    // `heocr-handwriting-mobile` resolves to F16; Q8_0 is the conservative quant
+    // (8/9 stress lines, 0/2274 argmax mismatches).
+    { "heocr-handwriting-mobile", "heocr-handwriting-mobile-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-handwriting-mobile-v1.0-GGUF/resolve/5965a41fb7a418ec125d8bb69778b87dd764cd83/"
+      "heocr-handwriting-mobile-v1.0-f16.gguf",
+      "HeOCR Hebrew handwriting mobile line reader v1.0 F16 (default, --ocr-engine heocr)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-handwriting-mobile-v1.0-GGUF" },
+    { "heocr-handwriting-mobile-f16", "heocr-handwriting-mobile-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-handwriting-mobile-v1.0-GGUF/resolve/5965a41fb7a418ec125d8bb69778b87dd764cd83/"
+      "heocr-handwriting-mobile-v1.0-f16.gguf",
+      "HeOCR Hebrew handwriting mobile line reader v1.0 F16 (--ocr-engine heocr)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-handwriting-mobile-v1.0-GGUF" },
+    { "heocr-handwriting-mobile-q8_0", "heocr-handwriting-mobile-v1.0-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-handwriting-mobile-v1.0-GGUF/resolve/5965a41fb7a418ec125d8bb69778b87dd764cd83/"
+      "heocr-handwriting-mobile-v1.0-q8_0.gguf",
+      "HeOCR Hebrew handwriting mobile line reader v1.0 Q8_0 (--ocr-engine heocr)", "13 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-handwriting-mobile-v1.0-GGUF" },
     // PyLaia HOME-Alcar medieval Latin line recognizer (Teklia/pylaia-home-alcar,
     // MIT, 5.36M, CNN + 3x BiLSTM + CTC, H=128): converted by
     // models/convert-pylaia-to-gguf.py and quantized with crispembed-quantize;

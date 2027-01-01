@@ -1,10 +1,15 @@
-// HeOCR Hebrew handwriting line reader (HeOCR/heocr-reader-handwriting v1.4,
-// Apache-2.0).  Native ggml port of the dynamic-int8 ONNX graph:
-//   conv stem (80) -> 5 residual conv blocks (80/160/160/320/320, ReLU,
-//   MaxPool 2x2,2x2,2x1,2x1) -> flatten [T, 320*4] -> projection (512) ->
-//   learned positional table -> 8 transformer encoder layers (512d, 8 heads,
-//   2048 FFN, exact GELU) -> final LayerNorm -> 55-class head.  The ONNX
-//   LogSoftmax is applied analytically on the raw logits for decoding.
+// HeOCR Hebrew handwriting line reader (Apache-2.0).  Native ggml port of the
+// HTR-VT ONNX family:
+//   HeOCR/heocr-reader-handwriting v1.4 (8 layers, 512d, 8 heads, 2048 FFN)
+//   and its distilled sibling HeOCR/heocr-reader-handwriting-mobile v1.0
+//   (4 layers, 256d, 4 heads, 768 FFN, static int8 QDQ convolutions).
+// Graph: conv stem (80) -> heocr.cnn_channels residual conv blocks (5 for both
+// models, ReLU, MaxPool 2x2,2x2,2x1,2x1) -> flatten [T, 320*4] -> projection ->
+// learned positional table -> heocr.num_layers transformer encoder layers
+// (heocr.hidden_size, heocr.num_heads x head_dim 64, heocr.ffn_size FFN, exact
+// GELU) -> final LayerNorm -> 55-class head.  The ONNX LogSoftmax is applied
+// analytically on the raw logits for decoding.  All topology values come from
+// the GGUF metadata (defaults = v1.4).
 //
 // Preprocessing, multi-width reading, CTC prefix beam search with the six-gram
 // character LM and word prior, greedy-confidence scale selection and
@@ -1039,6 +1044,7 @@ struct heocr_ocr_context {
     int num_layers = 8;
     int num_heads = 8;
     int head_dim = 64;
+    float attn_scale = 0.125f;
     std::vector<int> cnn_channels;
     std::vector<double> scales;
     int beam_width = 12;
@@ -1147,8 +1153,12 @@ bool build_graph(heocr_ocr_context * c, int canvas_width) {
         return ggml_pool_2d(g, in, GGML_OP_POOL_MAX, k0, k1, s0, s1, 0.0f, 0.0f);
     };
 
+    // HTR-VT conv front end: stem + one residual block per heocr.cnn_channels
+    // entry (5 blocks for v1.4 and mobile v1.0; the pool pattern of the family
+    // is 2x2, 2x2, 2x1, 2x1 so the frames stay width/4).
+    const int num_blocks = c->cnn_channels.empty() ? 5 : (int)c->cnn_channels.size();
     x = stage(ggml_relu(g, conv(x, "stem.0.weight", "stem.0.bias", 1, 1, 1, 1)), "heocr.stem");
-    for (int b = 0; b < 5; b++) {
+    for (int b = 0; b < num_blocks; b++) {
         const std::string p = "blk." + std::to_string(b) + ".";
         const std::string sn = "heocr.b" + std::to_string(b) + "_";
         ggml_tensor * c1 = stage(ggml_relu(g, conv(x, p + "conv1.weight", p + "conv1.bias", 1, 1, 1, 1)), sn + "conv1");
@@ -1159,7 +1169,7 @@ bool build_graph(heocr_ocr_context * c, int canvas_width) {
         }
         ggml_tensor * add = stage(ggml_add(g, c2, residual), sn + "add");
         ggml_tensor * out = stage(ggml_relu(g, add), sn + "out");
-        if (b < 4) {
+        if (b < num_blocks - 1) {
             if (b < 2)
                 out = stage(pool(out, 2, 2, 2, 2), sn + "pool");
             else
@@ -1169,7 +1179,7 @@ bool build_graph(heocr_ocr_context * c, int canvas_width) {
     }
 
     const int feat_h = c->line_height / c->height_stride;
-    const int c_last = (int)req(c, "blk.4.conv2.weight")->ne[3];
+    const int c_last = (int)req(c, "blk." + std::to_string(num_blocks - 1) + ".conv2.weight")->ne[3];
     if (feat_h * c_last != c->proj_in) {
         fprintf(stderr, "heocr: proj input mismatch (feat_h %d * channels %d != %d)\n", feat_h, c_last, c->proj_in);
         return false;
@@ -1202,7 +1212,7 @@ bool build_graph(heocr_ocr_context * c, int canvas_width) {
             fprintf(stderr, "heocr: qkv width %lld != %d\n", (long long)qkv->ne[0], qkv_dim);
             return false;
         }
-        const float qk_scale = 0.125f; // head_dim 64: 1/sqrt(64) on q (ONNX Mul constant)
+        const float qk_scale = c->attn_scale; // ONNX Mul constant on q: 1/sqrt(head_dim) (0.125 for 64)
         ggml_tensor * ctx = nullptr;
         for (int h = 0; h < c->num_heads; h++) {
             const int64_t off = (int64_t)h * c->head_dim;
@@ -1458,13 +1468,14 @@ extern "C" int heocr_ocr_diff(heocr_ocr_context * c, const char * ref_path) {
         check(key, raw.data(), raw.size());
     };
     graph_stage("stem");
-    for (int b = 0; b < 5; b++) {
+    const int num_blocks = c->cnn_channels.empty() ? 5 : (int)c->cnn_channels.size();
+    for (int b = 0; b < num_blocks; b++) {
         const std::string sn = "b" + std::to_string(b) + "_";
         graph_stage(sn + "conv1");
         graph_stage(sn + "conv2");
         graph_stage(sn + "add");
         graph_stage(sn + "out");
-        if (b < 4) graph_stage(sn + "pool");
+        if (b < num_blocks - 1) graph_stage(sn + "pool");
     }
     graph_stage("proj");
     graph_stage("pos_add");
@@ -1546,6 +1557,7 @@ extern "C" heocr_ocr_context * heocr_ocr_init(const char * model_path, int n_thr
     c->ffn = (int)core_gguf::kv_u32(meta, "heocr.ffn_size", 2048);
     c->num_layers = (int)core_gguf::kv_u32(meta, "heocr.num_layers", 8);
     c->num_heads = (int)core_gguf::kv_u32(meta, "heocr.num_heads", 8);
+    c->head_dim = (int)core_gguf::kv_u32(meta, "heocr.head_dim", 64);
     c->beam_width = (int)core_gguf::kv_u32(meta, "heocr.beam_width", 12);
     c->top_k = (int)core_gguf::kv_u32(meta, "heocr.top_k", 8);
     c->lm_order = (int)core_gguf::kv_u32(meta, "heocr.lm_order", 6);
@@ -1583,21 +1595,22 @@ extern "C" heocr_ocr_context * heocr_ocr_init(const char * model_path, int n_thr
     core_gguf::free_metadata(meta);
     if (c->line_height <= 0 || c->line_height % c->height_stride != 0 || c->width_stride != 4 || c->num_classes <= 0 ||
         c->alphabet.size() + 1 != (size_t)c->num_classes || c->num_heads <= 0 || c->hidden % c->num_heads != 0 ||
-        c->num_layers <= 0 || c->beam_width <= 0 || c->top_k <= 0) {
+        c->head_dim <= 0 || c->num_layers <= 0 || c->beam_width <= 0 || c->top_k <= 0) {
         fprintf(stderr,
                 "heocr: inconsistent GGUF metadata (line_height=%d classes=%d alphabet=%zu heads=%d hidden=%d)\n",
                 c->line_height, c->num_classes, c->alphabet.size(), c->num_heads, c->hidden);
         heocr_ocr_free(c);
         return nullptr;
     }
-    c->head_dim = c->hidden / c->num_heads;
-    if (c->head_dim != 64) {
-        // The ONNX graph scales q by the constant 1/sqrt(64); the runtime applies
-        // the same constant, so other head widths are rejected.
-        fprintf(stderr, "heocr: expected head_dim 64, got %d\n", c->head_dim);
+    if (c->hidden % c->num_heads != 0 || c->head_dim != c->hidden / c->num_heads) {
+        fprintf(stderr, "heocr: head_dim %d does not match hidden %d / heads %d\n", c->head_dim, c->hidden,
+                c->num_heads);
         heocr_ocr_free(c);
         return nullptr;
     }
+    // Both published HTR-VT graphs scale q by the ONNX Mul constant
+    // 1/sqrt(head_dim) (0.125 for head_dim 64); derive it from the topology.
+    c->attn_scale = 1.0f / std::sqrt((float)c->head_dim);
     if (!parse_priors(priors_text, c->priors) || c->priors.order != c->lm_order) {
         fprintf(stderr, "heocr: GGUF metadata is missing valid decoder priors (heocr.priors)\n");
         heocr_ocr_free(c);

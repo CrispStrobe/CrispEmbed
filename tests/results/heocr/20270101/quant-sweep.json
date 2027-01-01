@@ -1,0 +1,2022 @@
+{
+ "profile": "heocr-reader-handwriting-mobile-v1.0",
+ "source_gguf": "heocr-handwriting-mobile-v1.0-f16.gguf",
+ "reference_archive": "tools/dump_heocr_reference.py --float-matmul (ONNX Runtime intermediates of the dequantized-weight float model: QDQ conv activations and dynamic-int8 MatMul rounding removed, exact per-channel dequantized conv weights and per-column dequantized MatMul weights)",
+ "gate": "per-row cos_min >= 0.999 on every stage (dead-ReLU rows <= 2e-3 norm checked by |max_abs| <= 2e-3)",
+ "lines": [
+  "handwriting_line.png",
+  "line1.png",
+  "line2.png",
+  "line3.png",
+  "line4.png",
+  "line5.png",
+  "line6.png",
+  "line7.png",
+  "line8.png"
+ ],
+ "recipes": {
+  "f32": {
+   "gguf": "mobile-v1.0-f32.gguf",
+   "gguf_bytes": 30175456,
+   "tensor_types": {
+    "F32": 81
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-f32.gguf",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 0,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 223,
+     "logits_cos_min": 1.0,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line1.png",
+     "rc": 0,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e6\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 232,
+     "logits_cos_min": 1.0,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line2.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 1.0,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line3.png",
+     "rc": 0,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 1.0,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line4.png",
+     "rc": 0,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 1.0,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line5.png",
+     "rc": 0,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 1.0,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line6.png",
+     "rc": 0,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 1.0,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line7.png",
+     "rc": 0,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05de. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 261,
+     "logits_cos_min": 1.0,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line8.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 1.0,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    }
+   ],
+   "summary": {
+    "lines_exact": 9,
+    "total": 9,
+    "bad_lines": [],
+    "argmax": "0/2274",
+    "argmax_mismatches": 0,
+    "steps": 2274,
+    "logits_cos_min": 1.0,
+    "logits_cos_global_min": 1.0,
+    "logits_cos_global_mean": 1.0,
+    "stage_fail_total": 0,
+    "stage_count": 58,
+    "lines_with_stage_failures": []
+   }
+  },
+  "f16": {
+   "gguf": "mobile-v1.0-f16.gguf",
+   "gguf_bytes": 15853376,
+   "tensor_types": {
+    "F32": 51,
+    "F16": 30
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-f16.gguf",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 0,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 223,
+     "logits_cos_min": 0.9999999,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e6\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 232,
+     "logits_cos_min": 0.9999992,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 1
+    },
+    {
+     "line": "line2.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9999999,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line3.png",
+     "rc": 0,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9999997,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line4.png",
+     "rc": 0,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 0.9999998,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line5.png",
+     "rc": 0,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9999998,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line6.png",
+     "rc": 0,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 0.9999998,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line7.png",
+     "rc": 0,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05de. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 261,
+     "logits_cos_min": 0.9999998,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line8.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9999999,
+     "logits_cos_global": 1.0,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    }
+   ],
+   "summary": {
+    "lines_exact": 9,
+    "total": 9,
+    "bad_lines": [],
+    "argmax": "0/2274",
+    "argmax_mismatches": 0,
+    "steps": 2274,
+    "logits_cos_min": 0.9999992,
+    "logits_cos_global_min": 1.0,
+    "logits_cos_global_mean": 1.0,
+    "stage_fail_total": 1,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "line1.png"
+    ]
+   }
+  },
+  "q8_0": {
+   "gguf": "mobile-v1.0-q8_0.gguf",
+   "gguf_bytes": 13047328,
+   "tensor_types": {
+    "F32": 50,
+    "F16": 13,
+    "Q8_0": 18
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q8_0.gguf q8_0",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 0,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 223,
+     "logits_cos_min": 0.9999781,
+     "logits_cos_global": 0.9999973,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e6\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 232,
+     "logits_cos_min": 0.999983,
+     "logits_cos_global": 0.9999983,
+     "stage_count": 58,
+     "stage_fail_count": 1
+    },
+    {
+     "line": "line2.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9999831,
+     "logits_cos_global": 0.9999984,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line3.png",
+     "rc": 0,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9999872,
+     "logits_cos_global": 0.9999983,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line4.png",
+     "rc": 0,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 0.9999851,
+     "logits_cos_global": 0.9999981,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line5.png",
+     "rc": 0,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9999844,
+     "logits_cos_global": 0.9999981,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line6.png",
+     "rc": 0,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 0.9999705,
+     "logits_cos_global": 0.9999981,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05dd. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": false,
+     "argmax_mismatches": 0,
+     "steps": 261,
+     "logits_cos_min": 0.9999869,
+     "logits_cos_global": 0.9999982,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line8.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9999881,
+     "logits_cos_global": 0.9999981,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    }
+   ],
+   "summary": {
+    "lines_exact": 8,
+    "total": 9,
+    "bad_lines": [
+     "line7.png"
+    ],
+    "argmax": "0/2274",
+    "argmax_mismatches": 0,
+    "steps": 2274,
+    "logits_cos_min": 0.9999705,
+    "logits_cos_global_min": 0.9999973,
+    "logits_cos_global_mean": 0.9999980999999999,
+    "stage_fail_total": 1,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "line1.png"
+    ]
+   }
+  },
+  "q6_k": {
+   "gguf": "mobile-v1.0-q6_k.gguf",
+   "gguf_bytes": 12329664,
+   "tensor_types": {
+    "F32": 50,
+    "F16": 13,
+    "Q6_K": 18
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q6_k.gguf q6_k",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 0,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 223,
+     "logits_cos_min": 0.9998905,
+     "logits_cos_global": 0.999985,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e6\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 232,
+     "logits_cos_min": 0.99993,
+     "logits_cos_global": 0.9999908,
+     "stage_count": 58,
+     "stage_fail_count": 1
+    },
+    {
+     "line": "line2.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9998108,
+     "logits_cos_global": 0.9999903,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line3.png",
+     "rc": 0,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9999378,
+     "logits_cos_global": 0.99999,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line4.png",
+     "rc": 0,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 0.9998634,
+     "logits_cos_global": 0.9999897,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line5.png",
+     "rc": 0,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9999123,
+     "logits_cos_global": 0.999989,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line6.png",
+     "rc": 0,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 0.9998986,
+     "logits_cos_global": 0.9999897,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05dd. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": false,
+     "argmax_mismatches": 0,
+     "steps": 261,
+     "logits_cos_min": 0.9999236,
+     "logits_cos_global": 0.9999899,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line8.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9998972,
+     "logits_cos_global": 0.9999899,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    }
+   ],
+   "summary": {
+    "lines_exact": 8,
+    "total": 9,
+    "bad_lines": [
+     "line7.png"
+    ],
+    "argmax": "0/2274",
+    "argmax_mismatches": 0,
+    "steps": 2274,
+    "logits_cos_min": 0.9998108,
+    "logits_cos_global_min": 0.999985,
+    "logits_cos_global_mean": 0.9999893666666667,
+    "stage_fail_total": 1,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "line1.png"
+    ]
+   }
+  },
+  "q5_k": {
+   "gguf": "mobile-v1.0-q5_k.gguf",
+   "gguf_bytes": 11936128,
+   "tensor_types": {
+    "F32": 50,
+    "F16": 13,
+    "Q5_K": 18
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q5_k.gguf q5_k",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 6,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 , \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d2\u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05e2\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 223,
+     "logits_cos_min": 0.9997241,
+     "logits_cos_global": 0.9999405,
+     "stage_count": 58,
+     "stage_fail_count": 7
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05d3\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e6\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": false,
+     "argmax_mismatches": 0,
+     "steps": 232,
+     "logits_cos_min": 0.9997506,
+     "logits_cos_global": 0.9999645,
+     "stage_count": 58,
+     "stage_fail_count": 7
+    },
+    {
+     "line": "line2.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9997465,
+     "logits_cos_global": 0.9999625,
+     "stage_count": 58,
+     "stage_fail_count": 6
+    },
+    {
+     "line": "line3.png",
+     "rc": 6,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 155,
+     "logits_cos_min": 0.9997991,
+     "logits_cos_global": 0.9999626,
+     "stage_count": 58,
+     "stage_fail_count": 4
+    },
+    {
+     "line": "line4.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 344,
+     "logits_cos_min": 0.9991014,
+     "logits_cos_global": 0.9999514,
+     "stage_count": 58,
+     "stage_fail_count": 9
+    },
+    {
+     "line": "line5.png",
+     "rc": 6,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9997767,
+     "logits_cos_global": 0.9999577,
+     "stage_count": 58,
+     "stage_fail_count": 6
+    },
+    {
+     "line": "line6.png",
+     "rc": 6,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 0.9996125,
+     "logits_cos_global": 0.9999612,
+     "stage_count": 58,
+     "stage_fail_count": 7
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05dd. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": false,
+     "argmax_mismatches": 0,
+     "steps": 261,
+     "logits_cos_min": 0.9997079,
+     "logits_cos_global": 0.9999617,
+     "stage_count": 58,
+     "stage_fail_count": 4
+    },
+    {
+     "line": "line8.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9997054,
+     "logits_cos_global": 0.9999601,
+     "stage_count": 58,
+     "stage_fail_count": 5
+    }
+   ],
+   "summary": {
+    "lines_exact": 6,
+    "total": 9,
+    "bad_lines": [
+     "handwriting_line.png",
+     "line1.png",
+     "line7.png"
+    ],
+    "argmax": "3/2274",
+    "argmax_mismatches": 3,
+    "steps": 2274,
+    "logits_cos_min": 0.9991014,
+    "logits_cos_global_min": 0.9999405,
+    "logits_cos_global_mean": 0.9999580222222223,
+    "stage_fail_total": 55,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "handwriting_line.png",
+     "line1.png",
+     "line2.png",
+     "line3.png",
+     "line4.png",
+     "line5.png",
+     "line6.png",
+     "line7.png",
+     "line8.png"
+    ]
+   }
+  },
+  "q4_k": {
+   "gguf": "mobile-v1.0-q4_k.gguf",
+   "gguf_bytes": 11729568,
+   "tensor_types": {
+    "F32": 50,
+    "F16": 13,
+    "Q4_K": 17,
+    "Q8_0": 1
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q4_k.gguf q4_k",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 6,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d2\u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": false,
+     "argmax_mismatches": 0,
+     "steps": 223,
+     "logits_cos_min": 0.9985052,
+     "logits_cos_global": 0.9998083,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05d3\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e0\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 232,
+     "logits_cos_min": 0.9993234,
+     "logits_cos_global": 0.9998596,
+     "stage_count": 58,
+     "stage_fail_count": 23
+    },
+    {
+     "line": "line2.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 282,
+     "logits_cos_min": 0.9989181,
+     "logits_cos_global": 0.9998617,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line3.png",
+     "rc": 6,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9992247,
+     "logits_cos_global": 0.999866,
+     "stage_count": 58,
+     "stage_fail_count": 20
+    },
+    {
+     "line": "line4.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 8.00 \u05e07 19.00.",
+     "decoded_equal": false,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 0.9985421,
+     "logits_cos_global": 0.9998553,
+     "stage_count": 58,
+     "stage_fail_count": 21
+    },
+    {
+     "line": "line5.png",
+     "rc": 6,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9990994,
+     "logits_cos_global": 0.9998572,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line6.png",
+     "rc": 6,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 228,
+     "logits_cos_min": 0.9990684,
+     "logits_cos_global": 0.9998599,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05de. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 261,
+     "logits_cos_min": 0.9990768,
+     "logits_cos_global": 0.9998654,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line8.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9992874,
+     "logits_cos_global": 0.9998592,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    }
+   ],
+   "summary": {
+    "lines_exact": 6,
+    "total": 9,
+    "bad_lines": [
+     "handwriting_line.png",
+     "line1.png",
+     "line4.png"
+    ],
+    "argmax": "4/2274",
+    "argmax_mismatches": 4,
+    "steps": 2274,
+    "logits_cos_min": 0.9985052,
+    "logits_cos_global_min": 0.9998083,
+    "logits_cos_global_mean": 0.9998547333333333,
+    "stage_fail_total": 210,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "handwriting_line.png",
+     "line1.png",
+     "line2.png",
+     "line3.png",
+     "line4.png",
+     "line5.png",
+     "line6.png",
+     "line7.png",
+     "line8.png"
+    ]
+   }
+  },
+  "q4_0": {
+   "gguf": "mobile-v1.0-q4_0.gguf",
+   "gguf_bytes": 11729568,
+   "tensor_types": {
+    "F32": 50,
+    "F16": 13,
+    "Q4_0": 17,
+    "Q8_0": 1
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q4_0.gguf q4_0",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 6,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 , \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d2\u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05e2\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 223,
+     "logits_cos_min": 0.9985014,
+     "logits_cos_global": 0.9997329,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e0\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 232,
+     "logits_cos_min": 0.9989719,
+     "logits_cos_global": 0.999806,
+     "stage_count": 58,
+     "stage_fail_count": 26
+    },
+    {
+     "line": "line2.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9979465,
+     "logits_cos_global": 0.999808,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line3.png",
+     "rc": 6,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9986404,
+     "logits_cos_global": 0.9998037,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line4.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 0.9974213,
+     "logits_cos_global": 0.9997774,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line5.png",
+     "rc": 6,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9988785,
+     "logits_cos_global": 0.9997922,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line6.png",
+     "rc": 6,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 0.99757,
+     "logits_cos_global": 0.9997985,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05dd. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 261,
+     "logits_cos_min": 0.9991327,
+     "logits_cos_global": 0.9998102,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line8.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9984809,
+     "logits_cos_global": 0.9997934,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    }
+   ],
+   "summary": {
+    "lines_exact": 6,
+    "total": 9,
+    "bad_lines": [
+     "handwriting_line.png",
+     "line1.png",
+     "line7.png"
+    ],
+    "argmax": "3/2274",
+    "argmax_mismatches": 3,
+    "steps": 2274,
+    "logits_cos_min": 0.9974213,
+    "logits_cos_global_min": 0.9997329,
+    "logits_cos_global_mean": 0.9997913666666667,
+    "stage_fail_total": 225,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "handwriting_line.png",
+     "line1.png",
+     "line2.png",
+     "line3.png",
+     "line4.png",
+     "line5.png",
+     "line6.png",
+     "line7.png",
+     "line8.png"
+    ]
+   }
+  },
+  "iq4_nl": {
+   "gguf": "mobile-v1.0-iq4_nl.gguf",
+   "gguf_bytes": 11729568,
+   "tensor_types": {
+    "F32": 50,
+    "F16": 13,
+    "IQ4_NL": 17,
+    "Q8_0": 1
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-iq4_nl.gguf iq4_nl",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 6,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 223,
+     "logits_cos_min": 0.998968,
+     "logits_cos_global": 0.999817,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e0\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": false,
+     "argmax_mismatches": 0,
+     "steps": 232,
+     "logits_cos_min": 0.9992405,
+     "logits_cos_global": 0.9998722,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line2.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9987088,
+     "logits_cos_global": 0.9998782,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line3.png",
+     "rc": 6,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9992846,
+     "logits_cos_global": 0.999867,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line4.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 0.9976715,
+     "logits_cos_global": 0.9998628,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line5.png",
+     "rc": 6,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9989469,
+     "logits_cos_global": 0.9998617,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line6.png",
+     "rc": 6,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 228,
+     "logits_cos_min": 0.9983004,
+     "logits_cos_global": 0.9998703,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05de. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 261,
+     "logits_cos_min": 0.9992926,
+     "logits_cos_global": 0.9998808,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line8.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 266,
+     "logits_cos_min": 0.9987836,
+     "logits_cos_global": 0.9998677,
+     "stage_count": 58,
+     "stage_fail_count": 25
+    }
+   ],
+   "summary": {
+    "lines_exact": 8,
+    "total": 9,
+    "bad_lines": [
+     "line1.png"
+    ],
+    "argmax": "4/2274",
+    "argmax_mismatches": 4,
+    "steps": 2274,
+    "logits_cos_min": 0.9976715,
+    "logits_cos_global_min": 0.999817,
+    "logits_cos_global_mean": 0.9998641888888888,
+    "stage_fail_total": 223,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "handwriting_line.png",
+     "line1.png",
+     "line2.png",
+     "line3.png",
+     "line4.png",
+     "line5.png",
+     "line6.png",
+     "line7.png",
+     "line8.png"
+    ]
+   }
+  },
+  "q5_0": {
+   "gguf": "mobile-v1.0-q5_0.gguf",
+   "gguf_bytes": 12059008,
+   "tensor_types": {
+    "F32": 50,
+    "F16": 13,
+    "Q5_0": 17,
+    "Q8_0": 1
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q5_0.gguf q5_0",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 6,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 223,
+     "logits_cos_min": 0.9995563,
+     "logits_cos_global": 0.9999353,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e6\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 232,
+     "logits_cos_min": 0.9997187,
+     "logits_cos_global": 0.9999601,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line2.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9996542,
+     "logits_cos_global": 0.9999569,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line3.png",
+     "rc": 6,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9998041,
+     "logits_cos_global": 0.9999604,
+     "stage_count": 58,
+     "stage_fail_count": 6
+    },
+    {
+     "line": "line4.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 344,
+     "logits_cos_min": 0.9996431,
+     "logits_cos_global": 0.9999555,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line5.png",
+     "rc": 6,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9996428,
+     "logits_cos_global": 0.9999561,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line6.png",
+     "rc": 6,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 0.9996694,
+     "logits_cos_global": 0.9999573,
+     "stage_count": 58,
+     "stage_fail_count": 7
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05de. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 261,
+     "logits_cos_min": 0.9997267,
+     "logits_cos_global": 0.9999588,
+     "stage_count": 58,
+     "stage_fail_count": 6
+    },
+    {
+     "line": "line8.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9997548,
+     "logits_cos_global": 0.9999571,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    }
+   ],
+   "summary": {
+    "lines_exact": 9,
+    "total": 9,
+    "bad_lines": [],
+    "argmax": "1/2274",
+    "argmax_mismatches": 1,
+    "steps": 2274,
+    "logits_cos_min": 0.9995563,
+    "logits_cos_global_min": 0.9999353,
+    "logits_cos_global_mean": 0.9999552777777778,
+    "stage_fail_total": 67,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "handwriting_line.png",
+     "line1.png",
+     "line2.png",
+     "line3.png",
+     "line4.png",
+     "line5.png",
+     "line6.png",
+     "line7.png",
+     "line8.png"
+    ]
+   }
+  },
+  "q8_0+head_f32": {
+   "gguf": "mobile-v1.0-q8_0+head_f32.gguf",
+   "gguf_bytes": 13088672,
+   "tensor_types": {
+    "F32": 51,
+    "F16": 13,
+    "Q8_0": 17
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q8_0+head_f32.gguf q8_0 --tensor-type head.weight=f32",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 0,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 223,
+     "logits_cos_min": 0.9999835,
+     "logits_cos_global": 0.9999982,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e6\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 232,
+     "logits_cos_min": 0.9999855,
+     "logits_cos_global": 0.999999,
+     "stage_count": 58,
+     "stage_fail_count": 1
+    },
+    {
+     "line": "line2.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9999863,
+     "logits_cos_global": 0.999999,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line3.png",
+     "rc": 0,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9999876,
+     "logits_cos_global": 0.999999,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line4.png",
+     "rc": 0,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 0.9999897,
+     "logits_cos_global": 0.9999988,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line5.png",
+     "rc": 0,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9999894,
+     "logits_cos_global": 0.9999989,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line6.png",
+     "rc": 0,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 0.9999777,
+     "logits_cos_global": 0.9999988,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05dd. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": false,
+     "argmax_mismatches": 0,
+     "steps": 261,
+     "logits_cos_min": 0.9999912,
+     "logits_cos_global": 0.999999,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line8.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9999899,
+     "logits_cos_global": 0.9999989,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    }
+   ],
+   "summary": {
+    "lines_exact": 8,
+    "total": 9,
+    "bad_lines": [
+     "line7.png"
+    ],
+    "argmax": "0/2274",
+    "argmax_mismatches": 0,
+    "steps": 2274,
+    "logits_cos_min": 0.9999777,
+    "logits_cos_global_min": 0.9999982,
+    "logits_cos_global_mean": 0.9999988444444443,
+    "stage_fail_total": 1,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "line1.png"
+    ]
+   }
+  },
+  "q6_k+head_f32": {
+   "gguf": "mobile-v1.0-q6_k+head_f32.gguf",
+   "gguf_bytes": 12374432,
+   "tensor_types": {
+    "F32": 51,
+    "F16": 13,
+    "Q6_K": 17
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q6_k+head_f32.gguf q6_k --tensor-type head.weight=f32",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 6,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 223,
+     "logits_cos_min": 0.9999132,
+     "logits_cos_global": 0.9999912,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e6\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 232,
+     "logits_cos_min": 0.9999475,
+     "logits_cos_global": 0.9999955,
+     "stage_count": 58,
+     "stage_fail_count": 1
+    },
+    {
+     "line": "line2.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9998697,
+     "logits_cos_global": 0.9999951,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line3.png",
+     "rc": 0,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9999514,
+     "logits_cos_global": 0.9999952,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line4.png",
+     "rc": 0,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 0.9999048,
+     "logits_cos_global": 0.9999949,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line5.png",
+     "rc": 0,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9999312,
+     "logits_cos_global": 0.9999943,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line6.png",
+     "rc": 0,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 0.9999366,
+     "logits_cos_global": 0.9999949,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05dd. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": false,
+     "argmax_mismatches": 0,
+     "steps": 261,
+     "logits_cos_min": 0.9999439,
+     "logits_cos_global": 0.9999951,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    },
+    {
+     "line": "line8.png",
+     "rc": 0,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9999071,
+     "logits_cos_global": 0.9999949,
+     "stage_count": 58,
+     "stage_fail_count": 0
+    }
+   ],
+   "summary": {
+    "lines_exact": 8,
+    "total": 9,
+    "bad_lines": [
+     "line7.png"
+    ],
+    "argmax": "2/2274",
+    "argmax_mismatches": 2,
+    "steps": 2274,
+    "logits_cos_min": 0.9998697,
+    "logits_cos_global_min": 0.9999912,
+    "logits_cos_global_mean": 0.9999945666666668,
+    "stage_fail_total": 1,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "line1.png"
+    ]
+   }
+  },
+  "q5_k+head_f32": {
+   "gguf": "mobile-v1.0-q5_k+head_f32.gguf",
+   "gguf_bytes": 11982752,
+   "tensor_types": {
+    "F32": 51,
+    "F16": 13,
+    "Q5_K": 17
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q5_k+head_f32.gguf q5_k --tensor-type head.weight=f32",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 6,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 , \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d2\u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05e2\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 223,
+     "logits_cos_min": 0.9998196,
+     "logits_cos_global": 0.9999707,
+     "stage_count": 58,
+     "stage_fail_count": 7
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e6\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 232,
+     "logits_cos_min": 0.9998757,
+     "logits_cos_global": 0.9999865,
+     "stage_count": 58,
+     "stage_fail_count": 7
+    },
+    {
+     "line": "line2.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9998406,
+     "logits_cos_global": 0.999985,
+     "stage_count": 58,
+     "stage_fail_count": 6
+    },
+    {
+     "line": "line3.png",
+     "rc": 6,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9999087,
+     "logits_cos_global": 0.9999867,
+     "stage_count": 58,
+     "stage_fail_count": 4
+    },
+    {
+     "line": "line4.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 344,
+     "logits_cos_min": 0.9993453,
+     "logits_cos_global": 0.999977,
+     "stage_count": 58,
+     "stage_fail_count": 9
+    },
+    {
+     "line": "line5.png",
+     "rc": 6,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9998621,
+     "logits_cos_global": 0.9999839,
+     "stage_count": 58,
+     "stage_fail_count": 6
+    },
+    {
+     "line": "line6.png",
+     "rc": 6,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 0.999734,
+     "logits_cos_global": 0.9999844,
+     "stage_count": 58,
+     "stage_fail_count": 7
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05dd. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": false,
+     "argmax_mismatches": 0,
+     "steps": 261,
+     "logits_cos_min": 0.9997314,
+     "logits_cos_global": 0.9999853,
+     "stage_count": 58,
+     "stage_fail_count": 4
+    },
+    {
+     "line": "line8.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.999858,
+     "logits_cos_global": 0.9999853,
+     "stage_count": 58,
+     "stage_fail_count": 5
+    }
+   ],
+   "summary": {
+    "lines_exact": 7,
+    "total": 9,
+    "bad_lines": [
+     "handwriting_line.png",
+     "line7.png"
+    ],
+    "argmax": "3/2274",
+    "argmax_mismatches": 3,
+    "steps": 2274,
+    "logits_cos_min": 0.9993453,
+    "logits_cos_global_min": 0.9999707,
+    "logits_cos_global_mean": 0.9999827555555556,
+    "stage_fail_total": 55,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "handwriting_line.png",
+     "line1.png",
+     "line2.png",
+     "line3.png",
+     "line4.png",
+     "line5.png",
+     "line6.png",
+     "line7.png",
+     "line8.png"
+    ]
+   }
+  },
+  "q4_k+head_f32": {
+   "gguf": "mobile-v1.0-q4_k+head_f32.gguf",
+   "gguf_bytes": 11777952,
+   "tensor_types": {
+    "F32": 51,
+    "F16": 13,
+    "Q4_K": 16,
+    "Q8_0": 1
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q4_k+head_f32.gguf q4_k --tensor-type head.weight=f32",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 6,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d2\u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 223,
+     "logits_cos_min": 0.9990392,
+     "logits_cos_global": 0.9999298,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05d3\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e0\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 232,
+     "logits_cos_min": 0.9996535,
+     "logits_cos_global": 0.9999602,
+     "stage_count": 58,
+     "stage_fail_count": 23
+    },
+    {
+     "line": "line2.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 282,
+     "logits_cos_min": 0.9992914,
+     "logits_cos_global": 0.9999592,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line3.png",
+     "rc": 6,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9995195,
+     "logits_cos_global": 0.9999617,
+     "stage_count": 58,
+     "stage_fail_count": 20
+    },
+    {
+     "line": "line4.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 0.9988711,
+     "logits_cos_global": 0.999953,
+     "stage_count": 58,
+     "stage_fail_count": 21
+    },
+    {
+     "line": "line5.png",
+     "rc": 6,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 283,
+     "logits_cos_min": 0.9995192,
+     "logits_cos_global": 0.9999561,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line6.png",
+     "rc": 6,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 228,
+     "logits_cos_min": 0.9996011,
+     "logits_cos_global": 0.9999598,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05dd. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 261,
+     "logits_cos_min": 0.9993362,
+     "logits_cos_global": 0.9999588,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    },
+    {
+     "line": "line8.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9995704,
+     "logits_cos_global": 0.9999559,
+     "stage_count": 58,
+     "stage_fail_count": 24
+    }
+   ],
+   "summary": {
+    "lines_exact": 6,
+    "total": 9,
+    "bad_lines": [
+     "handwriting_line.png",
+     "line1.png",
+     "line7.png"
+    ],
+    "argmax": "5/2274",
+    "argmax_mismatches": 5,
+    "steps": 2274,
+    "logits_cos_min": 0.9988711,
+    "logits_cos_global_min": 0.9999298,
+    "logits_cos_global_mean": 0.9999549444444445,
+    "stage_fail_total": 208,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "handwriting_line.png",
+     "line1.png",
+     "line2.png",
+     "line3.png",
+     "line4.png",
+     "line5.png",
+     "line6.png",
+     "line7.png",
+     "line8.png"
+    ]
+   }
+  },
+  "q4_k+head_f32+qkv_q8+out_q8": {
+   "gguf": "mobile-v1.0-q4_k+head_f32+qkv_q8+out_q8.gguf",
+   "gguf_bytes": 12302240,
+   "tensor_types": {
+    "F32": 51,
+    "F16": 13,
+    "Q8_0": 9,
+    "Q4_K": 8
+   },
+   "command": "crispembed-quantize mobile-v1.0-f16.gguf mobile-v1.0-q4_k+head_f32+qkv_q8+out_q8.gguf q4_k --tensor-type head.weight=f32 --tensor-type enc.blk.*.attn.qkv.weight=q8_0 --tensor-type enc.blk.*.attn.out.weight=q8_0",
+   "per_line": [
+    {
+     "line": "handwriting_line.png",
+     "rc": 6,
+     "decoded": "\u05db\u05de\u05d3\u05d5\u05de\u05d4 \u05dc\u05d9 \u05e9\u05e8\u05d5\u05d0\u05d4 \u05d0\u05e0\u05d9 \u05de\u05e8\u05d7\u05d5\u05e7 \u05d1\u05d4\u05e8\u05ea\u05dc\u05d1\u05e0\u05d4 \u05d5\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d2\u05d5\u05e8\u05d5\u05e2\u05d3\u05ea \u05d1\u05e6\u05d0\u05d9 \u05d4\u05dc\u05d9\u05dc..",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 223,
+     "logits_cos_min": 0.9991985,
+     "logits_cos_global": 0.9999567,
+     "stage_count": 58,
+     "stage_fail_count": 10
+    },
+    {
+     "line": "line1.png",
+     "rc": 6,
+     "decoded": "\u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d9\u05de\u05d5\u05d3\u05d9\u05dd \u05d1\u05e1\u05e2\u05e0\u05d5 \u05d9\u05d7\u05d3 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d1\u05e9\u05db\u05d5\u05e6\u05d4.",
+     "decoded_equal": false,
+     "argmax_mismatches": 1,
+     "steps": 232,
+     "logits_cos_min": 0.9997116,
+     "logits_cos_global": 0.9999776,
+     "stage_count": 58,
+     "stage_fail_count": 9
+    },
+    {
+     "line": "line2.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05db\u05e0\u05d9\u05e1\u05d4 \u05dc\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05d4\u05e9\u05db\u05d5\u05e6\u05ea\u05d9\u05ea \u05d4\u05d9\u05d4 \u05e1\u05dc \u05dc\u05d4\u05d7\u05d1\u05e8\u05ea \u05e1\u05e4\u05e8\u05d9\u05dd.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 282,
+     "logits_cos_min": 0.9994696,
+     "logits_cos_global": 0.9999749,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line3.png",
+     "rc": 6,
+     "decoded": "\u05e9\u05dc\u05d5\u05dd \u05dc\u05db\u05d5\u05dc\u05dd, \u05de\u05d4 \u05e9\u05dc\u05d5\u05de\u05db\u05dd \u05d4\u05d9\u05d5\u05dd?",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 155,
+     "logits_cos_min": 0.9997067,
+     "logits_cos_global": 0.9999756,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line4.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4 \u05e4\u05ea\u05d5\u05d7\u05d4 \u05d1\u05d9\u05de\u05d9\u05dd \u05e8\u05d0\u05e9\u05d5\u05df \u05e2\u05d3 \u05d7\u05de\u05d9\u05e9\u05d9 \u05d1\u05e9\u05e0\u05d5\u05ea 0\u05e1.8 \u05e07 19.00.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 344,
+     "logits_cos_min": 0.9996554,
+     "logits_cos_global": 0.9999741,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line5.png",
+     "rc": 6,
+     "decoded": "\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e2\u05dc \u05d4\u05e9\u05d5\u05dc\u05d7\u05df \u05e1\u05e4\u05e8 \u05d1\u05e9\u05dd \"\u05de\u05e1\u05e2 \u05d0\u05dc \u05d4\u05d9\u05dd \u05d5\u05de\u05d4\u05d3\u05d5\u05e8\u05d4 \u05e9\u05e0\u05d9\u05d9\u05d4\u05d5.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 283,
+     "logits_cos_min": 0.999598,
+     "logits_cos_global": 0.9999728,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line6.png",
+     "rc": 6,
+     "decoded": "7\u05d5\u05d3 \u05db\u05ea\u05d1 \u05de\u05db\u05ea\u05d1 \u05d0\u05e8\u05d5\u05da \u05dc\u05d7\u05d1\u05e8\u05d5 \u05d4\u05d5\u05d5\u05ea\u05d9\u05e7 \u05d1\u05e2\u05d9\u05e8 \u05e8\u05d7\u05d5\u05e7\u05d4.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 228,
+     "logits_cos_min": 0.9994329,
+     "logits_cos_global": 0.9999759,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line7.png",
+     "rc": 6,
+     "decoded": "\u05d4\u05de\u05d5\u05e8\u05d4 \u05d0\u05de\u05e8\u05d4 \u05dc\u05ea\u05dc\u05de\u05d9\u05d3\u05d9\u05de. \u05e7\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05e4\u05e8\u05e7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d1\u05d9\u05ea.",
+     "decoded_equal": true,
+     "argmax_mismatches": 1,
+     "steps": 261,
+     "logits_cos_min": 0.9993856,
+     "logits_cos_global": 0.9999755,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    },
+    {
+     "line": "line8.png",
+     "rc": 6,
+     "decoded": "\u05d1\u05d7\u05e6\u05e8 \u05d1\u05d9\u05ea\u05d4 \u05e9\u05dc \u05e1\u05d1\u05ea\u05d0 \u05d4\u05d3\u05dc\u05d5 \u05e2\u05e6\u05d9 \u05ea\u05e4\u05d5\u05d1 \u05d5\u05d1\u05dd \u05e9\u05e0\u05d9 \u05e9\u05d9\u05d7\u05d9 \u05d9\u05e1\u05de\u05d9\u05df.",
+     "decoded_equal": true,
+     "argmax_mismatches": 0,
+     "steps": 266,
+     "logits_cos_min": 0.9997261,
+     "logits_cos_global": 0.999974,
+     "stage_count": 58,
+     "stage_fail_count": 8
+    }
+   ],
+   "summary": {
+    "lines_exact": 7,
+    "total": 9,
+    "bad_lines": [
+     "handwriting_line.png",
+     "line1.png"
+    ],
+    "argmax": "4/2274",
+    "argmax_mismatches": 4,
+    "steps": 2274,
+    "logits_cos_min": 0.9991985,
+    "logits_cos_global_min": 0.9999567,
+    "logits_cos_global_mean": 0.9999730111111111,
+    "stage_fail_total": 75,
+    "stage_count": 58,
+    "lines_with_stage_failures": [
+     "handwriting_line.png",
+     "line1.png",
+     "line2.png",
+     "line3.png",
+     "line4.png",
+     "line5.png",
+     "line6.png",
+     "line7.png",
+     "line8.png"
+    ]
+   }
+  }
+ },
+ "recommendation": "default F16 (15,853,376 B, lines_exact 9/9, 0/2274 argmax, logits cos_min 0.9999992) is the reference; conservative quant q8_0 (13,047,328 B, 8/9 stress lines, 0/2274 argmax, logits cos_global min 0.9999973, stage row fail 1 on the borderline line1) is the only lossy recipe kept for publication; q8_0+head_f32 is equivalent and larger (13,088,672 B), q6_k (8/9, 0/2274, cos_global 0.999985, 12,329,664 B) and q5_0 (9/9, 1/2274, 67 stage fails) are not published, q5_k/q4_k/q4_0/iq4_nl are clearly worse (3-4/2274 argmax, 55-225 stage fails) and 4-bit needs its own real-handwriting CER gate; F32 (30,175,456 B) reproduces the reference exactly.",
+ "render_note": "The 8 rendered Hebrew lines (tools/render_heocr_lines.py, Arial Hebrew + python-bidi) plus the committed real CC0 handwriting fixture form a quant stress set, never a CER panel."
+}
