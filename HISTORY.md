@@ -1013,6 +1013,19 @@ sentence ends still use it. The original projects' output is not affected.
 - Not run: hosted CI auto-download consumer smoke, WASM; the 48 px CRNN siblings
   (print/modern/pointed/literature/fullypointed/table) remain a separate family.
 
+## Waraqa v1 4-bit real-scan gate — 1 January 2027
+
+- Ran the frozen 185-line real-scan Arabic print panel (WARAQA-02) with the existing 4-bit
+  GGUFs from the 2026-12-31 sweep: `q4_k` norm CER micro/macro 0.0229/0.0231, raw 0.0869,
+  exact 118/185; `q4_0` 0.0229/0.0231, exact 117/185; `iq4_nl` 0.0233/0.0235, exact 117/185;
+  F16 on the same lines 0.0226/0.0229, 121/185. Receipts
+  `tests/results/waraqa/20270101/cer-panel-{q4_k,q4_0,iq4_nl}.json`, panel-summary updated.
+- Published `waraqa-v1-q4_k.gguf` (7,881,440 B, sha256 `eefaa3a0…`, byte-identical reproduce
+  from the published F16) to `cstr/waraqa-v1-GGUF` rev `396c5268` after private upload ->
+  SHA-256 readback -> public -> anonymous readback; updated Hub README/manifest; added registry
+  alias `waraqa-v1-q4_k` pinned to that revision and regenerated `model_hashes.h`. `q4_0` and
+  `iq4_nl` remain measured but unpublished; docs/waraqa-ocr.md and PLAN record the gate.
+
 ## HeOCR 48 px CRNN print family port — 1 January 2027
 
 - Ported all six `heocr.crnn.line.v1` siblings of engine 29: `HeOCR/heocr-reader-print`

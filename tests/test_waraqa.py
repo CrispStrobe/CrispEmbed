@@ -42,6 +42,12 @@ class WaraqaWiring(unittest.TestCase):
             url = base + filename
             self.assertIn(f'"{base}"\n      "{filename}"', mgr)
             self.assertIn(f'{{ "{url}",\n      "{pins[filename]}" }},', header)
+        q4_rev = "396c526824f4e2b4c202c8ed1a35a2a766577039"
+        q4_sha = "eefaa3a0822f410e04893da11f5b13df117f819597b7cda412611e7096c578ff"
+        self.assertIn('{ "waraqa-v1-q4_k", "waraqa-v1-q4_k.gguf"', mgr)
+        q4_base = f"https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/{q4_rev}/"
+        self.assertIn(f'"{q4_base}"\n      "waraqa-v1-q4_k.gguf"', mgr)
+        self.assertIn(f'{{ "{q4_base}waraqa-v1-q4_k.gguf",\n      "{q4_sha}" }},', header)
         self.assertIn("CRISPEMBED_WARAQA_OCR", text("src/crispembed.cpp") + text("examples/cli/main.cpp"))
         arch = text("src/crispembed.cpp")
         self.assertIn('if (arch == "waraqa") return OCR_MODEL_WARAQA;', arch)
@@ -237,7 +243,8 @@ class WaraqaPanel(unittest.TestCase):
         self.assertGreaterEqual(s["coverage"]["ornate_quran_brackets"], 2)
         self.assertEqual([m["id"] for m in s["models"]],
                          ["waraqa-v1-f16", "waraqa-v1-q6_k", "waraqa-v1-q8_0", "tesseract-lstm-ara",
-                          "qari-ocr-0.2.2.1-vl-2b-instruct", "qari-ocr-v0.3-vl-2b-instruct"])
+                          "qari-ocr-0.2.2.1-vl-2b-instruct", "qari-ocr-v0.3-vl-2b-instruct",
+                          "waraqa-v1-q4_k", "waraqa-v1-q4_0", "waraqa-v1-iq4_nl"])
         for m in s["models"]:
             self.assertTrue((ROOT / m["receipt"]).exists())
             d = json.loads(text(m["receipt"]))

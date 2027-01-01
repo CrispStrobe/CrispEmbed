@@ -1731,6 +1731,11 @@ static const ModelEntry k_registry[] = {
       "waraqa-v1-q8_0.gguf",
       "Waraqa v1 Q8_0 Arabic printed-line CTC recognizer (--ocr-engine waraqa)", "13.2 MB", "apache-2.0",
       "https://huggingface.co/cstr/waraqa-v1-GGUF" },
+    { "waraqa-v1-q4_k", "waraqa-v1-q4_k.gguf",
+      "https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/396c526824f4e2b4c202c8ed1a35a2a766577039/"
+      "waraqa-v1-q4_k.gguf",
+      "Waraqa v1 Q4_K Arabic printed-line CTC recognizer (--ocr-engine waraqa)", "7.9 MB", "apache-2.0",
+      "https://huggingface.co/cstr/waraqa-v1-GGUF" },
     // HeOCR Hebrew line reader (HeOCR/heocr-reader-handwriting v1.4, 31.17M,
     // Apache-2.0, HTR-VT + CTC): converted by models/convert-heocr-to-gguf.py
     // and quantized with crispembed-quantize; F16 and Q8_0 published on the Hub
