@@ -101,12 +101,12 @@ struct Graph {
 struct model {
     ggml_backend_t backend = nullptr;
     core_gguf::WeightLoad weights;
-    std::unique_ptr<Graph> production;
-    std::unique_ptr<Graph> diagnostic;
+    std::array<std::unique_ptr<Graph>, max_batch> production;
+    std::array<std::unique_ptr<Graph>, max_batch> diagnostic;
 
     ~model() {
-        production.reset();
-        diagnostic.reset();
+        for (auto & graph : production) graph.reset();
+        for (auto & graph : diagnostic) graph.reset();
         core_gguf::free_weights(weights);
         if (backend) ggml_backend_free(backend);
     }
@@ -124,7 +124,7 @@ struct model {
 };
 
 namespace {
-std::unique_ptr<Graph> build(model & loaded, bool capture) {
+std::unique_ptr<Graph> build(model & loaded, int batch, bool capture) {
     auto graph = std::make_unique<Graph>();
     constexpr size_t capacity = 4096;
     graph->context =
@@ -134,7 +134,7 @@ std::unique_ptr<Graph> build(model & loaded, bool capture) {
     graph->computation = ggml_new_graph_custom(g, capacity, false);
 
     auto input = [&](ggml_type type, int width) {
-        auto * t = ggml_new_tensor_1d(g, type, width);
+        auto * t = ggml_new_tensor_1d(g, type, width * batch);
         ggml_set_input(t);
         return t;
     };
@@ -146,20 +146,28 @@ std::unique_ptr<Graph> build(model & loaded, bool capture) {
         return t;
     };
     auto linear = [&](ggml_tensor * x, const std::string & name, int width) {
-        auto * y = ggml_mul_mat(g, loaded.weight(name + ".weight", x->ne[0], width), x);
-        return ggml_add(g, y, loaded.weight(name + ".bias", width));
+        const int64_t positions = x->ne[1];
+        // Share one weight multiply across all positions and pairs. Keep the
+        // batch axis separate in the attention and convolution graphs.
+        auto * contiguous = ggml_is_contiguous(x) ? x : ggml_cont(g, x);
+        auto * rows = ggml_reshape_2d(g, contiguous, x->ne[0], positions * batch);
+        auto * y = ggml_mul_mat(g, loaded.weight(name + ".weight", x->ne[0], width), rows);
+        y = ggml_add(g, y, loaded.weight(name + ".bias", width));
+        return ggml_reshape_3d(g, y, width, positions, batch);
     };
     auto norm = [&](ggml_tensor * x, const std::string & name) {
         auto * normalized = ggml_norm(g, x, 1e-12f);
         return ggml_add(g, ggml_mul(g, normalized, loaded.weight(name + ".weight", hidden)),
                         loaded.weight(name + ".bias", hidden));
     };
-    auto view = [&](ggml_tensor * x, int length) { return ggml_view_2d(g, x, hidden, length, x->nb[1], 0); };
+    auto view = [&](ggml_tensor * x, int length) {
+        return ggml_view_3d(g, x, hidden, length, batch, x->nb[1], x->nb[2], 0);
+    };
     auto block = [&](ggml_tensor * x, ggml_tensor * mask, const std::string & name, bool cls_only) {
         const int count = int(x->ne[1]);
         auto * residual = cls_only ? view(x, 1) : x;
         auto head_view = [&](ggml_tensor * tensor, int length) {
-            return ggml_reshape_3d(g, ggml_cont(g, tensor), depth, heads, length);
+            return ggml_reshape_4d(g, ggml_cont(g, tensor), depth, heads, length, batch);
         };
         ggml_tensor * q;
         ggml_tensor * k;
@@ -172,19 +180,21 @@ std::unique_ptr<Graph> build(model & loaded, bool capture) {
             auto * qkv = linear(x, name + ".qkv", 3 * hidden);
             auto split = [&](int part) {
                 return head_view(
-                    ggml_view_2d(g, qkv, hidden, count, qkv->nb[1], part * hidden * ggml_element_size(qkv)), count);
+                    ggml_view_3d(g, qkv, hidden, count, batch, qkv->nb[1], qkv->nb[2],
+                                  part * hidden * ggml_element_size(qkv)), count);
             };
             q = split(0);
             k = split(1);
             v = split(2);
         }
-        q = ggml_permute(g, q, 0, 2, 1, 3); // [depth, query positions, heads]
+        q = ggml_permute(g, q, 0, 2, 1, 3); // [depth, query positions, heads, batch]
         k = ggml_permute(g, k, 0, 2, 1, 3);
         v = ggml_cont(g, ggml_permute(g, v, 1, 2, 0, 3)); // [key positions, depth, heads]
         auto * score = ggml_scale(g, ggml_mul_mat(g, k, q), 1.0f / std::sqrt(float(depth)));
-        auto * attended = ggml_mul_mat(g, v, ggml_soft_max(g, ggml_add(g, score, mask)));
+        auto * key_mask = ggml_reshape_4d(g, mask, count, 1, 1, batch);
+        auto * attended = ggml_mul_mat(g, v, ggml_soft_max(g, ggml_add(g, score, key_mask)));
         attended = ggml_cont(g, ggml_permute(g, attended, 0, 2, 1, 3));
-        attended = ggml_reshape_2d(g, attended, hidden, residual->ne[1]);
+        attended = ggml_reshape_3d(g, attended, hidden, residual->ne[1], batch);
         auto * attn = norm(ggml_add(g, residual, linear(attended, name + ".attn_out", hidden)), name + ".attn_norm");
         auto * ffn = ggml_gelu_erf(g, linear(attn, name + ".ffn_in", intermediate));
         return stage(name, norm(ggml_add(g, attn, linear(ffn, name + ".ffn_out", hidden)), name + ".ffn_norm"));
@@ -208,23 +218,25 @@ std::unique_ptr<Graph> build(model & loaded, bool capture) {
     auto * embedded = ggml_add(g, shards[0], loaded.weight("embedding.type", hidden));
     embedded = ggml_add(g, embedded,
                         ggml_get_rows(g, loaded.weight("embedding.position", hidden, sequence), graph->positions));
-    embedded = stage("embedding", norm(embedded, "embedding.norm"));
+    embedded = stage("embedding", norm(ggml_reshape_3d(g, embedded, hidden, sequence, batch), "embedding.norm"));
     auto * initial = block(embedded, graph->char_mask, "initial", false);
 
     // Nonoverlapping frames are contiguous. The converter packs the source
     // convolution weights in [position, channel] order.
-    auto * frames = ggml_reshape_2d(g, initial, hidden * downsample, molecule_count);
+    auto * frames = ggml_reshape_3d(g, initial, hidden * downsample, molecule_count, batch);
     auto * convoluted = ggml_gelu_erf(g, linear(frames, "down.window", hidden));
     auto * molecules = ggml_concat(g, view(initial, 1), view(convoluted, molecule_count - 1), 1);
     molecules = stage("down", norm(molecules, "down.norm"));
     for (int i = 0; i < 12; ++i) {
         molecules = block(molecules, graph->molecule_mask, "molecule." + std::to_string(i), false);
     }
-    auto * gathered = ggml_get_rows(g, molecules, graph->upsample);
-    auto * joined = ggml_concat(g, initial, gathered, 0);
+    auto * molecule_rows = ggml_reshape_2d(g, molecules, hidden, molecule_count * batch);
+    auto * gathered = ggml_get_rows(g, molecule_rows, graph->upsample);
+    auto * joined = ggml_concat(g, initial, ggml_reshape_3d(g, gathered, hidden, sequence, batch), 0);
     auto * padded = ggml_pad_ext(g, joined, 0, 0, 1, 2, 0, 0, 0, 0);
-    auto * windows = ggml_view_2d(g, padded, 2 * hidden * downsample, sequence, padded->nb[1], 0);
-    auto * projected = ggml_gelu_erf(g, linear(ggml_cont(g, windows), "projection.window", hidden));
+    auto * windows = ggml_view_3d(g, padded, 2 * hidden * downsample, sequence, batch,
+                                  padded->nb[1], padded->nb[2], 0);
+    auto * projected = ggml_gelu_erf(g, linear(windows, "projection.window", hidden));
     projected = stage("projection", norm(projected, "projection.norm"));
     auto * cls_output = block(projected, graph->char_mask, "final", true);
     graph->logit = stage("logits", linear(cls_output, "classifier", 1));
@@ -281,51 +293,72 @@ bool encode(const std::string & left, const std::string & right, ids & tokens, i
     return true;
 }
 
-bool infer(model * context, const ids & tokens, const ids & attention, float & logit, activations * trace) {
-    if (!context) return false;
-    try {
+namespace {
+struct BatchInputs {
+    std::array<std::array<int32_t, sequence * max_batch>, shard_count> hashed;
+    std::array<float, sequence * max_batch> char_mask;
+    std::array<float, molecule_count * max_batch> molecule_mask;
+    std::array<int32_t, sequence * max_batch> upsample;
+    std::array<int32_t, sequence * max_batch> positions;
+
+    void add(const frame & pair, size_t batch) {
         int count = 0;
-        for (int value : attention) {
+        for (int value : pair.attention) {
             if (value != 1) break;
             ++count;
         }
-        require(count >= 5 && tokens[0] == cls && tokens[count - 1] == sep, "Invalid CANINE frame");
+        require(count >= 5 && pair.tokens[0] == cls && pair.tokens[count - 1] == sep, "Invalid CANINE frame");
         int separators = 0;
         for (int i = 1; i < count - 1; ++i) {
-            if (tokens[i] == boundary)
+            if (pair.tokens[i] == boundary)
                 ++separators;
             else
-                require(valid_codepoint(tokens[i]), "Invalid CANINE codepoint");
+                require(valid_codepoint(pair.tokens[i]), "Invalid CANINE codepoint");
         }
         require(separators == 1, "Invalid line boundary");
-        auto & cached = trace ? context->diagnostic : context->production;
-        if (!cached) cached = build(*context, trace != nullptr);
-        std::array<float, sequence> char_mask;
-        std::array<float, molecule_count> mol_mask;
-        ids indices;
-        ids positions;
-        mol_mask.fill(blocked);
+        const size_t offset = batch * sequence;
+        const size_t molecule_offset = batch * molecule_count;
+        std::fill_n(molecule_mask.begin() + molecule_offset, molecule_count, blocked);
         for (int i = 0; i < sequence; ++i) {
             const bool keep = i < count;
-            require(keep || (attention[i] == 0 && tokens[i] == 0), "Invalid padding");
-            char_mask[i] = keep ? 0.0f : blocked;
-            if (keep) mol_mask[i / downsample] = 0.0f;
-            indices[i] = std::min(i / downsample + 1, molecule_count - 1);
-            positions[i] = i;
+            require(keep || (pair.attention[i] == 0 && pair.tokens[i] == 0), "Invalid padding");
+            char_mask[offset + i] = keep ? 0.0f : blocked;
+            if (keep) molecule_mask[molecule_offset + i / downsample] = 0.0f;
+            upsample[offset + i] = int32_t(molecule_offset) + std::min(i / downsample + 1, molecule_count - 1);
+            positions[offset + i] = i;
         }
         for (int shard = 0; shard < shard_count; ++shard) {
-            ids hashed;
-            for (int i = 0; i < sequence; ++i) hashed[i] = ((tokens[i] + 1) * primes[shard]) % bucket_count;
-            ggml_backend_tensor_set(cached->hashed[shard], hashed.data(), 0, sizeof(hashed));
+            for (int i = 0; i < sequence; ++i) {
+                hashed[shard][offset + i] = ((pair.tokens[i] + 1) * primes[shard]) % bucket_count;
+            }
         }
-        ggml_backend_tensor_set(cached->char_mask, char_mask.data(), 0, sizeof(char_mask));
-        ggml_backend_tensor_set(cached->molecule_mask, mol_mask.data(), 0, sizeof(mol_mask));
-        ggml_backend_tensor_set(cached->upsample, indices.data(), 0, sizeof(indices));
-        ggml_backend_tensor_set(cached->positions, positions.data(), 0, sizeof(positions));
+    }
+
+    void upload(Graph & graph) const {
+        auto set = [](ggml_tensor * tensor, const auto & values) {
+            ggml_backend_tensor_set(tensor, values.data(), 0, ggml_nbytes(tensor));
+        };
+        for (int shard = 0; shard < shard_count; ++shard) set(graph.hashed[shard], hashed[shard]);
+        set(graph.char_mask, char_mask);
+        set(graph.molecule_mask, molecule_mask);
+        set(graph.upsample, upsample);
+        set(graph.positions, positions);
+    }
+};
+} // namespace
+
+bool infer_batch(model * context, const frame * frames, size_t count, float * logits, activations * trace) {
+    if (!context || !frames || !logits || count == 0 || count > max_batch) return false;
+    try {
+        BatchInputs inputs;
+        for (size_t i = 0; i < count; ++i) inputs.add(frames[i], i);
+        auto & cached = (trace ? context->diagnostic : context->production)[count - 1];
+        if (!cached) cached = build(*context, int(count), trace != nullptr);
+        inputs.upload(*cached);
         require(ggml_backend_graph_compute(context->backend, cached->computation) == GGML_STATUS_SUCCESS,
                 "CANINE graph compute failed");
-        ggml_backend_tensor_get(cached->logit, &logit, 0, sizeof(logit));
-        require(std::isfinite(logit), "Nonfinite CANINE logit");
+        ggml_backend_tensor_get(cached->logit, logits, 0, count * sizeof(*logits));
+        for (size_t i = 0; i < count; ++i) require(std::isfinite(logits[i]), "Nonfinite CANINE logit");
         if (trace) {
             for (auto & stage : cached->stages) {
                 auto & out = (*trace)[stage.first];
@@ -340,6 +373,11 @@ bool infer(model * context, const ids & tokens, const ids & attention, float & l
         std::fprintf(stderr, "CANINE: %s\n", error.what());
         return false;
     }
+}
+
+bool infer(model * context, const ids & tokens, const ids & attention, float & logit, activations * trace) {
+    const frame pair{ tokens, attention };
+    return infer_batch(context, &pair, 1, &logit, trace);
 }
 
 double probability(float logit) {

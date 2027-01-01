@@ -2,6 +2,7 @@
 #include "salamanca_canine.h"
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -14,6 +15,7 @@ namespace {
 struct Options {
     std::string reference;
     int threads = 2;
+    int batch_size = 1;
     float final_cosine = 0.99f;
     float max_logit_error = 2e-4f;
 };
@@ -28,6 +30,8 @@ Options parse(int argc, char ** argv) {
             result.reference = value;
         else if (option == "--threads")
             result.threads = std::stoi(value);
+        else if (option == "--batch-size")
+            result.batch_size = std::stoi(value);
         else if (option == "--final-cosine")
             result.final_cosine = std::stof(value);
         else if (option == "--max-logit-error")
@@ -35,7 +39,8 @@ Options parse(int argc, char ** argv) {
         else
             throw std::runtime_error("Unknown option " + option);
     }
-    if (result.threads < 1 || !(result.final_cosine > 0 && result.final_cosine <= 1) ||
+    if (result.threads < 1 || result.batch_size < 1 || result.batch_size > salamanca_canine::max_batch ||
+        !(result.final_cosine > 0 && result.final_cosine <= 1) ||
         !(std::isfinite(result.max_logit_error) && result.max_logit_error > 0)) {
         throw std::runtime_error("Invalid thread or numeric gate");
     }
@@ -45,7 +50,7 @@ Options parse(int argc, char ** argv) {
 int run(int argc, char ** argv) {
     if (argc < 3) {
         std::fprintf(stderr,
-                     "usage: %s <model.gguf> <pairs.tsv> [--threads N] [--reference ref.gguf] "
+                     "usage: %s <model.gguf> <pairs.tsv> [--threads N] [--batch-size N] [--reference ref.gguf] "
                      "[--final-cosine X] [--max-logit-error X]\n",
                      argv[0]);
         return 2;
@@ -67,6 +72,29 @@ int run(int argc, char ** argv) {
     size_t pairs = 0;
     size_t mismatches = 0;
     size_t sign_mismatches = 0;
+    std::array<salamanca_canine::frame, salamanca_canine::max_batch> frames;
+    std::array<std::string, salamanca_canine::max_batch> labels;
+    size_t pending = 0;
+    auto score_batch = [&]() {
+        std::array<float, salamanca_canine::max_batch> logits;
+        if (!salamanca_canine::infer_batch(model.get(), frames.data(), pending, logits.data(), compare ? &trace : nullptr))
+            return false;
+        for (size_t i = 0; i < pending; ++i, ++pairs) {
+            const float logit = logits[i];
+            const double probability = salamanca_canine::probability(logit);
+            const bool join = probability >= salamanca_canine::threshold;
+            if (compare && std::signbit(logit) != std::signbit(source_logits.first[pairs])) ++sign_mismatches;
+            if (compare && join != (source_joins.first[pairs] == 1)) {
+                ++mismatches;
+                std::fprintf(stderr, "CANINE decision mismatch %s, threshold margins native=%.9g source=%.9g\n",
+                             labels[i].c_str(), probability - salamanca_canine::threshold,
+                             salamanca_canine::probability(source_logits.first[pairs]) - salamanca_canine::threshold);
+            }
+            std::printf("%s\t%.9g\t%.9g\t%d\n", labels[i].c_str(), double(logit), probability, int(join));
+        }
+        pending = 0;
+        return true;
+    };
     std::string line;
     const auto start = std::chrono::steady_clock::now();
     while (std::getline(input, line)) {
@@ -76,43 +104,33 @@ int run(int argc, char ** argv) {
         if (first == 0 || second == std::string::npos || line.find('\t', second + 1) != std::string::npos) {
             throw std::runtime_error("Expected TSV rows with id, left, and right");
         }
-        const auto id = line.substr(0, first);
-        salamanca_canine::ids tokens;
-        salamanca_canine::ids attention;
-        if (!salamanca_canine::encode(line.substr(first + 1, second - first - 1), line.substr(second + 1), tokens,
-                                      attention)) {
-            throw std::runtime_error("Invalid tokenizer input " + id);
+        labels[pending] = line.substr(0, first);
+        auto & pair = frames[pending];
+        if (!salamanca_canine::encode(line.substr(first + 1, second - first - 1), line.substr(second + 1),
+                                     pair.tokens, pair.attention)) {
+            throw std::runtime_error("Invalid tokenizer input " + labels[pending]);
         }
         if (compare) {
-            const auto offset = pairs * salamanca_canine::sequence;
-            if (source_ids.second < offset + tokens.size() || source_mask.second < offset + attention.size() ||
-                source_joins.second <= pairs || source_logits.second <= pairs) {
-                throw std::runtime_error("Missing source inputs " + id);
+            const size_t index = pairs + pending;
+            const size_t offset = index * salamanca_canine::sequence;
+            if (source_ids.second < offset + pair.tokens.size() || source_mask.second < offset + pair.attention.size() ||
+                source_joins.second <= index || source_logits.second <= index) {
+                throw std::runtime_error("Missing source inputs " + labels[pending]);
             }
-            for (size_t i = 0; i < tokens.size(); ++i) {
-                if (tokens[i] != source_ids.first[offset + i] || attention[i] != source_mask.first[offset + i]) {
-                    throw std::runtime_error("Source token or mask mismatch " + id);
+            for (size_t i = 0; i < pair.tokens.size(); ++i) {
+                if (pair.tokens[i] != source_ids.first[offset + i] || pair.attention[i] != source_mask.first[offset + i]) {
+                    throw std::runtime_error("Source token or mask mismatch " + labels[pending]);
                 }
             }
         }
-        float logit;
-        if (!salamanca_canine::infer(model.get(), tokens, attention, logit, compare ? &trace : nullptr)) return 4;
-        const double probability = salamanca_canine::probability(logit);
-        const bool join = probability >= salamanca_canine::threshold;
-        if (compare && std::signbit(logit) != std::signbit(source_logits.first[pairs])) ++sign_mismatches;
-        if (compare && join != (source_joins.first[pairs] == 1)) {
-            ++mismatches;
-            std::fprintf(stderr, "CANINE decision mismatch %s, threshold margins native=%.9g source=%.9g\n", id.c_str(),
-                         probability - salamanca_canine::threshold,
-                         salamanca_canine::probability(source_logits.first[pairs]) - salamanca_canine::threshold);
-        }
-        std::printf("%s\t%.9g\t%.9g\t%d\n", id.c_str(), double(logit), probability, int(join));
-        ++pairs;
+        ++pending;
+        if (pending == size_t(options.batch_size) && !score_batch()) return 4;
     }
+    if (pending && !score_batch()) return 4;
     if (pairs == 0) throw std::runtime_error("No input pairs");
     const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
-    std::fprintf(stderr, "CANINE pairs=%zu threads=%d seconds=%.5f pairs_per_second=%.4f\n", pairs, options.threads,
-                 seconds, pairs / seconds);
+    std::fprintf(stderr, "CANINE pairs=%zu threads=%d seconds=%.5f pairs_per_second=%.4f batch_size=%d\n",
+                 pairs, options.threads, seconds, pairs / seconds, options.batch_size);
     if (!compare) return 0;
     if (source_joins.second != pairs || source_logits.second != pairs ||
         source_ids.second != pairs * salamanca_canine::sequence ||
