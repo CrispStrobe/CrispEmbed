@@ -689,6 +689,18 @@
             "4651fb005150d2d0639d64af06405774388609c8 Record paired CPU decodes, language filters and full alias smoke outcomes"
           ],
           "reason": "Add opt-in row-parallel quantization (--threads / CRISPEMBED_QUANTIZE_THREADS, default 1, byte-identical output)"
+        },
+        {
+          "from_sha256": "6a6c54de32a94157a7793692fae93b6590f68d15299774d40f2b07619fa435ed",
+          "to_sha256": "25891660f7a0781b744830788d676c95c2688bc74479690800f0e9e3f5dc6003",
+          "to_blob": "d0d7a12a86b08a2e3e5880ccc405b368422e7608",
+          "recorded_at_commit": "6fb28a283c66ad3a23c09b6ac263e8ac7afb990b",
+          "recorded": "2027-01-01",
+          "changed_by": [
+            "3336cfc6b51cface6b1cb9f34b921fad18b73412 Add Muharaf Arabic handwriting line OCR engine (engine 31, HTR-09)",
+            "621ca789af65f73f97bbceb23a2646b3d642a021 feat(quantize): add opt-in row-parallel quantization (--threads / CRISPEMBED_QUANTIZE_THREADS)"
+          ],
+          "reason": "HTR-09 Muharaf: new muharaf arch keeps 4-D conv tensors in F16 under --fp16 and bypasses the OXR conv-shape rewrite (default-off engine path; Qwen3.5-OCR behavior unchanged)"
         }
       ]
     }
