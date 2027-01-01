@@ -2,6 +2,10 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
+## Georges contextual safeguards
+
+- Check whether a verb suggestion conflicts with local pronoun evidence in the citation inventory. Use shared morphology across lemmas, abstain on conflicts without inventing a replacement, and compare the earlier evaluations with new passages and live reader calls.
+
 ## Shorter waits for ordinary CI — 26 December 2026
 
 - Verify [#365](https://github.com/CrispStrobe/CrispEmbed/pull/365) on
