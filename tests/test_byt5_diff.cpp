@@ -2,6 +2,7 @@
 
 #include "pix2struct.h"
 #include "crispembed_diff.h"
+#include "core/clean_exit.h"
 
 #include <array>
 #include <chrono>
@@ -45,7 +46,7 @@ void report(const char * name, const crispembed_diff::Ref & ref, const float * d
 
 } // namespace
 
-int main(int argc, char ** argv) {
+static int crispembed_test_main(int argc, char ** argv) {
     if (argc != 5 && argc != 6) {
         std::cerr << "usage: test-byt5-diff MODEL INPUT_UTF8 OUTPUT_DIR MAX_NEW_TOKENS [REFERENCE_DIR]\n";
         return 2;
@@ -111,4 +112,8 @@ int main(int argc, char ** argv) {
               << ",\"cross_setup_ms\":" << measured[0] << ",\"initial_step_ms\":" << measured[1]
               << ",\"subsequent_steps_ms\":" << measured[2] << ",\"subsequent_steps\":" << output_count - 2 << "}\n";
     return dump(out / "output.txt", decoded.data(), decoded.size()) ? 0 : 1;
+}
+
+int main(int argc, char ** argv) {
+    core_util::clean_exit(crispembed_test_main(argc, argv));
 }

@@ -1,3 +1,4 @@
+#include "core/clean_exit.h"
 #include "core/token_utf8.h"
 #include "pix2struct.h"
 
@@ -25,7 +26,7 @@ bool valid_utf8(const std::string & text) {
 
 } // namespace
 
-int main(int argc, char ** argv) {
+static int run(int argc, char ** argv) {
     if (argc < 2 || argc > 3 || std::strcmp(argv[1], "--help") == 0) {
         std::fprintf(stderr, "Usage: crispembed-byt5 MODEL.gguf [UTF8_FILE|-]\n");
         return argc == 2 && std::strcmp(argv[1], "--help") == 0 ? 0 : 2;
@@ -59,6 +60,11 @@ int main(int argc, char ** argv) {
         result += static_cast<char>(ids[i] - 3);
     }
     if (!valid_utf8(result)) return fail("output contains malformed UTF-8");
-    if (std::fwrite(result.data(), 1, result.size(), stdout) != result.size()) return fail("cannot write output");
+    if (std::fwrite(result.data(), 1, result.size(), stdout) != result.size() || std::fflush(stdout) != 0)
+        return fail("cannot write output");
     return 0;
+}
+
+int main(int argc, char ** argv) {
+    core_util::clean_exit(run(argc, argv));
 }
