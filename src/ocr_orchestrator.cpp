@@ -375,10 +375,13 @@ struct context {
     std::string ovis3_model_path;
     minicpm_ocr_context * minicpm = nullptr; // experimental MiniCPM-OCR-1.0
     std::string minicpm_model_path;
-    lightonocr_context * locr = nullptr;         // LightOnOCR (Pixtral ViT + Qwen3)
-    lfm2_vl_ocr_context * lfm2vl = nullptr;      // LFM2.5-VL (SigLIP2 NaFlex multi-tile)
-    unlimited_ocr_context * uocr = nullptr;      // Unlimited-OCR (SAM + CLIP + MoE)
-    void * unified = nullptr;                    // metadata-dispatched OCR model
+    lightonocr_context * locr = nullptr;    // LightOnOCR (Pixtral ViT + Qwen3)
+    lfm2_vl_ocr_context * lfm2vl = nullptr; // LFM2.5-VL (SigLIP2 NaFlex multi-tile)
+    unlimited_ocr_context * uocr = nullptr; // Unlimited-OCR (SAM + CLIP + MoE)
+    void * unified = nullptr;               // metadata-dispatched OCR model
+    std::string unified_path;
+    bool unified_custom_prompt = false;
+    int unified_cap = 0;
     ocr_detect::context * tess_det = nullptr;    // DBNet detection for the tesseract engine
     ppocrv6_det::context * tess_ppdet = nullptr; // PP-OCRv6 detection for the tesseract engine (CJK line boxes)
     tesseract_lstm_context * tess = nullptr;     // Tesseract-LSTM line recognizer
@@ -2396,12 +2399,21 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         return out;
     }
     case engine::unified: {
+        // A chain can use different GGUFs or restore engine defaults between
+        // stages. Not every backend supports resetting a prior override.
+        if (ctx->unified &&
+            (ctx->unified_path != st.model_a || (ctx->unified_cap > 0 && st.params.vlm_max_tokens <= 0) ||
+             (ctx->unified_custom_prompt && st.params.vlm_prompt.empty()))) {
+            crispembed_ocr_model_free(ctx->unified);
+            ctx->unified = nullptr;
+        }
         if (!ctx->unified) {
             if (st.model_a.empty()) {
                 ctx->stage_error = "unified OCR stage missing model_a";
                 fprintf(stderr, "ocr_orchestrator: unified OCR stage missing model_a\n");
                 return {};
             }
+            ctx->unified_path = st.model_a;
             ctx->unified = crispembed_ocr_model_init(st.model_a.c_str(), ctx->n_threads);
             if (!ctx->unified) {
                 ctx->stage_error = "unified OCR model initialization failed";
@@ -2411,8 +2423,14 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         }
         // The unified dispatcher hides which model it loaded, so both knobs go
         // through its own setters (no-ops on engines without the concept).
-        if (st.params.vlm_max_tokens > 0) crispembed_ocr_model_set_max_tokens(ctx->unified, st.params.vlm_max_tokens);
-        if (!st.params.vlm_prompt.empty()) crispembed_ocr_model_set_prompt(ctx->unified, st.params.vlm_prompt.c_str());
+        ctx->unified_cap = st.params.vlm_max_tokens;
+        ctx->unified_custom_prompt = !st.params.vlm_prompt.empty();
+        if (ctx->unified_cap > 0) crispembed_ocr_model_set_max_tokens(ctx->unified, ctx->unified_cap);
+        if (ctx->unified_custom_prompt &&
+            !crispembed_ocr_model_set_prompt(ctx->unified, st.params.vlm_prompt.c_str())) {
+            ctx->stage_error = "unified OCR model rejected the custom prompt";
+            return {};
+        }
         int w = pw, h = ph;
         unsigned char * loaded = nullptr;
         const unsigned char * img = px;

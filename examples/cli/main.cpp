@@ -2596,7 +2596,8 @@ static int cli_main(int argc, char ** argv) {
             }
             if (pctx) crispembed_punct_free(pctx);
         } else if (recognition_failed) {
-            fprintf(stderr, "error: OCR recognition failed\n");
+            const char * error = crispembed_ocr_model_last_error(octx);
+            fprintf(stderr, "error: OCR recognition failed%s%s\n", error && *error ? ": " : "", error ? error : "");
         }
         crispembed_ocr_model_free(octx);
         return recognition_failed ? 1 : 0;

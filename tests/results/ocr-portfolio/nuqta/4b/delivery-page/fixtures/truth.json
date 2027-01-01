@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "design": "Two-column Arabic delivery register",
+  "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+  "reading_order": "whole right column, then whole left column",
+  "text": "سجل التسليم\nالمخزن\nصندوق ٧٢\nرف ٤١\nالمكتب\nملف ٨٣\nدرج ٢٦\nالمجموع ٤",
+  "alternate_paired_rows_text": "سجل التسليم\nالمخزن\nالمكتب\nصندوق ٧٢\nملف ٨٣\nرف ٤١\nدرج ٢٦\nالمجموع ٤",
+  "boxes": [
+    {
+      "text": "سجل التسليم",
+      "x": 382,
+      "y": 54,
+      "font_px": 29
+    },
+    {
+      "text": "المخزن",
+      "x": 373,
+      "y": 155,
+      "font_px": 22
+    },
+    {
+      "text": "صندوق ٧٢",
+      "x": 373,
+      "y": 244,
+      "font_px": 22
+    },
+    {
+      "text": "رف ٤١",
+      "x": 373,
+      "y": 328,
+      "font_px": 22
+    },
+    {
+      "text": "المكتب",
+      "x": 178,
+      "y": 155,
+      "font_px": 22
+    },
+    {
+      "text": "ملف ٨٣",
+      "x": 178,
+      "y": 244,
+      "font_px": 22
+    },
+    {
+      "text": "درج ٢٦",
+      "x": 178,
+      "y": 328,
+      "font_px": 22
+    },
+    {
+      "text": "المجموع ٤",
+      "x": 375,
+      "y": 482,
+      "font_px": 24
+    }
+  ],
+  "images": {
+    "full": {
+      "size": [
+        1248,
+        1824
+      ],
+      "png_sha256": "7c30a8761ef1733db17ccab869bc987bcc2127425022fe6ead68d5e78650e587",
+      "rgb_sha256": "589aef97a531c01363808efd0d10ef9d1ce4d2f196194045624cac593f90798a"
+    },
+    "bounded": {
+      "size": [
+        416,
+        608
+      ],
+      "png_sha256": "66fe43802ae59455be7ec3513efd341a001af492e95ae349fe6fea739a1ca962",
+      "rgb_sha256": "8eae0995f41deff37c9c0bf0827f36b4a53b60bb527596cbfe231ea7f2bb67eb"
+    }
+  }
+}

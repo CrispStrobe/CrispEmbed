@@ -470,6 +470,9 @@ list(APPEND CRISPEMBED_SOURCES src/got_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lfm2_vl_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lightonocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lighton4b_physical_gdn_source_ops.cpp src/lighton4b_physical_q6_tiled.cpp src/qwen35_delta.cpp src/qwen35_linear.cpp src/qwen35_attention.cpp src/qwen35_decoder.cpp src/qwen35_vision.cpp src/lighton4b_vision_owner.cpp src/qwen35_norm.cpp src/qwen35_profile.cpp src/qwen35_positions.cpp src/qwen35_image.cpp src/lighton4b_pillow_resize.cpp src/lighton4b_physical_f16_vision.cpp src/qwen35_tokenizer.cpp src/qwen35_ocr.cpp)
+if(NOT EMSCRIPTEN)
+    list(APPEND CRISPEMBED_SOURCES src/nuqta_ocr_native.cpp)
+endif()
 # Main native/WASM shared decoder resolves the helper to its closed stub. The
 # supported private ABI definition remains PRIVATE to crispembed-qwen35-delta.
 list(APPEND CRISPEMBED_SOURCES src/lighton4b_physical_f16_attention.cpp)
@@ -1420,6 +1423,13 @@ target_link_libraries(clip-text-dump-ids PRIVATE crispembed)
 
 add_executable(test-clip-text-diff tests/test_clip_text_diff.cpp)
 target_link_libraries(test-clip-text-diff PRIVATE crispembed)
+
+add_executable(test-tesseract-rtl-order tests/test_tesseract_rtl_order.cpp)
+target_include_directories(test-tesseract-rtl-order PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+add_executable(test-tesseract-rtl-order-scores EXCLUDE_FROM_ALL tests/test_tesseract_rtl_order_scores.cpp)
+target_include_directories(test-tesseract-rtl-order-scores PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-tesseract-rtl-order-scores PRIVATE crispembed)
 
 add_executable(test-tesseract-lstm-diff tests/test_tesseract_lstm_diff.cpp)
 target_include_directories(test-tesseract-lstm-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)

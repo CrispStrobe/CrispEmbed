@@ -1,0 +1,3688 @@
+{
+  "version": 1,
+  "hashes": {
+    "build/test-nuqta-ocr-diff": "567354e9173dfb7cfc09d210076b4185bac9f57cfa5adb8b88190f0cbb0ab972",
+    "invoice/vision23.gguf": "b3ef69bcac7fd10dd4c1e487dce6314eaf9b6f4989bfaa66da6e3bcd0a151751",
+    "room/vision23.gguf": "87c106d09afda63bdf509d1f5e198829b38d37ab4f313c9f1e9f54c1aa1a940c",
+    "f16.gguf": "11e2dab393a59eeb82030463e8cf2f447d453b928158d12ccf22153ec5a47396",
+    "f32.gguf": "0834797bc76600b2239dfbae71649c72a581b6fb5907d7fe8126334be7954ecc"
+  },
+  "cases": {
+    "invoice": {
+      "source": {
+        "version": 1,
+        "revision": "fc8aea831e4280bbe6bd34418ad7d4bcd321e516",
+        "torch": "2.11.0+cpu",
+        "patches": 336,
+        "original_sha256": "dd1d5db42e8b5c5d4dc6d226fd276c8ec7e89c5e368a98a7b4d0ea5b24ff14a5",
+        "sha256": "b3ef69bcac7fd10dd4c1e487dce6314eaf9b6f4989bfaa66da6e3bcd0a151751",
+        "tensors": 28,
+        "bitwise_anchors_per_backend": 5,
+        "layout": "numpy C",
+        "dtype": "float32",
+        "taps": {
+          "input.pixel_values": {
+            "shape": [
+              336,
+              1536
+            ],
+            "sha256": "80acb0443099e3dc9373d113ad01068bc6ca8d51c6240b15157cb8c832a7cbf5"
+          },
+          "input.image_grid_thw": {
+            "shape": [
+              1,
+              3
+            ],
+            "sha256": "ea5cc09dbd9b31e3a12453940f6ad901120c862c8fa1c9d0181fd0ec6c72077c"
+          },
+          "prefill.vision.layer.22": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "806f7bcd9116eb59d0a6ea5171607bc2a0f7b59991141a3458e88144976007b0"
+          },
+          "prefill.vision.layer.23": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "9d07e9bfe20eb45e3ae36c7893ed13106af5d70b6cd6fa1c7e813b92509661a2"
+          },
+          "prefill.vision.rotary_cos": {
+            "shape": [
+              336,
+              64
+            ],
+            "sha256": "dfc8037065c1a8c824662ff119925f35db16fd4ebda794c8188fe21f7f5675eb"
+          },
+          "prefill.vision.rotary_sin": {
+            "shape": [
+              336,
+              64
+            ],
+            "sha256": "35b8b61c5d84caa8798fdbd52f81e37dbad2415e9ec1ff49b95f3569549e935d"
+          },
+          "prefill.vision.merger": {
+            "shape": [
+              84,
+              2560
+            ],
+            "sha256": "0c605d96728fee9f9ae2b789c317dc15567c35fd23d3cd5cbae252be18a4bae3"
+          },
+          "backend_off.vision.layer.22": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "8eea9be6a19bd2293ebc15435ec38e5cf04ca10734f1c751e23d397ecf33a3f5"
+          },
+          "backend_off.vision.layer.23": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "7d1282c8b1e907549d6ac8fa6e7deb934f32889734c02b21411776e29501babc"
+          },
+          "backend_off.vision.rotary_cos": {
+            "shape": [
+              336,
+              64
+            ],
+            "sha256": "dfc8037065c1a8c824662ff119925f35db16fd4ebda794c8188fe21f7f5675eb"
+          },
+          "backend_off.vision.rotary_sin": {
+            "shape": [
+              336,
+              64
+            ],
+            "sha256": "35b8b61c5d84caa8798fdbd52f81e37dbad2415e9ec1ff49b95f3569549e935d"
+          },
+          "backend_off.vision.merger": {
+            "shape": [
+              84,
+              2560
+            ],
+            "sha256": "5c66e44ea0b91e30f88e2c3b6c956f8aa8c78e783ac88cd062d56033495e4917"
+          },
+          "prefill.vision.probe.23.norm1": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "8bfdb8cbea4db2340db9e4ad8ea16335b8042b5a64c24214a23b9836cb996b3a"
+          },
+          "prefill.vision.probe.23.qkv": {
+            "shape": [
+              336,
+              3072
+            ],
+            "sha256": "0aac3bc7b3e01f5360c3d1ae4edac7c0c5c089f1e4c2eeea9cd00fcb9937d47a"
+          },
+          "prefill.vision.probe.23.pooled": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "e6d8b76f5ac29cc3ce57b62d4d9a8491c3e8988828a99e01cab22142c7e3a155"
+          },
+          "prefill.vision.probe.23.attention": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "2c3b9df84149f75fc68a882e4f80a65a848f9f51f5bd97af79f6a2a2f9ebd1bf"
+          },
+          "prefill.vision.probe.23.norm2": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "ecaa6794bb68af0b9603a7d3aff7b12d69ee65db3212d06207672975cf50cc47"
+          },
+          "prefill.vision.probe.23.up": {
+            "shape": [
+              336,
+              4096
+            ],
+            "sha256": "ae9efc5e8c42dae80f95e76704f3865aba1278423a0acb1a18e4d8dd6078a5aa"
+          },
+          "prefill.vision.probe.23.activation": {
+            "shape": [
+              336,
+              4096
+            ],
+            "sha256": "53dd31c69e26be58fe61e3b867347062a4df7bec8b2d3cb10403365cb0d3f116"
+          },
+          "prefill.vision.probe.23.down": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "40aa6e05813525c33fc4f1f44f44a40940adb3f6de5c5aa00d5ae3562488f89e"
+          },
+          "backend_off.vision.probe.23.norm1": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "f80d542e706f3169825e00a2cf6cf240df11941b8504c6483c55f2b1935ec1c5"
+          },
+          "backend_off.vision.probe.23.qkv": {
+            "shape": [
+              336,
+              3072
+            ],
+            "sha256": "09f455e4e7f9f35d0cd6ba0c6d6153a3b0b2c0ce8d17d52d2105b6833963dfa2"
+          },
+          "backend_off.vision.probe.23.pooled": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "60a6ee9bcf7bf3732d9c69839c796b648b9d6727a4d423f2065dd057305a1f5e"
+          },
+          "backend_off.vision.probe.23.attention": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "d17587b9c3722a87e1ff192c38b8bbde624acd188d57175d4de5c3c91692dbd1"
+          },
+          "backend_off.vision.probe.23.norm2": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "ac3bb8ecabd722d635d77fd737639d5d3de5e2f734eede5bc79309f80fcb8389"
+          },
+          "backend_off.vision.probe.23.up": {
+            "shape": [
+              336,
+              4096
+            ],
+            "sha256": "5295c5a2b0977f6ae75207b0888c6f780ae9f07aced019470375200d17acdca1"
+          },
+          "backend_off.vision.probe.23.activation": {
+            "shape": [
+              336,
+              4096
+            ],
+            "sha256": "3642e8ddbc4ffec7254c6be5f3b6bf9e28f4ef93c0cd894853f008a588f39b2e"
+          },
+          "backend_off.vision.probe.23.down": {
+            "shape": [
+              336,
+              1024
+            ],
+            "sha256": "bd4e03d17486d6a8fc1b9b9b1491714b59ba9f12ed16b9f08c57954910a410a0"
+          }
+        }
+      },
+      "variants": {
+        "f16": {
+          "log_sha256": "72ed7f49c5e1071551e3ec709587ad82a4f93b7349ca17baaa701df5628b96a3",
+          "comparisons": 22,
+          "strict_failures": 4,
+          "calibrated_failures": 1,
+          "rows": {
+            "prefill.vision.layer.22": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00233459473,
+              "mean_abs": 1.53672693e-06,
+              "rms": 5.13605619e-06,
+              "native_norm": 742.796448,
+              "ref_norm": 742.797058,
+              "elements": 344064,
+              "max_error_row": 98,
+              "strict": false
+            },
+            "prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.052734375,
+              "mean_abs": 1.09764114e-05,
+              "rms": 0.000142254139,
+              "native_norm": 21165.5254,
+              "ref_norm": 21165.5273,
+              "elements": 344064,
+              "max_error_row": 266,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0166015625,
+                "max_ratio": 1.49800266,
+                "absolute_limit": 0.035203125,
+                "passed": false
+              }
+            },
+            "prefill.vision.merger": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.14576721e-05,
+              "mean_abs": 1.32345164e-07,
+              "rms": 3.21144512e-07,
+              "native_norm": 46.463604,
+              "ref_norm": 46.4636269,
+              "elements": 215040,
+              "max_error_row": 57,
+              "strict": true
+            },
+            "prefill.vision.rotary_cos": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 4.50693616e-09,
+              "rms": 1.63142921e-08,
+              "native_norm": 132.652695,
+              "ref_norm": 132.652695,
+              "elements": 21504,
+              "max_error_row": 1,
+              "strict": true
+            },
+            "prefill.vision.rotary_sin": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 9.04124331e-10,
+              "rms": 6.76491974e-09,
+              "native_norm": 62.508091,
+              "ref_norm": 62.508091,
+              "elements": 21504,
+              "max_error_row": 16,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.33514404e-05,
+              "mean_abs": 3.24085249e-07,
+              "rms": 4.78208335e-07,
+              "native_norm": 863.152222,
+              "ref_norm": 863.152222,
+              "elements": 344064,
+              "max_error_row": 224,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.33786011e-06,
+              "mean_abs": 1.71971053e-07,
+              "rms": 2.33965196e-07,
+              "native_norm": 1322.96045,
+              "ref_norm": 1322.96045,
+              "elements": 1032192,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 7.15255737e-06,
+              "mean_abs": 1.89621346e-07,
+              "rms": 3.237013e-07,
+              "native_norm": 453.724854,
+              "ref_norm": 453.724854,
+              "elements": 344064,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.92062759e-06,
+              "mean_abs": 1.21524764e-07,
+              "rms": 1.64153946e-07,
+              "native_norm": 318.053864,
+              "ref_norm": 318.053864,
+              "elements": 344064,
+              "max_error_row": 111,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000305175781,
+              "mean_abs": 1.65563995e-06,
+              "rms": 2.46353852e-06,
+              "native_norm": 4761.14648,
+              "ref_norm": 4761.14648,
+              "elements": 344064,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000122070312,
+              "mean_abs": 8.22283141e-07,
+              "rms": 1.2345123e-06,
+              "native_norm": 10154.5645,
+              "ref_norm": 10154.5645,
+              "elements": 1376256,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-07,
+              "mean_abs": 2.3734481e-09,
+              "rms": 1.68368093e-08,
+              "native_norm": 5735.39307,
+              "ref_norm": 5735.39307,
+              "elements": 1376256,
+              "max_error_row": 4,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00048828125,
+              "mean_abs": 3.65710662e-07,
+              "rms": 3.05276944e-06,
+              "native_norm": 21028.1152,
+              "ref_norm": 21028.1152,
+              "elements": 344064,
+              "max_error_row": 93,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.33514404e-05,
+              "mean_abs": 3.24085249e-07,
+              "rms": 4.78208335e-07,
+              "native_norm": 863.152222,
+              "ref_norm": 863.152222,
+              "elements": 344064,
+              "max_error_row": 224,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.82797623e-06,
+              "mean_abs": 2.76609541e-07,
+              "rms": 3.92760541e-07,
+              "native_norm": 1322.96045,
+              "ref_norm": 1322.96045,
+              "elements": 1032192,
+              "max_error_row": 302,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 9.53674316e-06,
+              "mean_abs": 3.24615456e-07,
+              "rms": 4.99673604e-07,
+              "native_norm": 453.724884,
+              "ref_norm": 453.724854,
+              "elements": 344064,
+              "max_error_row": 57,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 6.67572021e-06,
+              "mean_abs": 3.0329943e-07,
+              "rms": 3.98968808e-07,
+              "native_norm": 318.053894,
+              "ref_norm": 318.053864,
+              "elements": 344064,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000305175781,
+              "mean_abs": 2.77304503e-06,
+              "rms": 3.73813191e-06,
+              "native_norm": 4761.14648,
+              "ref_norm": 4761.14648,
+              "elements": 344064,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000457763672,
+              "mean_abs": 1.81970938e-06,
+              "rms": 3.43953525e-06,
+              "native_norm": 10154.5645,
+              "ref_norm": 10154.5645,
+              "elements": 1376256,
+              "max_error_row": 57,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000457763672,
+              "mean_abs": 2.27838328e-07,
+              "rms": 2.36528194e-06,
+              "native_norm": 5735.39453,
+              "ref_norm": 5735.39307,
+              "elements": 1376256,
+              "max_error_row": 57,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00341796875,
+              "mean_abs": 1.92921561e-06,
+              "rms": 1.77725415e-05,
+              "native_norm": 21028.1211,
+              "ref_norm": 21028.1152,
+              "elements": 344064,
+              "max_error_row": 57,
+              "strict": false
+            },
+            "isolated.prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00341796875,
+              "mean_abs": 1.98047178e-06,
+              "rms": 1.77982402e-05,
+              "native_norm": 21165.5332,
+              "ref_norm": 21165.5273,
+              "elements": 344064,
+              "max_error_row": 57,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0166015625,
+                "max_ratio": 0.0970927652,
+                "absolute_limit": 0.035203125,
+                "passed": true
+              }
+            }
+          }
+        },
+        "f16-attn": {
+          "log_sha256": "900f2f35db0abe0bd2a067381f61604e2721daf5881e19aa755515c0f3d12d96",
+          "comparisons": 22,
+          "strict_failures": 3,
+          "calibrated_failures": 1,
+          "rows": {
+            "prefill.vision.layer.22": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00129699707,
+              "mean_abs": 1.37891595e-06,
+              "rms": 3.26344207e-06,
+              "native_norm": 742.796631,
+              "ref_norm": 742.797058,
+              "elements": 344064,
+              "max_error_row": 98,
+              "strict": true
+            },
+            "prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0534667969,
+              "mean_abs": 9.05516936e-06,
+              "rms": 0.000127172592,
+              "native_norm": 21165.5195,
+              "ref_norm": 21165.5273,
+              "elements": 344064,
+              "max_error_row": 266,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0166015625,
+                "max_ratio": 1.51880826,
+                "absolute_limit": 0.035203125,
+                "passed": false
+              }
+            },
+            "prefill.vision.merger": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.23977661e-05,
+              "mean_abs": 1.15511988e-07,
+              "rms": 2.15989331e-07,
+              "native_norm": 46.4636116,
+              "ref_norm": 46.4636269,
+              "elements": 215040,
+              "max_error_row": 57,
+              "strict": true
+            },
+            "prefill.vision.rotary_cos": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 4.50693616e-09,
+              "rms": 1.63142921e-08,
+              "native_norm": 132.652695,
+              "ref_norm": 132.652695,
+              "elements": 21504,
+              "max_error_row": 1,
+              "strict": true
+            },
+            "prefill.vision.rotary_sin": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 9.04124331e-10,
+              "rms": 6.76491974e-09,
+              "native_norm": 62.508091,
+              "ref_norm": 62.508091,
+              "elements": 21504,
+              "max_error_row": 16,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.33514404e-05,
+              "mean_abs": 3.24085249e-07,
+              "rms": 4.78208335e-07,
+              "native_norm": 863.152222,
+              "ref_norm": 863.152222,
+              "elements": 344064,
+              "max_error_row": 224,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.33786011e-06,
+              "mean_abs": 1.71971053e-07,
+              "rms": 2.33965196e-07,
+              "native_norm": 1322.96045,
+              "ref_norm": 1322.96045,
+              "elements": 1032192,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 7.15255737e-06,
+              "mean_abs": 1.40061488e-07,
+              "rms": 2.29935324e-07,
+              "native_norm": 453.724854,
+              "ref_norm": 453.724854,
+              "elements": 344064,
+              "max_error_row": 299,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.92062759e-06,
+              "mean_abs": 1.21524764e-07,
+              "rms": 1.64153946e-07,
+              "native_norm": 318.053864,
+              "ref_norm": 318.053864,
+              "elements": 344064,
+              "max_error_row": 111,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000305175781,
+              "mean_abs": 1.65563995e-06,
+              "rms": 2.46353852e-06,
+              "native_norm": 4761.14648,
+              "ref_norm": 4761.14648,
+              "elements": 344064,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000122070312,
+              "mean_abs": 8.22283141e-07,
+              "rms": 1.2345123e-06,
+              "native_norm": 10154.5645,
+              "ref_norm": 10154.5645,
+              "elements": 1376256,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-07,
+              "mean_abs": 2.3734481e-09,
+              "rms": 1.68368093e-08,
+              "native_norm": 5735.39307,
+              "ref_norm": 5735.39307,
+              "elements": 1376256,
+              "max_error_row": 4,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00048828125,
+              "mean_abs": 3.65710662e-07,
+              "rms": 3.05276944e-06,
+              "native_norm": 21028.1152,
+              "ref_norm": 21028.1152,
+              "elements": 344064,
+              "max_error_row": 93,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.33514404e-05,
+              "mean_abs": 3.24085249e-07,
+              "rms": 4.78208335e-07,
+              "native_norm": 863.152222,
+              "ref_norm": 863.152222,
+              "elements": 344064,
+              "max_error_row": 224,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.82797623e-06,
+              "mean_abs": 2.76609541e-07,
+              "rms": 3.92760541e-07,
+              "native_norm": 1322.96045,
+              "ref_norm": 1322.96045,
+              "elements": 1032192,
+              "max_error_row": 302,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 8.58306885e-06,
+              "mean_abs": 2.70391752e-07,
+              "rms": 4.20188286e-07,
+              "native_norm": 453.724884,
+              "ref_norm": 453.724854,
+              "elements": 344064,
+              "max_error_row": 299,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 6.91413879e-06,
+              "mean_abs": 2.65426337e-07,
+              "rms": 3.50123798e-07,
+              "native_norm": 318.053894,
+              "ref_norm": 318.053864,
+              "elements": 344064,
+              "max_error_row": 110,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000305175781,
+              "mean_abs": 2.57389843e-06,
+              "rms": 3.50952905e-06,
+              "native_norm": 4761.14648,
+              "ref_norm": 4761.14648,
+              "elements": 344064,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000427246094,
+              "mean_abs": 1.73526644e-06,
+              "rms": 3.33094977e-06,
+              "native_norm": 10154.5645,
+              "ref_norm": 10154.5645,
+              "elements": 1376256,
+              "max_error_row": 88,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000427246094,
+              "mean_abs": 2.18840711e-07,
+              "rms": 2.33032233e-06,
+              "native_norm": 5735.39453,
+              "ref_norm": 5735.39307,
+              "elements": 1376256,
+              "max_error_row": 88,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00317382812,
+              "mean_abs": 1.87930812e-06,
+              "rms": 1.73244298e-05,
+              "native_norm": 21028.1211,
+              "ref_norm": 21028.1152,
+              "elements": 344064,
+              "max_error_row": 88,
+              "strict": false
+            },
+            "isolated.prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00317382812,
+              "mean_abs": 1.92426069e-06,
+              "rms": 1.73378667e-05,
+              "native_norm": 21165.5332,
+              "ref_norm": 21165.5273,
+              "elements": 344064,
+              "max_error_row": 88,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0166015625,
+                "max_ratio": 0.0901575677,
+                "absolute_limit": 0.035203125,
+                "passed": true
+              }
+            }
+          }
+        },
+        "f16-norm": {
+          "log_sha256": "0f1b2d72cc0535055e1d1fe9ed44c33d1fa3308693ee3561e9d6b60b4317957c",
+          "comparisons": 22,
+          "strict_failures": 1,
+          "calibrated_failures": 0,
+          "rows": {
+            "prefill.vision.layer.22": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 6.10351562e-05,
+              "mean_abs": 9.43751104e-07,
+              "rms": 1.49336097e-06,
+              "native_norm": 742.797058,
+              "ref_norm": 742.797058,
+              "elements": 344064,
+              "max_error_row": 13,
+              "strict": true
+            },
+            "prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0224609375,
+              "mean_abs": 7.02912348e-06,
+              "rms": 8.8843808e-05,
+              "native_norm": 21165.5254,
+              "ref_norm": 21165.5273,
+              "elements": 344064,
+              "max_error_row": 20,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0166015625,
+                "max_ratio": 0.638038171,
+                "absolute_limit": 0.035203125,
+                "passed": true
+              }
+            },
+            "prefill.vision.merger": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.33514404e-05,
+              "mean_abs": 8.01865596e-08,
+              "rms": 1.93309944e-07,
+              "native_norm": 46.4636116,
+              "ref_norm": 46.4636269,
+              "elements": 215040,
+              "max_error_row": 57,
+              "strict": true
+            },
+            "prefill.vision.rotary_cos": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 4.50693616e-09,
+              "rms": 1.63142921e-08,
+              "native_norm": 132.652695,
+              "ref_norm": 132.652695,
+              "elements": 21504,
+              "max_error_row": 1,
+              "strict": true
+            },
+            "prefill.vision.rotary_sin": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 9.04124331e-10,
+              "rms": 6.76491974e-09,
+              "native_norm": 62.508091,
+              "ref_norm": 62.508091,
+              "elements": 21504,
+              "max_error_row": 16,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.81469727e-06,
+              "mean_abs": 4.10249399e-08,
+              "rms": 9.54827755e-08,
+              "native_norm": 863.152222,
+              "ref_norm": 863.152222,
+              "elements": 344064,
+              "max_error_row": 76,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.33786011e-06,
+              "mean_abs": 1.71971053e-07,
+              "rms": 2.33965196e-07,
+              "native_norm": 1322.96045,
+              "ref_norm": 1322.96045,
+              "elements": 1032192,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 7.15255737e-06,
+              "mean_abs": 1.89621346e-07,
+              "rms": 3.237013e-07,
+              "native_norm": 453.724854,
+              "ref_norm": 453.724854,
+              "elements": 344064,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.92062759e-06,
+              "mean_abs": 1.21524764e-07,
+              "rms": 1.64153946e-07,
+              "native_norm": 318.053864,
+              "ref_norm": 318.053864,
+              "elements": 344064,
+              "max_error_row": 111,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.52587891e-05,
+              "mean_abs": 2.07118546e-07,
+              "rms": 4.68765364e-07,
+              "native_norm": 4761.14648,
+              "ref_norm": 4761.14648,
+              "elements": 344064,
+              "max_error_row": 335,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000122070312,
+              "mean_abs": 8.22283141e-07,
+              "rms": 1.2345123e-06,
+              "native_norm": 10154.5645,
+              "ref_norm": 10154.5645,
+              "elements": 1376256,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-07,
+              "mean_abs": 2.3734481e-09,
+              "rms": 1.68368093e-08,
+              "native_norm": 5735.39307,
+              "ref_norm": 5735.39307,
+              "elements": 1376256,
+              "max_error_row": 4,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00048828125,
+              "mean_abs": 3.65710662e-07,
+              "rms": 3.05276944e-06,
+              "native_norm": 21028.1152,
+              "ref_norm": 21028.1152,
+              "elements": 344064,
+              "max_error_row": 93,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.81469727e-06,
+              "mean_abs": 4.10249399e-08,
+              "rms": 9.54827755e-08,
+              "native_norm": 863.152222,
+              "ref_norm": 863.152222,
+              "elements": 344064,
+              "max_error_row": 76,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.33786011e-06,
+              "mean_abs": 1.78530016e-07,
+              "rms": 2.4283878e-07,
+              "native_norm": 1322.96045,
+              "ref_norm": 1322.96045,
+              "elements": 1032192,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 7.15255737e-06,
+              "mean_abs": 2.40826267e-07,
+              "rms": 3.76170334e-07,
+              "native_norm": 453.724854,
+              "ref_norm": 453.724854,
+              "elements": 344064,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.7220459e-06,
+              "mean_abs": 2.3742237e-07,
+              "rms": 3.09998114e-07,
+              "native_norm": 318.053864,
+              "ref_norm": 318.053864,
+              "elements": 344064,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.05175781e-05,
+              "mean_abs": 1.73092337e-06,
+              "rms": 2.29855095e-06,
+              "native_norm": 4761.14648,
+              "ref_norm": 4761.14648,
+              "elements": 344064,
+              "max_error_row": 93,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000213623047,
+              "mean_abs": 1.24562689e-06,
+              "rms": 2.09841915e-06,
+              "native_norm": 10154.5645,
+              "ref_norm": 10154.5645,
+              "elements": 1376256,
+              "max_error_row": 294,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000213623047,
+              "mean_abs": 1.41378791e-07,
+              "rms": 1.38203711e-06,
+              "native_norm": 5735.39307,
+              "ref_norm": 5735.39307,
+              "elements": 1376256,
+              "max_error_row": 294,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00146484375,
+              "mean_abs": 1.15618013e-06,
+              "rms": 1.02893146e-05,
+              "native_norm": 21028.1172,
+              "ref_norm": 21028.1152,
+              "elements": 344064,
+              "max_error_row": 25,
+              "strict": true
+            },
+            "isolated.prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00146484375,
+              "mean_abs": 1.20725724e-06,
+              "rms": 1.02934682e-05,
+              "native_norm": 21165.5273,
+              "ref_norm": 21165.5273,
+              "elements": 344064,
+              "max_error_row": 25,
+              "strict": true,
+              "budget": {
+                "self_max_abs": 0.0166015625,
+                "max_ratio": 0.0416111851,
+                "absolute_limit": 0.035203125,
+                "passed": true
+              }
+            }
+          }
+        },
+        "f16-attn+norm": {
+          "log_sha256": "c4d461c8ffddeeb30bdde33288be35cca63c8cc1cd92da79433417a74882cf2d",
+          "comparisons": 22,
+          "strict_failures": 1,
+          "calibrated_failures": 0,
+          "rows": {
+            "prefill.vision.layer.22": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000213623047,
+              "mean_abs": 7.77455114e-07,
+              "rms": 1.12325472e-06,
+              "native_norm": 742.797119,
+              "ref_norm": 742.797058,
+              "elements": 344064,
+              "max_error_row": 98,
+              "strict": true
+            },
+            "prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0122070312,
+              "mean_abs": 5.26918257e-06,
+              "rms": 6.01922075e-05,
+              "native_norm": 21165.5254,
+              "ref_norm": 21165.5273,
+              "elements": 344064,
+              "max_error_row": 326,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0166015625,
+                "max_ratio": 0.346759876,
+                "absolute_limit": 0.035203125,
+                "passed": true
+              }
+            },
+            "prefill.vision.merger": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.86102295e-06,
+              "mean_abs": 5.86916897e-08,
+              "rms": 8.59157794e-08,
+              "native_norm": 46.4636269,
+              "ref_norm": 46.4636269,
+              "elements": 215040,
+              "max_error_row": 58,
+              "strict": true
+            },
+            "prefill.vision.rotary_cos": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 4.50693616e-09,
+              "rms": 1.63142921e-08,
+              "native_norm": 132.652695,
+              "ref_norm": 132.652695,
+              "elements": 21504,
+              "max_error_row": 1,
+              "strict": true
+            },
+            "prefill.vision.rotary_sin": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 9.04124331e-10,
+              "rms": 6.76491974e-09,
+              "native_norm": 62.508091,
+              "ref_norm": 62.508091,
+              "elements": 21504,
+              "max_error_row": 16,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.81469727e-06,
+              "mean_abs": 4.10249399e-08,
+              "rms": 9.54827755e-08,
+              "native_norm": 863.152222,
+              "ref_norm": 863.152222,
+              "elements": 344064,
+              "max_error_row": 76,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.33786011e-06,
+              "mean_abs": 1.71971053e-07,
+              "rms": 2.33965196e-07,
+              "native_norm": 1322.96045,
+              "ref_norm": 1322.96045,
+              "elements": 1032192,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 7.15255737e-06,
+              "mean_abs": 1.40061488e-07,
+              "rms": 2.29935324e-07,
+              "native_norm": 453.724854,
+              "ref_norm": 453.724854,
+              "elements": 344064,
+              "max_error_row": 299,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.92062759e-06,
+              "mean_abs": 1.21524764e-07,
+              "rms": 1.64153946e-07,
+              "native_norm": 318.053864,
+              "ref_norm": 318.053864,
+              "elements": 344064,
+              "max_error_row": 111,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.52587891e-05,
+              "mean_abs": 2.07118546e-07,
+              "rms": 4.68765364e-07,
+              "native_norm": 4761.14648,
+              "ref_norm": 4761.14648,
+              "elements": 344064,
+              "max_error_row": 335,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000122070312,
+              "mean_abs": 8.22283141e-07,
+              "rms": 1.2345123e-06,
+              "native_norm": 10154.5645,
+              "ref_norm": 10154.5645,
+              "elements": 1376256,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-07,
+              "mean_abs": 2.3734481e-09,
+              "rms": 1.68368093e-08,
+              "native_norm": 5735.39307,
+              "ref_norm": 5735.39307,
+              "elements": 1376256,
+              "max_error_row": 4,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00048828125,
+              "mean_abs": 3.65710662e-07,
+              "rms": 3.05276944e-06,
+              "native_norm": 21028.1152,
+              "ref_norm": 21028.1152,
+              "elements": 344064,
+              "max_error_row": 93,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.81469727e-06,
+              "mean_abs": 4.10249399e-08,
+              "rms": 9.54827755e-08,
+              "native_norm": 863.152222,
+              "ref_norm": 863.152222,
+              "elements": 344064,
+              "max_error_row": 76,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.33786011e-06,
+              "mean_abs": 1.78530016e-07,
+              "rms": 2.4283878e-07,
+              "native_norm": 1322.96045,
+              "ref_norm": 1322.96045,
+              "elements": 1032192,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 7.15255737e-06,
+              "mean_abs": 1.77017768e-07,
+              "rms": 2.76611161e-07,
+              "native_norm": 453.724854,
+              "ref_norm": 453.724854,
+              "elements": 344064,
+              "max_error_row": 299,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.33786011e-06,
+              "mean_abs": 1.94720499e-07,
+              "rms": 2.54829729e-07,
+              "native_norm": 318.053864,
+              "ref_norm": 318.053864,
+              "elements": 344064,
+              "max_error_row": 13,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.05175781e-05,
+              "mean_abs": 1.44009266e-06,
+              "rms": 1.93867118e-06,
+              "native_norm": 4761.14648,
+              "ref_norm": 4761.14648,
+              "elements": 344064,
+              "max_error_row": 287,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000274658203,
+              "mean_abs": 1.12678254e-06,
+              "rms": 1.86087846e-06,
+              "native_norm": 10154.5645,
+              "ref_norm": 10154.5645,
+              "elements": 1376256,
+              "max_error_row": 294,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000274658203,
+              "mean_abs": 1.1980265e-07,
+              "rms": 1.17256855e-06,
+              "native_norm": 5735.39307,
+              "ref_norm": 5735.39307,
+              "elements": 1376256,
+              "max_error_row": 294,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.001953125,
+              "mean_abs": 9.25806035e-07,
+              "rms": 8.48042782e-06,
+              "native_norm": 21028.1172,
+              "ref_norm": 21028.1152,
+              "elements": 344064,
+              "max_error_row": 299,
+              "strict": true
+            },
+            "isolated.prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.001953125,
+              "mean_abs": 9.71008717e-07,
+              "rms": 8.48651962e-06,
+              "native_norm": 21165.5273,
+              "ref_norm": 21165.5273,
+              "elements": 344064,
+              "max_error_row": 299,
+              "strict": true,
+              "budget": {
+                "self_max_abs": 0.0166015625,
+                "max_ratio": 0.0554815801,
+                "absolute_limit": 0.035203125,
+                "passed": true
+              }
+            }
+          }
+        },
+        "f32": {
+          "log_sha256": "73823f4cf697006ea95edc849a1862549e6972a52b051551dcc4f3e684ad35c9",
+          "comparisons": 22,
+          "strict_failures": 3,
+          "calibrated_failures": 1,
+          "rows": {
+            "prefill.vision.layer.22": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0018157959,
+              "mean_abs": 1.52401878e-06,
+              "rms": 4.28865587e-06,
+              "native_norm": 742.79657,
+              "ref_norm": 742.797058,
+              "elements": 344064,
+              "max_error_row": 98,
+              "strict": true
+            },
+            "prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0604248047,
+              "mean_abs": 1.16206447e-05,
+              "rms": 0.00015710009,
+              "native_norm": 21165.5254,
+              "ref_norm": 21165.5273,
+              "elements": 344064,
+              "max_error_row": 266,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0166015625,
+                "max_ratio": 1.71646138,
+                "absolute_limit": 0.035203125,
+                "passed": false
+              }
+            },
+            "prefill.vision.merger": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-05,
+              "mean_abs": 1.35285291e-07,
+              "rms": 3.50530371e-07,
+              "native_norm": 46.4636002,
+              "ref_norm": 46.4636269,
+              "elements": 215040,
+              "max_error_row": 57,
+              "strict": true
+            },
+            "prefill.vision.rotary_cos": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 4.50693616e-09,
+              "rms": 1.63142921e-08,
+              "native_norm": 132.652695,
+              "ref_norm": 132.652695,
+              "elements": 21504,
+              "max_error_row": 1,
+              "strict": true
+            },
+            "prefill.vision.rotary_sin": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 9.04124331e-10,
+              "rms": 6.76491974e-09,
+              "native_norm": 62.508091,
+              "ref_norm": 62.508091,
+              "elements": 21504,
+              "max_error_row": 16,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.33514404e-05,
+              "mean_abs": 3.24085249e-07,
+              "rms": 4.78208335e-07,
+              "native_norm": 863.152222,
+              "ref_norm": 863.152222,
+              "elements": 344064,
+              "max_error_row": 224,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.33786011e-06,
+              "mean_abs": 1.71894143e-07,
+              "rms": 2.33886979e-07,
+              "native_norm": 1322.96045,
+              "ref_norm": 1322.96045,
+              "elements": 1032192,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 7.15255737e-06,
+              "mean_abs": 1.89621346e-07,
+              "rms": 3.237013e-07,
+              "native_norm": 453.724854,
+              "ref_norm": 453.724854,
+              "elements": 344064,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.92062759e-06,
+              "mean_abs": 1.21468034e-07,
+              "rms": 1.64111725e-07,
+              "native_norm": 318.053864,
+              "ref_norm": 318.053864,
+              "elements": 344064,
+              "max_error_row": 111,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000305175781,
+              "mean_abs": 1.65563995e-06,
+              "rms": 2.46353852e-06,
+              "native_norm": 4761.14648,
+              "ref_norm": 4761.14648,
+              "elements": 344064,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000122070312,
+              "mean_abs": 8.19660329e-07,
+              "rms": 1.23190341e-06,
+              "native_norm": 10154.5645,
+              "ref_norm": 10154.5645,
+              "elements": 1376256,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-07,
+              "mean_abs": 2.3734481e-09,
+              "rms": 1.68368093e-08,
+              "native_norm": 5735.39307,
+              "ref_norm": 5735.39307,
+              "elements": 1376256,
+              "max_error_row": 4,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00048828125,
+              "mean_abs": 3.62880542e-07,
+              "rms": 3.05204594e-06,
+              "native_norm": 21028.1152,
+              "ref_norm": 21028.1152,
+              "elements": 344064,
+              "max_error_row": 93,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.33514404e-05,
+              "mean_abs": 3.24085249e-07,
+              "rms": 4.78208335e-07,
+              "native_norm": 863.152222,
+              "ref_norm": 863.152222,
+              "elements": 344064,
+              "max_error_row": 224,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.82797623e-06,
+              "mean_abs": 2.76551646e-07,
+              "rms": 3.92720438e-07,
+              "native_norm": 1322.96045,
+              "ref_norm": 1322.96045,
+              "elements": 1032192,
+              "max_error_row": 302,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 9.53674316e-06,
+              "mean_abs": 3.2433411e-07,
+              "rms": 4.9942372e-07,
+              "native_norm": 453.724884,
+              "ref_norm": 453.724854,
+              "elements": 344064,
+              "max_error_row": 57,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 6.67572021e-06,
+              "mean_abs": 3.03107925e-07,
+              "rms": 3.98905314e-07,
+              "native_norm": 318.053894,
+              "ref_norm": 318.053864,
+              "elements": 344064,
+              "max_error_row": 238,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000305175781,
+              "mean_abs": 2.78209041e-06,
+              "rms": 3.75078639e-06,
+              "native_norm": 4761.14648,
+              "ref_norm": 4761.14648,
+              "elements": 344064,
+              "max_error_row": 259,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000457763672,
+              "mean_abs": 1.82136216e-06,
+              "rms": 3.46801926e-06,
+              "native_norm": 10154.5645,
+              "ref_norm": 10154.5645,
+              "elements": 1376256,
+              "max_error_row": 57,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000457763672,
+              "mean_abs": 2.29874942e-07,
+              "rms": 2.4031574e-06,
+              "native_norm": 5735.39453,
+              "ref_norm": 5735.39307,
+              "elements": 1376256,
+              "max_error_row": 57,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00341796875,
+              "mean_abs": 1.94340578e-06,
+              "rms": 1.78317969e-05,
+              "native_norm": 21028.1211,
+              "ref_norm": 21028.1152,
+              "elements": 344064,
+              "max_error_row": 57,
+              "strict": false
+            },
+            "isolated.prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00341796875,
+              "mean_abs": 1.99435613e-06,
+              "rms": 1.78559712e-05,
+              "native_norm": 21165.5332,
+              "ref_norm": 21165.5273,
+              "elements": 344064,
+              "max_error_row": 57,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0166015625,
+                "max_ratio": 0.0970927652,
+                "absolute_limit": 0.035203125,
+                "passed": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "room": {
+      "source": {
+        "version": 1,
+        "revision": "fc8aea831e4280bbe6bd34418ad7d4bcd321e516",
+        "torch": "2.11.0+cpu",
+        "patches": 288,
+        "original_sha256": "4cb7b91ce07cbbde97bc4fc7ada9788d5aacba2740cee82a22cc497114852401",
+        "sha256": "87c106d09afda63bdf509d1f5e198829b38d37ab4f313c9f1e9f54c1aa1a940c",
+        "tensors": 28,
+        "bitwise_anchors_per_backend": 5,
+        "layout": "numpy C",
+        "dtype": "float32",
+        "taps": {
+          "input.pixel_values": {
+            "shape": [
+              288,
+              1536
+            ],
+            "sha256": "e2773a29294026a27608f4b9d84a21a3d540777caf58b1508e64bf1482007f69"
+          },
+          "input.image_grid_thw": {
+            "shape": [
+              1,
+              3
+            ],
+            "sha256": "cc07a2d9a7459f99f8d91c25ae1b7a01a885e83542be5db4966deddb2b79f9e0"
+          },
+          "prefill.vision.layer.22": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "c0989b2d8365f438020beb51cae93fe40822cf3626e86312066ab92df7f8a8b5"
+          },
+          "prefill.vision.layer.23": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "0269221d07ccfe3f7e00df0229694e932133b32eeca5b638164948b52042247f"
+          },
+          "prefill.vision.rotary_cos": {
+            "shape": [
+              288,
+              64
+            ],
+            "sha256": "598332199fb3800c945e4f13b52875553ea0e4c62132e69a37cd69f64efbedbf"
+          },
+          "prefill.vision.rotary_sin": {
+            "shape": [
+              288,
+              64
+            ],
+            "sha256": "2e9dbfef38d7b2e3f5860d06551145909bdffcf14bf9291e2240eae4371097b5"
+          },
+          "prefill.vision.merger": {
+            "shape": [
+              72,
+              2560
+            ],
+            "sha256": "34f865db3f5cd3cc54741d8627928ee7d17c3b05e2803d1ab14d087e8ff576b4"
+          },
+          "backend_off.vision.layer.22": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "2346ec0ce25049c78e376ec39d77ee5b84ff1a337e7c225acedf515067580f23"
+          },
+          "backend_off.vision.layer.23": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "ce41deb6eebfcff7633cd1ed61371ac2b888bf762bc903bb1f010ce92db7e680"
+          },
+          "backend_off.vision.rotary_cos": {
+            "shape": [
+              288,
+              64
+            ],
+            "sha256": "598332199fb3800c945e4f13b52875553ea0e4c62132e69a37cd69f64efbedbf"
+          },
+          "backend_off.vision.rotary_sin": {
+            "shape": [
+              288,
+              64
+            ],
+            "sha256": "2e9dbfef38d7b2e3f5860d06551145909bdffcf14bf9291e2240eae4371097b5"
+          },
+          "backend_off.vision.merger": {
+            "shape": [
+              72,
+              2560
+            ],
+            "sha256": "3cc5c11bf7fb84a360d245c96cd5d345584b097649e28e9c90547bffa743addb"
+          },
+          "prefill.vision.probe.23.norm1": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "9ef17a85f222bd56b924667c3140d8410947c35a04f874edfd98817a91405067"
+          },
+          "prefill.vision.probe.23.qkv": {
+            "shape": [
+              288,
+              3072
+            ],
+            "sha256": "3bc9675dc5e6287e32a12a9be9330ae8bc63cd39e31e28d0632e26c6e36db4b0"
+          },
+          "prefill.vision.probe.23.pooled": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "3516aeee0f7b144c73e870ffbec13b151657b897abc54e2ac3ac8442ccf39ce0"
+          },
+          "prefill.vision.probe.23.attention": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "a480071438f10e32fefb23ae9b3da0c0ca949cdeda0958588e1bc141b5639834"
+          },
+          "prefill.vision.probe.23.norm2": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "a9526acd3324cc78ec96c722f6753515315ef2472358bab2806c54db8117fa7b"
+          },
+          "prefill.vision.probe.23.up": {
+            "shape": [
+              288,
+              4096
+            ],
+            "sha256": "3bd3378b6e604ff112072f0856518d0b5724b04b0892be8425e5fbbddfa557ae"
+          },
+          "prefill.vision.probe.23.activation": {
+            "shape": [
+              288,
+              4096
+            ],
+            "sha256": "e061bb17567126ca21f7ae1f226fc98843682850fbf9ba9f946eab07be058d8e"
+          },
+          "prefill.vision.probe.23.down": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "2b770fcb7541cd9af618b683970b95605b4d2799403c48381e578e9155f87a6d"
+          },
+          "backend_off.vision.probe.23.norm1": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "026ebd1a17dcb8f3e92a64491a839e441adac8ce78d09b994408056c56b2b92e"
+          },
+          "backend_off.vision.probe.23.qkv": {
+            "shape": [
+              288,
+              3072
+            ],
+            "sha256": "18ccbfc3d58b3b84113aaac1396a78978533453dd8a9a346d8fb30c320ec13e7"
+          },
+          "backend_off.vision.probe.23.pooled": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "23188177c1f29577adae802fd080ce49dd08d803b5e4c869ab64c7a47cfcf9a5"
+          },
+          "backend_off.vision.probe.23.attention": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "2ccdb1dacf6e49478e76d3902a16cc64e891970b8ad4f51a7bfbb761ef1e933b"
+          },
+          "backend_off.vision.probe.23.norm2": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "766b16e886ae8f197b58007082d432f4709a6379a99f5f15597e53379ba1449d"
+          },
+          "backend_off.vision.probe.23.up": {
+            "shape": [
+              288,
+              4096
+            ],
+            "sha256": "4d74f1f5f9b464ded5bce738119738d54d8d4eeca299eaf01a931dc66e910614"
+          },
+          "backend_off.vision.probe.23.activation": {
+            "shape": [
+              288,
+              4096
+            ],
+            "sha256": "8a172012e9fe36cc049c5bc209a4172dcc08fecd7e53308ef350713085ffaf75"
+          },
+          "backend_off.vision.probe.23.down": {
+            "shape": [
+              288,
+              1024
+            ],
+            "sha256": "c8ef46ec3936ad7a23c1762abc83cd4689b44632766f92bfe6dc61abcfd4cbbd"
+          }
+        }
+      },
+      "variants": {
+        "f16": {
+          "log_sha256": "fad0cc10e8497af5210d14807b94908505b06bc458cbb42713799ba3519032b9",
+          "comparisons": 22,
+          "strict_failures": 3,
+          "calibrated_failures": 1,
+          "rows": {
+            "prefill.vision.layer.22": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0016784668,
+              "mean_abs": 2.20839524e-06,
+              "rms": 7.61240199e-06,
+              "native_norm": 745.438904,
+              "ref_norm": 745.438721,
+              "elements": 294912,
+              "max_error_row": 124,
+              "strict": true
+            },
+            "prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0402832031,
+              "mean_abs": 1.42884492e-05,
+              "rms": 0.000157633054,
+              "native_norm": 29991.6543,
+              "ref_norm": 29991.6504,
+              "elements": 294912,
+              "max_error_row": 191,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0158691406,
+                "max_ratio": 1.19399097,
+                "absolute_limit": 0.033738281200000005,
+                "passed": false
+              }
+            },
+            "prefill.vision.merger": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.43051147e-05,
+              "mean_abs": 1.50871074e-07,
+              "rms": 2.43811115e-07,
+              "native_norm": 40.3367729,
+              "ref_norm": 40.3367882,
+              "elements": 184320,
+              "max_error_row": 64,
+              "strict": true
+            },
+            "prefill.vision.rotary_cos": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 4.27502922e-09,
+              "rms": 1.58598521e-08,
+              "native_norm": 122.928787,
+              "ref_norm": 122.928787,
+              "elements": 18432,
+              "max_error_row": 1,
+              "strict": true
+            },
+            "prefill.vision.rotary_sin": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 8.79582407e-10,
+              "rms": 6.27059782e-09,
+              "native_norm": 57.6238937,
+              "ref_norm": 57.6238937,
+              "elements": 18432,
+              "max_error_row": 16,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.52587891e-05,
+              "mean_abs": 3.41583302e-07,
+              "rms": 4.98497229e-07,
+              "native_norm": 805.309692,
+              "ref_norm": 805.309692,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-06,
+              "mean_abs": 1.74545249e-07,
+              "rms": 2.37852163e-07,
+              "native_norm": 1250.63794,
+              "ref_norm": 1250.63794,
+              "elements": 884736,
+              "max_error_row": 69,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.7220459e-06,
+              "mean_abs": 1.81028753e-07,
+              "rms": 3.1268317e-07,
+              "native_norm": 430.214539,
+              "ref_norm": 430.214539,
+              "elements": 294912,
+              "max_error_row": 56,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.29153442e-06,
+              "mean_abs": 1.23538442e-07,
+              "rms": 1.69174214e-07,
+              "native_norm": 311.465057,
+              "ref_norm": 311.465057,
+              "elements": 294912,
+              "max_error_row": 112,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000274658203,
+              "mean_abs": 1.6966211e-06,
+              "rms": 2.56967019e-06,
+              "native_norm": 4490.74805,
+              "ref_norm": 4490.74756,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000122070312,
+              "mean_abs": 8.30221154e-07,
+              "rms": 1.35625066e-06,
+              "native_norm": 10774.8965,
+              "ref_norm": 10774.8965,
+              "elements": 1179648,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-07,
+              "mean_abs": 2.44168663e-09,
+              "rms": 1.70945516e-08,
+              "native_norm": 7588.51074,
+              "ref_norm": 7588.51074,
+              "elements": 1179648,
+              "max_error_row": 6,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000732421875,
+              "mean_abs": 5.36409402e-07,
+              "rms": 4.97197516e-06,
+              "native_norm": 29890.7715,
+              "ref_norm": 29890.7715,
+              "elements": 294912,
+              "max_error_row": 10,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.52587891e-05,
+              "mean_abs": 3.41583302e-07,
+              "rms": 4.98497229e-07,
+              "native_norm": 805.309692,
+              "ref_norm": 805.309692,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.66244125e-06,
+              "mean_abs": 2.84019848e-07,
+              "rms": 4.06901137e-07,
+              "native_norm": 1250.63794,
+              "ref_norm": 1250.63794,
+              "elements": 884736,
+              "max_error_row": 35,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 7.62939453e-06,
+              "mean_abs": 3.22140892e-07,
+              "rms": 5.07152777e-07,
+              "native_norm": 430.214569,
+              "ref_norm": 430.214539,
+              "elements": 294912,
+              "max_error_row": 56,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.04904175e-05,
+              "mean_abs": 3.04697579e-07,
+              "rms": 4.06349642e-07,
+              "native_norm": 311.465088,
+              "ref_norm": 311.465057,
+              "elements": 294912,
+              "max_error_row": 198,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000274658203,
+              "mean_abs": 2.75574052e-06,
+              "rms": 3.78314076e-06,
+              "native_norm": 4490.74805,
+              "ref_norm": 4490.74756,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000366210938,
+              "mean_abs": 1.85023669e-06,
+              "rms": 3.6101751e-06,
+              "native_norm": 10774.8975,
+              "ref_norm": 10774.8965,
+              "elements": 1179648,
+              "max_error_row": 130,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000366210938,
+              "mean_abs": 2.63567415e-07,
+              "rms": 2.6873056e-06,
+              "native_norm": 7588.51172,
+              "ref_norm": 7588.51074,
+              "elements": 1179648,
+              "max_error_row": 130,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00268554688,
+              "mean_abs": 2.40314671e-06,
+              "rms": 2.02651427e-05,
+              "native_norm": 29890.7754,
+              "ref_norm": 29890.7715,
+              "elements": 294912,
+              "max_error_row": 113,
+              "strict": false
+            },
+            "isolated.prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00268554688,
+              "mean_abs": 2.45579986e-06,
+              "rms": 2.03112504e-05,
+              "native_norm": 29991.6543,
+              "ref_norm": 29991.6504,
+              "elements": 294912,
+              "max_error_row": 113,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0158691406,
+                "max_ratio": 0.0795993979,
+                "absolute_limit": 0.033738281200000005,
+                "passed": true
+              }
+            }
+          }
+        },
+        "f16-attn": {
+          "log_sha256": "e2a2eb7a0b7c790975fd7f749853253e4df46d7238d0b6ef4732c9971967cdef",
+          "comparisons": 22,
+          "strict_failures": 3,
+          "calibrated_failures": 1,
+          "rows": {
+            "prefill.vision.layer.22": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00151062012,
+              "mean_abs": 2.08537949e-06,
+              "rms": 6.39768223e-06,
+              "native_norm": 745.438843,
+              "ref_norm": 745.438721,
+              "elements": 294912,
+              "max_error_row": 124,
+              "strict": true
+            },
+            "prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0483398438,
+              "mean_abs": 1.44181713e-05,
+              "rms": 0.00018013356,
+              "native_norm": 29991.6621,
+              "ref_norm": 29991.6504,
+              "elements": 294912,
+              "max_error_row": 130,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0158691406,
+                "max_ratio": 1.43278916,
+                "absolute_limit": 0.033738281200000005,
+                "passed": false
+              }
+            },
+            "prefill.vision.merger": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.3589859e-05,
+              "mean_abs": 1.37391737e-07,
+              "rms": 2.23161592e-07,
+              "native_norm": 40.3367729,
+              "ref_norm": 40.3367882,
+              "elements": 184320,
+              "max_error_row": 64,
+              "strict": true
+            },
+            "prefill.vision.rotary_cos": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 4.27502922e-09,
+              "rms": 1.58598521e-08,
+              "native_norm": 122.928787,
+              "ref_norm": 122.928787,
+              "elements": 18432,
+              "max_error_row": 1,
+              "strict": true
+            },
+            "prefill.vision.rotary_sin": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 8.79582407e-10,
+              "rms": 6.27059782e-09,
+              "native_norm": 57.6238937,
+              "ref_norm": 57.6238937,
+              "elements": 18432,
+              "max_error_row": 16,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.52587891e-05,
+              "mean_abs": 3.41583302e-07,
+              "rms": 4.98497229e-07,
+              "native_norm": 805.309692,
+              "ref_norm": 805.309692,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-06,
+              "mean_abs": 1.74545249e-07,
+              "rms": 2.37852163e-07,
+              "native_norm": 1250.63794,
+              "ref_norm": 1250.63794,
+              "elements": 884736,
+              "max_error_row": 69,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.57303429e-06,
+              "mean_abs": 1.46557809e-07,
+              "rms": 2.45999217e-07,
+              "native_norm": 430.214539,
+              "ref_norm": 430.214539,
+              "elements": 294912,
+              "max_error_row": 87,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.29153442e-06,
+              "mean_abs": 1.23538442e-07,
+              "rms": 1.69174214e-07,
+              "native_norm": 311.465057,
+              "ref_norm": 311.465057,
+              "elements": 294912,
+              "max_error_row": 112,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000274658203,
+              "mean_abs": 1.6966211e-06,
+              "rms": 2.56967019e-06,
+              "native_norm": 4490.74805,
+              "ref_norm": 4490.74756,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000122070312,
+              "mean_abs": 8.30221154e-07,
+              "rms": 1.35625066e-06,
+              "native_norm": 10774.8965,
+              "ref_norm": 10774.8965,
+              "elements": 1179648,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-07,
+              "mean_abs": 2.44168663e-09,
+              "rms": 1.70945516e-08,
+              "native_norm": 7588.51074,
+              "ref_norm": 7588.51074,
+              "elements": 1179648,
+              "max_error_row": 6,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000732421875,
+              "mean_abs": 5.36409402e-07,
+              "rms": 4.97197516e-06,
+              "native_norm": 29890.7715,
+              "ref_norm": 29890.7715,
+              "elements": 294912,
+              "max_error_row": 10,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.52587891e-05,
+              "mean_abs": 3.41583302e-07,
+              "rms": 4.98497229e-07,
+              "native_norm": 805.309692,
+              "ref_norm": 805.309692,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.66244125e-06,
+              "mean_abs": 2.84019848e-07,
+              "rms": 4.06901137e-07,
+              "native_norm": 1250.63794,
+              "ref_norm": 1250.63794,
+              "elements": 884736,
+              "max_error_row": 35,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 7.4589625e-06,
+              "mean_abs": 2.72319085e-07,
+              "rms": 4.35425534e-07,
+              "native_norm": 430.214539,
+              "ref_norm": 430.214539,
+              "elements": 294912,
+              "max_error_row": 63,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.04904175e-05,
+              "mean_abs": 2.70694528e-07,
+              "rms": 3.62810965e-07,
+              "native_norm": 311.465088,
+              "ref_norm": 311.465057,
+              "elements": 294912,
+              "max_error_row": 198,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000274658203,
+              "mean_abs": 2.58471891e-06,
+              "rms": 3.57548493e-06,
+              "native_norm": 4490.74805,
+              "ref_norm": 4490.74756,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000396728516,
+              "mean_abs": 1.76977198e-06,
+              "rms": 3.49517654e-06,
+              "native_norm": 10774.8975,
+              "ref_norm": 10774.8965,
+              "elements": 1179648,
+              "max_error_row": 175,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000396728516,
+              "mean_abs": 2.52145384e-07,
+              "rms": 2.63317634e-06,
+              "native_norm": 7588.51123,
+              "ref_norm": 7588.51074,
+              "elements": 1179648,
+              "max_error_row": 175,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00244140625,
+              "mean_abs": 2.27839882e-06,
+              "rms": 1.9611467e-05,
+              "native_norm": 29890.7754,
+              "ref_norm": 29890.7715,
+              "elements": 294912,
+              "max_error_row": 130,
+              "strict": false
+            },
+            "isolated.prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00244140625,
+              "mean_abs": 2.32499201e-06,
+              "rms": 1.96497986e-05,
+              "native_norm": 29991.6523,
+              "ref_norm": 29991.6504,
+              "elements": 294912,
+              "max_error_row": 130,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0158691406,
+                "max_ratio": 0.072363089,
+                "absolute_limit": 0.033738281200000005,
+                "passed": true
+              }
+            }
+          }
+        },
+        "f16-norm": {
+          "log_sha256": "f9c7d1673311041257b153d01029ecc35db3dd304608a29a9305fe1ff4b88475",
+          "comparisons": 22,
+          "strict_failures": 1,
+          "calibrated_failures": 0,
+          "rows": {
+            "prefill.vision.layer.22": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000396728516,
+              "mean_abs": 1.32325192e-06,
+              "rms": 3.21565267e-06,
+              "native_norm": 745.43866,
+              "ref_norm": 745.438721,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0170898438,
+              "mean_abs": 9.15858527e-06,
+              "rms": 8.97533246e-05,
+              "native_norm": 29991.6543,
+              "ref_norm": 29991.6504,
+              "elements": 294912,
+              "max_error_row": 130,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0158691406,
+                "max_ratio": 0.506541623,
+                "absolute_limit": 0.033738281200000005,
+                "passed": true
+              }
+            },
+            "prefill.vision.merger": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 8.34465027e-06,
+              "mean_abs": 8.91348719e-08,
+              "rms": 1.40515084e-07,
+              "native_norm": 40.3367844,
+              "ref_norm": 40.3367882,
+              "elements": 184320,
+              "max_error_row": 64,
+              "strict": true
+            },
+            "prefill.vision.rotary_cos": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 4.27502922e-09,
+              "rms": 1.58598521e-08,
+              "native_norm": 122.928787,
+              "ref_norm": 122.928787,
+              "elements": 18432,
+              "max_error_row": 1,
+              "strict": true
+            },
+            "prefill.vision.rotary_sin": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 8.79582407e-10,
+              "rms": 6.27059782e-09,
+              "native_norm": 57.6238937,
+              "ref_norm": 57.6238937,
+              "elements": 18432,
+              "max_error_row": 16,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.81469727e-06,
+              "mean_abs": 4.27094058e-08,
+              "rms": 9.78290799e-08,
+              "native_norm": 805.309692,
+              "ref_norm": 805.309692,
+              "elements": 294912,
+              "max_error_row": 95,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-06,
+              "mean_abs": 1.74545249e-07,
+              "rms": 2.37852163e-07,
+              "native_norm": 1250.63794,
+              "ref_norm": 1250.63794,
+              "elements": 884736,
+              "max_error_row": 69,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.7220459e-06,
+              "mean_abs": 1.81028753e-07,
+              "rms": 3.1268317e-07,
+              "native_norm": 430.214539,
+              "ref_norm": 430.214539,
+              "elements": 294912,
+              "max_error_row": 56,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.29153442e-06,
+              "mean_abs": 1.23538442e-07,
+              "rms": 1.69174214e-07,
+              "native_norm": 311.465057,
+              "ref_norm": 311.465057,
+              "elements": 294912,
+              "max_error_row": 112,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 6.10351562e-05,
+              "mean_abs": 2.27849114e-07,
+              "rms": 5.29787314e-07,
+              "native_norm": 4490.74756,
+              "ref_norm": 4490.74756,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000122070312,
+              "mean_abs": 8.30221154e-07,
+              "rms": 1.35625066e-06,
+              "native_norm": 10774.8965,
+              "ref_norm": 10774.8965,
+              "elements": 1179648,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-07,
+              "mean_abs": 2.44168663e-09,
+              "rms": 1.70945516e-08,
+              "native_norm": 7588.51074,
+              "ref_norm": 7588.51074,
+              "elements": 1179648,
+              "max_error_row": 6,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000732421875,
+              "mean_abs": 5.36409402e-07,
+              "rms": 4.97197516e-06,
+              "native_norm": 29890.7715,
+              "ref_norm": 29890.7715,
+              "elements": 294912,
+              "max_error_row": 10,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.81469727e-06,
+              "mean_abs": 4.27094058e-08,
+              "rms": 9.78290799e-08,
+              "native_norm": 805.309692,
+              "ref_norm": 805.309692,
+              "elements": 294912,
+              "max_error_row": 95,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.86102295e-06,
+              "mean_abs": 1.81536635e-07,
+              "rms": 2.47352204e-07,
+              "native_norm": 1250.63794,
+              "ref_norm": 1250.63794,
+              "elements": 884736,
+              "max_error_row": 121,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.7220459e-06,
+              "mean_abs": 2.39960912e-07,
+              "rms": 3.78043865e-07,
+              "native_norm": 430.214539,
+              "ref_norm": 430.214539,
+              "elements": 294912,
+              "max_error_row": 11,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.76837158e-06,
+              "mean_abs": 2.37340501e-07,
+              "rms": 3.14001937e-07,
+              "native_norm": 311.465057,
+              "ref_norm": 311.465057,
+              "elements": 294912,
+              "max_error_row": 66,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 6.10351562e-05,
+              "mean_abs": 1.67860946e-06,
+              "rms": 2.27805504e-06,
+              "native_norm": 4490.74756,
+              "ref_norm": 4490.74756,
+              "elements": 294912,
+              "max_error_row": 32,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000244140625,
+              "mean_abs": 1.23970813e-06,
+              "rms": 2.24082851e-06,
+              "native_norm": 10774.8965,
+              "ref_norm": 10774.8965,
+              "elements": 1179648,
+              "max_error_row": 130,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000244140625,
+              "mean_abs": 1.61233444e-07,
+              "rms": 1.60839193e-06,
+              "native_norm": 7588.51074,
+              "ref_norm": 7588.51074,
+              "elements": 1179648,
+              "max_error_row": 130,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00146484375,
+              "mean_abs": 1.39578185e-06,
+              "rms": 1.18236576e-05,
+              "native_norm": 29890.7715,
+              "ref_norm": 29890.7715,
+              "elements": 294912,
+              "max_error_row": 130,
+              "strict": true
+            },
+            "isolated.prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00146484375,
+              "mean_abs": 1.44565138e-06,
+              "rms": 1.18347607e-05,
+              "native_norm": 29991.6484,
+              "ref_norm": 29991.6504,
+              "elements": 294912,
+              "max_error_row": 130,
+              "strict": true,
+              "budget": {
+                "self_max_abs": 0.0158691406,
+                "max_ratio": 0.0434178534,
+                "absolute_limit": 0.033738281200000005,
+                "passed": true
+              }
+            }
+          }
+        },
+        "f16-attn+norm": {
+          "log_sha256": "1d524de7b5c4944471f7e1aac08e2da48a314c16c926fe13973c1c457af77a1f",
+          "comparisons": 22,
+          "strict_failures": 1,
+          "calibrated_failures": 0,
+          "rows": {
+            "prefill.vision.layer.22": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000427246094,
+              "mean_abs": 1.10844098e-06,
+              "rms": 2.46682021e-06,
+              "native_norm": 745.438721,
+              "ref_norm": 745.438721,
+              "elements": 294912,
+              "max_error_row": 26,
+              "strict": true
+            },
+            "prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0272216797,
+              "mean_abs": 7.90139347e-06,
+              "rms": 0.000101510566,
+              "native_norm": 29991.6582,
+              "ref_norm": 29991.6504,
+              "elements": 294912,
+              "max_error_row": 191,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0158691406,
+                "max_ratio": 0.806848443,
+                "absolute_limit": 0.033738281200000005,
+                "passed": true
+              }
+            },
+            "prefill.vision.merger": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.41074371e-06,
+              "mean_abs": 6.67135609e-08,
+              "rms": 9.95916523e-08,
+              "native_norm": 40.336792,
+              "ref_norm": 40.3367882,
+              "elements": 184320,
+              "max_error_row": 60,
+              "strict": true
+            },
+            "prefill.vision.rotary_cos": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 4.27502922e-09,
+              "rms": 1.58598521e-08,
+              "native_norm": 122.928787,
+              "ref_norm": 122.928787,
+              "elements": 18432,
+              "max_error_row": 1,
+              "strict": true
+            },
+            "prefill.vision.rotary_sin": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 8.79582407e-10,
+              "rms": 6.27059782e-09,
+              "native_norm": 57.6238937,
+              "ref_norm": 57.6238937,
+              "elements": 18432,
+              "max_error_row": 16,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.81469727e-06,
+              "mean_abs": 4.27094058e-08,
+              "rms": 9.78290799e-08,
+              "native_norm": 805.309692,
+              "ref_norm": 805.309692,
+              "elements": 294912,
+              "max_error_row": 95,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-06,
+              "mean_abs": 1.74545249e-07,
+              "rms": 2.37852163e-07,
+              "native_norm": 1250.63794,
+              "ref_norm": 1250.63794,
+              "elements": 884736,
+              "max_error_row": 69,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.57303429e-06,
+              "mean_abs": 1.46557809e-07,
+              "rms": 2.45999217e-07,
+              "native_norm": 430.214539,
+              "ref_norm": 430.214539,
+              "elements": 294912,
+              "max_error_row": 87,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.29153442e-06,
+              "mean_abs": 1.23538442e-07,
+              "rms": 1.69174214e-07,
+              "native_norm": 311.465057,
+              "ref_norm": 311.465057,
+              "elements": 294912,
+              "max_error_row": 112,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 6.10351562e-05,
+              "mean_abs": 2.27849114e-07,
+              "rms": 5.29787314e-07,
+              "native_norm": 4490.74756,
+              "ref_norm": 4490.74756,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000122070312,
+              "mean_abs": 8.30221154e-07,
+              "rms": 1.35625066e-06,
+              "native_norm": 10774.8965,
+              "ref_norm": 10774.8965,
+              "elements": 1179648,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-07,
+              "mean_abs": 2.44168663e-09,
+              "rms": 1.70945516e-08,
+              "native_norm": 7588.51074,
+              "ref_norm": 7588.51074,
+              "elements": 1179648,
+              "max_error_row": 6,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000732421875,
+              "mean_abs": 5.36409402e-07,
+              "rms": 4.97197516e-06,
+              "native_norm": 29890.7715,
+              "ref_norm": 29890.7715,
+              "elements": 294912,
+              "max_error_row": 10,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.81469727e-06,
+              "mean_abs": 4.27094058e-08,
+              "rms": 9.78290799e-08,
+              "native_norm": 805.309692,
+              "ref_norm": 805.309692,
+              "elements": 294912,
+              "max_error_row": 95,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.86102295e-06,
+              "mean_abs": 1.81536635e-07,
+              "rms": 2.47352204e-07,
+              "native_norm": 1250.63794,
+              "ref_norm": 1250.63794,
+              "elements": 884736,
+              "max_error_row": 121,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.90085983e-06,
+              "mean_abs": 1.84408762e-07,
+              "rms": 2.87236702e-07,
+              "native_norm": 430.214539,
+              "ref_norm": 430.214539,
+              "elements": 294912,
+              "max_error_row": 86,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.76837158e-06,
+              "mean_abs": 1.98536895e-07,
+              "rms": 2.63170023e-07,
+              "native_norm": 311.465057,
+              "ref_norm": 311.465057,
+              "elements": 294912,
+              "max_error_row": 198,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 6.10351562e-05,
+              "mean_abs": 1.42330873e-06,
+              "rms": 1.94975746e-06,
+              "native_norm": 4490.74756,
+              "ref_norm": 4490.74756,
+              "elements": 294912,
+              "max_error_row": 32,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000244140625,
+              "mean_abs": 1.1356625e-06,
+              "rms": 1.99739543e-06,
+              "native_norm": 10774.8965,
+              "ref_norm": 10774.8965,
+              "elements": 1179648,
+              "max_error_row": 130,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000244140625,
+              "mean_abs": 1.40900127e-07,
+              "rms": 1.39236681e-06,
+              "native_norm": 7588.51025,
+              "ref_norm": 7588.51074,
+              "elements": 1179648,
+              "max_error_row": 130,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00146484375,
+              "mean_abs": 1.17546108e-06,
+              "rms": 9.67749929e-06,
+              "native_norm": 29890.7715,
+              "ref_norm": 29890.7715,
+              "elements": 294912,
+              "max_error_row": 130,
+              "strict": true
+            },
+            "isolated.prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00146484375,
+              "mean_abs": 1.22156678e-06,
+              "rms": 9.71970894e-06,
+              "native_norm": 29991.6484,
+              "ref_norm": 29991.6504,
+              "elements": 294912,
+              "max_error_row": 130,
+              "strict": true,
+              "budget": {
+                "self_max_abs": 0.0158691406,
+                "max_ratio": 0.0434178534,
+                "absolute_limit": 0.033738281200000005,
+                "passed": true
+              }
+            }
+          }
+        },
+        "f32": {
+          "log_sha256": "7019add9deb2eca1d3544ee3e357ee08a7432a3827409b4e7e6df589b2f801b7",
+          "comparisons": 22,
+          "strict_failures": 4,
+          "calibrated_failures": 1,
+          "rows": {
+            "prefill.vision.layer.22": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00205993652,
+              "mean_abs": 2.00369391e-06,
+              "rms": 7.12625297e-06,
+              "native_norm": 745.438965,
+              "ref_norm": 745.438721,
+              "elements": 294912,
+              "max_error_row": 26,
+              "strict": false
+            },
+            "prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0423583984,
+              "mean_abs": 1.286319e-05,
+              "rms": 0.00015084038,
+              "native_norm": 29991.6523,
+              "ref_norm": 29991.6504,
+              "elements": 294912,
+              "max_error_row": 254,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0158691406,
+                "max_ratio": 1.25549959,
+                "absolute_limit": 0.033738281200000005,
+                "passed": false
+              }
+            },
+            "prefill.vision.merger": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 6.19888306e-06,
+              "mean_abs": 1.29867161e-07,
+              "rms": 2.00068172e-07,
+              "native_norm": 40.3367844,
+              "ref_norm": 40.3367882,
+              "elements": 184320,
+              "max_error_row": 71,
+              "strict": true
+            },
+            "prefill.vision.rotary_cos": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 4.27502922e-09,
+              "rms": 1.58598521e-08,
+              "native_norm": 122.928787,
+              "ref_norm": 122.928787,
+              "elements": 18432,
+              "max_error_row": 1,
+              "strict": true
+            },
+            "prefill.vision.rotary_sin": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.96046448e-08,
+              "mean_abs": 8.79582407e-10,
+              "rms": 6.27059782e-09,
+              "native_norm": 57.6238937,
+              "ref_norm": 57.6238937,
+              "elements": 18432,
+              "max_error_row": 16,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.52587891e-05,
+              "mean_abs": 3.41583302e-07,
+              "rms": 4.98497229e-07,
+              "native_norm": 805.309692,
+              "ref_norm": 805.309692,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-06,
+              "mean_abs": 1.74457142e-07,
+              "rms": 2.37760688e-07,
+              "native_norm": 1250.63794,
+              "ref_norm": 1250.63794,
+              "elements": 884736,
+              "max_error_row": 69,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.7220459e-06,
+              "mean_abs": 1.81028753e-07,
+              "rms": 3.1268317e-07,
+              "native_norm": 430.214539,
+              "ref_norm": 430.214539,
+              "elements": 294912,
+              "max_error_row": 56,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.29153442e-06,
+              "mean_abs": 1.23459046e-07,
+              "rms": 1.69081275e-07,
+              "native_norm": 311.465057,
+              "ref_norm": 311.465057,
+              "elements": 294912,
+              "max_error_row": 112,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000274658203,
+              "mean_abs": 1.6966211e-06,
+              "rms": 2.56967019e-06,
+              "native_norm": 4490.74805,
+              "ref_norm": 4490.74756,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000122070312,
+              "mean_abs": 8.27437702e-07,
+              "rms": 1.35342134e-06,
+              "native_norm": 10774.8965,
+              "ref_norm": 10774.8965,
+              "elements": 1179648,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.38418579e-07,
+              "mean_abs": 2.44168663e-09,
+              "rms": 1.70945516e-08,
+              "native_norm": 7588.51074,
+              "ref_norm": 7588.51074,
+              "elements": 1179648,
+              "max_error_row": 6,
+              "strict": true
+            },
+            "matched.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000732421875,
+              "mean_abs": 5.31879323e-07,
+              "rms": 4.97098654e-06,
+              "native_norm": 29890.7715,
+              "ref_norm": 29890.7715,
+              "elements": 294912,
+              "max_error_row": 10,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm1": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.52587891e-05,
+              "mean_abs": 3.41583302e-07,
+              "rms": 4.98497229e-07,
+              "native_norm": 805.309692,
+              "ref_norm": 805.309692,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.qkv": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 5.66244125e-06,
+              "mean_abs": 2.8395732e-07,
+              "rms": 4.06853928e-07,
+              "native_norm": 1250.63794,
+              "ref_norm": 1250.63794,
+              "elements": 884736,
+              "max_error_row": 35,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.pooled": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 7.62939453e-06,
+              "mean_abs": 3.22008106e-07,
+              "rms": 5.07058644e-07,
+              "native_norm": 430.214569,
+              "ref_norm": 430.214539,
+              "elements": 294912,
+              "max_error_row": 56,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.attention": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 1.04904175e-05,
+              "mean_abs": 3.04690104e-07,
+              "rms": 4.06166606e-07,
+              "native_norm": 311.465088,
+              "ref_norm": 311.465057,
+              "elements": 294912,
+              "max_error_row": 198,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.norm2": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000274658203,
+              "mean_abs": 2.75643629e-06,
+              "rms": 3.78916116e-06,
+              "native_norm": 4490.74805,
+              "ref_norm": 4490.74756,
+              "elements": 294912,
+              "max_error_row": 108,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.up": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000366210938,
+              "mean_abs": 1.85142289e-06,
+              "rms": 3.61430648e-06,
+              "native_norm": 10774.8975,
+              "ref_norm": 10774.8965,
+              "elements": 1179648,
+              "max_error_row": 130,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.activation": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.000366210938,
+              "mean_abs": 2.6365268e-07,
+              "rms": 2.69126213e-06,
+              "native_norm": 7588.51172,
+              "ref_norm": 7588.51074,
+              "elements": 1179648,
+              "max_error_row": 130,
+              "strict": true
+            },
+            "isolated.prefill.vision.probe.23.down": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00268554688,
+              "mean_abs": 2.40322242e-06,
+              "rms": 2.02670599e-05,
+              "native_norm": 29890.7754,
+              "ref_norm": 29890.7715,
+              "elements": 294912,
+              "max_error_row": 113,
+              "strict": false
+            },
+            "isolated.prefill.vision.layer.23": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00268554688,
+              "mean_abs": 2.4561491e-06,
+              "rms": 2.03184027e-05,
+              "native_norm": 29991.6543,
+              "ref_norm": 29991.6504,
+              "elements": 294912,
+              "max_error_row": 113,
+              "strict": false,
+              "budget": {
+                "self_max_abs": 0.0158691406,
+                "max_ratio": 0.0795993979,
+                "absolute_limit": 0.033738281200000005,
+                "passed": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "worker": {
+    "cpu_threads": 4,
+    "transformers": "5.5.4",
+    "ggml": "1954f130d2ba20a40cd026b321edb61603b67906",
+    "source_parent": "2520388a0c322731f4be1411dffe785003ff5f27"
+  },
+  "full_generation": {
+    "invoice": {
+      "default": {
+        "native": {
+          "prompt_tokens": 130,
+          "decoded": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999994159,
+          "global_cos": 1.0,
+          "max_abs": 2.74181366e-06,
+          "mean_abs": 1.35193785e-08,
+          "rms": 3.19290301e-08,
+          "native_norm": 8.07998371,
+          "ref_norm": 8.0799818,
+          "name": "cached.cache.31.recurrent_states",
+          "elements": 524288,
+          "max_abs_row": 2561,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 56.3293877,
+          "ref_norm": 56.3293877,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "3bbb6dcaf42c4ef17a9d5646c71a5a245e390e9e25d3a98fc7498cbba53c84ae",
+        "comparisons": 360,
+        "strict_failures": 14,
+        "calibrated_failures": 1,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0020980835,
+          "mean_abs": 3.82769827e-07,
+          "rms": 4.09080803e-06,
+          "native_norm": 362.033417,
+          "ref_norm": 362.033966,
+          "name": "prefill.vision.layer.10",
+          "elements": 344064,
+          "max_abs_row": 98,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.052734375,
+          "mean_abs": 1.09764114e-05,
+          "rms": 0.000142254139,
+          "native_norm": 21165.5254,
+          "ref_norm": 21165.5273,
+          "name": "prefill.vision.layer.23",
+          "elements": 344064,
+          "max_abs_row": 266,
+          "strict": false
+        },
+        "steps": 29,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 3.52859497e-05,
+          "mean_abs": 8.25962798e-06,
+          "rms": 9.58524288e-06,
+          "native_norm": 1110.91345,
+          "ref_norm": 1110.91553,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            182565,
+            228008
+          ],
+          "original_margin": 8.14460373,
+          "native": [
+            182565,
+            228008
+          ],
+          "native_margin": 8.14459801
+        },
+        "first_difference": null,
+        "max_score_abs": 5.40018082e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.98,
+        "logit_gate_this_case": true,
+        "seconds": 1013.052,
+        "peak_kib": 14301960,
+        "prefill_layer_23_max_abs": 0.052734375
+      },
+      "precise_norm": {
+        "native": {
+          "prompt_tokens": 130,
+          "decoded": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999994159,
+          "global_cos": 1.0,
+          "max_abs": 5.30481339e-06,
+          "mean_abs": 1.31126709e-08,
+          "rms": 3.32651098e-08,
+          "native_norm": 8.07998276,
+          "ref_norm": 8.0799818,
+          "name": "cached.cache.31.recurrent_states",
+          "elements": 524288,
+          "max_abs_row": 3123,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 56.3293877,
+          "ref_norm": 56.3293877,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "828eab42ce4a89214fa403bab57aa78836560d860f26162d8b8f6854791b49e4",
+        "comparisons": 360,
+        "strict_failures": 1,
+        "calibrated_failures": 0,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0224609375,
+          "mean_abs": 7.02912348e-06,
+          "rms": 8.8843808e-05,
+          "native_norm": 21165.5254,
+          "ref_norm": 21165.5273,
+          "name": "prefill.vision.layer.23",
+          "elements": 344064,
+          "max_abs_row": 20,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0224609375,
+          "mean_abs": 7.02912348e-06,
+          "rms": 8.8843808e-05,
+          "native_norm": 21165.5254,
+          "ref_norm": 21165.5273,
+          "name": "prefill.vision.layer.23",
+          "elements": 344064,
+          "max_abs_row": 20,
+          "strict": false
+        },
+        "steps": 29,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 2.45571136e-05,
+          "mean_abs": 4.27717123e-06,
+          "rms": 5.32663216e-06,
+          "native_norm": 1110.91589,
+          "ref_norm": 1110.91553,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            182565,
+            228008
+          ],
+          "original_margin": 8.14460373,
+          "native": [
+            182565,
+            228008
+          ],
+          "native_margin": 8.14459991
+        },
+        "first_difference": null,
+        "max_score_abs": 6.10351562e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.98,
+        "logit_gate_this_case": true,
+        "seconds": 979.052,
+        "peak_kib": 13650172,
+        "prefill_layer_23_max_abs": 0.0224609375
+      }
+    },
+    "room": {
+      "default": {
+        "native": {
+          "prompt_tokens": 118,
+          "decoded": "بطاقة حجز غرفة ٣٠٧ الطابق ٣"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999999225,
+          "global_cos": 1.0,
+          "max_abs": 1.07288361e-06,
+          "mean_abs": 2.11537299e-09,
+          "rms": 9.02413522e-09,
+          "native_norm": 2.86242127,
+          "ref_norm": 2.86241937,
+          "name": "cached.cache.2.recurrent_states",
+          "elements": 524288,
+          "max_abs_row": 718,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.103941,
+          "ref_norm": 24.103941,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "228573c61cd38df1ce282e010d1e90c7ed2bf728afee6c2cc9dc0c279677a86a",
+        "comparisons": 336,
+        "strict_failures": 1,
+        "calibrated_failures": 1,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0402832031,
+          "mean_abs": 1.42884492e-05,
+          "rms": 0.000157633054,
+          "native_norm": 29991.6543,
+          "ref_norm": 29991.6504,
+          "name": "prefill.vision.layer.23",
+          "elements": 294912,
+          "max_abs_row": 191,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0402832031,
+          "mean_abs": 1.42884492e-05,
+          "rms": 0.000157633054,
+          "native_norm": 29991.6543,
+          "ref_norm": 29991.6504,
+          "name": "prefill.vision.layer.23",
+          "elements": 294912,
+          "max_abs_row": 191,
+          "strict": false
+        },
+        "steps": 17,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 2.93254852e-05,
+          "mean_abs": 5.77223636e-06,
+          "rms": 7.00526152e-06,
+          "native_norm": 1058.2157,
+          "ref_norm": 1058.2168,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            151554,
+            151045
+          ],
+          "original_margin": 8.95058441,
+          "native": [
+            151554,
+            151045
+          ],
+          "native_margin": 8.95057487
+        },
+        "first_difference": null,
+        "max_score_abs": 5.05447388e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.98,
+        "logit_gate_this_case": true,
+        "seconds": 620.808,
+        "peak_kib": 13998524,
+        "prefill_layer_23_max_abs": 0.0402832031
+      },
+      "precise_norm": {
+        "native": {
+          "prompt_tokens": 118,
+          "decoded": "بطاقة حجز غرفة ٣٠٧ الطابق ٣"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999999285,
+          "global_cos": 1.0,
+          "max_abs": 9.83476639e-07,
+          "mean_abs": 2.08358886e-09,
+          "rms": 8.96320262e-09,
+          "native_norm": 2.86242127,
+          "ref_norm": 2.86241937,
+          "name": "cached.cache.2.recurrent_states",
+          "elements": 524288,
+          "max_abs_row": 718,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.103941,
+          "ref_norm": 24.103941,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "9d4704f8f03fea3fab76d356f8c14493cb5f57d81af0dcca5f557af7834cca7b",
+        "comparisons": 336,
+        "strict_failures": 1,
+        "calibrated_failures": 0,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0170898438,
+          "mean_abs": 9.15858527e-06,
+          "rms": 8.97533246e-05,
+          "native_norm": 29991.6543,
+          "ref_norm": 29991.6504,
+          "name": "prefill.vision.layer.23",
+          "elements": 294912,
+          "max_abs_row": 130,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0170898438,
+          "mean_abs": 9.15858527e-06,
+          "rms": 8.97533246e-05,
+          "native_norm": 29991.6543,
+          "ref_norm": 29991.6504,
+          "name": "prefill.vision.layer.23",
+          "elements": 294912,
+          "max_abs_row": 130,
+          "strict": false
+        },
+        "steps": 17,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 2.33650208e-05,
+          "mean_abs": 4.09740915e-06,
+          "rms": 5.12559745e-06,
+          "native_norm": 1058.21606,
+          "ref_norm": 1058.2168,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            151554,
+            151045
+          ],
+          "original_margin": 8.95058441,
+          "native": [
+            151554,
+            151045
+          ],
+          "native_margin": 8.95057297
+        },
+        "first_difference": null,
+        "max_score_abs": 5.62667847e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.98,
+        "logit_gate_this_case": true,
+        "seconds": 625.49,
+        "peak_kib": 13973972,
+        "prefill_layer_23_max_abs": 0.0170898438
+      }
+    }
+  }
+}

@@ -2397,6 +2397,42 @@ static const ModelEntry k_registry[] = {
       "9c5bcf770287026b8e2a0b5e0f5187282b60711b/moedern-115m-text-f32.gguf",
       "MoEdernColBERT 115M raw-text query/document multivectors (f32 packed; gated CRISPEMBED_MOEDERN_* incl. _FAMILY)",
       "460 MB", "apache-2.0", "https://huggingface.co/cstr/SauerkrautLM-MoEdernColBERT-115M-CrispEmbed-GGUF" },
+    // Nuqta native OCR uses a pinned tokenizer companion and bounded RGB input.
+    { "nuqta-08b-q4k-experimental", "nuqta-08b-q4_k-mixed.gguf",
+      "https://huggingface.co/cstr/nuqta-arabic-ocr-08b-crispembed-gguf/resolve/"
+      "727e469a9f6b203221a9c148e624b5101e6ee532/nuqta-08b-q4_k-mixed.gguf",
+      "Nuqta Arabic OCR 0.8B mixed Q4_K (experimental, CPU, up to 1024 patches)", "731 MB", "apache-2.0",
+      "https://huggingface.co/cstr/nuqta-arabic-ocr-08b-crispembed-gguf", nullptr, "nuqta-08b-tokenizer.json",
+      "https://huggingface.co/cstr/nuqta-arabic-ocr-08b-crispembed-gguf/resolve/"
+      "727e469a9f6b203221a9c148e624b5101e6ee532/nuqta-08b-tokenizer.json",
+      "20 MB" },
+    { "nuqta-08b-q4k-out8-experimental", "nuqta-08b-q4_k-mixed-out8.gguf",
+      "https://huggingface.co/cstr/nuqta-arabic-ocr-08b-crispembed-gguf/resolve/"
+      "727e469a9f6b203221a9c148e624b5101e6ee532/nuqta-08b-q4_k-mixed-out8.gguf",
+      "Nuqta Arabic OCR 0.8B mixed Q4_K with Q8 layer 0 output (experimental, CPU, up to 1024 patches)", "732 MB",
+      "apache-2.0", "https://huggingface.co/cstr/nuqta-arabic-ocr-08b-crispembed-gguf", nullptr,
+      "nuqta-08b-tokenizer.json",
+      "https://huggingface.co/cstr/nuqta-arabic-ocr-08b-crispembed-gguf/resolve/"
+      "727e469a9f6b203221a9c148e624b5101e6ee532/nuqta-08b-tokenizer.json",
+      "20 MB" },
+    { "nuqta-4b-q4k-experimental", "nuqta-4b-q4_k-position-f16.gguf",
+      "https://huggingface.co/cstr/nuqta-arabic-ocr-4b-crispembed-gguf/resolve/"
+      "ab8df11965a6b564247cca4dea6f51e7e8546e79/nuqta-4b-q4_k-position-f16.gguf",
+      "Nuqta Arabic OCR 4B Q4_K with F16 vision position embedding (experimental, CPU, up to 1024 patches)", "3192 MB",
+      "apache-2.0", "https://huggingface.co/cstr/nuqta-arabic-ocr-4b-crispembed-gguf", nullptr,
+      "nuqta-4b-tokenizer.json",
+      "https://huggingface.co/cstr/nuqta-arabic-ocr-4b-crispembed-gguf/resolve/"
+      "ab8df11965a6b564247cca4dea6f51e7e8546e79/nuqta-4b-tokenizer.json",
+      "20 MB" },
+    { "nuqta-4b-q4k-mix-experimental", "nuqta-4b-q4_k-mixed.gguf",
+      "https://huggingface.co/cstr/nuqta-arabic-ocr-4b-crispembed-gguf/resolve/"
+      "ab8df11965a6b564247cca4dea6f51e7e8546e79/nuqta-4b-q4_k-mixed.gguf",
+      "Nuqta Arabic OCR 4B mixed Q4_K with Q8 attention (experimental, CPU, up to 1024 patches)", "3404 MB",
+      "apache-2.0", "https://huggingface.co/cstr/nuqta-arabic-ocr-4b-crispembed-gguf", nullptr,
+      "nuqta-4b-tokenizer.json",
+      "https://huggingface.co/cstr/nuqta-arabic-ocr-4b-crispembed-gguf/resolve/"
+      "ab8df11965a6b564247cca4dea6f51e7e8546e79/nuqta-4b-tokenizer.json",
+      "20 MB" },
     // Experimental quantized publications (owner decision 7 November 2026). Quality per model and
     // variant: docs/quantized-models.md. Do not mix quantized vectors into an index built with F32.
     { "ultrabert-q4k-experimental", "ultrabert-embed-150m-q4_k-last-four-ffn.gguf",
@@ -2944,6 +2980,18 @@ static const ModelEntry k_registry[] = {
     { "tesseract-eng", "tesseract-eng-q8_0.gguf",
       "https://huggingface.co/cstr/tesseract-lstm-GGUF/resolve/main/tesseract-eng-q8_0.gguf",
       "Tesseract LSTM English line OCR (1.5M, CTC, 126-lang family)", "1.5 MB", "apache-2.0",
+      "https://huggingface.co/cstr/tesseract-lstm-GGUF", "latin" },
+
+    { "tesseract-pol", "tesseract-pol-f16.gguf",
+      "https://huggingface.co/cstr/tesseract-lstm-GGUF/resolve/"
+      "1966abe3bd4d3e33cd7652fe8f43ab634cbab444/tesseract-pol-f16.gguf",
+      "Tesseract LSTM Polish line OCR (tessdata_best, F16, CTC)", "7.8 MB", "apache-2.0",
+      "https://huggingface.co/cstr/tesseract-lstm-GGUF", "latin" },
+
+    { "tesseract-pol-f32", "tesseract-pol-f32.gguf",
+      "https://huggingface.co/cstr/tesseract-lstm-GGUF/resolve/"
+      "1966abe3bd4d3e33cd7652fe8f43ab634cbab444/tesseract-pol-f32.gguf",
+      "Tesseract LSTM Polish line OCR (tessdata_best, F32, CTC)", "9.7 MB", "apache-2.0",
       "https://huggingface.co/cstr/tesseract-lstm-GGUF", "latin" },
 
     { "tesseract-deu", "tesseract-deu-q8_0.gguf",

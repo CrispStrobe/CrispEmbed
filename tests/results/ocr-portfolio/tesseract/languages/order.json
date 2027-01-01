@@ -1,0 +1,126 @@
+{
+  "heb": {
+    "f32": [
+      {
+        "raw": ".םלוע םולש",
+        "candidate": null,
+        "truth": "שלום עולם",
+        "exact_before": false,
+        "exact_after": false
+      },
+      {
+        "raw": "123 רפסמ",
+        "candidate": "מספר 123",
+        "truth": "מספר 123",
+        "exact_before": false,
+        "exact_after": true
+      },
+      {
+        "raw": "ביבא לת",
+        "candidate": "תל אביב",
+        "truth": "תל אביב",
+        "exact_before": false,
+        "exact_after": true
+      },
+      {
+        "raw": ".2026 תנש",
+        "candidate": null,
+        "truth": "שנת 2026",
+        "exact_before": false,
+        "exact_after": false
+      }
+    ],
+    "f16": [
+      {
+        "raw": ":.םלוע םולש",
+        "candidate": null,
+        "truth": "שלום עולם",
+        "exact_before": false,
+        "exact_after": false
+      },
+      {
+        "raw": "123 רפסמ",
+        "candidate": "מספר 123",
+        "truth": "מספר 123",
+        "exact_before": false,
+        "exact_after": true
+      },
+      {
+        "raw": "ביבא לת",
+        "candidate": "תל אביב",
+        "truth": "תל אביב",
+        "exact_before": false,
+        "exact_after": true
+      },
+      {
+        "raw": ".2026 תנש",
+        "candidate": null,
+        "truth": "שנת 2026",
+        "exact_before": false,
+        "exact_after": false
+      }
+    ]
+  },
+  "fas": {
+    "f32": [
+      {
+        "raw": "ایند مالس",
+        "candidate": "سلام دنیا",
+        "truth": "سلام دنیا",
+        "exact_before": false,
+        "exact_after": true
+      },
+      {
+        "raw": "۱۲۳ هرامش",
+        "candidate": "شماره ۱۲۳",
+        "truth": "شماره ۱۲۳",
+        "exact_before": false,
+        "exact_after": true
+      },
+      {
+        "raw": "نارهت رهش",
+        "candidate": "شهر تهران",
+        "truth": "شهر تهران",
+        "exact_before": false,
+        "exact_after": true
+      },
+      {
+        "raw": "2026 لاس",
+        "candidate": "سال 2026",
+        "truth": "سال 2026",
+        "exact_before": false,
+        "exact_after": true
+      }
+    ],
+    "f16": [
+      {
+        "raw": "ایند مالس",
+        "candidate": "سلام دنیا",
+        "truth": "سلام دنیا",
+        "exact_before": false,
+        "exact_after": true
+      },
+      {
+        "raw": "۱۲۳ هرامش",
+        "candidate": "شماره ۱۲۳",
+        "truth": "شماره ۱۲۳",
+        "exact_before": false,
+        "exact_after": true
+      },
+      {
+        "raw": "نارهت رهش",
+        "candidate": "شهر تهران",
+        "truth": "شهر تهران",
+        "exact_before": false,
+        "exact_after": true
+      },
+      {
+        "raw": "2026 لاس",
+        "candidate": "سال 2026",
+        "truth": "سال 2026",
+        "exact_before": false,
+        "exact_after": true
+      }
+    ]
+  }
+}

@@ -13,6 +13,7 @@
 #include "tesseract_dawg.h"
 #include "tesseract_dawg_score.h"
 #include "tesseract_recoder.h"
+#include "tesseract_rtl_order.h"
 
 #include "core/cpu_ops.h"
 #include "core/gguf_loader.h"
@@ -135,6 +136,7 @@ struct tesseract_lstm_context {
     int32_t sample_iteration;
     bool int_mode;
     std::string vgsl_spec;
+    tesseract_rtl::script order_script = tesseract_rtl::script::unknown;
 
     // Conv FC weights
     std::vector<float> conv_w; // (16, 9)  — [out][in] row-major
@@ -267,6 +269,7 @@ static bool load_model(tesseract_lstm_context * ctx, const char * path) {
     ctx->training_flags = core_gguf::kv_u32(meta, "tesseract_lstm.training_flags", 0);
     ctx->sample_iteration = core_gguf::kv_i32(meta, "tesseract_lstm.sample_iteration", 0);
     ctx->int_mode = core_gguf::kv_bool(meta, "tesseract_lstm.int_mode", (ctx->training_flags & 1) != 0);
+    ctx->order_script = tesseract_rtl::source_script(core_gguf::kv_str(meta, "tesseract_lstm.source_sha256", ""));
     ctx->vgsl_spec = core_gguf::kv_str(meta, "tesseract_lstm.vgsl_spec", "");
 
     // New converters preserve DAWG payloads as base64 metadata. Older GGUFs
@@ -1102,9 +1105,16 @@ static void forward(tesseract_lstm_context * ctx,
             }
         }
     }
+    // Convert unmarked Hebrew or Persian words and one optional numeric token
+    // to logical order only for the two measured tessdata_best sources.
+    const bool rtl_order =
+        ctx->order_script != tesseract_rtl::script::unknown && core_env::on("CRISPEMBED_TESSERACT_RTL_ORDER");
+    if (rtl_order) {
+        tesseract_rtl::to_logical(ctx->order_script, ctx->result_buf, ctx->char_confs);
+    }
     // The LSTM emits visual order. Restrict this diagnostic to unmarked
     // basic Arabic letters and spaces. Mixed runs need a bidi implementation.
-    if (core_env::on("CRISPEMBED_TESSERACT_ARABIC_ORDER")) {
+    if (!rtl_order && core_env::on("CRISPEMBED_TESSERACT_ARABIC_ORDER")) {
         std::string logical;
         const auto & s = ctx->result_buf;
         size_t end = s.size();

@@ -1,0 +1,432 @@
+{
+  "version": 1,
+  "native": {
+    "default": {
+      "report": {
+        "native": {
+          "prompt_tokens": 293,
+          "decoded": "سجل التسليم المخزن المكتب صندوق ٧٢ ملف ٨٣ رف ٤١ درج ٢٦ المجموع ٤"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999989629,
+          "global_cos": 1.0,
+          "max_abs": 6.19441271e-05,
+          "mean_abs": 2.18351417e-07,
+          "rms": 7.58551948e-07,
+          "native_norm": 13.3078766,
+          "ref_norm": 13.307806,
+          "name": "prefill.cache.27.recurrent_states",
+          "elements": 524288,
+          "max_abs_row": 2145,
+          "strict": false
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 46.0543175,
+          "ref_norm": 46.0543175,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "18c218074c3b5fdd00c2dc7df68b0a38f2a01b50023533aa88e5a8187a941405",
+        "comparisons": 378,
+        "strict_failures": 75,
+        "calibrated_failures": 70,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00370597839,
+          "mean_abs": 6.276872e-07,
+          "rms": 7.48371895e-06,
+          "native_norm": 599.825867,
+          "ref_norm": 599.825806,
+          "name": "prefill.vision.layer.10",
+          "elements": 1011712,
+          "max_abs_row": 693,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.878051758,
+          "mean_abs": 9.48755842e-05,
+          "rms": 0.00171439722,
+          "native_norm": 57713.0547,
+          "ref_norm": 57713.1484,
+          "name": "prefill.vision.layer.23",
+          "elements": 1011712,
+          "max_abs_row": 714,
+          "strict": false
+        },
+        "steps": 38,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.000461220741,
+          "mean_abs": 4.72918582e-05,
+          "rms": 5.98786828e-05,
+          "native_norm": 1358.49243,
+          "ref_norm": 1358.49121,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            19453,
+            173227
+          ],
+          "original_margin": 9.57324982,
+          "native": [
+            19453,
+            173227
+          ],
+          "native_margin": 9.5730629
+        },
+        "first_difference": null,
+        "max_score_abs": 0.000461220741,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.98,
+        "logit_gate_this_case": true,
+        "seconds": 1475.482,
+        "peak_kib": 17813852
+      },
+      "vision_max_abs": {
+        "prefill.vision.layer.22": 0.00888490677,
+        "prefill.vision.layer.23": 0.878051758,
+        "prefill.vision.merger": 0.000186681747
+      },
+      "scores": {
+        "column_first": {
+          "text": "سجل التسليم المخزن المكتب صندوق ٧٢ ملف ٨٣ رف ٤١ درج ٢٦ المجموع ٤",
+          "exact": false,
+          "nfc_characters": 64,
+          "edits": 27,
+          "digits_equal": false,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٧٢",
+            "٨٣",
+            "٤١",
+            "٢٦",
+            "٤"
+          ],
+          "numbers_equal": false,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "row_first": {
+          "text": "سجل التسليم المخزن المكتب صندوق ٧٢ ملف ٨٣ رف ٤١ درج ٢٦ المجموع ٤",
+          "exact": false,
+          "nfc_characters": 64,
+          "edits": 7,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٧٢",
+            "٨٣",
+            "٤١",
+            "٢٦",
+            "٤"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "column_first_ignoring_whitespace": false,
+        "row_first_ignoring_whitespace": true,
+        "exact_unique_lines": 0,
+        "exact_numeric_pairs": 5,
+        "numeric_pairs": {
+          "صندوق ٧٢": 1,
+          "رف ٤١": 1,
+          "ملف ٨٣": 1,
+          "درج ٢٦": 1,
+          "المجموع ٤": 1
+        }
+      }
+    },
+    "norm": {
+      "report": {
+        "native": {
+          "prompt_tokens": 293,
+          "decoded": "سجل التسليم المخزن المكتب صندوق ٧٢ ملف ٨٣ رف ٤١ درج ٢٦ المجموع ٤"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999997139,
+          "global_cos": 1.0,
+          "max_abs": 1.10268593e-06,
+          "mean_abs": 2.42708897e-09,
+          "rms": 1.07842615e-08,
+          "native_norm": 2.57817388,
+          "ref_norm": 2.57817221,
+          "name": "cached.cache.2.recurrent_states",
+          "elements": 524288,
+          "max_abs_row": 289,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 46.0543175,
+          "ref_norm": 46.0543175,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "b12a94580ac890a4ada85c15018dc3b8e753066b3321fa927df9c855bcccc2e6",
+        "comparisons": 378,
+        "strict_failures": 31,
+        "calibrated_failures": 16,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00309371948,
+          "mean_abs": 4.65364565e-07,
+          "rms": 5.14851672e-06,
+          "native_norm": 599.826111,
+          "ref_norm": 599.825806,
+          "name": "prefill.vision.layer.10",
+          "elements": 1011712,
+          "max_abs_row": 693,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.290283203,
+          "mean_abs": 3.85714084e-05,
+          "rms": 0.00065366592,
+          "native_norm": 57713.1289,
+          "ref_norm": 57713.1484,
+          "name": "prefill.vision.layer.23",
+          "elements": 1011712,
+          "max_abs_row": 721,
+          "strict": false
+        },
+        "steps": 38,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 3.79085541e-05,
+          "mean_abs": 6.34130993e-06,
+          "rms": 7.9826732e-06,
+          "native_norm": 1358.49072,
+          "ref_norm": 1358.49121,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            19453,
+            173227
+          ],
+          "original_margin": 9.57324982,
+          "native": [
+            19453,
+            173227
+          ],
+          "native_margin": 9.57323837
+        },
+        "first_difference": null,
+        "max_score_abs": 0.000117778778,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.98,
+        "logit_gate_this_case": true,
+        "seconds": 1331.255,
+        "peak_kib": 17436292
+      },
+      "vision_max_abs": {
+        "prefill.vision.layer.22": 0.00640869141,
+        "prefill.vision.layer.23": 0.290283203,
+        "prefill.vision.merger": 9.56058502e-05
+      },
+      "scores": {
+        "column_first": {
+          "text": "سجل التسليم المخزن المكتب صندوق ٧٢ ملف ٨٣ رف ٤١ درج ٢٦ المجموع ٤",
+          "exact": false,
+          "nfc_characters": 64,
+          "edits": 27,
+          "digits_equal": false,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٧٢",
+            "٨٣",
+            "٤١",
+            "٢٦",
+            "٤"
+          ],
+          "numbers_equal": false,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "row_first": {
+          "text": "سجل التسليم المخزن المكتب صندوق ٧٢ ملف ٨٣ رف ٤١ درج ٢٦ المجموع ٤",
+          "exact": false,
+          "nfc_characters": 64,
+          "edits": 7,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٧٢",
+            "٨٣",
+            "٤١",
+            "٢٦",
+            "٤"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "column_first_ignoring_whitespace": false,
+        "row_first_ignoring_whitespace": true,
+        "exact_unique_lines": 0,
+        "exact_numeric_pairs": 5,
+        "numeric_pairs": {
+          "صندوق ٧٢": 1,
+          "رف ٤١": 1,
+          "ملف ٨٣": 1,
+          "درج ٢٦": 1,
+          "المجموع ٤": 1
+        }
+      }
+    }
+  },
+  "binary_and_input_hashes": {
+    "test-nuqta-ocr-diff": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+    "f16.gguf": "11e2dab393a59eeb82030463e8cf2f447d453b928158d12ccf22153ec5a47396",
+    "page/official-delta.gguf": "b2c3124ff48865d9db9eb8b9d69e873856d41e5edc602b7a230580aa1a245dc1",
+    "page/prepared.png": "7e434e5492526c154abaa3ae46c239ed96236fed8cbb74572fca63e10799cbf9"
+  },
+  "source_scores": {
+    "bf16": {
+      "column_first": {
+        "text": "سجل التسليم المخزن المكتب صندوق ٧٢ ملف ٨٣ رف ٤١ درج ٢٦ المجموع ٤",
+        "exact": false,
+        "nfc_characters": 64,
+        "edits": 27,
+        "digits_equal": false,
+        "combining_marks_equal": null,
+        "numbers": [
+          "٧٢",
+          "٨٣",
+          "٤١",
+          "٢٦",
+          "٤"
+        ],
+        "numbers_equal": false,
+        "numbers_by_line_equal": false,
+        "output_lines": 1,
+        "exact_lines": 0
+      },
+      "row_first": {
+        "text": "سجل التسليم المخزن المكتب صندوق ٧٢ ملف ٨٣ رف ٤١ درج ٢٦ المجموع ٤",
+        "exact": false,
+        "nfc_characters": 64,
+        "edits": 7,
+        "digits_equal": true,
+        "combining_marks_equal": null,
+        "numbers": [
+          "٧٢",
+          "٨٣",
+          "٤١",
+          "٢٦",
+          "٤"
+        ],
+        "numbers_equal": true,
+        "numbers_by_line_equal": false,
+        "output_lines": 1,
+        "exact_lines": 0
+      },
+      "column_first_ignoring_whitespace": false,
+      "row_first_ignoring_whitespace": true,
+      "exact_unique_lines": 0,
+      "exact_numeric_pairs": 5,
+      "numeric_pairs": {
+        "صندوق ٧٢": 1,
+        "رف ٤١": 1,
+        "ملف ٨٣": 1,
+        "درج ٢٦": 1,
+        "المجموع ٤": 1
+      }
+    },
+    "f32": {
+      "column_first": {
+        "text": "سجل التسليم المخزن المكتب صندوق ٧٢ ملف ٨٣ رف ٤١ درج ٢٦ المجموع ٤",
+        "exact": false,
+        "nfc_characters": 64,
+        "edits": 27,
+        "digits_equal": false,
+        "combining_marks_equal": null,
+        "numbers": [
+          "٧٢",
+          "٨٣",
+          "٤١",
+          "٢٦",
+          "٤"
+        ],
+        "numbers_equal": false,
+        "numbers_by_line_equal": false,
+        "output_lines": 1,
+        "exact_lines": 0
+      },
+      "row_first": {
+        "text": "سجل التسليم المخزن المكتب صندوق ٧٢ ملف ٨٣ رف ٤١ درج ٢٦ المجموع ٤",
+        "exact": false,
+        "nfc_characters": 64,
+        "edits": 7,
+        "digits_equal": true,
+        "combining_marks_equal": null,
+        "numbers": [
+          "٧٢",
+          "٨٣",
+          "٤١",
+          "٢٦",
+          "٤"
+        ],
+        "numbers_equal": true,
+        "numbers_by_line_equal": false,
+        "output_lines": 1,
+        "exact_lines": 0
+      },
+      "column_first_ignoring_whitespace": false,
+      "row_first_ignoring_whitespace": true,
+      "exact_unique_lines": 0,
+      "exact_numeric_pairs": 5,
+      "numeric_pairs": {
+        "صندوق ٧٢": 1,
+        "رف ٤١": 1,
+        "ملف ٨٣": 1,
+        "درج ٢٦": 1,
+        "المجموع ٤": 1
+      }
+    }
+  },
+  "calibrated_absolute_limits": {
+    "layer.10": 0.0052806396484375,
+    "layer.22": 0.0063487548828125,
+    "layer.23": 0.34184375
+  }
+}
