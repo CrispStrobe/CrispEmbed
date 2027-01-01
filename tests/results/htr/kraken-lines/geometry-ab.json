@@ -1,0 +1,528 @@
+{
+ "date": "2026-12-28",
+ "recogniser": "small-models-for-glam/kraken-ppocrv6-small",
+ "recogniser_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+ "segmenter": "small-models-for-glam/kraken-blla-base",
+ "segmenter_sha256": "a3ccc7309fe8df62d1cbd372706edc73db6a2a32806e3758522ed8528a734073",
+ "kraken": "7.3",
+ "pillow": "13.0.0",
+ "lines_per_page": "up to 24, evenly spaced",
+ "pages": [
+  {
+   "source": "cremma-medieval",
+   "file": "data/bnf_arsenal_3516-imageDuMonde/btv1b55000507q_f330.xml",
+   "direction": "lr",
+   "arms": {
+    "truth_outline": {
+     "errors": 51,
+     "characters": 580,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 53,
+     "characters": 580,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 49,
+     "characters": 580,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_band": {
+     "errors": 58,
+     "characters": 580,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "crispembed_outline": {
+     "errors": 56,
+     "characters": 580,
+     "missed_lines": 0,
+     "lines_without_truth": 2
+    },
+    "crispembed_band": {
+     "errors": 53,
+     "characters": 580,
+     "missed_lines": 0,
+     "lines_without_truth": 2
+    }
+   }
+  },
+  {
+   "source": "cremma-medieval",
+   "file": "data/bnf_fr_17229-saintLambert/163v-164r.xml",
+   "direction": "lr",
+   "arms": {
+    "truth_outline": {
+     "errors": 49,
+     "characters": 636,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 51,
+     "characters": 636,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 52,
+     "characters": 636,
+     "missed_lines": 1,
+     "lines_without_truth": 0
+    },
+    "kraken_band": {
+     "errors": 46,
+     "characters": 636,
+     "missed_lines": 1,
+     "lines_without_truth": 0
+    },
+    "crispembed_outline": {
+     "errors": 51,
+     "characters": 636,
+     "missed_lines": 1,
+     "lines_without_truth": 0
+    },
+    "crispembed_band": {
+     "errors": 49,
+     "characters": 636,
+     "missed_lines": 1,
+     "lines_without_truth": 0
+    }
+   }
+  },
+  {
+   "source": "cremma-medieval",
+   "file": "data/bnf_fr_22549-septSages/f.174r.xml",
+   "direction": "lr",
+   "arms": {
+    "truth_outline": {
+     "errors": 39,
+     "characters": 606,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 54,
+     "characters": 606,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 38,
+     "characters": 606,
+     "missed_lines": 1,
+     "lines_without_truth": 0
+    },
+    "kraken_band": {
+     "errors": 36,
+     "characters": 606,
+     "missed_lines": 1,
+     "lines_without_truth": 0
+    },
+    "crispembed_outline": {
+     "errors": 44,
+     "characters": 606,
+     "missed_lines": 1,
+     "lines_without_truth": 0
+    },
+    "crispembed_band": {
+     "errors": 35,
+     "characters": 606,
+     "missed_lines": 1,
+     "lines_without_truth": 0
+    }
+   }
+  },
+  {
+   "source": "cremma-medieval",
+   "file": "data/bnf_fr_412-wauchier/247_8a40e_default.xml",
+   "direction": "lr",
+   "arms": {
+    "truth_outline": {
+     "errors": 26,
+     "characters": 890,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 31,
+     "characters": 890,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 30,
+     "characters": 890,
+     "missed_lines": 1,
+     "lines_without_truth": 8
+    },
+    "kraken_band": {
+     "errors": 34,
+     "characters": 890,
+     "missed_lines": 1,
+     "lines_without_truth": 8
+    },
+    "crispembed_outline": {
+     "errors": 37,
+     "characters": 890,
+     "missed_lines": 0,
+     "lines_without_truth": 8
+    },
+    "crispembed_band": {
+     "errors": 34,
+     "characters": 890,
+     "missed_lines": 0,
+     "lines_without_truth": 8
+    }
+   }
+  },
+  {
+   "source": "cremma-medieval",
+   "file": "data/bodmer_168-otinel/435_5f2b8_default.xml",
+   "direction": "lr",
+   "arms": {
+    "truth_outline": {
+     "errors": 54,
+     "characters": 767,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 61,
+     "characters": 767,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 56,
+     "characters": 767,
+     "missed_lines": 1,
+     "lines_without_truth": 0
+    },
+    "kraken_band": {
+     "errors": 71,
+     "characters": 767,
+     "missed_lines": 1,
+     "lines_without_truth": 0
+    },
+    "crispembed_outline": {
+     "errors": 54,
+     "characters": 767,
+     "missed_lines": 1,
+     "lines_without_truth": 1
+    },
+    "crispembed_band": {
+     "errors": 67,
+     "characters": 767,
+     "missed_lines": 1,
+     "lines_without_truth": 1
+    }
+   }
+  },
+  {
+   "source": "cremma-medieval",
+   "file": "data/pennsylvania_660-pelerinageMademoiselleSapience/4_42a83_default.xml",
+   "direction": "lr",
+   "arms": {
+    "truth_outline": {
+     "errors": 84,
+     "characters": 1122,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 119,
+     "characters": 1122,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 423,
+     "characters": 1122,
+     "missed_lines": 5,
+     "lines_without_truth": 1
+    },
+    "kraken_band": {
+     "errors": 432,
+     "characters": 1122,
+     "missed_lines": 5,
+     "lines_without_truth": 1
+    },
+    "crispembed_outline": {
+     "errors": 486,
+     "characters": 1122,
+     "missed_lines": 5,
+     "lines_without_truth": 1
+    },
+    "crispembed_band": {
+     "errors": 447,
+     "characters": 1122,
+     "missed_lines": 5,
+     "lines_without_truth": 1
+    }
+   }
+  },
+  {
+   "source": "arabic_ms_data",
+   "file": "al_jazuli_dalail_al_khayrat/bnf_arabe_5741/bnf_arabe_5741-2_vurgQG7.pdf_page_2.xml",
+   "direction": "rl",
+   "arms": {
+    "truth_outline": {
+     "errors": 120,
+     "characters": 746,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 176,
+     "characters": 746,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 135,
+     "characters": 746,
+     "missed_lines": 0,
+     "lines_without_truth": 3
+    },
+    "kraken_band": {
+     "errors": 156,
+     "characters": 746,
+     "missed_lines": 0,
+     "lines_without_truth": 3
+    },
+    "crispembed_outline": {
+     "errors": 185,
+     "characters": 746,
+     "missed_lines": 0,
+     "lines_without_truth": 4
+    },
+    "crispembed_band": {
+     "errors": 163,
+     "characters": 746,
+     "missed_lines": 0,
+     "lines_without_truth": 4
+    }
+   }
+  },
+  {
+   "source": "arabic_ms_data",
+   "file": "al_jazuli_dalail_al_khayrat/sbzb_hs_or_14189/00000009.xml",
+   "direction": "rl",
+   "arms": {
+    "truth_outline": {
+     "errors": 251,
+     "characters": 613,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 292,
+     "characters": 613,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 261,
+     "characters": 613,
+     "missed_lines": 0,
+     "lines_without_truth": 1
+    },
+    "kraken_band": {
+     "errors": 251,
+     "characters": 613,
+     "missed_lines": 0,
+     "lines_without_truth": 1
+    },
+    "crispembed_outline": {
+     "errors": 244,
+     "characters": 613,
+     "missed_lines": 0,
+     "lines_without_truth": 1
+    },
+    "crispembed_band": {
+     "errors": 296,
+     "characters": 613,
+     "missed_lines": 0,
+     "lines_without_truth": 1
+    }
+   }
+  },
+  {
+   "source": "arabic_ms_data",
+   "file": "al_jazuli_dalail_al_khayrat/u_penn_ms_codex_44/u_penn_ms_codex_44_3.xml",
+   "direction": "rl",
+   "arms": {
+    "truth_outline": {
+     "errors": 219,
+     "characters": 510,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 243,
+     "characters": 510,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 268,
+     "characters": 510,
+     "missed_lines": 0,
+     "lines_without_truth": 27
+    },
+    "kraken_band": {
+     "errors": 240,
+     "characters": 510,
+     "missed_lines": 0,
+     "lines_without_truth": 27
+    },
+    "crispembed_outline": {
+     "errors": 276,
+     "characters": 510,
+     "missed_lines": 0,
+     "lines_without_truth": 40
+    },
+    "crispembed_band": {
+     "errors": 259,
+     "characters": 510,
+     "missed_lines": 0,
+     "lines_without_truth": 40
+    }
+   }
+  },
+  {
+   "source": "arabic_ms_data",
+   "file": "firuzabadi_al_qamus_al_muhit/university_of_michigan_isl_ms_22/university_of_michigan_isl_ms_221.pdf_page_2.xml",
+   "direction": "rl",
+   "arms": {
+    "truth_outline": {
+     "errors": 1278,
+     "characters": 3328,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 1443,
+     "characters": 3328,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 1512,
+     "characters": 3328,
+     "missed_lines": 1,
+     "lines_without_truth": 1
+    },
+    "kraken_band": {
+     "errors": 1713,
+     "characters": 3328,
+     "missed_lines": 1,
+     "lines_without_truth": 1
+    },
+    "crispembed_outline": {
+     "errors": 1771,
+     "characters": 3328,
+     "missed_lines": 0,
+     "lines_without_truth": 5
+    },
+    "crispembed_band": {
+     "errors": 1468,
+     "characters": 3328,
+     "missed_lines": 0,
+     "lines_without_truth": 5
+    }
+   }
+  },
+  {
+   "source": "arabic_ms_data",
+   "file": "sadi_gulistan/bibliotheque_nationale_de_france_departement_des_manuscrits_persan_334/bibliotheque_nationale_de_france_departement_des_manuscrits_persan_334.pdf_page_3.xml",
+   "direction": "rl",
+   "arms": {
+    "truth_outline": {
+     "errors": 137,
+     "characters": 647,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 142,
+     "characters": 647,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 204,
+     "characters": 647,
+     "missed_lines": 0,
+     "lines_without_truth": 9
+    },
+    "kraken_band": {
+     "errors": 172,
+     "characters": 647,
+     "missed_lines": 0,
+     "lines_without_truth": 9
+    },
+    "crispembed_outline": {
+     "errors": 225,
+     "characters": 647,
+     "missed_lines": 0,
+     "lines_without_truth": 14
+    },
+    "crispembed_band": {
+     "errors": 195,
+     "characters": 647,
+     "missed_lines": 0,
+     "lines_without_truth": 14
+    }
+   }
+  },
+  {
+   "source": "arabic_ms_data",
+   "file": "sadi_gulistan/walters_museum_of_art_w_617/W617_000069_600.xml",
+   "direction": "rl",
+   "arms": {
+    "truth_outline": {
+     "errors": 392,
+     "characters": 1061,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "truth_band": {
+     "errors": 594,
+     "characters": 1061,
+     "missed_lines": 0,
+     "lines_without_truth": 0
+    },
+    "kraken_outline": {
+     "errors": 494,
+     "characters": 1061,
+     "missed_lines": 4,
+     "lines_without_truth": 1
+    },
+    "kraken_band": {
+     "errors": 493,
+     "characters": 1061,
+     "missed_lines": 4,
+     "lines_without_truth": 1
+    },
+    "crispembed_outline": {
+     "errors": 514,
+     "characters": 1061,
+     "missed_lines": 4,
+     "lines_without_truth": 5
+    },
+    "crispembed_band": {
+     "errors": 519,
+     "characters": 1061,
+     "missed_lines": 4,
+     "lines_without_truth": 5
+    }
+   }
+  }
+ ]
+}

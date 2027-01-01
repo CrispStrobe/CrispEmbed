@@ -25,12 +25,19 @@ def abi_ids() -> dict[int, str]:
     ids = {}
     for case, engine in re.findall(r"case (\d+):\s*return E::(\w+);", m.group(0)):
         ids[int(case)] = engine
-    assert len(ids) >= 18, f"map_engine parse suspiciously short: {ids}"
+    header = (ROOT / "src/crispembed.h").read_text()
+    rust = (ROOT / "crispembed-sys/src/lib.rs").read_text()
+    public = dict(re.findall(r"#define CRISPEMBED_OCR_ENGINE_(\w+) (\d+)", header))
+    mirror = dict(re.findall(r"pub const CRISPEMBED_OCR_ENGINE_(\w+): c_int = (\d+);", rust))
+    assert public == mirror, "Rust engine selectors differ from the C ABI"
+    count = int(public.pop("COUNT"))
+    assert sorted(map(int, public.values())) == list(range(count)), "duplicate or missing engine selector"
+    assert ids == {int(number): name.lower() for name, number in public.items()}, ids
     return ids
 
 
-def cli_ids() -> set[int]:
-    src = (ROOT / "examples" / "cli" / "main.cpp").read_text()
+def cli_ids(path: str = "examples/cli/main.cpp") -> set[int]:
+    src = (ROOT / path).read_text()
     m = re.search(r"auto eng_id = \[\]\(const std::string & n\) -> int \{(.*?)\n\s*\};", src, re.S)
     assert m, "eng_id lambda not found in examples/cli/main.cpp"
     ids = {0}  # default: dbnet_trocr
@@ -75,13 +82,19 @@ def main() -> int:
         print("FAIL: " + "; ".join(errs))
         return 1
     abi = abi_ids()
-    cli = cli_ids()
-    missing = {i: name for i, name in abi.items() if i not in cli}
-    if missing:
-        print(f"FAIL: engines with a C-ABI id but no CLI name: {missing}")
-        return 1
+    for path in ("examples/cli/main.cpp", "examples/server/server.cpp"):
+        # LFM2-VL currently has only the CLI binding.
+        required = {i for i, name in abi.items() if not (path.startswith("examples/server/") and name == "lfm2_vl")}
+        missing = required - cli_ids(path)
+        if missing:
+            print(f"FAIL: engines with a C-ABI id but no name in {path}: {missing}")
+            return 1
     print(f"CLI engine-name coverage OK: {len(abi)} ids, all reachable by name")
     return 0
+
+
+def test_engine_names() -> None:
+    assert main() == 0
 
 
 if __name__ == "__main__":

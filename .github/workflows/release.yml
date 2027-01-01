@@ -301,7 +301,7 @@ jobs:
           mkdir -p pkg/include
           cp src/crispembed.h pkg/include/ 2>/dev/null || true
           cp ggml/include/*.h pkg/include/ 2>/dev/null || true
-          cp README.md LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi pkg/
+          cp README.md LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi NOTICE.kraken-line-image NOTICE.eynollah pkg/
           cp models/licenses/apache-2.0/LICENSE pkg/Apache-2.0.txt
           cp vendor/sheenbidi/LICENSE pkg/SheenBidi-LICENSE.txt
           cp src/ocr_render.h pkg/include/
@@ -440,7 +440,7 @@ jobs:
           Get-ChildItem "ggml/include/*.h" -ErrorAction SilentlyContinue | ForEach-Object {
             Copy-Item $_.FullName pkg/include/
           }
-          Copy-Item README.md, LICENSE, NOTICE.marker, NOTICE.teleocr, NOTICE.sheenbidi pkg/ -ErrorAction Stop
+          Copy-Item README.md, LICENSE, NOTICE.marker, NOTICE.teleocr, NOTICE.sheenbidi, NOTICE.kraken-line-image, NOTICE.eynollah pkg/ -ErrorAction Stop
           Copy-Item models/licenses/apache-2.0/LICENSE pkg/Apache-2.0.txt -ErrorAction Stop
           Copy-Item vendor/sheenbidi/LICENSE pkg/SheenBidi-LICENSE.txt -ErrorAction Stop
           New-Item -ItemType Directory -Force -Path pkg/include | Out-Null
@@ -602,7 +602,7 @@ jobs:
           mkdir -p pkg/include
           cp src/crispembed.h pkg/include/ 2>/dev/null || true
           cp ggml/include/*.h pkg/include/ 2>/dev/null || true
-          cp README.md LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi pkg/
+          cp README.md LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi NOTICE.kraken-line-image NOTICE.eynollah pkg/
           cp models/licenses/apache-2.0/LICENSE pkg/Apache-2.0.txt
           cp vendor/sheenbidi/LICENSE pkg/SheenBidi-LICENSE.txt
           cp src/ocr_render.h pkg/include/
@@ -897,7 +897,7 @@ jobs:
           Get-ChildItem "ggml/include/*.h" | ForEach-Object {
               Copy-Item $_.FullName pkg/include/
           }
-          Copy-Item README.md, LICENSE, NOTICE.marker, NOTICE.teleocr, NOTICE.sheenbidi pkg/ -ErrorAction Stop
+          Copy-Item README.md, LICENSE, NOTICE.marker, NOTICE.teleocr, NOTICE.sheenbidi, NOTICE.kraken-line-image, NOTICE.eynollah pkg/ -ErrorAction Stop
           Copy-Item models/licenses/apache-2.0/LICENSE pkg/Apache-2.0.txt -ErrorAction Stop
           Copy-Item vendor/sheenbidi/LICENSE pkg/SheenBidi-LICENSE.txt -ErrorAction Stop
           New-Item -ItemType Directory -Force -Path pkg/include | Out-Null
@@ -1009,7 +1009,7 @@ jobs:
           Get-ChildItem "ggml/include/*.h" | ForEach-Object {
               Copy-Item $_.FullName pkg/include/
           }
-          Copy-Item README.md, LICENSE, NOTICE.marker, NOTICE.teleocr, NOTICE.sheenbidi pkg/ -ErrorAction Stop
+          Copy-Item README.md, LICENSE, NOTICE.marker, NOTICE.teleocr, NOTICE.sheenbidi, NOTICE.kraken-line-image, NOTICE.eynollah pkg/ -ErrorAction Stop
           Copy-Item models/licenses/apache-2.0/LICENSE pkg/Apache-2.0.txt -ErrorAction Stop
           Copy-Item vendor/sheenbidi/LICENSE pkg/SheenBidi-LICENSE.txt -ErrorAction Stop
           New-Item -ItemType Directory -Force -Path pkg/include | Out-Null
@@ -1122,7 +1122,7 @@ jobs:
           find build/ggml/src -name 'libggml*' \( -type f -o -type l \) -exec cp -P {} pkg/ \;
           test -e pkg/libggml-vulkan.so || { echo 'libggml-vulkan.so missing from the Vulkan package' >&2; exit 1; }
           cp src/crispembed.h src/ocr_render.h ggml/include/*.h pkg/include/
-          cp README.md LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi pkg/
+          cp README.md LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi NOTICE.kraken-line-image NOTICE.eynollah pkg/
           cp models/licenses/apache-2.0/LICENSE pkg/Apache-2.0.txt
           cp vendor/sheenbidi/LICENSE pkg/SheenBidi-LICENSE.txt
           for f in pkg/libcrispembed.so* pkg/libggml*.so* pkg/crispembed pkg/crispembed-server pkg/crispembed-quantize; do
@@ -1403,7 +1403,7 @@ jobs:
         run: |
           mkdir -p android-package
           cp -L build/libcrispembed.so android-package/libcrispembed.so
-          cp LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi android-package/
+          cp LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi NOTICE.kraken-line-image NOTICE.eynollah android-package/
           cp models/licenses/apache-2.0/LICENSE android-package/Apache-2.0.txt
           cp vendor/sheenbidi/LICENSE android-package/SheenBidi-LICENSE.txt
           tar -czf crispembed-android-${{ matrix.abi }}.tar.gz -C android-package .
@@ -1460,7 +1460,7 @@ jobs:
           assert len(archives)==len(set(archives))
           subprocess.run(['xcrun','libtool','-static','-o','ios-package/libcrispembed-static.a',*map(str,archives)],check=True)
           PYCODE
-          cp LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi ios-package/
+          cp LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi NOTICE.kraken-line-image NOTICE.eynollah ios-package/
           cp models/licenses/apache-2.0/LICENSE ios-package/Apache-2.0.txt
           cp vendor/sheenbidi/LICENSE ios-package/SheenBidi-LICENSE.txt
           tar -czf crispembed-ios-arm64.tar.gz -C ios-package .

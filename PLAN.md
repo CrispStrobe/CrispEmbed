@@ -316,6 +316,27 @@ Same rule: permissive/redistributable weights only.
 | HTR-11 | Done ([#453](https://github.com/CrispStrobe/CrispEmbed/pull/453); [record](HISTORY.md#medieval-data-trocr-medieval-script-recognizers--1-january-2027)) | `medieval-data/trocr-medieval-{base,print,textualis}` are MIT on the HF cards and eligible through the existing TrOCR converter; `dh-unibe/trocr-medieval-*` return 401 (gated) and are excluded unless access is granted. Ported 3 models (`base`, `print`, `textualis`): `encoder.resample=2` metadata + Pillow-exact bilinear preprocessing, UTF-8 sanitisation, PyTorch-hook 221/169/208-stage diff, quantize sweep (F16 + Q8_0 published), CATMuS/medieval test CER/WER panels, 9 registry aliases. | `models/convert-trocr-to-gguf.py`, `src/image_preprocess.cpp`, `src/math_ocr.cpp`, `tools/`, `tests/results/trocr-medieval/20270101/`, `docs/trocr-medieval.md` | Stage parity PASS F32/F16 (cos_min >= 0.999), quant sweep q8_0 3/3 lines + 0 argmax, CATMuS test panels (60 lines each), published hash-verified GGUFs. |
 | HTR-12 | Reference only, excluded | Non-commercial or unusable sources: MiDRASH Geniza 01 (Zenodo 17931017 / 18732245, 23 MB Kraken mlmodel, CC BY-NC-SA 4.0, CER ~0.24 on religious pages), BiblIA (Zenodo 5167263, CC BY-NC-SA 4.0; HTR-United lists CC BY-SA 4.0), Vilne Yiddish (CC BY-NC-SA 4.0), CATMuS Medieval (check licence) and the 10 of 21 Hebrew handwriting datasets marked non-commercial or research-only. Tikkoun Sofrim published no weights or ground truth (Dataverse doi 10.34894/THXK32 holds papers only). HTR-United Hebrew/Yiddish entries are ground-truth data, mostly NC/SA, usable for training only after review. Dicta's OCR/HTR is proprietary (web/API); only its NLP models (DictaBERT etc.) are open and already handled under DIA-09. | docs note | Licence quotes recorded; no integration or training on excluded sources. |
 
+## Historical documents beside Kraken and OCR-D — 28 December 2026
+
+The goal is the page quality of Kraken 7.3 and of OCR-D's Eynollah workflow
+without Python, Java or a server. Both are Apache-2.0. The Eynollah weights are
+Apache-2.0 on Hugging Face and CC BY 4.0 on [Zenodo](https://zenodo.org/records/21381102).
+Every new path starts behind a gate and is compared with the original program on
+the same pages, first by stage and then by decoded text.
+
+| ID | State | Bounded scope | Files | Exit evidence |
+|---|---|---|---|---|
+| HTR-05 | Done ([record](HISTORY.md#kraken-line-images-and-right-to-left-order--28-december-2026)) | Line images of Kraken 7.3, masked and straightened: `crispembed_line_image`. The ridge filter, path tracing and seam outlines are not ported, because on detected lines they [gain nothing measurable](tests/results/htr/kraken-lines/README.md) over a box | `src/kraken_line_image.*` | Same bytes as Kraken. CrispFolio reads corrected outlines with it |
+| HTR-06 | Right to left done (same record) | `crispembed_blla_set_right_to_left`, and `CRISPEMBED_BLLA_KRAKEN_ORDER` for left-to-right pages. Open: a neural order, only when a trained model with a clear licence exists | `src/kraken_blla.cpp` | Equal to Kraken on nine pages |
+| HTR-07 | Text lines done ([record](HISTORY.md#old-printed-books-with-eynollahs-models--28-december-2026)) | Eynollah text line and main region models run in ggml, with column-aware reading order. Open: use of the regions, since [masking extra lines](tests/results/htr/eynollah/README.md#line-detection) did not pay, and facing-page text at the scan edge | `src/eynollah_seg.*`, `src/ocr_reading_order.h` | A page-edge crop that removes extra lines and loses none |
+| HTR-08 | Done (same record) | Eynollah CNN-RNN recogniser and `--ocr-engine eynollah`. Open: download by name (CC BY 4.0), slanted lines through `crispembed_line_image`, reading without the black-and-white pass | `src/eynollah_ocr.*` | Character errors no higher on the pages of the receipt |
+| HTR-09 | Done | PAGE export with baselines and the [OCR-D processor](tools/ocrd/README.md) | `src/page_xml.*`, `tools/ocrd/` | [Results](tests/results/htr/eynollah/README.md#page-xml) |
+| HTR-10 | Done ([record](HISTORY.md#fine-tuned-kraken-models--28-december-2026)) | Training round trip: corrected lines to PAGE XML, `ketos train`, conversion ([guide](docs/kraken-fine-tuning.md)). Open: speed, 0.70 s per line against 0.51 s in Kraken on one thread, 0.31 against 0.17 s on four; and whether PaddleOCR models should leave the ggml graph on processors | `src/ppocrv6_ocr.cpp`, `docs/kraken-fine-tuning.md` | Wide lines no slower than in Kraken, same text |
+| HTR-11 | Parked | Kraken party (Swin and a small Llama, whole pages with line prompts) | none | Revisit when 05 to 08 are measured |
+
+Not planned: ocrd_calamari (GPL-3.0), cor-asv-ann (TensorFlow 1), the Java
+post-correction of ocrd_cis, a trainer in ggml.
+
 ## Compact OCR support and quality gates
 
 This plan governs new OCR adoption and promotion of existing models and

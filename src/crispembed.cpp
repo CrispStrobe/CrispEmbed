@@ -6270,6 +6270,7 @@ extern "C" void crispembed_free(crispembed_context * ctx) {
 #include "ocr_pipeline.h"
 #include "ocr_pipeline_pool.h"
 #include "ocr_orchestrator.h"
+#include "page_xml.h"
 #include "ocr_review.h"
 #include <limits>
 #include "layout_detect.h"
@@ -6418,6 +6419,7 @@ struct ocr_pipeline_orch_wrapper {
     std::string full_text;
     std::string markdown;
     std::string review_json;
+    std::string page_xml;
     bool has_run = false;
     bool punctuation_configured = false;
     void * punct = nullptr; // optional post-OCR punctuation/spacing restorer
@@ -6632,6 +6634,20 @@ extern "C" const char * crispembed_ocr_pipeline_markdown(void * ctx, int * out_l
     return w->markdown.empty() ? nullptr : w->markdown.c_str();
 }
 
+extern "C" const char * crispembed_ocr_pipeline_page_xml(void * ctx, const char * image_name, int * out_len) {
+    if (out_len) *out_len = 0;
+    auto * w = (ocr_pipeline_orch_wrapper *)ctx;
+    if (!w || !w->has_run) return nullptr;
+    try {
+        w->page_xml = page_xml::render(w->last, image_name ? image_name : "");
+    } catch (...) {
+        w->page_xml.clear(); // must not cross the C ABI
+    }
+    if (w->page_xml.empty() || w->page_xml.size() > (size_t)std::numeric_limits<int>::max()) return nullptr;
+    if (out_len) *out_len = (int)w->page_xml.size();
+    return w->page_xml.c_str();
+}
+
 extern "C" const char * crispembed_ocr_pipeline_review_json(void * ctx, int * out_len) {
     if (out_len) *out_len = 0;
     if (!ctx) return nullptr;
@@ -6724,6 +6740,8 @@ static ocr_orchestrator::engine map_engine(int e) {
         return E::muharaf;
     case 32:
         return E::heocr_crnn;
+    case 33:
+        return E::eynollah;
     default:
         return E::dbnet_trocr;
     }
@@ -7111,6 +7129,10 @@ extern "C" const char * crispembed_blla_segment(crispembed_blla_context * ctx, c
     return kraken_blla_segment(ctx->inner, pixels, width, height, channels, baseline_threshold, region_threshold);
 }
 
+extern "C" void crispembed_blla_set_right_to_left(crispembed_blla_context * ctx, int right_to_left) {
+    if (ctx) kraken_blla_set_right_to_left(ctx->inner, right_to_left);
+}
+
 extern "C" const float * crispembed_blla_heatmap(const crispembed_blla_context * ctx, int * out_c, int * out_h,
                                                  int * out_w) {
     if (!ctx || !ctx->inner) {
@@ -7125,6 +7147,41 @@ extern "C" const float * crispembed_blla_heatmap(const crispembed_blla_context *
 extern "C" const char * crispembed_blla_last_error(const crispembed_blla_context * ctx) {
     if (!ctx || !ctx->inner) return "null context";
     return kraken_blla_last_error(ctx->inner);
+}
+
+#include "kraken_line_image.h"
+
+extern "C" uint8_t * crispembed_line_image(const uint8_t * pixels, int width, int height, int channels,
+                                           const float * baseline_xy, int n_baseline, const float * boundary_xy,
+                                           int n_boundary, int * out_width, int * out_height) {
+    if (out_width) *out_width = 0;
+    if (out_height) *out_height = 0;
+    if (!baseline_xy || !boundary_xy || n_baseline < 2 || n_boundary < 3) return nullptr;
+    if (core_env::explicitly_off("CRISPEMBED_KRAKEN_LINE_IMAGE")) return nullptr;
+    auto points = [](const float * xy, int n) {
+        std::vector<kraken_line_image::point> out((size_t)n);
+        auto coord = [](float v) { return std::isfinite(v) ? (int)std::clamp(v, -1.0e6f, 1.0e6f) : 0; };
+        for (int i = 0; i < n; ++i) out[(size_t)i] = { coord(xy[2 * i]), coord(xy[2 * i + 1]) };
+        return out;
+    };
+    try {
+        int w = 0, h = 0;
+        const auto line = kraken_line_image::extract(pixels, width, height, channels, points(baseline_xy, n_baseline),
+                                                     points(boundary_xy, n_boundary), &w, &h);
+        if (line.empty()) return nullptr;
+        auto * out = (uint8_t *)std::malloc(line.size());
+        if (!out) return nullptr;
+        std::memcpy(out, line.data(), line.size());
+        if (out_width) *out_width = w;
+        if (out_height) *out_height = h;
+        return out;
+    } catch (const std::bad_alloc &) {
+        return nullptr;
+    }
+}
+
+extern "C" void crispembed_line_image_free(uint8_t * pixels) {
+    std::free(pixels);
 }
 
 // ---------------------------------------------------------------------------

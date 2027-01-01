@@ -37,8 +37,6 @@ class HeocrCrnnWiring(unittest.TestCase):
             "src/ocr_orchestrator.h": "heocr_crnn,        // 32, DBNet + HeOCR 48 px CRNN Hebrew print line readers",
         }.items():
             self.assertIn(snippet, text(path), path)
-        self.assertIn("#define CRISPEMBED_OCR_ENGINE_COUNT 33", text("src/crispembed.h"))
-        self.assertIn("pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 33;", text("crispembed-sys/src/lib.rs"))
         self.assertIn("pub const OCR_ENGINE_COUNT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_COUNT;",
                       text("crispembed/src/lib.rs"))
 

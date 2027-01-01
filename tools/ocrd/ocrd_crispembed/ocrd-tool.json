@@ -1,0 +1,50 @@
+{
+  "version": "0.1.0",
+  "git_url": "https://github.com/CrispStrobe/CrispEmbed",
+  "tools": {
+    "ocrd-crispembed-recognize": {
+      "executable": "ocrd-crispembed-recognize",
+      "categories": ["Layout analysis", "Text recognition and optimization"],
+      "steps": ["layout/segmentation/region", "layout/segmentation/line", "recognition/text-recognition"],
+      "description": "Find the text lines of historical printed pages and read them with Eynollah's models in CrispEmbed",
+      "input_file_grp_cardinality": 1,
+      "output_file_grp_cardinality": 1,
+      "parameters": {
+        "textline_model": {
+          "type": "string",
+          "format": "uri",
+          "content-type": "application/octet-stream",
+          "required": true,
+          "description": "Text line model, converted to GGUF"
+        },
+        "ocr_model": {
+          "type": "string",
+          "format": "uri",
+          "content-type": "application/octet-stream",
+          "required": true,
+          "description": "Line recognition model, converted to GGUF"
+        },
+        "columns": {
+          "type": "number",
+          "format": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 6,
+          "description": "Number of text columns; 0 estimates it for each page"
+        },
+        "threads": {
+          "type": "number",
+          "format": "integer",
+          "default": 4,
+          "minimum": 1,
+          "description": "CPU threads for each page"
+        },
+        "executable": {
+          "type": "string",
+          "default": "crispembed",
+          "description": "Name or path of the crispembed program"
+        }
+      }
+    }
+  }
+}

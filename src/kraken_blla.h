@@ -26,6 +26,11 @@ void kraken_blla_free(kraken_blla_context * ctx);
 const char * kraken_blla_segment(kraken_blla_context * ctx, const uint8_t * pixels, int width, int height, int channels,
                                  float baseline_threshold, float region_threshold);
 
+// Order columns from right to left (Arabic, Hebrew, Persian) with Kraken's region-aware
+// rule and number them from the right. Off by default. Applies to later calls on ctx.
+// CRISPEMBED_BLLA_KRAKEN_ORDER=1 uses the same rule for left-to-right pages.
+void kraken_blla_set_right_to_left(kraken_blla_context * ctx, int right_to_left);
+
 // Access the last forward pass's [channels, hm_h, hm_w] float32 sigmoid probability map.
 // Owned by ctx; valid until the next kraken_blla_segment call or kraken_blla_free().
 const float * kraken_blla_heatmap(const kraken_blla_context * ctx, int * out_c, int * out_h, int * out_w);

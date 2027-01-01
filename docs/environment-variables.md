@@ -645,7 +645,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-616 `CRISPEMBED_*` variables and 228 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+624 `CRISPEMBED_*` variables and 228 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -793,6 +793,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_GPU_PREF_CPU_LEGACY` | value | unset | value | tuning / config | `src/core/gpu_backend_pref.h` |  |
 | `CRISPEMBED_IMAGE_FORMAT` | value | unset | string | tuning / config | `src/core/image_out.h` |  |
 | `CRISPEMBED_INIT_BENCH` | on | off | bool | debug | `src/core/init_bench.h` | Shared value-parsed semantics (set and not "0" => on); see core/env_gate.h. |
+| `CRISPEMBED_KRAKEN_LINE_IMAGE` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` |  |
 | `CRISPEMBED_KV_ON_CPU` | on | off | bool | default-off experimental / opt-in | `src/core/kv_cache_opts.h` |  |
 | `CRISPEMBED_KV_QUANT` | value | unset | value | tuning / config | `src/core/kv_cache_opts.h` |  |
 | `CRISPEMBED_MARK_GENERATED` | value | unset | string | tuning / config | `src/core/provenance.h` |  |
@@ -897,6 +898,25 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_ESRGAN_BENCH` | on | off | bool | debug | `src/esrgan_sr.cpp` |  |
 | `CRISPEMBED_ESRGAN_GPU` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/esrgan_sr.cpp` |  |
 | `CRISPEMBED_ESRGAN_TILE` | value | unset | int | tuning / config | `src/esrgan_sr.cpp` |  |
+
+### eynollah_common
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_EYNOLLAH_WINOGRAD` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/eynollah_common.h` |  |
+
+### eynollah_ocr
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_EYNOLLAH_OCR` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/eynollah_ocr.cpp` |  |
+
+### eynollah_seg
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_EYNOLLAH_COLUMNS` | value | unset | int | tuning / config | `src/eynollah_seg.cpp` |  |
+| `CRISPEMBED_EYNOLLAH_SEG` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/eynollah_seg.cpp` |  |
 
 ### face_align
 
@@ -1091,6 +1111,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_BLLA_KRAKEN_ORDER` | on | off | bool | default-off experimental / opt-in | `src/kraken_blla.cpp` | The column order above stays the default for left-to-right pages. |
 | `CRISPEMBED_BLLA_MAX_HEIGHT` | value | unset | int | tuning / config | `src/kraken_blla.cpp` |  |
 | `CRISPEMBED_KRAKEN_BLLA` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/kraken_blla.cpp` |  |
 
@@ -1671,12 +1692,14 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_PPOCRV6_BATCH_GRAPH` | on/value | off | string | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ppocrv6_ocr.cpp` | An explicit accept-override of 0 (diagnostic runs demanding the scalar reference) also disables the fused lane. |
 | `CRISPEMBED_PPOCRV6_BATCH_GRAPH_CPU_ONLY` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_BATCH_MAX` | value | unset | int | tuning / config | `src/ppocrv6_ocr.cpp` |  |
+| `CRISPEMBED_PPOCRV6_FAST_CPU` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_BENCH` | on | off | bool | debug | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_DEBUG` | on | off | bool | debug | `src/ppocrv6_ocr.cpp` | recognizer pools [H,W] with a 3x2 kernel and 3x2 stride. Swap the arguments here so graph pooling matches the CPU sequence contract. |
 | `CRISPEMBED_PPOCRV6_GRAPH_DEQUANT` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_F16` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_STOP` | value | unset | string | tuning / config | `src/ppocrv6_ocr.cpp` | graph after the backbone so [ppocrv6-graph-bench] attributes compute to backbone vs neck/decoder/head. CRISPEMBED_PPOCRV6_GRAPH_STOP=backbone. |
 | `CRISPEMBED_PPOCRV6_KRAKEN` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ppocrv6_ocr.cpp` |  |
+| `CRISPEMBED_PPOCRV6_KRAKEN_LANCZOS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_KRAKEN_PAD_X` | value | unset | int | tuning / config | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_NO_BATCH_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_NO_GRAPH` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ppocrv6_ocr.cpp` |  |

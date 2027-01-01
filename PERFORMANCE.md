@@ -213,6 +213,10 @@ The [matched continuations](docs/validation/nlp/arabic-split-distillation/README
 
 The [weighted Greek POS GGUF](docs/validation/nlp/greek-loss/README.md) scores 88.66% on Perseus and 81.86% on overlap-screened PROIEL. Its Q8 export matches the 143-token native precision panel. A second seed regressed by 0.52 points on Perseus against its matched control.
 
+## Eynollah models for old print — 28 December 2026
+
+F16 on a four-core x86 machine: the text line model takes 0.93 s per tile with four threads and 2.4 s with one, against 0.95 s and 3.2 s for the original in ONNX Runtime. Line OCR takes 0.23 s and 0.54 s per line. See the [measurements](tests/results/htr/eynollah/README.md).
+
 ## Arabic name recognition — 27 December 2026
 
 On [178,877 IAHLT tokens](docs/validation/nlp/arabic-registers/README.md), micro entity F1 rose from 80.03% to 81.61%, recall from 74.15% to 79.66% and precision fell from 86.91% to 83.66%. Excluding shared text and document IDs left 6,799 tokens with F1 rising from 74.67% to 76.58%. These are typed token scores. Supplied-token POS stayed at 94.79% on PADT.

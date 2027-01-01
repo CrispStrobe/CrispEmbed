@@ -4450,6 +4450,7 @@ OCR_ENGINE_MUHARAF = 31
 
 # HeOCR 48 px CRNN Hebrew print line readers need CRISPEMBED_HEOCR_CRNN_OCR=1.
 OCR_ENGINE_HEOCR_CRNN = 32
+OCR_ENGINE_EYNOLLAH = 33
 
 
 class _CrispOcrStage(ctypes.Structure):

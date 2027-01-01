@@ -571,6 +571,46 @@ The [matched continuations](docs/validation/nlp/arabic-split-distillation/README
 
 Trained a weighted Ancient Greek POS model on the existing permitted Greek corpus. Perseus improved from 87.50% to 88.66%, and overlap-screened PROIEL fell by 0.02 points in the first run. The second seed lost 0.52 points on Perseus against its own control. See the [Greek loss comparison](docs/validation/nlp/greek-loss/README.md).
 
+## Fine-tuned Kraken models — 28 December 2026
+
+A model trained with Kraken on 245 corrected newspaper lines reads another column with
+1.30 % character errors instead of 4.67 %. All of the gain is the transcription's rules,
+such as `ſ`; without them it is slightly worse than before. It [gives the same text](tests/results/htr/kraken-fine-tuning/README.md)
+on all 116 lines in Kraken and in CrispEmbed. The [guide](docs/kraken-fine-tuning.md) has
+the commands. To get there, lines are now scaled exactly as Kraken does it, with Pillow's
+Lanczos filter; before, 6 to 16 of 116 lines differed. `CRISPEMBED_PPOCRV6_KRAKEN_LANCZOS=0`
+brings the bilinear scaling back. Reading a line takes 0.70 instead of 2.26 s on one thread
+and 0.31 instead of 1.89 s on four; Kraken needs 0.51 and 0.17 s.
+
+## Old printed books with Eynollah's models — 28 December 2026
+
+The text line and line OCR models of Eynollah, the segmentation and reading program of
+the OCR-D project, now [run in ggml](docs/eynollah.md) as `--ocr-engine eynollah`. On
+four pages of 1819 the character error rate is 0.72 %, against 8.84 % for Tesseract's
+`deu_latf` ([measurements](tests/results/htr/eynollah/README.md)). Line detection finds
+the same 733 of 763 lines as the original. Winograd convolutions made both models two to
+three and a half times faster, which puts the text line model level with ONNX Runtime on four threads.
+
+`--output-format page` writes PAGE XML with line outlines, regions and reading order.
+Columns are read one after the other: 678 of 687 neighbouring line pairs are in order.
+With baselines in place, Kraken loads the lines too, and an
+[OCR-D processor](tools/ocrd/README.md) runs the engine inside OCR-D workflows.
+
+## Kraken line images and right-to-left order — 28 December 2026
+
+`crispembed_line_image` cuts a text line out of a page as Kraken 7.3 does: black
+outside the outline, baseline straightened. It gives the same bytes on 1,769 lines
+of 12 manuscript pages and on 410 generated ones. Before the port the original
+geometry was [compared with ours](tests/results/htr/kraken-lines/README.md) using one
+recogniser. True outlines beat boxes by 4.9 CER points [2.0, 8.6]. Kraken's detected
+outlines did not beat boxes measurably, so its ridge filter, path tracing and
+seam outlines were not ported.
+
+`crispembed_blla_set_right_to_left` orders columns for Arabic, Hebrew and Persian
+pages with Kraken's rule. On a Persian page with notes in the margin the share of
+line pairs in the right order rises from 41.9 to 92.6 %. Left-to-right output is
+unchanged.
+
 ## Arabic entity decisions in native and browser analysis — 27 December 2026
 
 The [Arabic calibration](docs/validation/nlp/arabic-registers/README.md) applies only to the continued Arabic POS and base checkpoint pair. The existing legacy decoder switch restores the previous behavior. Four matched POS training runs retained the current model. The [sentence explorer](examples/wasm-nlp/README.md) includes an Arabic name example with verified UTF-8 offsets.

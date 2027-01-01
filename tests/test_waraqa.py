@@ -23,7 +23,6 @@ class WaraqaWiring(unittest.TestCase):
             "examples/server/server.cpp": 'if (n == "waraqa") return 28;',
         }.items():
             self.assertIn(snippet, text(path), path)
-        self.assertIn("#define CRISPEMBED_OCR_ENGINE_COUNT 33", text("src/crispembed.h"))
 
     def test_registry_and_gate(self):
         mgr = text("examples/cli/model_mgr.cpp")

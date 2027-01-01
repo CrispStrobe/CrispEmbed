@@ -3243,6 +3243,8 @@ pub const OCR_ENGINE_MUHARAF: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_MUHARA
 
 /// HeOCR 48 px CRNN Hebrew print line readers (`CRISPEMBED_HEOCR_CRNN_OCR=1`).
 pub const OCR_ENGINE_HEOCR_CRNN: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_HEOCR_CRNN;
+/// Eynollah historical print, explicit line and recognition models.
+pub const OCR_ENGINE_EYNOLLAH: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_EYNOLLAH;
 /// One past the highest stage selector this binding knows.
 pub const OCR_ENGINE_COUNT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_COUNT;
 

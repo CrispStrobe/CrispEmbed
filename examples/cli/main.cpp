@@ -175,7 +175,7 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "  --face-pipeline  detect+align+encode faces (needs -m rec_model --det det_model)\n");
     fprintf(stderr, "  --accept-biometric  acknowledge face-recognition/biometric use (see POLICY.md)\n");
     fprintf(stderr, "  --punct-model M  post-process OCR text with punctuation model (FireRedPunc/PCS)\n");
-    fprintf(stderr, "  --output-format F  OCR output format: text (default), hocr, alto\n");
+    fprintf(stderr, "  --output-format F  OCR output format: text (default), hocr, alto, page (PAGE XML)\n");
     fprintf(stderr, "  --pdf-dpi FILE     analyse PDF DPI (per-page image resolution profiling)\n");
     fprintf(stderr, "  --find-skew FILE   detect skew angle (degrees) of a document image\n");
     fprintf(stderr, "  --dewarp FILE      dewarp a curved document page (straighten text lines)\n");
@@ -199,7 +199,7 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "       --ocr-engine N  primary engine "
                     "(dbnet_trocr|ppocrv6|easyocr|surya|tesseract|got|glm|qwen2vl|internvl2|lightonocr|qwen35-ocr|"
                     "ovisocr2|ovisocr3|lector|minicpm-ocr|teleocr|mineru25-pro|oxr|qwen3vl|"
-                    "unlimited_ocr|unlimited-ocr2|olmocr|lfm2-vl)\n");
+                    "unlimited_ocr|unlimited-ocr2|olmocr|lfm2-vl|eynollah)\n");
     fprintf(stderr, "       --denoise       NAFNet pre-processor; --punct-model M  post-OCR punctuation/spacing\n");
     fprintf(stderr, "       --lid-model M   text LID for language detection + Tesseract auto-select\n");
     fprintf(stderr, "       --truecase-model M  post-OCR truecasing (BiLSTM)\n");
@@ -1570,6 +1570,7 @@ static int cli_main(int argc, char ** argv) {
             if (n == "pylaia") return 30;
             if (n == "muharaf") return 31;
             if (n == "heocr-crnn" || n == "heocr_crnn") return 32;
+            if (n == "eynollah") return 33;
             if (n == "lfm2-vl" || n == "lfm2_vl") return 19;
             return 0; // dbnet_trocr
         };
@@ -1586,6 +1587,10 @@ static int cli_main(int argc, char ** argv) {
         if (!pipeline_engine.empty()) {
             // Explicit primary engine → single-stage pipeline via the builder.
             const int eid = eng_id(pipeline_engine);
+            if (eid == CRISPEMBED_OCR_ENGINE_EYNOLLAH && (ocr_det_path.empty() || ocr_rec_path.empty())) {
+                fprintf(stderr, "error: --ocr-engine eynollah needs --ocr-det (text line GGUF) and --ocr-rec\n");
+                return 1;
+            }
             // Single-model lanes: VLMs plus the metadata-dispatched engines.
             // deepseek-ocr2 / pix2struct / granite-vision do their own
             // preprocessing like the VLMs (cleanup stays off for them).
@@ -1908,6 +1913,17 @@ static int cli_main(int argc, char ** argv) {
             fputc('\n', stdout);
             crispembed_ocr_pipeline_free(pctx);
             return 0;
+        }
+
+        if (output_format == "page") {
+            const char * xml = crispembed_ocr_pipeline_page_xml(
+                pctx, ocr_pipeline_path.substr(ocr_pipeline_path.find_last_of("/\\") + 1).c_str(), nullptr);
+            if (xml)
+                fputs(xml, stdout);
+            else
+                fprintf(stderr, "error: no PAGE output: page cleanup or upscaling changed the coordinates\n");
+            crispembed_ocr_pipeline_free(pctx);
+            return xml ? 0 : 1;
         }
 
         // Output in requested format
