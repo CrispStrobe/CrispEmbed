@@ -1,0 +1,14 @@
+{
+  "repo": "cstr/waraqa-v1-GGUF",
+  "hub_revision": "396c526824f4e2b4c202c8ed1a35a2a766577039",
+  "file": {
+    "filename": "waraqa-v1-q4_k.gguf",
+    "bytes": 7881440,
+    "sha256": "eefaa3a0822f410e04893da11f5b13df117f819597b7cda412611e7096c578ff"
+  },
+  "recipe": "crispembed-quantize waraqa-v1-f16.gguf waraqa-v1-q4_k.gguf q4_k (reproduced byte-for-byte)",
+  "readback": "uploaded private, readback SHA-256 matched, flipped public, anonymous resolve readback matched",
+  "registry_alias": "waraqa-v1-q4_k (pinned to this repo revision; older F16/Q6_K/Q8_0 rows stay pinned at revision 4576dd702241ac12a2798625b6d1be7d503b165a where those files also resolve)",
+  "cer_gate": "tests/results/waraqa/20270101/cer-panel-q4_k.json (185-line real-scan panel: norm CER micro 0.0229 / macro 0.0231, exact 118/185 vs F16 0.0226/0.0229, 121/185)",
+  "published_on": "2027-01-01"
+}

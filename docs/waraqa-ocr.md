@@ -158,8 +158,9 @@ tensor (boosting it to Q8_0/F16 on a Q4_K base raises logits cos_global from
 `attn.qkv`; the 4-bit recipes still change 7-11 argmax decisions in 844 steps
 even with those boosts, so 4-bit is not recommended as a default. Use `q6_k`
 (12.3 MB, zero argmax mismatches, all stage rows pass on these nine lines) or
-`q8_0` (13.2 MB) and treat any 4-bit publication as requiring a real-scan CER
-panel first.
+`q8_0` (13.2 MB). `q4_k` (7.9 MB) was later published as an optional small
+recipe after the 185-line real-scan CER gate below (norm CER 0.0229 vs F16
+0.0226); `q4_0` and `iq4_nl` remain unpublished.
 
 ### Other checks
 
@@ -179,8 +180,8 @@ Frozen panel `wikisource-arabic-print-3books-v1`: 185 line crops from nine
 proofread `Page:` pages (namespace 104, quality level 3) of three Arabic
 Wikisource books whose scanned PDFs are on Wikimedia Commons. Receipts are in
 `tests/results/waraqa/20270101/` (`manifest.json`, `panel-summary.json`,
-`cer-panel-{f16,q6_k,q8_0}.json`, `cer-panel-tesseract-ara.json`,
-`cer-panel-qari-0.2.2.1.json`, `cer-panel-qari-v0.3.json`); the 185
+`cer-panel-{f16,q6_k,q8_0,q4_k,q4_0,iq4_nl}.json`, `cer-panel-tesseract-ara.json`,
+`cer-panel-qari-0.2.2.1.json`, `cer-panel-qari-v0.3.json`, `publish-q4_k.json`); the 185
 grayscale PNG crops are committed under `tests/data/waraqa-panel/`.
 
 ### Sources, revisions and licences
@@ -307,8 +308,17 @@ Observations and limits:
 
 - On these 185 real-scan lines the three Waraqa recipes are within 0.0001 CER of
   each other (14/185 hypotheses differ F16 vs `q6_k`, 10/185 F16 vs `q8_0`);
-  `q6_k` misses one line that F16/`q8_0` read exactly. No 4-bit recipe has a
-  real-scan CER yet, so 4-bit publication remains gated.
+  `q6_k` misses one line that F16/`q8_0` read exactly. A 4-bit gate was run
+  separately on the same 185 lines (below): `q4_k` normalised CER 0.0229
+  (exact 118/185), `q4_0` 0.0229 (117/185), `iq4_nl` 0.0233 (117/185) against
+  F16 0.0226 (121/185); `q4_k` is published, `q4_0` and `iq4_nl` are not.
+- 4-bit gate receipts: `cer-panel-q4_k.json`, `cer-panel-q4_0.json`,
+  `cer-panel-iq4_nl.json`. Raw CER is 0.0869/0.0871/0.0869 (F16 0.0861);
+  `q4_k` reproduces byte-for-byte from the published F16
+  (`eefaa3a0…`, 7,881,440 B) and was uploaded private → SHA-256 readback →
+  public → anonymous readback at `cstr/waraqa-v1-GGUF` revision
+  `396c526824f4e2b4c202c8ed1a35a2a766577039` (`publish-q4_k.json`), with
+  registry alias `waraqa-v1-q4_k` pinned to that revision.
 - Raw CER is dominated by tashkeel/Quranic-mark placement and punctuation;
   stripping marks and punctuation (`norm`) moves F16 from 0.0861 to 0.0226 and
   Tesseract from 0.2420 to 0.1383. Tesseract emits bidi format characters, so
@@ -354,15 +364,15 @@ Observations and limits:
 
 ## Open gates
 
-- No hosted CI run and no WASM/browser build yet. The three GGUFs are
-  published with pinned digests; the auto-download path was verified by
-  readback from the Hub and a local online smoke (`-m waraqa-v1`,
-  `-m waraqa-v1-q6_k`, `-m waraqa-v1-q8_0`) on 31 December 2026, not by a
-  hosted CI consumer test.
+- No hosted CI run and no WASM/browser build yet. The F16/Q6_K/Q8_0 GGUFs are
+  published with pinned digests (plus `q4_k` at the later revision
+  `396c5268` above); the auto-download path was verified by readback from the
+  Hub and a local online smoke (`-m waraqa-v1`, `-m waraqa-v1-q6_k`,
+  `-m waraqa-v1-q8_0`) on 31 December 2026, not by a hosted CI consumer test.
 - The 185-line real-scan panel above measures Waraqa F16/`q6_k`/`q8_0` against
-  Tesseract-LSTM `ara` and Qari-OCR 0.2.2.1 / v0.3 VL-2B; it is small. A 4-bit
-  quantized publication still needs its own real-scan CER gate (no 4-bit row
-  was measured here), and a larger hosted panel (more books, more modern print,
+  Tesseract-LSTM `ara` and Qari-OCR 0.2.2.1 / v0.3 VL-2B; it is small. The
+  4-bit gate measured `q4_k`/`q4_0`/`iq4_nl` on those lines (see above; `q4_k`
+  published). A larger hosted panel (more books, more modern print,
   small-high Quranic annotation marks U+06D6..U+06ED, named-book held-out
   split) is the next evidence step for any improvement claim. Qari v0.1 and
   other Qwen2-VL prompts/recipes (e.g. max-token caps or repetition penalty)
@@ -370,4 +380,5 @@ Observations and limits:
 - The upstream page helper (line cropping, gentle contrast normalization) is not
   part of this recognizer; callers supply the line crop (DBNet or BLLA). The
   panel uses a committed projection cropper, not the DBNet pipeline.
-- v1-int8 ONNX conversion, a 4-bit publication and multi-line batching are open.
+- v1-int8 ONNX conversion and multi-line batching remain open; `q4_k` is published,
+  `q4_0`/`iq4_nl` and multi-line batching remain unpublished/open.

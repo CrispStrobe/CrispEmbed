@@ -31,27 +31,27 @@
  "sources": [
   {
    "book": "riyad",
-   "file": "رياض الصالحين (دار الريان).pdf",
-   "index": "فهرس:رياض الصالحين (دار الريان).pdf",
-   "file_page": "https://commons.wikimedia.org/wiki/File:رياض_الصالحين_(دار_الريان).pdf",
+   "file": "\u0631\u064a\u0627\u0636 \u0627\u0644\u0635\u0627\u0644\u062d\u064a\u0646 (\u062f\u0627\u0631 \u0627\u0644\u0631\u064a\u0627\u0646).pdf",
+   "index": "\u0641\u0647\u0631\u0633:\u0631\u064a\u0627\u0636 \u0627\u0644\u0635\u0627\u0644\u062d\u064a\u0646 (\u062f\u0627\u0631 \u0627\u0644\u0631\u064a\u0627\u0646).pdf",
+   "file_page": "https://commons.wikimedia.org/wiki/File:\u0631\u064a\u0627\u0636_\u0627\u0644\u0635\u0627\u0644\u062d\u064a\u0646_(\u062f\u0627\u0631_\u0627\u0644\u0631\u064a\u0627\u0646).pdf",
    "file_licence": "Public domain (Commons template PD-old-100; author d. 1277)",
    "page_text_licence": "CC-BY-SA-4.0 (Arabic Wikisource proofread page transcription; attribution required)",
    "file_sha1": "53c1f71f3be4b1bce5fc2529746a13ec7c032328"
   },
   {
    "book": "araa",
-   "file": "الآراء والمعتقدات (1926) - غوستاف لوبون.pdf",
-   "index": "فهرس:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf",
-   "file_page": "https://commons.wikimedia.org/wiki/File:الآراء_والمعتقدات_(1926)_-_غوستاف_لوبون.pdf",
+   "file": "\u0627\u0644\u0622\u0631\u0627\u0621 \u0648\u0627\u0644\u0645\u0639\u062a\u0642\u062f\u0627\u062a (1926) - \u063a\u0648\u0633\u062a\u0627\u0641 \u0644\u0648\u0628\u0648\u0646.pdf",
+   "index": "\u0641\u0647\u0631\u0633:\u0627\u0644\u0622\u0631\u0627\u0621 \u0648\u0627\u0644\u0645\u0639\u062a\u0642\u062f\u0627\u062a (1926) - \u063a\u0648\u0633\u062a\u0627\u0641 \u0644\u0648\u0628\u0648\u0646.pdf",
+   "file_page": "https://commons.wikimedia.org/wiki/File:\u0627\u0644\u0622\u0631\u0627\u0621_\u0648\u0627\u0644\u0645\u0639\u062a\u0642\u062f\u0627\u062a_(1926)_-_\u063a\u0648\u0633\u062a\u0627\u0641_\u0644\u0648\u0628\u0648\u0646.pdf",
    "file_licence": "Public domain (Commons template PD-two: PD-Egypt + PD-US-expired)",
    "page_text_licence": "CC-BY-SA-4.0 (Arabic Wikisource proofread page transcription; attribution required)",
    "file_sha1": "a147b5133a9f5c55b9010b11b880289169ac8214"
   },
   {
    "book": "adab",
-   "file": "الأدب الصغير لابن المقفع.pdf",
-   "index": "فهرس:الأدب الصغير لابن المقفع.pdf",
-   "file_page": "https://commons.wikimedia.org/wiki/File:الأدب_الصغير_لابن_المقفع.pdf",
+   "file": "\u0627\u0644\u0623\u062f\u0628 \u0627\u0644\u0635\u063a\u064a\u0631 \u0644\u0627\u0628\u0646 \u0627\u0644\u0645\u0642\u0641\u0639.pdf",
+   "index": "\u0641\u0647\u0631\u0633:\u0627\u0644\u0623\u062f\u0628 \u0627\u0644\u0635\u063a\u064a\u0631 \u0644\u0627\u0628\u0646 \u0627\u0644\u0645\u0642\u0641\u0639.pdf",
+   "file_page": "https://commons.wikimedia.org/wiki/File:\u0627\u0644\u0623\u062f\u0628_\u0627\u0644\u0635\u063a\u064a\u0631_\u0644\u0627\u0628\u0646_\u0627\u0644\u0645\u0642\u0641\u0639.pdf",
    "file_licence": "Public domain (Commons template PD-old-70-expired)",
    "page_text_licence": "CC-BY-SA-4.0 (Arabic Wikisource proofread page transcription; attribution required)",
    "file_sha1": "d64db0654148b7438813179b76f2110ed5aa3d69"
@@ -2068,6 +2068,306 @@
       "wer_macro": 1.0
      }
     }
+   }
+  },
+  {
+   "id": "waraqa-v1-q4_k",
+   "receipt": "tests/results/waraqa/20270101/cer-panel-q4_k.json",
+   "label": "waraqa-v1-q4_k",
+   "lines": 185,
+   "timing": {
+    "wall_s": 26.671193957561627,
+    "total_ms_sum": 24047.496999999985,
+    "mean_ms_per_line": 129.9864702702702,
+    "max_ms": 312.304,
+    "mean_wall_ms_per_line": 144.16861598681962
+   },
+   "variants": {
+    "raw": {
+     "lines": 185,
+     "exact": 5,
+     "exact_rate": 0.02702702702702703,
+     "char_edits": 1332,
+     "ref_chars": 15322,
+     "cer_micro": 0.08693382065004569,
+     "cer_macro": 0.09290061788845258,
+     "word_edits": 907,
+     "ref_words": 2365,
+     "wer_micro": 0.3835095137420719,
+     "wer_macro": 0.40131470996022084
+    },
+    "nfkc": {
+     "lines": 185,
+     "exact": 5,
+     "exact_rate": 0.02702702702702703,
+     "char_edits": 1166,
+     "ref_chars": 15526,
+     "cer_micro": 0.07509983253896689,
+     "cer_macro": 0.08329322126996314,
+     "word_edits": 873,
+     "ref_words": 2401,
+     "wer_micro": 0.3635985006247397,
+     "wer_macro": 0.38817774607248284
+    },
+    "nfkc_nopunct": {
+     "lines": 185,
+     "exact": 9,
+     "exact_rate": 0.04864864864864865,
+     "char_edits": 978,
+     "ref_chars": 14849,
+     "cer_micro": 0.06586302107886052,
+     "cer_macro": 0.0746519587859499,
+     "word_edits": 616,
+     "ref_words": 2236,
+     "wer_micro": 0.27549194991055453,
+     "wer_macro": 0.3025084330966684
+    },
+    "nfkc_nomarks": {
+     "lines": 185,
+     "exact": 43,
+     "exact_rate": 0.23243243243243245,
+     "char_edits": 460,
+     "ref_chars": 11619,
+     "cer_micro": 0.039590326189861434,
+     "cer_macro": 0.04095463289216695,
+     "word_edits": 417,
+     "ref_words": 2395,
+     "wer_micro": 0.17411273486430062,
+     "wer_macro": 0.18131799489384615
+    },
+    "nfkc_nomarks_nopunct": {
+     "lines": 185,
+     "exact": 118,
+     "exact_rate": 0.6378378378378379,
+     "char_edits": 251,
+     "ref_chars": 10951,
+     "cer_micro": 0.02292028125285362,
+     "cer_macro": 0.023142418645499617,
+     "word_edits": 127,
+     "ref_words": 2231,
+     "wer_micro": 0.05692514567458539,
+     "wer_macro": 0.061246302275714024
+    },
+    "nfkc_nomarks_nopunct_nospace": {
+     "lines": 185,
+     "exact": 123,
+     "exact_rate": 0.6648648648648648,
+     "char_edits": 205,
+     "ref_chars": 8905,
+     "cer_micro": 0.023020774845592364,
+     "cer_macro": 0.02340133886036453,
+     "word_edits": 62,
+     "ref_words": 185,
+     "wer_micro": 0.33513513513513515,
+     "wer_macro": 0.33513513513513515
+    }
+   },
+   "engine": {
+    "engine": "waraqa",
+    "binary": "test-waraqa",
+    "binary_sha256": "740f998413904a04e285c686e0dc468a2948efe4579a86554f60b1dd24b59f7e",
+    "model": "waraqa-v1-q4_k.gguf",
+    "model_sha256": "eefaa3a0822f410e04893da11f5b13df117f819597b7cda412611e7096c578ff"
+   }
+  },
+  {
+   "id": "waraqa-v1-q4_0",
+   "receipt": "tests/results/waraqa/20270101/cer-panel-q4_0.json",
+   "label": "waraqa-v1-q4_0",
+   "lines": 185,
+   "timing": {
+    "wall_s": 24.728337425971404,
+    "total_ms_sum": 22156.143999999997,
+    "mean_ms_per_line": 119.76294054054053,
+    "max_ms": 335.353,
+    "mean_wall_ms_per_line": 133.66668878903462
+   },
+   "variants": {
+    "raw": {
+     "lines": 185,
+     "exact": 5,
+     "exact_rate": 0.02702702702702703,
+     "char_edits": 1334,
+     "ref_chars": 15322,
+     "cer_micro": 0.087064351912283,
+     "cer_macro": 0.09313960755941002,
+     "word_edits": 902,
+     "ref_words": 2365,
+     "wer_micro": 0.3813953488372093,
+     "wer_macro": 0.39904772493007795
+    },
+    "nfkc": {
+     "lines": 185,
+     "exact": 5,
+     "exact_rate": 0.02702702702702703,
+     "char_edits": 1168,
+     "ref_chars": 15526,
+     "cer_micro": 0.07522864871827901,
+     "cer_macro": 0.08354592614866564,
+     "word_edits": 868,
+     "ref_words": 2401,
+     "wer_micro": 0.36151603498542273,
+     "wer_macro": 0.3859107610423398
+    },
+    "nfkc_nopunct": {
+     "lines": 185,
+     "exact": 9,
+     "exact_rate": 0.04864864864864865,
+     "char_edits": 979,
+     "ref_chars": 14849,
+     "cer_micro": 0.06593036568119065,
+     "cer_macro": 0.07481721466928375,
+     "word_edits": 613,
+     "ref_words": 2236,
+     "wer_micro": 0.27415026833631484,
+     "wer_macro": 0.30112648392060154
+    },
+    "nfkc_nomarks": {
+     "lines": 185,
+     "exact": 42,
+     "exact_rate": 0.22702702702702704,
+     "char_edits": 461,
+     "ref_chars": 11619,
+     "cer_micro": 0.039676392116361134,
+     "cer_macro": 0.041050307695769186,
+     "word_edits": 415,
+     "ref_words": 2395,
+     "wer_micro": 0.1732776617954071,
+     "wer_macro": 0.18063673921259046
+    },
+    "nfkc_nomarks_nopunct": {
+     "lines": 185,
+     "exact": 117,
+     "exact_rate": 0.6324324324324324,
+     "char_edits": 251,
+     "ref_chars": 10951,
+     "cer_micro": 0.02292028125285362,
+     "cer_macro": 0.023141232208843468,
+     "word_edits": 126,
+     "ref_words": 2231,
+     "wer_micro": 0.05647691618108472,
+     "wer_macro": 0.060695366724778474
+    },
+    "nfkc_nomarks_nopunct_nospace": {
+     "lines": 185,
+     "exact": 122,
+     "exact_rate": 0.6594594594594595,
+     "char_edits": 205,
+     "ref_chars": 8905,
+     "cer_micro": 0.023020774845592364,
+     "cer_macro": 0.023406238552319693,
+     "word_edits": 63,
+     "ref_words": 185,
+     "wer_micro": 0.34054054054054056,
+     "wer_macro": 0.34054054054054056
+    }
+   },
+   "engine": {
+    "engine": "waraqa",
+    "binary": "test-waraqa",
+    "binary_sha256": "740f998413904a04e285c686e0dc468a2948efe4579a86554f60b1dd24b59f7e",
+    "model": "waraqa-v1-q4_0.gguf",
+    "model_sha256": "27cad159a0c55fb4c2b8410d9d5078e80b5ac3f4a5e893625c718bc2ebd2e03a"
+   }
+  },
+  {
+   "id": "waraqa-v1-iq4_nl",
+   "receipt": "tests/results/waraqa/20270101/cer-panel-iq4_nl.json",
+   "label": "waraqa-v1-iq4_nl",
+   "lines": 185,
+   "timing": {
+    "wall_s": 28.920814709505066,
+    "total_ms_sum": 26142.64200000001,
+    "mean_ms_per_line": 141.31157837837844,
+    "max_ms": 315.776,
+    "mean_wall_ms_per_line": 156.32872815948684
+   },
+   "variants": {
+    "raw": {
+     "lines": 185,
+     "exact": 5,
+     "exact_rate": 0.02702702702702703,
+     "char_edits": 1331,
+     "ref_chars": 15322,
+     "cer_micro": 0.08686855501892703,
+     "cer_macro": 0.09245466971851818,
+     "word_edits": 909,
+     "ref_words": 2365,
+     "wer_micro": 0.3843551797040169,
+     "wer_macro": 0.40036442371581693
+    },
+    "nfkc": {
+     "lines": 185,
+     "exact": 5,
+     "exact_rate": 0.02702702702702703,
+     "char_edits": 1165,
+     "ref_chars": 15526,
+     "cer_micro": 0.07503542444931083,
+     "cer_macro": 0.08283243104943105,
+     "word_edits": 874,
+     "ref_words": 2401,
+     "wer_micro": 0.3640149937526031,
+     "wer_macro": 0.38700680684426797
+    },
+    "nfkc_nopunct": {
+     "lines": 185,
+     "exact": 9,
+     "exact_rate": 0.04864864864864865,
+     "char_edits": 982,
+     "ref_chars": 14849,
+     "cer_micro": 0.06613239948818102,
+     "cer_macro": 0.07479740767662534,
+     "word_edits": 621,
+     "ref_words": 2236,
+     "wer_micro": 0.27772808586762077,
+     "wer_macro": 0.30444072752896284
+    },
+    "nfkc_nomarks": {
+     "lines": 185,
+     "exact": 45,
+     "exact_rate": 0.24324324324324326,
+     "char_edits": 457,
+     "ref_chars": 11619,
+     "cer_micro": 0.039332128410362335,
+     "cer_macro": 0.04048634844974646,
+     "word_edits": 415,
+     "ref_words": 2395,
+     "wer_micro": 0.1732776617954071,
+     "wer_macro": 0.17913851742025103
+    },
+    "nfkc_nomarks_nopunct": {
+     "lines": 185,
+     "exact": 117,
+     "exact_rate": 0.6324324324324324,
+     "char_edits": 255,
+     "ref_chars": 10951,
+     "cer_micro": 0.023285544699114237,
+     "cer_macro": 0.023499879056574483,
+     "word_edits": 131,
+     "ref_words": 2231,
+     "wer_micro": 0.05871806364858808,
+     "wer_macro": 0.0630166490460608
+    },
+    "nfkc_nomarks_nopunct_nospace": {
+     "lines": 185,
+     "exact": 121,
+     "exact_rate": 0.654054054054054,
+     "char_edits": 208,
+     "ref_chars": 8905,
+     "cer_micro": 0.02335766423357664,
+     "cer_macro": 0.023742916646668093,
+     "word_edits": 64,
+     "ref_words": 185,
+     "wer_micro": 0.34594594594594597,
+     "wer_macro": 0.34594594594594597
+    }
+   },
+   "engine": {
+    "engine": "waraqa",
+    "binary": "test-waraqa",
+    "binary_sha256": "740f998413904a04e285c686e0dc468a2948efe4579a86554f60b1dd24b59f7e",
+    "model": "waraqa-v1-iq4_nl.gguf",
+    "model_sha256": "3878683db9fc2c2a48757b15307dc32418d169654b0c3e10dccdf6b7e9bc5515"
    }
   }
  ]

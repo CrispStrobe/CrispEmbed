@@ -540,6 +540,8 @@ static const ModelHash k_model_hashes[] = {
       "9ce8cb38b79421045fed2b86b94e04ec5345cf785068613fe1e4eb3df4dd1a8c" },
     { "https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/4576dd702241ac12a2798625b6d1be7d503b165a/waraqa-v1-q8_0.gguf",
       "a75689af86b134f382f572e6da9294d8fe94cb4fc162a4030cef1024dae22f58" },
+    { "https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/396c526824f4e2b4c202c8ed1a35a2a766577039/waraqa-v1-q4_k.gguf",
+      "eefaa3a0822f410e04893da11f5b13df117f819597b7cda412611e7096c578ff" },
     { "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9/heocr-handwriting-v1.4-f16.gguf",
       "29309a8e72fa5467c3fd5719bc45730e78f14eebc58c726757fed24738188440" },
     { "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9/heocr-handwriting-v1.4-q8_0.gguf",
