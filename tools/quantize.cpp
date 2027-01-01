@@ -133,17 +133,6 @@ struct TensorTypeOverride {
 };
 static std::vector<TensorTypeOverride> g_tensor_types;
 
-static bool byt5_decoder_ffn(const std::string & name) {
-    if (name.rfind("dec.", 0) != 0) return false;
-    const size_t dot = name.find('.', 4);
-    if (dot == 4 || dot == std::string::npos ||
-        !std::all_of(name.begin() + 4, name.begin() + dot, [](char c) { return c >= '0' && c <= '9'; })) return false;
-    const auto role = name.compare(dot, std::string::npos, ".mlp.dense.wi_0.weight") == 0 ||
-                      name.compare(dot, std::string::npos, ".mlp.dense.wi_1.weight") == 0 ||
-                      name.compare(dot, std::string::npos, ".mlp.dense.wo.weight") == 0;
-    return role;
-}
-
 // Named qwen2vl_ocr Q4_K-class policies (docs/qwen2vl-q4k-recipes.md), opt-in with
 // CRISPEMBED_QUANTIZE_QWEN2VL_POLICY=<name> and the base type q8_0. The rules are
 // placed before any --tensor-type rule (so explicit rules still win) and equal the
@@ -946,7 +935,6 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
     }
     const int arch_key = gguf_find_key(ctx_in, "general.architecture");
     const bool is_gemma_decision = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "gemma_decision";
-    const bool is_byt5 = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "byt5";
     const bool is_ppocrv6 = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "ppocrv6";
     const bool is_tesseract_lstm = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "tesseract_lstm";
     const bool is_muharaf = arch_key >= 0 && std::string(gguf_get_val_str(ctx_in, arch_key)) == "muharaf";
@@ -1480,14 +1468,8 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
         // precision. Verified on embeddinggemma-300m: only dense.* differed from the
         // working reference q8_0 (F32 there, Q8_0 here → unloadable), and re-quantizing
         // with this guard loads + embeds cleanly.
-        // ByT5's named decoder FFN weights feed ggml_mul_mat; they are not
-        // SentenceTransformer projection heads read as raw F32 arrays.
-        if ((sname.rfind("dense.", 0) == 0 || sname.find(".dense.") != std::string::npos) &&
-            !(is_byt5 && byt5_decoder_ffn(sname))) {
+        if (sname.rfind("dense.", 0) == 0 || sname.find(".dense.") != std::string::npos) {
             is_tiny_embd = true; // force copy-as-is (keep F32)
-        }
-        if (is_byt5 && (sname == "enc.0.attention.rel_bias.weight" || sname == "dec.0.sattn.rel_bias.weight")) {
-            is_tiny_embd = true;
         }
         // Audio mel filterbank / window: host-read constants for the log-mel front
         // end, NOT graph matmul weights. Quantizing them injects error into every

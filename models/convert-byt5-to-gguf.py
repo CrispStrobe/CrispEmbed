@@ -76,7 +76,8 @@ def expected_tensors(config):
         source, target = f"encoder.block.{index}.layer", f"enc.{index}"
         yield from attention(f"{source}.0.SelfAttention", f"{target}.attention")
         if index == 0:
-            yield f"{source}.0.SelfAttention.relative_attention_bias.weight", f"{target}.attention.rel_bias.weight", bias
+            yield (f"{source}.0.SelfAttention.relative_attention_bias.weight",
+                   f"{target}.attention.relative_position_embedding.weight", bias)
         yield f"{source}.0.layer_norm.weight", f"{target}.pre_attn_ln.weight", (width,)
         yield f"{source}.1.layer_norm.weight", f"{target}.pre_mlp_ln.weight", (width,)
         yield from feed_forward(f"{source}.1", f"{target}.mlp")
@@ -84,11 +85,12 @@ def expected_tensors(config):
         source, target = f"decoder.block.{index}.layer", f"dec.{index}"
         yield from attention(f"{source}.0.SelfAttention", f"{target}.sattn")
         if index == 0:
-            yield f"{source}.0.SelfAttention.relative_attention_bias.weight", f"{target}.sattn.rel_bias.weight", bias
+            yield (f"{source}.0.SelfAttention.relative_attention_bias.weight",
+                   f"{target}.sattn.relative_position_embedding.weight", bias)
         yield from attention(f"{source}.1.EncDecAttention", f"{target}.xattn")
         for layer, norm in enumerate(("sa_ln", "xa_ln", "ffn_ln")):
             yield f"{source}.{layer}.layer_norm.weight", f"{target}.{norm}.weight", (width,)
-        yield from feed_forward(f"{source}.2", f"{target}.mlp.dense")
+        yield from feed_forward(f"{source}.2", f"{target}.mlp")
 
 
 def convert(model_dir, output, fp16=False, *, source=None, licence=None):
@@ -120,7 +122,7 @@ def convert(model_dir, output, fp16=False, *, source=None, licence=None):
             info = weights.get_slice(key)
             if tuple(info.get_shape()) != shape or info.get_dtype() != "F32":
                 raise ValueError(f"{key} must have shape {shape} and source dtype F32")
-            use_half = fp16 and len(shape) == 2 and not name.endswith(".rel_bias.weight")
+            use_half = fp16 and len(shape) == 2 and not name.endswith(".relative_position_embedding.weight")
             dtype = np.dtype(np.float16 if use_half else np.float32)
             writer.add_tensor_info(name, shape, dtype, int(np.prod(shape)) * dtype.itemsize)
             tensor_plan.append((key, dtype))

@@ -34,10 +34,8 @@ bool finite(const float * data, size_t count) {
 
 void report(const char * name, const crispembed_diff::Ref & ref, const float * data, size_t count, int width) {
     const auto r = ref.compare(name, data, count, width);
-    std::cout << std::setprecision(10)
-              << "{\"stage\":\"" << name << "\",\"found\":" << (r.found ? "true" : "false")
-              << ",\"elements\":" << count
-              << ",\"cos_min\":" << r.cos_min << ",\"cos_mean\":" << r.cos_mean
+    std::cout << std::setprecision(10) << "{\"stage\":\"" << name << "\",\"found\":" << (r.found ? "true" : "false")
+              << ",\"elements\":" << count << ",\"cos_min\":" << r.cos_min << ",\"cos_mean\":" << r.cos_mean
               << ",\"cos_global\":" << r.cos_global << ",\"max_abs_error\":" << r.max_abs
               << ",\"mean_abs_error\":" << r.mean_abs << ",\"rms_error\":" << r.rms
               << ",\"native_norm\":" << r.mine_norm << ",\"reference_norm\":" << r.ref_norm
@@ -71,7 +69,8 @@ int main(int argc, char ** argv) {
     const int vocab_size = byt5_vocabulary_size(ctx.get());
     std::vector<float> logits(vocab_size);
     if (pix2struct_decode_step0(ctx.get(), logits.data()) != 0 ||
-        !dump(out / "step0.f32", logits.data(), logits.size() * sizeof(float))) return 1;
+        !dump(out / "step0.f32", logits.data(), logits.size() * sizeof(float)))
+        return 1;
     if (argc == 6) {
         const std::filesystem::path expected = argv[5];
         std::ifstream history(expected / "teacher_ids.i32", std::ios::binary);
@@ -81,11 +80,13 @@ int main(int argc, char ** argv) {
         std::memcpy(ids.data(), bytes.data(), bytes.size());
         std::vector<float> forced(ids.size() * vocab_size);
         if (byt5_decoder_logits(ctx.get(), ids.data(), (int)ids.size(), forced.data()) != 0 ||
-            !dump(out / "teacher.f32", forced.data(), forced.size() * sizeof(float))) return 1;
+            !dump(out / "teacher.f32", forced.data(), forced.size() * sizeof(float)))
+            return 1;
         crispembed_diff::Ref ref;
         if (!ref.load((expected / "taps.gguf").string()) || ref.tensor_names().size() != 3) return 1;
         if (!finite(encoded, (size_t)count * hidden) || !finite(logits.data(), logits.size()) ||
-            !finite(forced.data(), forced.size())) return 1;
+            !finite(forced.data(), forced.size()))
+            return 1;
         report("encoder", ref, encoded, (size_t)count * hidden, hidden);
         report("step0", ref, logits.data(), logits.size(), vocab_size);
         report("teacher", ref, forced.data(), forced.size(), vocab_size);
@@ -96,7 +97,8 @@ int main(int argc, char ** argv) {
     const auto encoder_end = std::chrono::steady_clock::now();
     std::array<int32_t, 384> generated;
     const int output_count = byt5_generate_ids(ctx.get(), max_tokens, generated.data());
-    if (output_count < 1 || !dump(out / "generated.i32", generated.data(), output_count * sizeof(generated[0]))) return 1;
+    if (output_count < 1 || !dump(out / "generated.i32", generated.data(), output_count * sizeof(generated[0])))
+        return 1;
     std::string decoded;
     for (int i = 1; i < output_count; ++i) {
         const int id = generated[i];
@@ -104,12 +106,9 @@ int main(int argc, char ** argv) {
     }
     double measured[3] = {};
     byt5_decode_timings(ctx.get(), measured);
-    std::cout << "{\"backend\":" << std::quoted(byt5_graph_backend(ctx.get()))
-              << ",\"graph_encoder_ms\":"
+    std::cout << "{\"backend\":" << std::quoted(byt5_graph_backend(ctx.get())) << ",\"graph_encoder_ms\":"
               << std::chrono::duration<double, std::milli>(encoder_end - encoder_start).count()
-              << ",\"cross_setup_ms\":" << measured[0]
-              << ",\"initial_step_ms\":" << measured[1]
-              << ",\"subsequent_steps_ms\":" << measured[2]
-              << ",\"subsequent_steps\":" << output_count - 2 << "}\n";
+              << ",\"cross_setup_ms\":" << measured[0] << ",\"initial_step_ms\":" << measured[1]
+              << ",\"subsequent_steps_ms\":" << measured[2] << ",\"subsequent_steps\":" << output_count - 2 << "}\n";
     return dump(out / "output.txt", decoded.data(), decoded.size()) ? 0 : 1;
 }

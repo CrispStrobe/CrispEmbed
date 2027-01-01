@@ -46,7 +46,7 @@ class ByT5ConverterTest(unittest.TestCase):
                 for source, target, _ in specs:
                     original = arrays[source]
                     dtype = np.float16 if (half and original.ndim == 2 and
-                                           not target.endswith(".rel_bias.weight")) else np.float32
+                                           not target.endswith(".relative_position_embedding.weight")) else np.float32
                     self.assertEqual(tensors[target].data.dtype, dtype)
                     np.testing.assert_array_equal(tensors[target].data, original.astype(dtype))
                 self.assertFalse(np.array_equal(tensors["enc_emb.weight"].data, tensors["dec_emb.weight"].data))

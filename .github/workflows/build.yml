@@ -203,7 +203,7 @@ jobs:
         if: env.NATIVE != 'false' && env.NATIVE_TESTS == 'false'
         run: >-
           cmake --build build --config Release -j4
-          --target crispembed-cli crispembed-marker crispembed-server
+          --target crispembed-cli crispembed-byt5 crispembed-marker crispembed-server
           crispembed-quantize crispembed-shared test-backend-smoke
 
       # ggml's VNNI kernels are chosen at run time. Now that they are built, make
