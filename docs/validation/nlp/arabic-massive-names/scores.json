@@ -1,0 +1,336 @@
+{
+  "seal": "56c518852d1e99948aecd170eaca590b8c33b086863e6090d09cbe83dbd1b827",
+  "treebanks": {
+    "padt": {
+      "all": {
+        "tokens": 23537,
+        "baseline": 22310,
+        "prior_candidates": 23438,
+        "arms": {
+          "iahlt_resampled": {
+            "extra": 0,
+            "ceiling": 23438,
+            "correct": 22310,
+            "applied": 0,
+            "proposals": 1352
+          },
+          "massive_added": {
+            "extra": 1,
+            "ceiling": 23439,
+            "correct": 22310,
+            "applied": 0,
+            "proposals": 1407
+          }
+        }
+      },
+      "screened": {
+        "tokens": 23046,
+        "baseline": 21834,
+        "prior_candidates": 22949,
+        "arms": {
+          "iahlt_resampled": {
+            "extra": 0,
+            "ceiling": 22949,
+            "correct": 21834,
+            "applied": 0,
+            "proposals": 1328
+          },
+          "massive_added": {
+            "extra": 1,
+            "ceiling": 22950,
+            "correct": 21834,
+            "applied": 0,
+            "proposals": 1381
+          }
+        }
+      },
+      "overlap": {
+        "entity_sentences": 0,
+        "entity_phrases": 11,
+        "pos_replay": {
+          "excluded": 11,
+          "sentence": 0,
+          "phrase": 11
+        },
+        "excluded": 11
+      },
+      "raw": {
+        "released": {
+          "all": {
+            "gold": 26775,
+            "predicted": 26603,
+            "correct": 24767,
+            "boundaries": 25766,
+            "ignored": 934,
+            "boundary_f1": 0.9654164637116415,
+            "joint_f1": 0.9279853123009479
+          },
+          "screened": {
+            "gold": 26237,
+            "predicted": 26063,
+            "correct": 24266,
+            "boundaries": 25254,
+            "ignored": 916,
+            "boundary_f1": 0.965736137667304,
+            "joint_f1": 0.9279541108986615
+          }
+        },
+        "iahlt_resampled": {
+          "all": {
+            "gold": 26775,
+            "predicted": 26603,
+            "correct": 24767,
+            "boundaries": 25766,
+            "ignored": 934,
+            "boundary_f1": 0.9654164637116415,
+            "joint_f1": 0.9279853123009479
+          },
+          "screened": {
+            "gold": 26237,
+            "predicted": 26063,
+            "correct": 24266,
+            "boundaries": 25254,
+            "ignored": 916,
+            "boundary_f1": 0.965736137667304,
+            "joint_f1": 0.9279541108986615
+          }
+        },
+        "massive_added": {
+          "all": {
+            "gold": 26775,
+            "predicted": 26603,
+            "correct": 24767,
+            "boundaries": 25766,
+            "ignored": 934,
+            "boundary_f1": 0.9654164637116415,
+            "joint_f1": 0.9279853123009479
+          },
+          "screened": {
+            "gold": 26237,
+            "predicted": 26063,
+            "correct": 24266,
+            "boundaries": 25254,
+            "ignored": 916,
+            "boundary_f1": 0.965736137667304,
+            "joint_f1": 0.9279541108986615
+          }
+        }
+      }
+    },
+    "ar_pud": {
+      "all": {
+        "tokens": 20747,
+        "baseline": 16430,
+        "prior_candidates": 18867,
+        "arms": {
+          "iahlt_resampled": {
+            "extra": 1,
+            "ceiling": 18868,
+            "correct": 16430,
+            "applied": 0,
+            "proposals": 1376
+          },
+          "massive_added": {
+            "extra": 27,
+            "ceiling": 18894,
+            "correct": 16430,
+            "applied": 0,
+            "proposals": 1412
+          }
+        }
+      },
+      "screened": {
+        "tokens": 20485,
+        "baseline": 16221,
+        "prior_candidates": 18637,
+        "arms": {
+          "iahlt_resampled": {
+            "extra": 1,
+            "ceiling": 18638,
+            "correct": 16221,
+            "applied": 0,
+            "proposals": 1367
+          },
+          "massive_added": {
+            "extra": 27,
+            "ceiling": 18664,
+            "correct": 16221,
+            "applied": 0,
+            "proposals": 1402
+          }
+        }
+      },
+      "overlap": {
+        "entity_sentences": 0,
+        "entity_phrases": 11,
+        "pos_replay": {
+          "excluded": 11,
+          "sentence": 0,
+          "phrase": 11
+        },
+        "excluded": 11
+      },
+      "raw": {
+        "released": {
+          "all": {
+            "gold": 20747,
+            "predicted": 20210,
+            "correct": 15209,
+            "boundaries": 19125,
+            "ignored": 0,
+            "boundary_f1": 0.9339062919647435,
+            "joint_f1": 0.7426813487315965
+          },
+          "screened": {
+            "gold": 20485,
+            "predicted": 19944,
+            "correct": 15008,
+            "boundaries": 18872,
+            "ignored": 0,
+            "boundary_f1": 0.9335872764599669,
+            "joint_f1": 0.7424373593212793
+          }
+        },
+        "iahlt_resampled": {
+          "all": {
+            "gold": 20747,
+            "predicted": 20210,
+            "correct": 15209,
+            "boundaries": 19125,
+            "ignored": 0,
+            "boundary_f1": 0.9339062919647435,
+            "joint_f1": 0.7426813487315965
+          },
+          "screened": {
+            "gold": 20485,
+            "predicted": 19944,
+            "correct": 15008,
+            "boundaries": 18872,
+            "ignored": 0,
+            "boundary_f1": 0.9335872764599669,
+            "joint_f1": 0.7424373593212793
+          }
+        },
+        "massive_added": {
+          "all": {
+            "gold": 20747,
+            "predicted": 20210,
+            "correct": 15209,
+            "boundaries": 19125,
+            "ignored": 0,
+            "boundary_f1": 0.9339062919647435,
+            "joint_f1": 0.7426813487315965
+          },
+          "screened": {
+            "gold": 20485,
+            "predicted": 19944,
+            "correct": 15008,
+            "boundaries": 18872,
+            "ignored": 0,
+            "boundary_f1": 0.9335872764599669,
+            "joint_f1": 0.7424373593212793
+          }
+        }
+      }
+    }
+  },
+  "massive": {
+    "validation": {
+      "utterances": 2033,
+      "template_disjoint_rows": 164,
+      "eligible_positive": 174,
+      "outside_supported_forms": 48,
+      "arms": {
+        "iahlt_resampled": {
+          "positive_detected": 135,
+          "outside_supported_forms_detected": 25
+        },
+        "massive_added": {
+          "positive_detected": 138,
+          "outside_supported_forms_detected": 25
+        }
+      }
+    },
+    "test": {
+      "utterances": 2974,
+      "template_disjoint_rows": 239,
+      "eligible_positive": 237,
+      "outside_supported_forms": 80,
+      "arms": {
+        "iahlt_resampled": {
+          "positive_detected": 181,
+          "outside_supported_forms_detected": 50
+        },
+        "massive_added": {
+          "positive_detected": 184,
+          "outside_supported_forms_detected": 52
+        }
+      }
+    }
+  },
+  "reviewed_iahlt": {
+    "coverage": {
+      "annotation_copies": 238,
+      "labelled_tokens": 2980,
+      "unusable_boundaries": 16,
+      "masked_tokens": 63,
+      "sentences": 141,
+      "documents": 5
+    },
+    "overlap": {
+      "entity_sentences": 0,
+      "entity_phrases": 1,
+      "pos_replay": {
+        "excluded": 7,
+        "sentence": 0,
+        "phrase": 7
+      },
+      "excluded": 7
+    },
+    "tokens": 2529,
+    "baseline": 1673,
+    "prior_candidates": 1673,
+    "arms": {
+      "iahlt_resampled": {
+        "extra": 32,
+        "ceiling": 1705,
+        "correct": 1673,
+        "applied": 0,
+        "proposals": 55
+      },
+      "massive_added": {
+        "extra": 32,
+        "ceiling": 1705,
+        "correct": 1673,
+        "applied": 0,
+        "proposals": 59
+      }
+    }
+  },
+  "iahlt_name_test": {
+    "sha256": "88a9a636c966acd48ee575d20383526fc0d51611f8e329f2e078efd1895deeaf",
+    "reserved": 7,
+    "overlap": {
+      "entity_sentences": 18,
+      "entity_phrases": 86,
+      "excluded": 89
+    },
+    "tokens": 7234,
+    "arms": {
+      "iahlt_resampled": {
+        "picked": 605,
+        "correct": 452,
+        "positives": 480,
+        "precision": 0.7471074380165289,
+        "recall": 0.9416666666666667
+      },
+      "massive_added": {
+        "picked": 609,
+        "correct": 454,
+        "positives": 480,
+        "precision": 0.7454844006568144,
+        "recall": 0.9458333333333333
+      }
+    }
+  }
+}

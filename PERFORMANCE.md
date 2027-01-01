@@ -1,3 +1,12 @@
+## Arabic name transfer from MASSIVE
+
+Adding 857 MASSIVE name examples raises PUD candidate coverage from
+18,867 to 18,894 of 20,747 tags. Resampling the same number of IAHLT
+positives raises it to 18,868. The written POS gates abstain. Written POS
+ties the released Q8 at 94.79% on PADT and 79.19% on PUD. Literal span and
+tag F1 also ties at 92.80% and 74.27%.
+[Matched benchmark](docs/validation/nlp/arabic-massive-names/README.md)
+
 ## Arabic POS adaptation on native splitter output
 
 On Kaggle CPU, the head fitted on distilled activations scored 94.80%
