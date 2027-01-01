@@ -362,6 +362,180 @@ Observations and limits:
   panel. `Qari-OCR-0.1-VL-2B-Instruct` was not run (superseded and its card
   disclaims tashkeel support).
 
+## Extended real-scan Arabic print CER panel (1 January 2027)
+
+Second frozen panel `wikisource-arabic-print-extended-v2`: 548 line crops from 29
+proofread/validated `Page:` pages (namespace 104, quality level 3 or 4) of four
+Arabic Wikisource books whose scanned PDFs are hosted on Wikimedia Commons /
+ar.wikisource. It is **book-disjoint** from the original 185-line panel above
+(`wikisource-arabic-print-3books-v1`, kept untouched as its frozen receipt; zero
+shared pages, zero shared books). Receipts are in
+`tests/results/waraqa/20270101-v2/` (`manifest.json`, `panel-summary.json`,
+`cer-panel-{f16,q6_k,q8_0,q4_k}.json`, `cer-panel-tesseract-ara.json`); the 548
+grayscale PNG crops are committed under `tests/data/waraqa-panel-v2/`.
+
+### Sources, revisions and licences
+
+Every page's text is CC-BY-SA-4.0 (Arabic Wikisource); every scan file is public
+domain per its ar.wikisource file page (`license_short=Public domain`; templates
+and categories recorded per source in `manifest.json`). Per-page `revid`,
+`pageid`, quality level, 1280px render URL and render SHA-256 are frozen in the
+manifest, as are the source file SHA-1 and timestamp.
+
+| Book (scan file), author, edition | Index | File licence | Selected pages (all quality 3/4, lines) |
+|---|---|---|---|
+| الروم في سياستهم وحضارتهم ودينهم وثقافتهم وصلاتهم بالعرب (1951) ج.1.pdf — أسد رستم (Asad Rustum), الروم في سياستهم وحضارتهم ودينهم وثقافتهم وصلاتهم بالعرب, ج.1; دار المكشوف 1951 Arabic print, vol. 1 (ar.wikisource local scan) | فهرس:الروم في سياستهم وحضارتهم ودينهم وثقافتهم وصلاتهم بالعرب (1951) ج.1.pdf | Public domain (ar.wikisource file metadata license_short=Public domain; categories PD-Lebanon) | 71, 77, 81, 85, 86, 90, 91, 92 = 173 lines |
+| دمعة وابتسامة (1914) - جبران خليل جبران.pdf — جبران خليل جبران (Khalil Gibran), دمعة وابتسامة, New York 1914; 1914 New York Arabic print (ar.wikisource local scan, Internet Archive source) | فهرس:دمعة وابتسامة (1914) - جبران خليل جبران.pdf | Public domain (ar.wikisource file metadata license_short=Public domain; categories PD-US-expired; Internet Archive abookoftearsmirt00gibr) | 21, 26, 37, 47, 51, 56, 121, 153 = 90 lines |
+| مذكراتي عن الثورة العربية الكبرى.pdf — أحمد قدري (Ahmad Qadri), مذكراتي عن الثورة العربية الكبرى, مطبعة ابن زيدون دمشق 1956; 1956 Damascus Arabic print (ar.wikisource local scan) | فهرس:مذكراتي عن الثورة العربية الكبرى.pdf | Public domain (ar.wikisource file metadata license_short=Public domain; category PD-Syria) | 13, 15, 46, 51, 54, 55, 56, 57, 58, 63, 64 = 240 lines |
+| التيجان في ملوك حمير.pdf — وهب بن منبه (attributed), التيجان في ملوك حمير; Arabic print of التيجان في ملوك حمير (ar.wikisource local scan, Internet Archive source; 1928 edition category) | فهرس:التيجان في ملوك حمير.pdf | Public domain (ar.wikisource file metadata license_short=Public domain; categories PD Old / PD-scan (PD-old-70); 1928 book; Internet Archive Al-tijanFiMulukHimyar) | 60, 69 = 45 lines |
+
+Text coverage of the 548 lines (32,223 characters): 25,481 Arabic
+letters, 355 tashkeel marks (U+064B..U+0652), 2 tatweel,
+137 Arabic-Indic digits, 0 Latin letters, no ornate Quranic
+brackets, no dagger alif, no ﷺ ligature and **no small-high Quranic annotation marks
+U+06D6..U+06ED**. 503 of 548 lines are modern unvocalized print (rum, mudh, damaa;
+punctuation, parentheses and dates) and 45 are lightly vocalized classical prose
+(tijan). Latin text occurs only in Latin-only footnote lines of rum, which the
+`>=5 Arabic letters` GT rule drops.
+
+### U+06D6..U+06ED coverage: census and why the panel has none
+
+The original panel's open gate asked for pages carrying small-high Quranic
+annotation marks. A full census of ar.wikisource namespace 104 was run:
+
+- CirrusSearch `insource:/[U+06D6..U+06ED]/` returned 108 `Page:` pages; 38 of them
+  are quality 3/4, spread over about 25 books, with 1,178 U+06D6..U+06ED marks in
+  their rendered GT. The dense carrier is `المقدمة الآجرومية (1283 هـ).pdf`
+  (1866 Alger print, 20 quality-3 pages, 1,043 marks; vocalized matn with Quran
+  verses and وقف marks).
+- The `{{قرآن}}` template expands through `Module:Quran|ayat` and can inject
+  marks into rendered GT even when the wikitext has none. `insource:"{{قرآن"` gives
+  376 `Page:` pages in 115 books; among quality 3/4 template pages only four tijan
+  pages and one page of `السلام العالمي والإسلام (1951) - سيد قطب.pdf` (quality 1)
+  add marks.
+- None of the quality-3/4 mark pages passed the pairing gate; the rejections are
+  geometric, not OCR tests. In the Ajurrumiyya, the print has marginal
+  gloss/page-number/rule bands and headings or short lines that the proofread text
+  merges or splits, so the detected band count differs from the GT line count on
+  every page (e.g. page 12: 16 bands vs 14 GT lines; Waraqa `q8_0` reads the body
+  lines, but two proofread lines sit in one detected band and the three top bands
+  cover one heading line). The Tijan mark pages 293/326/337 (21/21/22 GT lines,
+  5/14/2 marks) have Quran-verse GT wrapped over 155-353-character lines. The
+  remaining quality-3/4 mark pages (مصطلح التاريخ, آثار البلاد وأخبار العباد,
+  لغة الجرائد, محاضرات في تاريخ الدولة العباسية) have paragraph-wrapped GT;
+  السلام العالمي والإسلام p7 (58 marks) and the other mark pages of these books are
+  quality 1 and ineligible. Pages that were rendered and tested are listed in
+  `rejected_pages` (246 entries); the rest were checked on rendered wikitext only.
+  No page was selected by OCR accuracy.
+
+The consequence is explicit: on this source, quality-3/4 proofread pages with
+U+06D6..U+06ED marks do not have line-per-print transcriptions, so the U+06D6..U+06ED
+gate stays open; meeting it needs a different scan/GT source or a transcription
+convention that preserves those lines.
+
+### Cropping and pairing
+
+Page renders are the 1280px Wikimedia PDF-page thumbnails (SHA-256 frozen). The
+cropper normalises the background (Gaussian blur sigma = 0.02 x width, diff > 28,
+2x2 open, full-height dark border bars whitened) and segments lines at row-profile
+peaks (`prominence` 0.03, valley cut capped at 0.62 x line pitch). Differences from
+the original panel, needed for modern prose with running heads and indents:
+
+- at most one marginal band at the top and one at the bottom are dropped when
+  separated from the text block by more than 2.0x the median line gap (running
+  heads and page numbers that are not GT lines); the dropped side is recorded per
+  page;
+- right-margin uniformity is checked over flush lines only: paragraph first lines
+  indented more than 3% of page width and centred headings (short line, band
+  centre within 4% of page centre, narrower band) are exempted; both exemption
+  lists are stored per page;
+- band count must still equal the rendered-GT line count (lines with >=5 Arabic
+  letters), non-space chars divided by band width must stay within 0.5-2.0x the
+  median and band heights within 0.55-1.8x the median;
+- every accepted page was verified by Tesseract `ara` spot checks on up to five
+  bands (first/25%/50%/75%/last): the paired GT line had to score a lower
+  normalised CER than its immediate neighbours on at least 4 of 5 spots. Three
+  pages that passed geometry failed this check (mudh 31 and 52 at 3/5, mudh 62 at
+  2/5) and were rejected; two tested tijan pages (48, 49) turned out to be quality
+  1 and were rejected for quality.
+
+275 candidate pages were rendered, cropped and evaluated for this panel; 29 passed
+and 246 are recorded in `manifest.json` `rejected_pages` with the failing check
+(192 line-count mismatches between detected bands and GT lines, 22 chars/width
+outliers, 22 right-margin/indent outliers, 3 band-height outliers, 3 spot-check
+failures, 2 quality<3, 1 render error, 1 page that passed all checks but was
+omitted to keep the panel inside its line target). Further candidate pages were
+probed on wikitext only because their rendered GT is paragraph-wrapped rather than
+line-per-print-line (for example تاريخ الفلسفة اليونانية (1936), طريق الهجرتين
+(1375هـ), الآراء والمعتقدات (1926) new pages, مرآة الحسناء (1872) and الأمثال
+العامية); they are not part of the 275 evaluated renders.
+
+### Results (1 January 2027)
+
+Waraqa runs used `build/test-waraqa <gguf> <crop> --bench` (4 threads, greedy CTC)
+with the same local GGUFs as the original panel; Tesseract-LSTM `ara` is
+`/opt/homebrew/bin/tesseract` 5.5.2 `-l ara --psm 13` on the identical crops. Qari
+2B was **not** run on this panel (open gate). Headline `norm` is
+`nfkc_nomarks_nopunct`, `raw` keeps everything:
+
+| Model | raw CER micro / macro | norm CER micro / macro | raw WER micro / macro | norm WER micro / macro | exact (norm) | mean ms/line |
+|---|---|---|---|---|---|---|
+| Waraqa v1 F16 | 0.0605 / 0.0633 | 0.0374 / 0.0399 | 0.3064 / 0.3128 | 0.1835 / 0.1841 | 126/548 | 265 |
+| Waraqa v1 `q6_k` | 0.0603 / 0.0632 | 0.0372 / 0.0397 | 0.3050 / 0.3116 | 0.1823 / 0.1831 | 127/548 | 111 |
+| Waraqa v1 `q8_0` | 0.0604 / 0.0633 | 0.0372 / 0.0397 | 0.3062 / 0.3125 | 0.1825 / 0.1830 | 128/548 | 147 |
+| Waraqa v1 `q4_k` | 0.0611 / 0.0640 | 0.0381 / 0.0404 | 0.3068 / 0.3146 | 0.1860 / 0.1870 | 123/548 | 149 |
+| Tesseract-LSTM `ara` | 0.2601 / 0.2686 | 0.2307 / 0.2382 | 0.6755 / 0.6850 | 0.5929 / 0.5981 | 5/548 | 113 |
+
+CER micro across every normalisation variant (WER micro in parentheses):
+
+| Variant | F16 | `q6_k` | `q8_0` | `q4_k` | Tesseract `ara` |
+|---|---|---|---|---|---|
+| raw | 0.0605 (0.3064) | 0.0603 (0.3050) | 0.0604 (0.3062) | 0.0611 (0.3068) | 0.2601 (0.6755) |
+| nfkc | 0.0605 (0.3064) | 0.0603 (0.3050) | 0.0604 (0.3062) | 0.0611 (0.3068) | 0.2542 (0.6748) |
+| nfkc_nopunct | 0.0497 (0.2182) | 0.0495 (0.2168) | 0.0496 (0.2172) | 0.0505 (0.2209) | 0.2402 (0.6122) |
+| nfkc_nomarks | 0.0488 (0.2746) | 0.0486 (0.2734) | 0.0486 (0.2744) | 0.0493 (0.2751) | 0.2455 (0.6582) |
+| nfkc_nomarks_nopunct | 0.0374 (0.1835) | 0.0372 (0.1823) | 0.0372 (0.1825) | 0.0381 (0.1860) | 0.2307 (0.5929) |
+| nfkc_nomarks_nopunct_nospace | 0.0397 (0.7591) | 0.0394 (0.7555) | 0.0395 (0.7555) | 0.0405 (0.7646) | 0.2443 (0.9891) |
+
+Per-book norm (`nfkc_nomarks_nopunct`) CER / WER and raw CER:
+
+| Subset (lines) | F16 norm CER / WER (raw CER) | `q6_k` norm CER / WER (raw CER) | `q8_0` norm CER / WER (raw CER) | `q4_k` norm CER / WER (raw CER) | Tesseract norm CER / WER (raw CER) |
+|---|---|---|---|---|---|
+| rum الروم 1951 modern print (173) | 0.0432 / 0.2179 (0.0834) | 0.0432 / 0.2179 (0.0832) | 0.0430 / 0.2168 (0.0832) | 0.0437 / 0.2179 (0.0839) | 0.1195 / 0.4574 (0.1589) |
+| mudh مذكراتي 1956 modern print (240) | 0.0284 / 0.1319 (0.0416) | 0.0279 / 0.1293 (0.0411) | 0.0281 / 0.1304 (0.0416) | 0.0292 / 0.1358 (0.0415) | 0.3434 / 0.6910 (0.3693) |
+| damaa دمعة وابتسامة 1914 modern print (90) | 0.0214 / 0.0964 (0.0433) | 0.0214 / 0.0964 (0.0441) | 0.0211 / 0.0949 (0.0430) | 0.0208 / 0.0949 (0.0459) | 0.1135 / 0.4232 (0.1518) |
+| tijan التيجان classical print (45) | 0.0849 / 0.4230 (0.0937) | 0.0849 / 0.4230 (0.0937) | 0.0852 / 0.4249 (0.0940) | 0.0875 / 0.4323 (0.0956) | 0.2282 / 0.7922 (0.2366) |
+
+Observations and limits:
+
+- The extended panel is harder than the original 185-line panel: F16 norm CER rises
+  from 0.0226 to 0.0374 and raw CER from 0.0861 to
+  0.0605, exact norm lines fall from 121/185 (65%) to
+  126/548 (23%). The panel is 92% modern unvocalized
+  prose (different typography, punctuation, digits and line breaks) where the
+  original was 82% fully vocalized hadith.
+- Recipe spread on these 548 lines: `q6_k`, `q8_0` and `q4_k` stay within 0.0007
+  norm CER of F16 (`q6_k` 0.0372, `q8_0` 0.0372, `q4_k` 0.0381 vs F16 0.0374; norm
+  exact 127/128/123/126 of 548). F16 vs `q6_k` hypotheses differ on 36/548 lines,
+  F16 vs `q8_0` on 23/548, F16 vs `q4_k` on 141/548. No
+  recipe is uniformly ahead on this panel; `q4_k` is 0.0007 norm CER behind F16 and
+  drops 3 exact lines. Tesseract-LSTM `ara` is far behind on both raw
+  and norm CER and on WER, as on the original panel (norm CER 0.2307, 5/548 exact).
+- Tashkeel coverage is much lower than in the original panel (355 marks, mostly in
+  tijan and the few vocalized words of rum/mudh); raw CER therefore tracks norm CER
+  more closely (0.060 vs 0.037 for F16) than on the vocalized riyad panel. Tesseract
+  drops from raw CER 0.2601 to 0.2542 under `nfkc` here (format characters removed)
+  but stays above 0.23 in every variant.
+- Timings are single-run wall-clock observations on the local Apple Silicon CPU
+  (4 threads, a fresh `test-waraqa` process per line: model load included in wall
+  time, excluded from `total_ms`; Tesseract includes process start-up). The F16 mean
+  is 265 ms/line (max 1.0 s), so this run was not
+  contended, unlike the WARAQA-02 timings; they are still not a controlled speed
+  comparison.
+- The panel remains a projection-cropped, greedy-CTC single-line reading task with
+  no language model and no hosted CI; it has no Arabic answer-key for Latin footnote
+  lines. Qari 2B, `q4_0` and `iq4_nl` were not run on these 548 lines.
+
 ## Open gates
 
 - No hosted CI run and no WASM/browser build yet. The F16/Q6_K/Q8_0 GGUFs are
@@ -372,11 +546,16 @@ Observations and limits:
 - The 185-line real-scan panel above measures Waraqa F16/`q6_k`/`q8_0` against
   Tesseract-LSTM `ara` and Qari-OCR 0.2.2.1 / v0.3 VL-2B; it is small. The
   4-bit gate measured `q4_k`/`q4_0`/`iq4_nl` on those lines (see above; `q4_k`
-  published). A larger hosted panel (more books, more modern print,
-  small-high Quranic annotation marks U+06D6..U+06ED, named-book held-out
-  split) is the next evidence step for any improvement claim. Qari v0.1 and
-  other Qwen2-VL prompts/recipes (e.g. max-token caps or repetition penalty)
-  were not measured.
+  published). The extended 548-line panel (`wikisource-arabic-print-extended-v2`,
+  29 pages of four different books, 92% modern unvocalized print with punctuation
+  and digits, book-disjoint from the original three books) now measures F16,
+  `q6_k`, `q8_0`, `q4_k` and Tesseract-LSTM `ara` locally. Still open on that
+  panel: small-high Quranic annotation marks U+06D6..U+06ED are absent (the census
+  and rejection reasons are in its section; no quality-3/4 page pairs line for
+  line), Qari 2B and `q4_0`/`iq4_nl` were not run on it, and a named-book held-out
+  split is only book-disjoint between v1 and v2 (no training uses either panel).
+  Qari v0.1 and other Qwen2-VL prompts/recipes (e.g. max-token caps or repetition
+  penalty) were not measured.
 - The upstream page helper (line cropping, gentle contrast normalization) is not
   part of this recognizer; callers supply the line crop (DBNet or BLLA). The
   panel uses a committed projection cropper, not the DBNet pipeline.

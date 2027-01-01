@@ -253,5 +253,148 @@ class WaraqaPanel(unittest.TestCase):
                 self.assertAlmostEqual(m["variants"][v]["wer_micro"], d["variants"][v]["wer_micro"])
 
 
+class WaraqaPanelV2(unittest.TestCase):
+    RES = "tests/results/waraqa/20270101-v2"
+    CROPS = "tests/data/waraqa-panel-v2"
+    RECEIPTS = {
+        "waraqa-v1-f16": "cer-panel-f16.json",
+        "waraqa-v1-q6_k": "cer-panel-q6_k.json",
+        "waraqa-v1-q8_0": "cer-panel-q8_0.json",
+        "waraqa-v1-q4_k": "cer-panel-q4_k.json",
+        "tesseract-lstm-ara": "cer-panel-tesseract-ara.json",
+    }
+    VARIANTS = ("raw", "nfkc", "nfkc_nopunct", "nfkc_nomarks", "nfkc_nomarks_nopunct",
+                "nfkc_nomarks_nopunct_nospace")
+    BOOKS = {"rum": 173, "mudh": 240, "damaa": 90, "tijan": 45}
+
+    def manifest(self):
+        import json
+        return json.loads(text(f"{self.RES}/manifest.json"))
+
+    def test_extended_manifest_frozen(self):
+        import hashlib
+        m = self.manifest()
+        self.assertEqual(m["label"], "wikisource-arabic-print-extended-v2")
+        self.assertEqual(m["counts"], {"pages": 29, "books": 4, "lines": 548,
+                                       "lines_by_book": self.BOOKS,
+                                       "pages_by_book": {"rum": 8, "mudh": 11, "damaa": 8, "tijan": 2}})
+        self.assertEqual(len(m["pages"]), 29)
+        self.assertEqual(len(m["rows"]), 548)
+        ids = [r["id"] for r in m["rows"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual({p["book"] for p in m["pages"]}, set(self.BOOKS))
+        self.assertEqual(m["relation_to_v1"]["label"], "wikisource-arabic-print-3books-v1")
+        self.assertEqual(m["relation_to_v1"]["overlap_pages"], 0)
+        self.assertTrue((ROOT / "tests/results/waraqa/20270101/manifest.json").exists())
+        for src in m["sources"]:
+            self.assertIn("Public domain", src["file_licence"])
+            self.assertIn("CC-BY-SA-4.0", src["page_text_licence"])
+            self.assertRegex(src["file_sha1"], r"^[0-9a-f]{40}$")
+            self.assertTrue(src["file_url"].startswith("https://upload.wikimedia.org/"))
+            self.assertTrue(src["page_titles"])
+        for p in m["pages"]:
+            self.assertRegex(p["page_title"], r"^صفحة:.+/\d+$")
+            self.assertGreaterEqual(p["quality"], 3)
+            self.assertRegex(str(p["revid"]), r"^\d+$")
+            self.assertRegex(p["render_sha256"], r"^[0-9a-f]{64}$")
+            self.assertIn("wikimedia.org", p["render_url"])
+            self.assertIn(f"page{p['page_number']}-1280px", p["render_url"])
+            self.assertEqual(p["gt_lines"], p["lines"])
+            self.assertEqual(p["gt_lines"], p["detected_bands"])
+            self.assertGreaterEqual(p["spot_check"]["paired_better"], 4)
+        for r in m["rows"]:
+            self.assertRegex(r["id"], r"^(rum|mudh|damaa|tijan)-p\d+-l\d+$")
+            self.assertGreaterEqual(r["quality"], 3)
+            self.assertRegex(r["crop_sha256"], r"^[0-9a-f]{64}$")
+            crop = ROOT / self.CROPS / r["file"]
+            self.assertTrue(crop.exists(), r["file"])
+            self.assertEqual(hashlib.sha256(crop.read_bytes()).hexdigest(), r["crop_sha256"], r["file"])
+            self.assertEqual(len(r["crop_box"]), 4)
+            self.assertTrue(r["text"].strip())
+        self.assertEqual(len(list((ROOT / self.CROPS).glob("*.png"))), 548)
+        self.assertGreaterEqual(len(m["rejected_pages"]), 200)
+        reasons = {r["reason"] for r in m["rejected_pages"]}
+        self.assertTrue(any("line count mismatch" in x for x in reasons))
+        self.assertTrue(any("spot check failed" in x for x in reasons))
+        self.assertTrue(any("quality level below 3" in x for x in reasons))
+
+    def test_extended_coverage(self):
+        m = self.manifest()
+        alltext = "\n".join(r["text"] for r in m["rows"])
+        cov = m["coverage"]
+        self.assertEqual(cov["chars"], len(alltext))
+        self.assertGreater(cov["arabic_letters"], 24000)
+        self.assertGreater(cov["arabic_indic_digits"], 100)
+        self.assertGreater(cov["tashkeel_064b_0652"], 300)
+        self.assertGreater(sum(1 for c in alltext if c in "،؛؟.,:;!?"), 300)
+        # U+06D6..U+06ED Quranic marks are a documented open gate: the extended panel
+        # records the census and contains none (no quality>=3 page pairs line-for-line).
+        self.assertEqual(cov["quranic_marks_06d6_06ed"], 0)
+        self.assertEqual(sum(1 for c in alltext if "\u06d6" <= c <= "\u06ed"), 0)
+        self.assertEqual(cov["latin_letters"], 0)
+        self.assertEqual({r["book_group"] for r in m["rows"]}, {"modern", "classical"})
+        self.assertEqual(sum(1 for r in m["rows"] if r["book_group"] == "modern"), 503)
+
+    def test_extended_receipts(self):
+        import json
+        for label, fname in self.RECEIPTS.items():
+            d = json.loads(text(f"{self.RES}/{fname}"))
+            self.assertEqual(d["label"], label)
+            self.assertEqual(d["lines"], 548)
+            self.assertEqual(len(d["per_line"]), 548)
+            self.assertEqual(d["raw"], d["variants"]["raw"])
+            self.assertEqual(d["norm"], d["variants"]["nfkc_nomarks_nopunct"])
+            for v in self.VARIANTS:
+                self.assertIn(v, d["variants"])
+                s = d["variants"][v]
+                for k in ("lines", "exact", "exact_rate", "char_edits", "ref_chars", "cer_micro", "cer_macro",
+                          "word_edits", "ref_words", "wer_micro", "wer_macro"):
+                    self.assertIn(k, s, (label, v, k))
+                self.assertEqual(s["lines"], 548)
+                self.assertGreaterEqual(s["cer_micro"], 0.0)
+                self.assertLessEqual(s["cer_micro"], 1.0)
+            exact = sum(1 for r in d["per_line"] if r["hyp"] == r["ref"])
+            self.assertEqual(exact, d["variants"]["raw"]["exact"])
+            self.assertEqual(sorted(d["by_book"]), ["damaa", "mudh", "rum", "tijan"])
+            for b, n in self.BOOKS.items():
+                self.assertEqual(d["by_book"][b]["raw"]["lines"], n)
+            self.assertGreater(d["timing"]["mean_ms_per_line"], 0.0)
+            if label.startswith("waraqa"):
+                self.assertIn("confidence", d)
+                self.assertEqual(d["confidence"]["n"], 548)
+                self.assertRegex(d["engine"]["model_sha256"], r"^[0-9a-f]{64}$")
+                self.assertEqual(d["engine"]["engine"], "waraqa")
+            else:
+                self.assertEqual(d["engine"]["lang"], "ara")
+                self.assertEqual(d["engine"]["psm"], 13)
+                self.assertNotIn("confidence", d)
+
+    def test_extended_summary(self):
+        import json
+        s = json.loads(text(f"{self.RES}/panel-summary.json"))
+        self.assertEqual(s["label"], "wikisource-arabic-print-extended-v2")
+        self.assertEqual(s["lines"], 548)
+        self.assertEqual(s["pages"], 29)
+        self.assertEqual(s["books"], 4)
+        self.assertEqual(s["lines_by_book"], self.BOOKS)
+        self.assertEqual(s["crops"], self.CROPS)
+        self.assertEqual(s["coverage"]["quranic_marks_06d6_06ed"], 0)
+        self.assertEqual([m["id"] for m in s["models"]],
+                         ["waraqa-v1-f16", "waraqa-v1-q6_k", "waraqa-v1-q8_0", "waraqa-v1-q4_k",
+                          "tesseract-lstm-ara"])
+        for m in s["models"]:
+            self.assertTrue((ROOT / m["receipt"]).exists())
+            d = json.loads(text(m["receipt"]))
+            for v in self.VARIANTS:
+                self.assertAlmostEqual(m["variants"][v]["cer_micro"], d["variants"][v]["cer_micro"])
+                self.assertAlmostEqual(m["variants"][v]["wer_micro"], d["variants"][v]["wer_micro"])
+
+    def test_extended_doc_section(self):
+        doc = text("docs/waraqa-ocr.md")
+        for key in ("wikisource-arabic-print-extended-v2", "20270101-v2", "waraqa-panel-v2",
+                    "U+06D6..U+06ED", "extended"):
+            self.assertIn(key, doc)
+
+
 if __name__ == "__main__":
     unittest.main()
