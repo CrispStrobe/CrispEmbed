@@ -156,6 +156,40 @@ class GeorgesTest(unittest.TestCase):
         self.assertFalse(rank(rows, vs, [0, 3, 4], vs[0])[2])
         self.assertIsNone(rank(rows, vs, [3, 4], vs[0]))
 
+    def test_singleton_can_veto_but_cannot_hide_a_stronger_pair(self):
+        rows = [dict(id=k) for k in "saabbba"]
+
+        def score(values, **kw):
+            vectors = np.array(values)[:, None]
+            return rank(rows, vectors, list(range(len(rows))), np.ones(1), **kw)
+
+        # One weak outlier reduces A's mean below the singleton S.
+        values = [0.80, 0.95, 0.90, 0.70, 0.65, 0.60, 0.25]
+        prior, _, ok = score(values, citation_mean=True)
+        self.assertEqual(prior[0]["id"], "s")
+        self.assertFalse(ok)
+        order, gap, ok = score(values)
+        self.assertEqual([x["id"] for x in order], ["a", "s", "b"])
+        self.assertTrue(ok)
+        self.assertAlmostEqual(gap, 0.90 - (0.70 + 0.65) / 2)
+        # A tie with the second citation also vetoes the suggestion.
+        self.assertFalse(score([0.90, *values[1:]])[2])
+        # The strongest pair and the supported mean disagree.
+        self.assertFalse(score([0.80, 0.95, 0.90, 0.72, 0.72, 0.72, 0.05])[2])
+        # One unusually strong example cannot supply the entire margin.
+        self.assertLess(score([0.80, 0.99, 0.81, 0.795, 0.795, 0.45, 0.30])[1], 0.035)
+
+    def test_supported_leader_and_insufficient_comparison_pool_keep_old_result(self):
+        for labels in ("aabbs", "saa", "sab"):
+            rows = [dict(id=k) for k in labels]
+            args = (
+                rows,
+                np.linspace(0.9, 0.2, len(rows))[:, None],
+                list(range(len(rows))),
+                np.ones(1),
+            )
+            self.assertEqual(rank(*args), rank(*args, citation_mean=True))
+
     def test_source_and_byte_identity(self):
         rows = [
             dict(id=k, lemma="lux", pos="NOUN", url="ETH", reviewed=True, definition=k)

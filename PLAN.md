@@ -2,10 +2,6 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
-## Georges ranking repair
-
-- Compare balanced context scoring against the citation mean on the existing suites. Correct the influence of isolated examples, separate supporting evidence from rival senses, and validate on fresh passages before enabling any new default. Retain the reader’s manual choices and abstention safeguards.
-
 ## Shorter waits for ordinary CI — 26 December 2026
 
 - Verify [#365](https://github.com/CrispStrobe/CrispEmbed/pull/365) on

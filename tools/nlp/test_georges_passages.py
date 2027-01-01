@@ -106,3 +106,11 @@ class PassageTests(unittest.TestCase):
         self.assertEqual(
             report["details"][0]["failed_checks"], ["sufficient_gap", "consistent"]
         )
+
+    def test_treebank_target_uses_only_an_unambiguous_index_class(self):
+        labels = ["ref\tlux\tlux\tdigest\tmissing"]
+        source = [("ref", "lux venit")]
+        _, _, token = challenge([source], labels, set(), keys={("lux", "NOUN")})[0]
+        self.assertEqual(token["pos"], "NOUN")
+        with self.assertRaises(ValueError):
+            challenge([source], labels, set(), keys={("lux", "NOUN"), ("lux", "VERB")})

@@ -91,7 +91,7 @@ def treebank(path):
             yield fields["sent_id"], fields["text"]
 
 
-def challenge(sources, labels, excluded):
+def challenge(sources, labels, excluded, *, keys=None):
     # The manifest selects an exact surface word in a specific passage.
     # Require unique whole words even if a shorter substring occurs first.
     remaining = set(line.split("\t")[0] for line in labels)
@@ -111,12 +111,17 @@ def challenge(sources, labels, excluded):
         if len(matches) != 1:
             raise ValueError(f"Missing or ambiguous target in {ref}")
         start = len(text[: matches[0].start()].encode())
+        tags = (
+            {pos for key, pos in keys if key == lemma} if keys is not None else {"VERB"}
+        )
+        if len(tags) != 1:
+            raise ValueError(f"Unknown or ambiguous word class for {ref}")
         token = dict(
             start=start,
             end=start + len(word.encode()),
             text=word,
             lemma=lemma,
-            pos="VERB",
+            pos=tags.pop(),
         )
         group = normalize(" ".join(clean(target(text, token))))
         if group in seen:
@@ -219,6 +224,15 @@ if __name__ == "__main__":
         "--reader-fixture", type=Path, help="Write local JSON for Folio widget tests"
     )
     parser.add_argument(
+        "--citation-mean",
+        action="store_true",
+        help="Reproduce the original citation mean",
+    )
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument(
+        "--proiel", type=Path, help="Evaluate the separate PROIEL sample"
+    )
+    suite.add_argument(
         "--challenge",
         type=Path,
         nargs="+",
@@ -228,28 +242,37 @@ if __name__ == "__main__":
     rows, data = passages(args.root, args.archive, args.forms)
     labels = Path(__file__).with_suffix(".tsv").read_text(encoding="utf8").splitlines()
     original = (data, labels)
-    if args.challenge:
+    if args.challenge or args.proiel:
         excluded = excluded_contexts() | {r["group"] for r in rows}
         excluded.update(
             normalize(" ".join(clean(target(text, t)))) for _, text, t in data
         )
         labels = (
             Path(__file__)
-            .with_name("georges_challenge.tsv")
+            .with_name("georges_proiel.tsv" if args.proiel else "georges_challenge.tsv")
             .read_text(encoding="utf8")
             .splitlines()
         )
-        data = challenge(
-            [verses(args.archive), *map(treebank, args.challenge)], labels, excluded
+        sources = (
+            [treebank(args.proiel)]
+            if args.proiel
+            else [verses(args.archive), *map(treebank, args.challenge)]
         )
-    predictor = load_predictor(args.root, args.root / "georges.npz", diagnostics=True)
+        data = challenge(sources, labels, excluded, keys=inventory(rows))
+    predictor = load_predictor(
+        args.root,
+        args.root / "georges.npz",
+        diagnostics=True,
+        citation_mean=args.citation_mean,
+    )
     report = evaluate(rows, data, labels, predictor)
     if args.reader_fixture:
         details = report["details"]
-        if args.challenge:
+        if args.challenge or args.proiel:
             # Keep positive controls from the original suite in the widget test.
             details = evaluate(rows, *original, predictor)["details"] + details
             data = original[0] + data
+        definitions = {row["id"]: row["definition"] for row in rows}
         fixture = [
             dict(
                 ref=ref,
@@ -257,6 +280,7 @@ if __name__ == "__main__":
                 token=token,
                 category=result["category"],
                 matched=result["outcome"] == "correct",
+                definition=definitions.get(result["actual"]),
             )
             for (ref, text, token), result in zip(data, details, strict=True)
         ]

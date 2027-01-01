@@ -39,9 +39,9 @@ The response contains source georges-1843, model georges-1843-v1 and results wit
 
 The extractor separates explicit Latin citations from elliptical fragments. The optional Dart pass supplies observed WORDS forms from CrispNLP. The trainer checks for a unique target and can supply a regular third-person verb for a labelled object fragment. An expansion is a model input only. These short examples need additional review. Homographs keep separate article and sense IDs. Senses of same-lemma verbs compete even across conjugations. This model does not resolve every morphological ambiguity.
 
-The frozen Latin BERT encoder produces a contextual target vector. The trained representation stores examples grouped by lemma, word class and sense. Ranking by mean cosine is a linear classifier using the mean normalized example vector for each class. Two independent examples of the winner must outrank all competing examples and the mean margin must reach 0.035. Thresholds were developed on this small sample. No fine-tuning of BERT weights took place.
+The frozen Latin BERT encoder produces a contextual target vector. The trained representation stores examples grouped by lemma, word class and sense. The default score is mean cosine. When a single citation leads, the [pair comparison](#single-citation-leaders) can recover a better-supported sense. Two independent examples of the winner must outrank every competing example and the cosine margin must reach 0.035. Thresholds were developed on this small sample. No fine-tuning of BERT weights took place.
 
-For the 33,688-record extraction documented in Folio, 202 usable checked contexts covered 56 senses and seven lemma keys. Leave-one-normalized-context-out evaluation only scores cases retaining at least one same-sense training example and a competitor. Of 187 eligible queries, majority got 26 correct and ranking got 75. After filtering, 40 of 46 suggestions were correct. The result is a development diagnostic on dictionary examples, including expanded fragments. It is not an independent Bible or prose benchmark.
+Before the pair comparison, for the 33,688-record extraction documented in Folio, 202 usable checked contexts covered 56 senses and seven lemma keys. Leave-one-normalized-context-out evaluation only scores cases retaining at least one same-sense training example and a competitor. Of 187 eligible queries, majority got 26 correct and ranking got 75. After filtering, 40 of 46 suggestions were correct. The result is a development diagnostic on dictionary examples, including expanded fragments. It is not an independent Bible or prose benchmark.
 
 For an isolated research index pass --include-ocr to prepare and evaluate. This creates georges-ocr.npz. It includes 5,508 contexts, 3,409 senses and 1,976 lemma keys. Only 477 lemma and word-class pairs had the support to potentially pass both gates. Of 2,538 eligible queries, 1,212 agreed with the extraction labels and 393 of 525 filtered results agreed. OCR labels are noisy and cannot establish translation accuracy. Keep this index separate from the default helper.
 
@@ -139,7 +139,7 @@ The train and test files used here have SHA-256 digests `eeab03f65e9faf6e3958ba1
 
 The challenge report covers only the additional 28 passages. The optional reader fixture also includes the original 42 as controls. These are deliberately selected examples with provisional AI labels fixed before scoring. The test probes the combined dictionary key for *legere* and *legare*. It includes gathering, choosing, reading, reading aloud, bequeathing and following the coast of Crete. Joshua 8.34 accepts either reading or reading aloud, recorded as two sense suffixes separated by a vertical bar and counted separately. Four examples supply *lex* forms as false verb candidates. These data are unsuitable for estimating natural frequencies or claiming independence from encoder pretraining.
 
-Diagnostics are opt-in at predictor construction for offline evaluation. The normal helper response stays unchanged. The report records the rank of the first acceptable sense, the leading sense by mean cosine, the nearest individual citation’s sense and all failed checks. Rank starts at one. A null rank means no gold label or no matching ranked sense.
+Diagnostics are opt-in at predictor construction for offline evaluation. The normal helper response stays unchanged. The report records the rank of the first acceptable sense, the leading ranked sense, the nearest individual citation’s sense and all failed checks. Rank starts at one. A null rank means no gold label or no matching ranked sense.
 
 | Source | Genuine uses | Mean cosine first correct | Nearest citation correct | Suggestions shown |
 | --- | ---: | ---: | ---: | ---: |
@@ -147,3 +147,29 @@ Diagnostics are opt-in at predictor construction for offline evaluation. The nor
 | Perseus | 11 | 0 | 3 | 0 |
 
 All four false verb inputs also received no suggestion. On genuine uses the two-citation agreement check failed 24 times and the margin check failed 22 times. The checks overlap. The leading sense in 15 cases was *beschauen, betrachten* (32-88.6), represented by a single example, which cannot satisfy the two-citation rule. Switching to nearest citation alone would have given 20 incorrect first choices. It recovered the coastal use in Acts 27.13, gathering hair in Phaedrus and two selection contexts in Tacitus. Keep both safeguards. Test richer, independently checked contexts and compare scores on fresh passages before deploying another ranking method.
+
+## Single-citation leaders
+
+Mean cosine can favor a sense with just one example over a broader sense with many different contexts. A singleton cannot meet the existing two-citation requirement. When this happens and at least two other senses have multiple citations, compare the two best citations per supported sense. A suggestion requires all of the following.
+
+- The strongest pair and the highest mean among supported senses identify the same sense.
+- Both examples outrank every rival citation, including the original leader. A tie blocks the suggestion.
+- The weaker example clears the next pair’s mean by at least 0.035. The existing grammatical checks also apply.
+
+This changes only previous abstentions. The model weights, citation index format and response schema stay compatible. Restart the helper from updated source. To reproduce the earlier rankings add `--citation-mean` to the passage evaluator.
+
+| Evaluation | One labelled sense | Earlier correct / wrong | Updated correct / wrong |
+| --- | ---: | ---: | ---: |
+| Clementine | 24 | 3 / 0 | 6 / 0 |
+| Verb challenge | 23 | 0 / 0 | 2 / 0 |
+| Additional PROIEL passages | 22 | 1 / 1 | 5 / 1 |
+
+The first two sets informed development. The optional helper still makes one suggestion on an ambiguous Clementine passage. In the 187 dictionary leave-one-context-out cases with morphology enabled, correct suggestions rose from 40 to 45 with six wrong in both runs. First-ranked matches rose from 76 to 94.
+
+For the additional test, supply [UD Latin PROIEL](https://github.com/UniversalDependencies/UD_Latin-PROIEL) CoNLL-U with SHA-256 `9d028d664480263b5de5c123f4a6f35600ca1b42baa3ecab25e8ba187ef9ee1d`. The [manifest](georges_proiel.tsv) stores sentence IDs and hashes without corpus text.
+
+```sh
+python3 georges_passages.py "$dir" /path/to/latVUC_usfm.zip "$dir/Georges-1843/forms-v3.jsonl" --proiel /path/to/la_proiel-ud-test.conllu
+```
+
+These 28 passages were selected from the seven candidate lemmas and provisionally labelled before scoring. The six cases outside the single-label comparison include four uncertain readings, one missing sense and one with two acceptable senses. Both versions abstained on all six. Correct first ranks across the 28 rose from five to fourteen. Both versions confused personal affection with liking a thing in sentence 76881. The labels need independent review. The examples are neither a random sample nor known to be absent from encoder pretraining.

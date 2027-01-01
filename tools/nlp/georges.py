@@ -192,7 +192,7 @@ def load(path):
     return rows, vectors
 
 
-def rank(rows, vectors, ids, query):
+def rank(rows, vectors, ids, query, *, citation_mean=False):
     # Mean cosine per sense. Retain the nearest example as a consistency check.
     scores = defaultdict(list)
     first = {}
@@ -200,14 +200,31 @@ def rank(rows, vectors, ids, query):
         key = rows[i]["id"]
         first[key] = rows[i]
         scores[key].append(float(sim))
-    ordered = sorted(scores, key=lambda k: -np.mean(scores[k]))
+    means = {k: float(np.mean(x)) for k, x in scores.items()}
+    ordered = sorted(scores, key=means.get, reverse=True)
     if len(ordered) < 2:
         return None
     top, second = ordered[:2]
-    gap = float(np.mean(scores[top]) - np.mean(scores[second]))
-    # Require two independent examples to beat every competing citation.
-    consistent = len(scores[top]) >= 2 and sorted(scores[top])[-2] > max(
-        max(scores[k]) for k in ordered[1:]
+    gap = means[top] - means[second]
+    supported = [k for k in ordered if len(scores[k]) >= 2]
+    # A one-example mean can block every sense even when the two closest
+    # citations agree. Only reconsider these otherwise automatic abstentions.
+    agrees = True
+    if not citation_mean and len(scores[top]) == 1 and len(supported) >= 2:
+        pairs = {k: sorted(scores[k], reverse=True)[:2] for k in supported}
+        best, rival = sorted(supported, key=lambda k: sum(pairs[k]), reverse=True)[:2]
+        agrees = best == supported[0]
+        # The weaker of the two witnesses must clear the competing pair's
+        # average. A single unusually close quotation cannot supply the gap.
+        gap = max(0.0, pairs[best][1] - sum(pairs[rival]) / 2)
+        ordered.remove(best)
+        ordered.insert(0, best)
+        top = best
+    # Keep every rival, even a singleton, as a veto.
+    consistent = (
+        agrees
+        and len(scores[top]) >= 2
+        and sorted(scores[top])[-2] > max(max(scores[k]) for k in ordered[1:])
     )
     return [first[k] for k in ordered], gap, consistent
 
@@ -280,7 +297,7 @@ def evaluate(rows, vectors, constrain=False):
     return counts
 
 
-def load_predictor(root, index, *, diagnostics=False):
+def load_predictor(root, index, *, diagnostics=False, citation_mean=False):
     rows, vectors = load(index)
     by_key = inventory(rows)
 
@@ -308,7 +325,7 @@ def load_predictor(root, index, *, diagnostics=False):
         rankings = []
         if jobs:
             for (t, ids, ctx), query in zip(jobs, encode(root, [j[2] for j in jobs])):
-                ranked = rank(rows, vectors, ids, query)
+                ranked = rank(rows, vectors, ids, query, citation_mean=citation_mean)
                 if not ranked:
                     continue
                 ordered, gap, consistent = ranked
