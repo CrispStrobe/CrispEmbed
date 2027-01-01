@@ -18,3 +18,26 @@ diff -u tool/latin_domains.json "$dir/results.json"
 Perseus (classical, CC BY-NC-SA 2.5) and PROIEL (Jerome’s Vulgate only, CC BY-NC-SA 3.0) credits are in [transfer_sources.json](../../../tools/nlp/transfer_sources.json). See [LLCT](https://github.com/UniversalDependencies/UD_Latin-LLCT) for medieval charter credits (CC BY-SA 4.0) and [ud_sources.json](../../../tools/nlp/ud_sources.json) for ITTB (scholastic, CC BY-NC-SA 3.0).
 
 The runner checks each file hash, joins basic token forms with spaces per sentence and calls the shared analyzeLatin API with no gold hints. It compares exact spans using UTF-16 offsets. Eligible words contain a Latin letter, have a lemma and exclude punctuation. Missing spans, unknowns and spelling-only guesses stay in the denominator. The first lexical lemma and the set of all lexical candidates are scored separately after case folding and i/j, u/v normalization. Unique counts one distinct lexical lemma. Parts of these test sets informed earlier development. Use the results for regression tracking. They do not measure raw-text segmentation, parsing, sense accuracy or unseen generalization.
+
+## Spelling hypotheses
+
+The portable analyzer tries a single spelling change only after ordinary lookup finds nothing. It retains a suggestion when the matching inflections agree on one lemma. Uppercase input is excluded from this fallback to reduce proper-name collisions, which can also hide useful suggestions at sentence starts. An initial h, i/y, consonant assimilation, simplified consonants and missing final m are examples. No replacement is written into the source. These hypotheses do not supply automatic quantity marks.
+
+The spellingOnly count includes words with spelling candidates and no lexical reading. spellingCorrect checks the suggested lemma against the same normalized gold lemma as the primary benchmark. The counts below compare the preceding snapshot at 9c167ebaf with the new rules. The four lexical totals for first choice and candidate coverage were unchanged.
+
+| Sample | Earlier correct / proposed | Current correct / proposed |
+|---|---:|---:|
+| Perseus | 0 / 5 | 2 / 7 |
+| PROIEL Vulgate | 0 / 0 | 1 / 1 |
+| LLCT test | 269 / 280 | 751 / 754 |
+| ITTB | 1 / 1 | 1 / 1 |
+| LLCT dev | 294 / 301 | 788 / 800 |
+
+LLCT test errors informed the changes. LLCT dev was scored after fixing the rules, using a distinct split from the same charter collection. Repeated formulas and shared vocabulary limit independence. These are counts of occurrences. They do not measure feature correctness or show that the writer intended a normalized spelling. In particular, Perseus has few suggestions and low agreement.
+
+To repeat the additional charter comparison after fetching the four files above, run
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/UniversalDependencies/UD_Latin-LLCT/df63d06c5a7788b457f50bf37526146e9225c27d/la_llct-ud-dev.conllu -o "$dir/la_llct-ud-dev.conllu"
+dart tool/latin_domains.dart "$dir" --charter-check
+```

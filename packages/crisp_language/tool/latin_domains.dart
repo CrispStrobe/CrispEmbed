@@ -32,7 +32,8 @@ Map<String, int> measure(String conllu, {required bool biblical}) {
       any = 0,
       unique = 0,
       aligned = 0,
-      guessed = 0;
+      guessed = 0,
+      spellingCorrect = 0;
   for (final block in conllu.trim().split(RegExp(r'\r?\n\r?\n'))) {
     final lines = const LineSplitter().convert(block);
     if (biblical &&
@@ -70,7 +71,10 @@ Map<String, int> measure(String conllu, {required bool biblical}) {
           if (r.source != 'spelling') fold(r.lemma),
       };
       if (lemmas.isEmpty) {
-        if (t.readings.isNotEmpty) guessed++;
+        if (t.readings.isNotEmpty) {
+          guessed++;
+          if (fold(t.readings.first.lemma) == fold(row[2])) spellingCorrect++;
+        }
         continue;
       }
       found++;
@@ -87,6 +91,7 @@ Map<String, int> measure(String conllu, {required bool biblical}) {
     'aligned': aligned,
     'lexical': found,
     'spellingOnly': guessed,
+    'spellingCorrect': spellingCorrect,
     'unique': unique,
     'firstCorrect': top,
     'candidateCorrect': any,
@@ -94,7 +99,8 @@ Map<String, int> measure(String conllu, {required bool biblical}) {
 }
 
 void main(List<String> args) {
-  final root = Directory(args.single);
+  final check = args.length == 2 && args.last == '--charter-check';
+  final root = Directory(check ? args.first : args.single);
   final results = <String, Object>{
     'analysis': analysisVersion,
     'words': wordsRevision,
@@ -106,6 +112,14 @@ void main(List<String> args) {
       throw FormatException('Unexpected $id test data');
     }
     results[e.key] = measure(utf8.decode(bytes), biblical: id == 'proiel');
+  }
+  if (check) {
+    final bytes = File('${root.path}/la_llct-ud-dev.conllu').readAsBytesSync();
+    if (sha256.convert(bytes).toString() !=
+        '040457f2e47265a5676c83ce236e1d625af41eda8f779812841e8ba84e28480c') {
+      throw const FormatException('Unexpected LLCT development data');
+    }
+    results['charterCheck'] = measure(utf8.decode(bytes), biblical: false);
   }
   print(const JsonEncoder.withIndent('  ').convert(results));
 }
