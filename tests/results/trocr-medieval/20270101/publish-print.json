@@ -1,0 +1,49 @@
+{
+  "profile": "trocr-medieval-print (medieval-data/trocr-medieval-print, MIT, TrOCR-base VisionEncoderDecoderModel, 333,921,792 params)",
+  "upstream": "medieval-data/trocr-medieval-print",
+  "upstream_revision": "e15c028415041fd1d48f03ba48a2b2559b896191",
+  "upstream_license": "mit",
+  "base_model": "microsoft/trocr-base-handwritten",
+  "base_model_license": "mit",
+  "training_dataset": {
+    "name": "CATMuS/medieval",
+    "revision": "e11965909ba89dea89476f665fc4d8541b0bf7a1",
+    "license": "cc-by-4.0"
+  },
+  "converter": "models/convert-trocr-to-gguf.py",
+  "destination": "cstr/trocr-medieval-print-GGUF",
+  "hub_revision": "50ec3edbc4d76fbce3eac112f92f7d8badb7e611",
+  "private_during_upload": true,
+  "visibility_after_checks": "public",
+  "files": {
+    "f16": {
+      "filename": "trocr-medieval-print-f16.gguf",
+      "bytes": 669301280,
+      "sha256": "431102e77c799809527b36ddd935cd3ce85315f9fdedbdf89b396fc2cb4b3541"
+    },
+    "q8_0": {
+      "filename": "trocr-medieval-print-q8_0.gguf",
+      "bytes": 417801504,
+      "sha256": "35f175feed90bd82643a917553d86530fe4ffe338634bbce37ac972e428cc4c5"
+    }
+  },
+  "commands": [
+    "python3 models/convert-trocr-to-gguf.py --model-dir trocr-medieval-print --output trocr-medieval-print-f16.gguf --fp16 --name trocr-medieval-print --license MIT --source https://huggingface.co/medieval-data/trocr-medieval-print",
+    "build/crispembed-quantize trocr-medieval-print-f16.gguf trocr-medieval-print-q8_0.gguf q8_0"
+  ],
+  "registry": {
+    "aliases": {
+      "trocr-medieval-print": "trocr-medieval-print-f16.gguf",
+      "trocr-medieval-print-f16": "trocr-medieval-print-f16.gguf",
+      "trocr-medieval-print-q8_0": "trocr-medieval-print-q8_0.gguf"
+    }
+  },
+  "readback": "uploaded private; read back both GGUF SHA-256 matched local bytes; flipped public via update_repo_settings(private=False); revision 50ec3edbc4d76fbce3eac112f92f7d8badb7e611; anonymous (no-token) resolve download of both files after the public flip matched the same SHA-256 digests",
+  "q8_0_reproducible_from_f16": true,
+  "evidence": {
+    "stage_parity_f32": "tests/results/trocr-medieval/20270101/stage-parity-print-f32.txt",
+    "stage_parity_f16": "tests/results/trocr-medieval/20270101/stage-parity-print-f16.txt",
+    "quant_sweep": "tests/results/trocr-medieval/20270101/quant-sweep-print.json",
+    "cer_panel": "tests/results/trocr-medieval/20270101/cer-panel-print-f16.json"
+  }
+}

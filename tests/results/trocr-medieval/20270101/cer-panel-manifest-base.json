@@ -1,0 +1,643 @@
+{
+ "model": "medieval-data/trocr-medieval-base",
+ "dataset": "CATMuS/medieval",
+ "dataset_revision": "e11965909ba89dea89476f665fc4d8541b0bf7a1",
+ "dataset_license": "cc-by-4.0",
+ "config": "default",
+ "split": "test",
+ "filter_parts": [
+  [
+   "Textualis",
+   100,
+   10
+  ],
+  [
+   "Hybrida",
+   100,
+   10
+  ],
+  [
+   "Semihybrida",
+   100,
+   10
+  ],
+  [
+   "Cursiva",
+   100,
+   10
+  ],
+  [
+   "Humanistica",
+   100,
+   10
+  ],
+  [
+   "Praegothica",
+   100,
+   10
+  ]
+ ],
+ "note": "Bounded CATMuS/medieval test rows fetched through datasets-server /filter; reference text is CC-BY-4.0 CATMuS data (Clérice et al.), quoted for scoring. The models were trained on the CATMuS train split; this test split is held out.",
+ "rows": [
+  {
+   "row_idx": 1871,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "roismes proudoms ⁊de grant",
+   "width": 882,
+   "height": 82,
+   "image_file": "line_000.jpg",
+   "image_sha256": "876073d8229ed209ac4b7819925be44080e6d2fa90f7dfc294158a768df295cc"
+  },
+  {
+   "row_idx": 1872,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "Iui nule chalor masq: un pou li ba",
+   "width": 937,
+   "height": 85,
+   "image_file": "line_001.jpg",
+   "image_sha256": "5bbf63e7333a792bf0e689c4908e1fd8bf5c2a55fa7330eb1475f5af7a5f9464"
+  },
+  {
+   "row_idx": 1873,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "toulz soulz",
+   "width": 225,
+   "height": 31,
+   "image_file": "line_002.jpg",
+   "image_sha256": "adfc9d6f9f9cbba1c1e76d07432212bb193348cf68fb2bcdc84fcce61e6cad1e"
+  },
+  {
+   "row_idx": 1874,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ent al uenir par purte de pansee ⁊",
+   "width": 903,
+   "height": 106,
+   "image_file": "line_003.jpg",
+   "image_sha256": "783552dfc1dd6c907c4f3bc2e8eb0c8ec39c81f1483eb200be96f107db908295"
+  },
+  {
+   "row_idx": 1875,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ses apistres. Toutes les foiz que",
+   "width": 916,
+   "height": 86,
+   "image_file": "line_004.jpg",
+   "image_sha256": "d4efa48650b2471387f888ab3c884aa664b33682cfa2863f1d9900fa69943392"
+  },
+  {
+   "row_idx": 1876,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "fui proudons ⁊saiges ⁊sesfilz",
+   "width": 848,
+   "height": 88,
+   "image_file": "line_005.jpg",
+   "image_sha256": "1cc9fbc4d10568c77ebcc90eba1235b6b4f429164aac1d19a118d8b9c943a433"
+  },
+  {
+   "row_idx": 1877,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "uoloit ensuigre la sainte euuã",
+   "width": 884,
+   "height": 77,
+   "image_file": "line_006.jpg",
+   "image_sha256": "f8efd7ad3bb3dac1aa79ae1411eb948a091adb17924d91fe03df9eefc01e5827"
+  },
+  {
+   "row_idx": 1878,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "maistres qui estoient a dont.Il sot",
+   "width": 917,
+   "height": 81,
+   "image_file": "line_007.jpg",
+   "image_sha256": "c9015e97fa9933043311c0b94dffd46b85fb66bc131c7bbb30cc6e11a452e23f"
+  },
+  {
+   "row_idx": 1879,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "portez deuant deu qui est souue",
+   "width": 903,
+   "height": 79,
+   "image_file": "line_008.jpg",
+   "image_sha256": "b31496f35e38d4e8258ea8d672e3bd6947ce51405f61149c5f568db55cb82a83"
+  },
+  {
+   "row_idx": 1880,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "homs racontast touz ses faiz qͣr",
+   "width": 893,
+   "height": 199,
+   "image_file": "line_009.jpg",
+   "image_sha256": "d863fd7933312e30330733ca8fec713685bf0aef9602701c0816c8b8d197d80f"
+  },
+  {
+   "row_idx": 100,
+   "filter_script_type": "Hybrida",
+   "script_type": "Hybrida",
+   "text": "⁊ desant pablo ¶ E otrosi alos que",
+   "width": 1317,
+   "height": 143,
+   "image_file": "line_010.jpg",
+   "image_sha256": "7546c7130ddf32fdfa5887c54ebc675b53dde68f161526360c90e9e98f7e09c9"
+  },
+  {
+   "row_idx": 101,
+   "filter_script_type": "Hybrida",
+   "script_type": "Hybrida",
+   "text": "to ¶ ca todos aquellos clerigos que",
+   "width": 1366,
+   "height": 131,
+   "image_file": "line_011.jpg",
+   "image_sha256": "8fd982b3df8999d522ac855936aa4e8e1d728cf68509712ec033cf904ea397cd"
+  },
+  {
+   "row_idx": 102,
+   "filter_script_type": "Hybrida",
+   "script_type": "Hybrida",
+   "text": "pudieron yr ala çibdat de rroma abuscar",
+   "width": 1410,
+   "height": 156,
+   "image_file": "line_012.jpg",
+   "image_sha256": "555264b9310721f8813c5d0a7d698470a2ab9fab6f17ce682a94bdc5d294633b"
+  },
+  {
+   "row_idx": 103,
+   "filter_script_type": "Hybrida",
+   "script_type": "Hybrida",
+   "text": "todos asueltos aculpa/⁊ apena seyẽdo",
+   "width": 1394,
+   "height": 172,
+   "image_file": "line_013.jpg",
+   "image_sha256": "e0e9c8192a9eeb9d704abbcb8490a6b04f5bee3b4fa5b191904a3b16e944fc4a"
+  },
+  {
+   "row_idx": 104,
+   "filter_script_type": "Hybrida",
+   "script_type": "Hybrida",
+   "text": "que todos los peligrinos de fuera dela",
+   "width": 1419,
+   "height": 132,
+   "image_file": "line_014.jpg",
+   "image_sha256": "404d8935231953c304b83308c3cc5d81fd88045b1e515e68066b4c5b719a05bf"
+  },
+  {
+   "row_idx": 105,
+   "filter_script_type": "Hybrida",
+   "script_type": "Hybrida",
+   "text": "ria maguer non conpliesen los quinze",
+   "width": 1428,
+   "height": 137,
+   "image_file": "line_015.jpg",
+   "image_sha256": "76adacc7fc67292dd7d26a47bf65dfdfd6ee15182ede510c30671121ff8c59ae"
+  },
+  {
+   "row_idx": 106,
+   "filter_script_type": "Hybrida",
+   "script_type": "Hybrida",
+   "text": "/ enbargo ¶ Ca enesta rromeria fuerõ",
+   "width": 1390,
+   "height": 169,
+   "image_file": "line_016.jpg",
+   "image_sha256": "548e867e963b7397082f157f5ebf419b3dc28ab44b8994e92d466f6222f1d3b5"
+  },
+  {
+   "row_idx": 107,
+   "filter_script_type": "Hybrida",
+   "script_type": "Hybrida",
+   "text": "era ¶ touierõ por bien q̃ lo tornasen",
+   "width": 1407,
+   "height": 155,
+   "image_file": "line_017.jpg",
+   "image_sha256": "9c50cb6d1bf8ca1cd2a60d9259a274c63ec2a30a2f2a87d15e6b5454ad56cfbb"
+  },
+  {
+   "row_idx": 108,
+   "filter_script_type": "Hybrida",
+   "script_type": "Hybrida",
+   "text": "mill iquatro çientos anõs eñl qũal año",
+   "width": 1388,
+   "height": 132,
+   "image_file": "line_018.jpg",
+   "image_sha256": "bc1320fcdf37d72b418e2742e4d5107d9613e536205bd3f641bd17e38354a226"
+  },
+  {
+   "row_idx": 109,
+   "filter_script_type": "Hybrida",
+   "script_type": "Hybrida",
+   "text": "atodos aquellos que salieron desus",
+   "width": 1405,
+   "height": 200,
+   "image_file": "line_019.jpg",
+   "image_sha256": "0cf774414d58b0f7fb1549afdd90e3ac9e3c5411ad9888adddfb2bfe2ad88496"
+  },
+  {
+   "row_idx": 972,
+   "filter_script_type": "Semihybrida",
+   "script_type": "Semihybrida",
+   "text": "com̃o el aguila le tiro el sonbrero dela",
+   "width": 1149,
+   "height": 165,
+   "image_file": "line_020.jpg",
+   "image_sha256": "eaa1d5fc36bb94e78b5d195efcae962699ef1a3ad896454ea180a11d20bd6a01"
+  },
+  {
+   "row_idx": 973,
+   "filter_script_type": "Semihybrida",
+   "script_type": "Semihybrida",
+   "text": "ouiesen encomẽdado Et despues de ca",
+   "width": 1146,
+   "height": 117,
+   "image_file": "line_021.jpg",
+   "image_sha256": "557a926cdee44356d8ede95499eb16edbf9602e1eae94622003e71c13ca925a9"
+  },
+  {
+   "row_idx": 974,
+   "filter_script_type": "Semihybrida",
+   "script_type": "Semihybrida",
+   "text": "⁊ ocupado todos los lugares enderredor del",
+   "width": 1155,
+   "height": 103,
+   "image_file": "line_022.jpg",
+   "image_sha256": "023a9590db04f0e1c4bb6d2655fd179e06ae24083c0058f59b4fb93dadf57b11"
+  },
+  {
+   "row_idx": 975,
+   "filter_script_type": "Semihybrida",
+   "script_type": "Semihybrida",
+   "text": "la uictoria ⁊ ouo gr̃at pͬsa ⁊ torno se a Romͣ.",
+   "width": 1147,
+   "height": 112,
+   "image_file": "line_023.jpg",
+   "image_sha256": "5eecbf9f803d6d5cac2908866d440ec494a76b5038c7a99d4a475f8bfaa35294"
+  },
+  {
+   "row_idx": 976,
+   "filter_script_type": "Semihybrida",
+   "script_type": "Semihybrida",
+   "text": "do la cura delas cosas santas ⁊ de",
+   "width": 880,
+   "height": 120,
+   "image_file": "line_024.jpg",
+   "image_sha256": "36bdc59dee9dd5acc366118f5a5655169f9b7e86123e4ce78bd672169a1dbd84"
+  },
+  {
+   "row_idx": 977,
+   "filter_script_type": "Semihybrida",
+   "script_type": "Semihybrida",
+   "text": "lamar Et edifico aq̃lla çibdat q̃ es lla",
+   "width": 1160,
+   "height": 114,
+   "image_file": "line_025.jpg",
+   "image_sha256": "d69c16febb629e17c02732ebe208925e2c61adda441edd3dba582fbcaae10e66"
+  },
+  {
+   "row_idx": 978,
+   "filter_script_type": "Semihybrida",
+   "script_type": "Semihybrida",
+   "text": "lando sobre el carro Et asi com̃o siella",
+   "width": 1152,
+   "height": 122,
+   "image_file": "line_026.jpg",
+   "image_sha256": "431830c4388f21a6f1cc41d6f35058802e06cfeabdf0511e8c49c729d3bf9d8b"
+  },
+  {
+   "row_idx": 979,
+   "filter_script_type": "Semihybrida",
+   "script_type": "Semihybrida",
+   "text": "lleua de gentes ⁊ por muchos malos fe",
+   "width": 1157,
+   "height": 117,
+   "image_file": "line_027.jpg",
+   "image_sha256": "3c418b707158ad5e0ddc7ccb64e26480b6c9b78c68f61b0d78723975d9331581"
+  },
+  {
+   "row_idx": 980,
+   "filter_script_type": "Semihybrida",
+   "script_type": "Semihybrida",
+   "text": "chos ⁊ malefiçios q̃ comẽcauã a fazer",
+   "width": 1150,
+   "height": 118,
+   "image_file": "line_028.jpg",
+   "image_sha256": "3a380108acc3643e705d8aab1ebc6b6c4e929187ce5e5c503842e9e4282bca34"
+  },
+  {
+   "row_idx": 981,
+   "filter_script_type": "Semihybrida",
+   "script_type": "Semihybrida",
+   "text": "La çibdat de Roma nõ sola mete cresçio",
+   "width": 1166,
+   "height": 119,
+   "image_file": "line_029.jpg",
+   "image_sha256": "4e18bb6212be98e72f6ecf3b78090af08ac5fd0248c77f5cdfa599e85c4ed627"
+  },
+  {
+   "row_idx": 3356,
+   "filter_script_type": "Cursiva",
+   "script_type": "Cursiva",
+   "text": "Que ses ẽfans luy garde ce Il luy uiẽt a gre",
+   "width": 1088,
+   "height": 104,
+   "image_file": "line_030.jpg",
+   "image_sha256": "a91877984349ebad3918680e82e6a361030e5e14c406ee3f707a585afe6c1ec4"
+  },
+  {
+   "row_idx": 3357,
+   "filter_script_type": "Cursiva",
+   "script_type": "Cursiva",
+   "text": "Puis luy a de la paulme .i. si grãt cop dõne",
+   "width": 1066,
+   "height": 93,
+   "image_file": "line_031.jpg",
+   "image_sha256": "7b828937f3361d849540c33c487de10a51ded8c7586920840ebf7bfea4747c0d"
+  },
+  {
+   "row_idx": 3358,
+   "filter_script_type": "Cursiva",
+   "script_type": "Cursiva",
+   "text": "Chl̃r te feray auãt .i. moys passe",
+   "width": 869,
+   "height": 106,
+   "image_file": "line_032.jpg",
+   "image_sha256": "ede0389023f2f2151148409381492f6b4aee412f0ce16cc4e3456910dc1ed9f4"
+  },
+  {
+   "row_idx": 3359,
+   "filter_script_type": "Cursiva",
+   "script_type": "Cursiva",
+   "text": "Le maistre aux .iii. enfans a Ilecq̃s trouue",
+   "width": 1073,
+   "height": 89,
+   "image_file": "line_033.jpg",
+   "image_sha256": "22e4caf8abe4a5e2325798ff47e55456eb66535bd56322b32be13d458dbb77ac"
+  },
+  {
+   "row_idx": 3360,
+   "filter_script_type": "Cursiva",
+   "script_type": "Cursiva",
+   "text": "Et lenfant se pasma einsz la acourue",
+   "width": 969,
+   "height": 81,
+   "image_file": "line_034.jpg",
+   "image_sha256": "8df8f68d3801ce78c1a20efc4888b949e4bf6683890bd4d6cd2ae55aea2134e7"
+  },
+  {
+   "row_idx": 3361,
+   "filter_script_type": "Cursiva",
+   "script_type": "Cursiva",
+   "text": "Sy ne me doiz faillir poͬ.hõme qͥ soit ne",
+   "width": 1015,
+   "height": 91,
+   "image_file": "line_035.jpg",
+   "image_sha256": "c1b5d9645894c7c9ad3cbbd4125f8438a08e8decba60e5e3375cb3d0b6c34688"
+  },
+  {
+   "row_idx": 3362,
+   "filter_script_type": "Cursiva",
+   "script_type": "Cursiva",
+   "text": "Poͬ. ueoir ung ueneoͬ. ou grãt palaix liste",
+   "width": 1026,
+   "height": 104,
+   "image_file": "line_036.jpg",
+   "image_sha256": "dc8baa6d0fd9bba76d69ba8da2bf504bbfe75004d0f4ebeb97e3bae2a59ecdaa"
+  },
+  {
+   "row_idx": 3363,
+   "filter_script_type": "Cursiva",
+   "script_type": "Cursiva",
+   "text": "Et sil ne Reculast ẽcor leust il frape",
+   "width": 944,
+   "height": 85,
+   "image_file": "line_037.jpg",
+   "image_sha256": "e67846ded239978a63578ea159cf6bafd54d16f6493017bd910a2d13069af52e"
+  },
+  {
+   "row_idx": 3364,
+   "filter_script_type": "Cursiva",
+   "script_type": "Cursiva",
+   "text": "Derriẽ en ung ꝟgier soubx .i. arbre Rame",
+   "width": 1021,
+   "height": 85,
+   "image_file": "line_038.jpg",
+   "image_sha256": "74080b732f612fa22274f0046eaf2ef9761857fd47dada4fad54aa1e74ad6b4f"
+  },
+  {
+   "row_idx": 3365,
+   "filter_script_type": "Cursiva",
+   "script_type": "Cursiva",
+   "text": "Maiz le sel desloyal luy p̾nt la gorge errãt",
+   "width": 1048,
+   "height": 89,
+   "image_file": "line_039.jpg",
+   "image_sha256": "3faa9d38c45713ea49d2d07eac1469680bcea706792d52238e46672c16c0f18e"
+  },
+  {
+   "row_idx": 1126,
+   "filter_script_type": "Humanistica",
+   "script_type": "Humanistica",
+   "text": "porque oy los honrra. e mañana los rie: pero a quien caresce destos",
+   "width": 1174,
+   "height": 62,
+   "image_file": "line_040.jpg",
+   "image_sha256": "5ffea3dd1b25a64700e8a1bf872519a49b140a6d4d7fb022feff93a2fe5fd79d"
+  },
+  {
+   "row_idx": 1127,
+   "filter_script_type": "Humanistica",
+   "script_type": "Humanistica",
+   "text": "natura. y buena costumbre le hazen tan grande de animo. que",
+   "width": 1172,
+   "height": 78,
+   "image_file": "line_041.jpg",
+   "image_sha256": "c6a261855e5497363ba428c065c23d9a23bcb94a0552f5ea58d11f59ade1a3c6"
+  },
+  {
+   "row_idx": 1128,
+   "filter_script_type": "Humanistica",
+   "script_type": "Humanistica",
+   "text": "uirtuosos. que no solo le dan renombre de Christiano. e",
+   "width": 1158,
+   "height": 67,
+   "image_file": "line_042.jpg",
+   "image_sha256": "6666140a973c0050f18aa3ff10b981fa4de63720634a83b3467ab2f923b3c54d"
+  },
+  {
+   "row_idx": 1129,
+   "filter_script_type": "Humanistica",
+   "script_type": "Humanistica",
+   "text": "uirtudes. siruese de todas las cosas de su Republica. e mando como",
+   "width": 1204,
+   "height": 68,
+   "image_file": "line_043.jpg",
+   "image_sha256": "efaac161f19721582db5b851929e7d462643d3b681139eda79bedfcbcd02f498"
+  },
+  {
+   "row_idx": 1130,
+   "filter_script_type": "Humanistica",
+   "script_type": "Humanistica",
+   "text": "poca tu constancia. siendo tanta tu pobreza: pues ha quarenta",
+   "width": 1151,
+   "height": 64,
+   "image_file": "line_044.jpg",
+   "image_sha256": "ea18899609e4fd770ffd6fc2e53c583e766cba5a549d2f4a17dc8a22585f770f"
+  },
+  {
+   "row_idx": 1131,
+   "filter_script_type": "Humanistica",
+   "script_type": "Humanistica",
+   "text": "hecho esperto. e prudente: la suerte le ha sido tan fauorable",
+   "width": 1188,
+   "height": 68,
+   "image_file": "line_045.jpg",
+   "image_sha256": "1ca8407b238f7ad7187f611784da61e663bd3d15e8a1624ff188ccea37cfaf5a"
+  },
+  {
+   "row_idx": 1132,
+   "filter_script_type": "Humanistica",
+   "script_type": "Humanistica",
+   "text": "de su ira. F. que llamas dones eternos B. el amar a Dios. a si mismo.",
+   "width": 1203,
+   "height": 65,
+   "image_file": "line_046.jpg",
+   "image_sha256": "9f9f3a2aa83b39497ea7a71779f6a048037cac7169a645d5cefe61c8e10eb4e1"
+  },
+  {
+   "row_idx": 1133,
+   "filter_script_type": "Humanistica",
+   "script_type": "Humanistica",
+   "text": "lo coronan de sabio. prudente. iusto. bien afortunado. uero.",
+   "width": 1190,
+   "height": 60,
+   "image_file": "line_047.jpg",
+   "image_sha256": "33e83f1b82d203b4cd1486265c2734306e65ab7574cd0ad90068898169a31104"
+  },
+  {
+   "row_idx": 1134,
+   "filter_script_type": "Humanistica",
+   "script_type": "Humanistica",
+   "text": "anños. que te persigue. e siempre te halla contrario. Pero ya",
+   "width": 1172,
+   "height": 67,
+   "image_file": "line_048.jpg",
+   "image_sha256": "26a481441c0d492989aeff304dc4cb5aa36b0370f122bfaaf0875fb74ae95f3c"
+  },
+  {
+   "row_idx": 1135,
+   "filter_script_type": "Humanistica",
+   "script_type": "Humanistica",
+   "text": "Christiano en su Ley. de claro en su sangre. e de uirtuoso en sus",
+   "width": 1160,
+   "height": 64,
+   "image_file": "line_049.jpg",
+   "image_sha256": "eaf3e186e935672023455d9d1d026364dc7ce93a9a9c0b53865eea2e159229bd"
+  },
+  {
+   "row_idx": 1580,
+   "filter_script_type": "Praegothica",
+   "script_type": "Praegothica",
+   "text": "la cuntre. Puis cumuer serent ensemble lũ",
+   "width": 1312,
+   "height": 108,
+   "image_file": "line_050.jpg",
+   "image_sha256": "2627f1ea8b6f3bd88a30152bad5f78fbc170519c4d392a6ff8caa01dc80eb8a6"
+  },
+  {
+   "row_idx": 1581,
+   "filter_script_type": "Praegothica",
+   "script_type": "Praegothica",
+   "text": "dunt or madunᵈur Tut est muez perdu ad",
+   "width": 1257,
+   "height": 101,
+   "image_file": "line_051.jpg",
+   "image_sha256": "1f5859c3c8149d031ce7c56d903ee0bff164eb59113f272f4902b8dd23cdb1d7"
+  },
+  {
+   "row_idx": 1582,
+   "filter_script_type": "Praegothica",
+   "script_type": "Praegothica",
+   "text": "le lenust. Tant aprist letres q̃ bien seu fu",
+   "width": 1178,
+   "height": 120,
+   "image_file": "line_052.jpg",
+   "image_sha256": "e3d230b49ee67739d68501d5b48e315b1a42fa84f839ed8a07a4d5dbd53bf1c4"
+  },
+  {
+   "row_idx": 1583,
+   "filter_script_type": "Praegothica",
+   "script_type": "Praegothica",
+   "text": "gement. Que enfant norent pesa lur enform̃t.",
+   "width": 1342,
+   "height": 104,
+   "image_file": "line_053.jpg",
+   "image_sha256": "e3b98329dde6ccba2d375c7aa10484cbc2c582219f37362665df937f188c71fe"
+  },
+  {
+   "row_idx": 1584,
+   "filter_script_type": "Praegothica",
+   "script_type": "Praegothica",
+   "text": "declinant. Si est empiriez tut sen uait remanãt",
+   "width": 1339,
+   "height": 95,
+   "image_file": "line_054.jpg",
+   "image_sha256": "891a48e2f67d542f725768e43549ac458eb17b06ba6dffaf143c9a43f45bdd19"
+  },
+  {
+   "row_idx": 1585,
+   "filter_script_type": "Praegothica",
+   "script_type": "Praegothica",
+   "text": "ancessuͬs orent xpisciente. Si fu un sire en ro-",
+   "width": 1277,
+   "height": 102,
+   "image_file": "line_055.jpg",
+   "image_sha256": "1176d1b15ca92e593d60d8b34adf026771b9da4e63358f4d16c2505d6a654521"
+  },
+  {
+   "row_idx": 1586,
+   "filter_script_type": "Praegothica",
+   "script_type": "Praegothica",
+   "text": "genere. Bel num li mirent selunc xp̃iente.",
+   "width": 1265,
+   "height": 108,
+   "image_file": "line_056.jpg",
+   "image_sha256": "974c2b737264d9a8e2f36d08370ea3e460cb8ba353f7909316094af54e17cd51"
+  },
+  {
+   "row_idx": 1587,
+   "filter_script_type": "Praegothica",
+   "script_type": "Praegothica",
+   "text": "uolentiers le nurri. Puis li bon pere a el co",
+   "width": 1278,
+   "height": 97,
+   "image_file": "line_057.jpg",
+   "image_sha256": "ba95f3ea6eb9334c069e3cc0f5f95716e4fe64c8061114a26661312cecf9f1cd"
+  },
+  {
+   "row_idx": 1588,
+   "filter_script_type": "Praegothica",
+   "script_type": "Praegothica",
+   "text": "par grant humilite. Quala mullier duna",
+   "width": 1245,
+   "height": 104,
+   "image_file": "line_058.jpg",
+   "image_sha256": "8b48a6fecc6406a4e57f53f947a6e4b8b0f30d9c8b926b3438e1fbc52da56aad"
+  },
+  {
+   "row_idx": 1589,
+   "filter_script_type": "Praegothica",
+   "script_type": "Praegothica",
+   "text": "set",
+   "width": 136,
+   "height": 70,
+   "image_file": "line_059.jpg",
+   "image_sha256": "9fe0c85e467558fad361e791890f7591d1f53b9eb5a110b897def0a8ad058a29"
+  }
+ ]
+}

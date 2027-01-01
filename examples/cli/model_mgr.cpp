@@ -1796,6 +1796,55 @@ static const ModelEntry k_registry[] = {
       "muharaf-arabic-ocr-q8_0.gguf",
       "Muharaf Arabic handwriting line CTC Q8_0 (--ocr-engine muharaf)", "7.4 MB", "mit",
       "https://huggingface.co/cstr/muharaf-arabic-ocr-GGUF" },
+    // medieval-data TrOCR medieval-script recognizers (trocr-medieval-{base,print,textualis},
+    // MIT; base microsoft/trocr-base-handwritten MIT; CATMuS/medieval fine-tunes),
+    // converted by models/convert-trocr-to-gguf.py and quantized with
+    // crispembed-quantize. F16 and Q8_0 published on the Hub; aliases resolve F16.
+    { "trocr-medieval-base", "trocr-medieval-base-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF/resolve/5e3e90c7fcad2a62570e10f7b253aa94c1b23efe/"
+      "trocr-medieval-base-f16.gguf",
+      "TrOCR medieval base line OCR (medieval-data/trocr-medieval-base, MIT) F16 (default)", "669.3 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF" },
+    { "trocr-medieval-base-f16", "trocr-medieval-base-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF/resolve/5e3e90c7fcad2a62570e10f7b253aa94c1b23efe/"
+      "trocr-medieval-base-f16.gguf",
+      "TrOCR medieval base line OCR (medieval-data/trocr-medieval-base, MIT) F16", "669.3 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF" },
+    { "trocr-medieval-base-q8_0", "trocr-medieval-base-q8_0.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF/resolve/5e3e90c7fcad2a62570e10f7b253aa94c1b23efe/"
+      "trocr-medieval-base-q8_0.gguf",
+      "TrOCR medieval base line OCR (medieval-data/trocr-medieval-base, MIT) Q8_0", "417.8 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF" },
+    { "trocr-medieval-print", "trocr-medieval-print-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF/resolve/50ec3edbc4d76fbce3eac112f92f7d8badb7e611/"
+      "trocr-medieval-print-f16.gguf",
+      "TrOCR medieval print line OCR (medieval-data/trocr-medieval-print, MIT) F16 (default)", "669.3 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF" },
+    { "trocr-medieval-print-f16", "trocr-medieval-print-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF/resolve/50ec3edbc4d76fbce3eac112f92f7d8badb7e611/"
+      "trocr-medieval-print-f16.gguf",
+      "TrOCR medieval print line OCR (medieval-data/trocr-medieval-print, MIT) F16", "669.3 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF" },
+    { "trocr-medieval-print-q8_0", "trocr-medieval-print-q8_0.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF/resolve/50ec3edbc4d76fbce3eac112f92f7d8badb7e611/"
+      "trocr-medieval-print-q8_0.gguf",
+      "TrOCR medieval print line OCR (medieval-data/trocr-medieval-print, MIT) Q8_0", "417.8 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF" },
+    { "trocr-medieval-textualis", "trocr-medieval-textualis-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF/resolve/611db8a96acd440be297b1f660ec675c0808f9cf/"
+      "trocr-medieval-textualis-f16.gguf",
+      "TrOCR medieval textualis line OCR (medieval-data/trocr-medieval-textualis, MIT) F16 (default)", "669.3 MB",
+      "mit", "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF" },
+    { "trocr-medieval-textualis-f16", "trocr-medieval-textualis-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF/resolve/611db8a96acd440be297b1f660ec675c0808f9cf/"
+      "trocr-medieval-textualis-f16.gguf",
+      "TrOCR medieval textualis line OCR (medieval-data/trocr-medieval-textualis, MIT) F16", "669.3 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF" },
+    { "trocr-medieval-textualis-q8_0", "trocr-medieval-textualis-q8_0.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF/resolve/611db8a96acd440be297b1f660ec675c0808f9cf/"
+      "trocr-medieval-textualis-q8_0.gguf",
+      "TrOCR medieval textualis line OCR (medieval-data/trocr-medieval-textualis, MIT) Q8_0", "417.8 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF" },
     // PP-LCNet text-line orientation: PaddlePaddle/PP-LCNet_x1_0_textline_ori
     // @cd237a44 via models/convert-pplcnet-orientation-to-gguf.py, checked
     // against Paddle's predictor by tools/ci-heavy/pplcnet_orientation.sh.
@@ -1803,6 +1852,55 @@ static const ModelEntry k_registry[] = {
       "https://huggingface.co/cstr/PP-LCNet_x1_0_textline_ori-GGUF/resolve/main/PP-LCNet_x1_0_textline_ori-f16.gguf",
       "PP-LCNet x1.0 text-line 0/180 orientation classifier (F16 pointwise, F32 BN/depthwise/head)", "4.7 MB",
       "apache-2.0", "https://huggingface.co/cstr/PP-LCNet_x1_0_textline_ori-GGUF" },
+    // medieval-data TrOCR medieval-script recognizers (trocr-medieval-{base,print,textualis},
+    // MIT; base microsoft/trocr-base-handwritten MIT; CATMuS/medieval fine-tunes),
+    // converted by models/convert-trocr-to-gguf.py and quantized with
+    // crispembed-quantize. F16 and Q8_0 published on the Hub; aliases resolve F16.
+    { "trocr-medieval-base", "trocr-medieval-base-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF/resolve/5e3e90c7fcad2a62570e10f7b253aa94c1b23efe/"
+      "trocr-medieval-base-f16.gguf",
+      "TrOCR medieval base line OCR (medieval-data/trocr-medieval-base, MIT) F16 (default)", "669.3 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF" },
+    { "trocr-medieval-base-f16", "trocr-medieval-base-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF/resolve/5e3e90c7fcad2a62570e10f7b253aa94c1b23efe/"
+      "trocr-medieval-base-f16.gguf",
+      "TrOCR medieval base line OCR (medieval-data/trocr-medieval-base, MIT) F16", "669.3 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF" },
+    { "trocr-medieval-base-q8_0", "trocr-medieval-base-q8_0.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF/resolve/5e3e90c7fcad2a62570e10f7b253aa94c1b23efe/"
+      "trocr-medieval-base-q8_0.gguf",
+      "TrOCR medieval base line OCR (medieval-data/trocr-medieval-base, MIT) Q8_0", "417.8 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-base-GGUF" },
+    { "trocr-medieval-print", "trocr-medieval-print-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF/resolve/50ec3edbc4d76fbce3eac112f92f7d8badb7e611/"
+      "trocr-medieval-print-f16.gguf",
+      "TrOCR medieval print line OCR (medieval-data/trocr-medieval-print, MIT) F16 (default)", "669.3 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF" },
+    { "trocr-medieval-print-f16", "trocr-medieval-print-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF/resolve/50ec3edbc4d76fbce3eac112f92f7d8badb7e611/"
+      "trocr-medieval-print-f16.gguf",
+      "TrOCR medieval print line OCR (medieval-data/trocr-medieval-print, MIT) F16", "669.3 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF" },
+    { "trocr-medieval-print-q8_0", "trocr-medieval-print-q8_0.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF/resolve/50ec3edbc4d76fbce3eac112f92f7d8badb7e611/"
+      "trocr-medieval-print-q8_0.gguf",
+      "TrOCR medieval print line OCR (medieval-data/trocr-medieval-print, MIT) Q8_0", "417.8 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-print-GGUF" },
+    { "trocr-medieval-textualis", "trocr-medieval-textualis-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF/resolve/611db8a96acd440be297b1f660ec675c0808f9cf/"
+      "trocr-medieval-textualis-f16.gguf",
+      "TrOCR medieval textualis line OCR (medieval-data/trocr-medieval-textualis, MIT) F16 (default)", "669.3 MB",
+      "mit", "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF" },
+    { "trocr-medieval-textualis-f16", "trocr-medieval-textualis-f16.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF/resolve/611db8a96acd440be297b1f660ec675c0808f9cf/"
+      "trocr-medieval-textualis-f16.gguf",
+      "TrOCR medieval textualis line OCR (medieval-data/trocr-medieval-textualis, MIT) F16", "669.3 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF" },
+    { "trocr-medieval-textualis-q8_0", "trocr-medieval-textualis-q8_0.gguf",
+      "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF/resolve/611db8a96acd440be297b1f660ec675c0808f9cf/"
+      "trocr-medieval-textualis-q8_0.gguf",
+      "TrOCR medieval textualis line OCR (medieval-data/trocr-medieval-textualis, MIT) Q8_0", "417.8 MB", "mit",
+      "https://huggingface.co/cstr/trocr-medieval-textualis-GGUF" },
     // PP-LCNet text-line orientation: PaddlePaddle/PP-LCNet_x1_0_textline_ori
     // @cd237a44 via models/convert-pplcnet-orientation-to-gguf.py, checked
     // against Paddle's predictor by tools/ci-heavy/pplcnet_orientation.sh.

@@ -1,0 +1,618 @@
+{
+ "model": "medieval-data/trocr-medieval-textualis",
+ "dataset": "CATMuS/medieval",
+ "dataset_revision": "e11965909ba89dea89476f665fc4d8541b0bf7a1",
+ "dataset_license": "cc-by-4.0",
+ "config": "default",
+ "split": "test",
+ "filter_parts": [
+  [
+   "Textualis",
+   0,
+   60
+  ]
+ ],
+ "note": "Bounded CATMuS/medieval test rows fetched through datasets-server /filter; reference text is CC-BY-4.0 CATMuS data (Clérice et al.), quoted for scoring. The models were trained on the CATMuS train split; this test split is held out.",
+ "rows": [
+  {
+   "row_idx": 1771,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ie pooie estre en lardour dou so",
+   "width": 888,
+   "height": 78,
+   "image_file": "line_000.jpg",
+   "image_sha256": "1692fb1b2bb84c48672b2a43ab93f4c2dbf69236cc09b1cba6927a483984526d"
+  },
+  {
+   "row_idx": 1772,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "de penitences ⁊ de durtez si cõme",
+   "width": 913,
+   "height": 84,
+   "image_file": "line_001.jpg",
+   "image_sha256": "e9fb51a465c262226b26c360a2dfb7cfa5613c16e83b49136b05da107161630c"
+  },
+  {
+   "row_idx": 1773,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "lour uueilloient pas soffrir",
+   "width": 868,
+   "height": 85,
+   "image_file": "line_002.jpg",
+   "image_sha256": "838afc60cfb292c8fe110707e45145be840d86e2bf4d2ecee21ddfcdb5a9fcc0"
+  },
+  {
+   "row_idx": 1774,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "lansuigui mout bien de science",
+   "width": 863,
+   "height": 91,
+   "image_file": "line_003.jpg",
+   "image_sha256": "fc77cdbd34291bb7cf6be03bbdede6d763aef2c95f41c4500faf933a530ededb"
+  },
+  {
+   "row_idx": 1775,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ala a grẽgoire nazanzene qui e",
+   "width": 903,
+   "height": 82,
+   "image_file": "line_004.jpg",
+   "image_sha256": "5ccc94f20612355ea7e97d8fa7c70c7265f68aff4a42065ec7a1bebddd805797"
+  },
+  {
+   "row_idx": 1776,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "loil.il me sembloit que ie fusse a",
+   "width": 909,
+   "height": 77,
+   "image_file": "line_005.jpg",
+   "image_sha256": "dfbd556dd6f541924f1827e632c65690708e988155742d9b07785be1303035cc"
+  },
+  {
+   "row_idx": 1777,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ie me trauaillasse en tel manie",
+   "width": 891,
+   "height": 154,
+   "image_file": "line_006.jpg",
+   "image_sha256": "6285b34c80f146670a599d1998f24f2b4c2cace2865870d8f80bd40c016fc618"
+  },
+  {
+   "row_idx": 1778,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "arome.Li peres . s'. ieroisme",
+   "width": 839,
+   "height": 82,
+   "image_file": "line_007.jpg",
+   "image_sha256": "9b6dce7c841b3baaaa5ba4a70f08fb38ff0d441170ef990f1a5e1601cd765ba7"
+  },
+  {
+   "row_idx": 1779,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "grant diligence ⁊si ensuigui la",
+   "width": 861,
+   "height": 83,
+   "image_file": "line_008.jpg",
+   "image_sha256": "896df87cbca5d37f8978f5aada9053647593150de072bdc53222e35bb1a204ff"
+  },
+  {
+   "row_idx": 1780,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "nonie.mas il est destruiz gͣnt",
+   "width": 842,
+   "height": 86,
+   "image_file": "line_009.jpg",
+   "image_sha256": "e27c652d7e3bceefa96a5c43a26e417be088e428c5a00cef6c237b3d9396e65d"
+  },
+  {
+   "row_idx": 1781,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ne parduraublem̃t",
+   "width": 557,
+   "height": 84,
+   "image_file": "line_010.jpg",
+   "image_sha256": "200705b7a059d940338e1d829da28e4bf5f280fd22a1f09fd4aa1271e74c589e"
+  },
+  {
+   "row_idx": 1782,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "de moretaĩgne.Ie ploroie ⁊ ge",
+   "width": 888,
+   "height": 82,
+   "image_file": "line_011.jpg",
+   "image_sha256": "fed0327c234941cce62d4eb01c751410dbd975debbb6715687965ad9424761b0"
+  },
+  {
+   "row_idx": 1783,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "me par trois anz en sainte escͥp",
+   "width": 910,
+   "height": 86,
+   "image_file": "line_012.jpg",
+   "image_sha256": "0846eb4a99d314d0b85e1468ac572213c06ec9bdad3f742e2f68c1af439d7720"
+  },
+  {
+   "row_idx": 1784,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "sors. Ou est tes cuers: Quant il",
+   "width": 934,
+   "height": 82,
+   "image_file": "line_013.jpg",
+   "image_sha256": "a394503a41add4cde7eb39c89aa4e3c9bd0445eb9bc557bf02fa3060c68ca2a8"
+  },
+  {
+   "row_idx": 1785,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ieroismes au leu une eglise ou",
+   "width": 899,
+   "height": 83,
+   "image_file": "line_014.jpg",
+   "image_sha256": "9845835af1d76041e93e756a2edb9ec554e65d0ca8fef1ff14a8014105560de0"
+  },
+  {
+   "row_idx": 1786,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "en peneance",
+   "width": 255,
+   "height": 155,
+   "image_file": "line_015.jpg",
+   "image_sha256": "97dc70917238a587999dbf0081d764e6d8aedd77e2e6ca5c06351e6b89e6eeb2"
+  },
+  {
+   "row_idx": 1787,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "entre les bestes sauuaiges se me",
+   "width": 910,
+   "height": 82,
+   "image_file": "line_016.jpg",
+   "image_sha256": "aa23eb1b3e51f42ad2ea476565c0ca8237a86160a631db5bd2b17a8b537eefae"
+  },
+  {
+   "row_idx": 1788,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "deu ⁊plus com ne porroit conter",
+   "width": 918,
+   "height": 100,
+   "image_file": "line_017.jpg",
+   "image_sha256": "133adac6c6a1ac24e8858b5ffc139c48ac0e2cf5aac5666b5a9fefb20e379fc3"
+  },
+  {
+   "row_idx": 1789,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "en tele maniere que same ne fut",
+   "width": 945,
+   "height": 81,
+   "image_file": "line_018.jpg",
+   "image_sha256": "05a859344c84a7a9ab9f575f0d334d0df78071d39fcbb16bf82ba3f8b064c2e1"
+  },
+  {
+   "row_idx": 1790,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "longuem̃t ⁊fui ordenez aprestre",
+   "width": 906,
+   "height": 89,
+   "image_file": "line_019.jpg",
+   "image_sha256": "04a30054461c43693f8483550c800850c426bf29ace101736df6bcd0f50a14ae"
+  },
+  {
+   "row_idx": 1791,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "noillerent deuant deu ⁊li empetͤ",
+   "width": 902,
+   "height": 76,
+   "image_file": "line_020.jpg",
+   "image_sha256": "4bfeee5ae52b4460c9bb78990eac6d94685a2885afcdb6cf6a91ea4be4c7ee96"
+  },
+  {
+   "row_idx": 1792,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "griemant batuz. Lors ses esꝑiz",
+   "width": 909,
+   "height": 79,
+   "image_file": "line_021.jpg",
+   "image_sha256": "167562669887b79c7da85d4e8866f9ff15c97c18eb0e270b48d820c476fe3336"
+  },
+  {
+   "row_idx": 1793,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "haute lignie dou chastel",
+   "width": 652,
+   "height": 87,
+   "image_file": "line_022.jpg",
+   "image_sha256": "b0ec8b7a9d1ce874083912d84588ddbcd92f8db6392e8d0217438364a73441d6"
+  },
+  {
+   "row_idx": 1794,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "planoit.⁊ metoit les liures e",
+   "width": 884,
+   "height": 87,
+   "image_file": "line_023.jpg",
+   "image_sha256": "504a514c149925a9a74ee179f6a2ad8c215f70c52f478eaa289bab93bd544aeb"
+  },
+  {
+   "row_idx": 1795,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "i mist ⁊ assembla plusors pro",
+   "width": 900,
+   "height": 85,
+   "image_file": "line_024.jpg",
+   "image_sha256": "72a0650874eed10c31ecd943666d6b4dbb069fd7adb14765942bffff9795ffb0"
+  },
+  {
+   "row_idx": 1796,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "estoit crestiens.Et li iuges li dit",
+   "width": 947,
+   "height": 88,
+   "image_file": "line_025.jpg",
+   "image_sha256": "ae1e3871ca1f628c49b7bad81ed6e86b44835b1c40169537346def4c7900423e"
+  },
+  {
+   "row_idx": 1797,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "rer ⁊afroter ses espaules qͥ li ha",
+   "width": 934,
+   "height": 82,
+   "image_file": "line_026.jpg",
+   "image_sha256": "53ef12d32c76f611c9446ee56d3186baedac492d84f8b1d838bd007b1444ec37"
+  },
+  {
+   "row_idx": 1798,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "missoie toute iour. Quant au",
+   "width": 905,
+   "height": 84,
+   "image_file": "line_027.jpg",
+   "image_sha256": "72c85abd4f057f1d46dda2ebd52980462fb70431866b76cad08971961a3f7431"
+  },
+  {
+   "row_idx": 1799,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "bones hueures. Il fui moinnes",
+   "width": 876,
+   "height": 89,
+   "image_file": "line_028.jpg",
+   "image_sha256": "96c5facb1c6389edd69acfb0bfacb3d7c05b82fab3771d4b78ba3730b1089647"
+  },
+  {
+   "row_idx": 1800,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "sembloit il souant que ie estoie",
+   "width": 887,
+   "height": 89,
+   "image_file": "line_029.jpg",
+   "image_sha256": "2ea4e8bef0120964fdd5baa59dc39e78b39c70e5ac0c2280df9c5d182f508c6f"
+  },
+  {
+   "row_idx": 1801,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "nsint cõ",
+   "width": 262,
+   "height": 88,
+   "image_file": "line_030.jpg",
+   "image_sha256": "4c3c255a722ba5c4555576bdc5f3ab295dd3d8c2160a88d765134460d97923a5"
+  },
+  {
+   "row_idx": 1802,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "pclr abstinance de cuer cors ⁊ par",
+   "width": 884,
+   "height": 85,
+   "image_file": "line_031.jpg",
+   "image_sha256": "dc3e5682ccb7dbab3f8be824e8eb48c21f6248b5e73e891df4b20ed70eb23a71"
+  },
+  {
+   "row_idx": 1803,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "sent auec lui selonc la reigle",
+   "width": 854,
+   "height": 82,
+   "image_file": "line_032.jpg",
+   "image_sha256": "1c0be44df04b7aa830773ee6733fb12aed14980df62eeaae4839c5808a9f1226"
+  },
+  {
+   "row_idx": 1804,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "reuint en sou cors.⁊ꝯmanca",
+   "width": 923,
+   "height": 78,
+   "image_file": "line_033.jpg",
+   "image_sha256": "d51143a8e26f669829dd593634a7d1cad14109e22bc57b25d5aced3090d231e2"
+  },
+  {
+   "row_idx": 1805,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ge demora sainz ieroismes .iiii.",
+   "width": 900,
+   "height": 86,
+   "image_file": "line_034.jpg",
+   "image_sha256": "b6f856454ba73f7300b15469eaa9681cc107aa3e32216677f5c27a013c47a761"
+  },
+  {
+   "row_idx": 1806,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "des apostres. Et lai fu sainz ie",
+   "width": 855,
+   "height": 77,
+   "image_file": "line_035.jpg",
+   "image_sha256": "30bf95cc032693d9f4d1bfa5a9d15a4056f96b3aa419df305c06fb70b49bf0d6"
+  },
+  {
+   "row_idx": 1807,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "couoitise de luxure.En tel mani",
+   "width": 893,
+   "height": 79,
+   "image_file": "line_036.jpg",
+   "image_sha256": "09d0b64b147fffac4229c819e22a03e61d28572c73be1ae4c163f280fba67a0b"
+  },
+  {
+   "row_idx": 1808,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "les menistres ih'cͬst.Et endeman",
+   "width": 930,
+   "height": 92,
+   "image_file": "line_037.jpg",
+   "image_sha256": "e528e28973a37ece9d08b9e7353214b978350acd52ed98a4938d99aefa6efc94"
+  },
+  {
+   "row_idx": 1809,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "Q uant .s'. ieromes fui anfes",
+   "width": 861,
+   "height": 83,
+   "image_file": "line_038.jpg",
+   "image_sha256": "c56124ab4d283d1d2ddd14adf5bc09a81089f70dfd05536efeaac7334bf6fb4b"
+  },
+  {
+   "row_idx": 1810,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "246",
+   "width": 130,
+   "height": 152,
+   "image_file": "line_039.jpg",
+   "image_sha256": "7ac9080c3dfb18cb2029572ac62a8a4e944a2cfd4676c83d40114245383f0449"
+  },
+  {
+   "row_idx": 1811,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "oi ce il se teut ⁊fui ml't batuz par",
+   "width": 933,
+   "height": 85,
+   "image_file": "line_040.jpg",
+   "image_sha256": "64924251d0721df947e40f1b141f71b13cc4bbde7f2ef36ba8b14f7950da76c1"
+  },
+  {
+   "row_idx": 1812,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ainz ieroismes fui nez de",
+   "width": 648,
+   "height": 76,
+   "image_file": "line_041.jpg",
+   "image_sha256": "96c2fbb955dd78ff3a7672ff90ceb348f9ab944a616b1e426d860dbfed81bc3a"
+  },
+  {
+   "row_idx": 1813,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "come morz.⁊ neporquant mia chiͣͣz",
+   "width": 935,
+   "height": 85,
+   "image_file": "line_042.jpg",
+   "image_sha256": "e66545aac5e70ad0b2c82137582523bac4f1cb261dcedc8347c81d4a5d0de798"
+  },
+  {
+   "row_idx": 1814,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "il meis",
+   "width": 235,
+   "height": 82,
+   "image_file": "line_043.jpg",
+   "image_sha256": "bd53c786c953b43692fa8f634815fbc3112b9e1633777ea5d6dea6c566c71569"
+  },
+  {
+   "row_idx": 1815,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ieunoie tant que ie estoie auxi",
+   "width": 914,
+   "height": 83,
+   "image_file": "line_044.jpg",
+   "image_sha256": "c5332dc763596b8bfe282664a768d1d8212538284888c723a52b9122a89d17fe"
+  },
+  {
+   "row_idx": 1816,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "en bethleem ou nr̃e sires fu nez",
+   "width": 887,
+   "height": 86,
+   "image_file": "line_045.jpg",
+   "image_sha256": "5db8e1b19f1a0f5f03d65700f27569dafb5bfdee14327a0c6f7b7a0832714490"
+  },
+  {
+   "row_idx": 1817,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "as dances auec les puceles. Ie",
+   "width": 833,
+   "height": 85,
+   "image_file": "line_046.jpg",
+   "image_sha256": "97721bee4098a23eb85266f952eabdb80f03b9bd4d6fe3b5bf5e54d90cf455e5"
+  },
+  {
+   "row_idx": 1818,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "les saintes escriptures. ⁊ les ex",
+   "width": 906,
+   "height": 89,
+   "image_file": "line_047.jpg",
+   "image_sha256": "e436b170d6ef33a83061e3da42b205d7522cf2c974f7a9f39f8d83816cdb5bf8"
+  },
+  {
+   "row_idx": 1819,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "cune temptations me uenoit",
+   "width": 902,
+   "height": 81,
+   "image_file": "line_048.jpg",
+   "image_sha256": "7dd27a125ceccc575dab6a1602b37086af0999e66605b1c57f76ef45b2abdeb8"
+  },
+  {
+   "row_idx": 1820,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "mont benignemant si come il",
+   "width": 892,
+   "height": 78,
+   "image_file": "line_049.jpg",
+   "image_sha256": "a0ab15a429dc49f7c5b57734d02952eaf0ebcb0a03e282c4af63cc1d4f4ce657"
+  },
+  {
+   "row_idx": 1821,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "temps ha si ꝯme sont plusours",
+   "width": 874,
+   "height": 82,
+   "image_file": "line_050.jpg",
+   "image_sha256": "96fd16c54b41fde0d8de6bdd7707bdd90ab197fa2499bd81875ec653e85be96a"
+  },
+  {
+   "row_idx": 1822,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "⁊ apris ⁊doctrinez de touz les hauz",
+   "width": 924,
+   "height": 81,
+   "image_file": "line_051.jpg",
+   "image_sha256": "3cc92c1f568375c7797535e6f7ed0b90403c4a88ef1e80250c1ed1e355c21fe5"
+  },
+  {
+   "row_idx": 1823,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "occirre.Il issi fors de rome ⁊en",
+   "width": 896,
+   "height": 86,
+   "image_file": "line_052.jpg",
+   "image_sha256": "b7c188aba2986309d675f0372e60814c4db19dd352e7c4091cc87fd543d8807e"
+  },
+  {
+   "row_idx": 1824,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "si com uous porroiz ⁊ entẽdͤ:",
+   "width": 870,
+   "height": 88,
+   "image_file": "line_053.jpg",
+   "image_sha256": "0bf572b870b12a6b83325af9cb5fe2e47e11deede4e2d22cb063cd5236fc4c7a"
+  },
+  {
+   "row_idx": 1825,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ala es parties de ihrl'm. Et adõt",
+   "width": 875,
+   "height": 86,
+   "image_file": "line_054.jpg",
+   "image_sha256": "6bf62dd2cff57833c2969570b1adc37788f6603a11e009786d017899ecca697c"
+  },
+  {
+   "row_idx": 1826,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ci ꝯmcela uie .s'. ieroisme",
+   "width": 490,
+   "height": 111,
+   "image_file": "line_055.jpg",
+   "image_sha256": "80884b8d5c5ca2089ae6e60a099fd161f32c207be1cac3f839ccc0c7ce4365a0"
+  },
+  {
+   "row_idx": 1827,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ers lehuz les liures es paiens.",
+   "width": 899,
+   "height": 114,
+   "image_file": "line_056.jpg",
+   "image_sha256": "3ba91cd062937468ccb57aa0a0311d43e9d90db2489ca4d78a6da7c655e6abbf"
+  },
+  {
+   "row_idx": 1828,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ie estoie en mon hermitaige.⁊",
+   "width": 891,
+   "height": 82,
+   "image_file": "line_057.jpg",
+   "image_sha256": "678d8508b6d9514739d51ee43e1d96ca03eb972871db4a30da55d3f5ad562ed3"
+  },
+  {
+   "row_idx": 1829,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "dampnee.Adont il sen ala en.i.",
+   "width": 895,
+   "height": 81,
+   "image_file": "line_058.jpg",
+   "image_sha256": "ff526443ced68ead6530e28cc3f81feab07c97585a3146f77d1288f0f756e95d"
+  },
+  {
+   "row_idx": 1830,
+   "filter_script_type": "Textualis",
+   "script_type": "Textualis",
+   "text": "ancour escrit.Mout fu .s'. ie",
+   "width": 864,
+   "height": 79,
+   "image_file": "line_059.jpg",
+   "image_sha256": "a5581266f5ce0ed9668c6548ae74eb6862fcc2582fb09c7c8b13dc60d1d902e5"
+  }
+ ]
+}

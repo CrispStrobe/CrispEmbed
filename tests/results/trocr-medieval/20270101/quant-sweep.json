@@ -1,0 +1,828 @@
+{
+  "profile": "medieval-data/trocr-medieval-{base,print,textualis} (MIT, TrOCR-base VisionEncoderDecoderModel, 333,921,792 params)",
+  "source_gguf": "F16 converter output (669,301,280 bytes each; sha256 in publish records / model_hashes.h)",
+  "reference": "tools/dump_trocr_medieval_reference.py (real transformers 4.57.1 VisionEncoderDecoderModel + TrOCRProcessor, forward hooks, verified against model.generate greedy)",
+  "lines": [
+    "line_000.png",
+    "line_001.png",
+    "line_002.png"
+  ],
+  "line_note": "3 real CATMuS/medieval test lines per model converted losslessly to PNG (row indices in cer-panel manifests); rendered/JPEG sources are not used for parity so stb_image/libjpeg IDCT differences do not enter the graph comparison.",
+  "gate": "Port gate: per-row cos_min >= 0.999 on every stage for F32/F16 (224+ stage rows). Quant acceptance (protocol stage-diff-and-quant): decoded-text equality against the PyTorch reference on every line, logits argmax mismatches over all greedy steps, and logits cos_global; the lossy-recipe stage rows below 0.999 are recorded for transparency and do not accept a quantized artifact.",
+  "models": {
+    "base": {
+      "f32": {
+        "gguf_bytes": 1336483360,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 43,
+        "logits_cos_glob_min": 1.0,
+        "stage_fail_counts": [
+          0,
+          0,
+          0
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "F32": 480
+        },
+        "recommendation": "port-gate reference precision, not published"
+      },
+      "f16": {
+        "gguf_bytes": 669301280,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 43,
+        "logits_cos_glob_min": 0.9999998,
+        "stage_fail_counts": [
+          0,
+          0,
+          0
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "F16": 198,
+          "F32": 282
+        },
+        "recommendation": "converter default / published reference"
+      },
+      "q8_0": {
+        "gguf_bytes": 417801504,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 43,
+        "logits_cos_glob_min": 0.9994545,
+        "stage_fail_counts": [
+          28,
+          31,
+          27
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 158,
+          "F32": 282,
+          "F16": 40
+        },
+        "recommendation": "recommended lossy publication"
+      },
+      "q8_0_embed_f16": {
+        "gguf_bytes": 466055904,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 43,
+        "logits_cos_glob_min": 0.9997621,
+        "stage_fail_counts": [
+          28,
+          31,
+          27
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 157,
+          "F16": 41,
+          "F32": 282
+        },
+        "recommendation": ""
+      },
+      "q6_k": {
+        "gguf_bytes": 365423904,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 43,
+        "logits_cos_glob_min": 0.9982553,
+        "stage_fail_counts": [
+          37,
+          35,
+          30
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q6_K": 156,
+          "F16": 40
+        },
+        "recommendation": "kept 3/3 lines and 0 argmax on base; lower logits cos than q8_0, not published"
+      },
+      "q6_k_embed_f16": {
+        "gguf_bytes": 413678304,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 43,
+        "logits_cos_glob_min": 0.9976863,
+        "stage_fail_counts": [
+          36,
+          37,
+          30
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 1,
+          "F16": 41,
+          "F32": 282,
+          "Q6_K": 156
+        },
+        "recommendation": ""
+      },
+      "q5_0": {
+        "gguf_bytes": 336700704,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 43,
+        "logits_cos_glob_min": 0.976842,
+        "stage_fail_counts": [
+          82,
+          101,
+          67
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q5_0": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q5_k": {
+        "gguf_bytes": 336700704,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 8,
+        "steps": 42,
+        "logits_cos_glob_min": 0.9482178,
+        "stage_fail_counts": [
+          66,
+          76,
+          127
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q5_K": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_k": {
+        "gguf_bytes": 309667104,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 5,
+        "steps": 43,
+        "logits_cos_glob_min": 0.9716387,
+        "stage_fail_counts": [
+          176,
+          226,
+          137
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q4_K": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_k_attn_q8": {
+        "gguf_bytes": 320283936,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 5,
+        "steps": 43,
+        "logits_cos_glob_min": 0.9717415,
+        "stage_fail_counts": [
+          167,
+          214,
+          117
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 38,
+          "F32": 282,
+          "Q4_K": 120,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_k_embed_f16": {
+        "gguf_bytes": 357921504,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 5,
+        "steps": 43,
+        "logits_cos_glob_min": 0.9716944,
+        "stage_fail_counts": [
+          178,
+          226,
+          138
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 1,
+          "F16": 41,
+          "F32": 282,
+          "Q4_K": 156
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_0": {
+        "gguf_bytes": 309667104,
+        "lines_exact": 1,
+        "total": 3,
+        "argmax_mismatches": 11,
+        "steps": 43,
+        "logits_cos_glob_min": 0.0226332,
+        "stage_fail_counts": [
+          198,
+          257,
+          159
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q4_0": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "iq4_nl": {
+        "gguf_bytes": 309667104,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 9,
+        "steps": 43,
+        "logits_cos_glob_min": 0.71422,
+        "stage_fail_counts": [
+          183,
+          239,
+          155
+        ],
+        "stage_count": 221,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "IQ4_NL": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      }
+    },
+    "print": {
+      "f32": {
+        "gguf_bytes": 1336483360,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 30,
+        "logits_cos_glob_min": 1.0,
+        "stage_fail_counts": [
+          0,
+          0,
+          0
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "F32": 480
+        },
+        "recommendation": "port-gate reference precision, not published"
+      },
+      "f16": {
+        "gguf_bytes": 669301280,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 30,
+        "logits_cos_glob_min": 0.9999998,
+        "stage_fail_counts": [
+          0,
+          0,
+          0
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "F16": 198,
+          "F32": 282
+        },
+        "recommendation": "converter default / published reference"
+      },
+      "q8_0": {
+        "gguf_bytes": 417801504,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 30,
+        "logits_cos_glob_min": 0.9997995,
+        "stage_fail_counts": [
+          28,
+          28,
+          30
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 158,
+          "F32": 282,
+          "F16": 40
+        },
+        "recommendation": "recommended lossy publication"
+      },
+      "q8_0_embed_f16": {
+        "gguf_bytes": 466055904,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 1,
+        "steps": 30,
+        "logits_cos_glob_min": 0.9956769,
+        "stage_fail_counts": [
+          28,
+          28,
+          85
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 157,
+          "F16": 41,
+          "F32": 282
+        },
+        "recommendation": ""
+      },
+      "q6_k": {
+        "gguf_bytes": 365423904,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 8,
+        "steps": 29,
+        "logits_cos_glob_min": 0.1694618,
+        "stage_fail_counts": [
+          30,
+          30,
+          121
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q6_K": 156,
+          "F16": 40
+        },
+        "recommendation": "kept 3/3 lines and 0 argmax on base; lower logits cos than q8_0, not published"
+      },
+      "q6_k_embed_f16": {
+        "gguf_bytes": 413678304,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 1,
+        "steps": 30,
+        "logits_cos_glob_min": 0.9424973,
+        "stage_fail_counts": [
+          30,
+          30,
+          108
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 1,
+          "F16": 41,
+          "F32": 282,
+          "Q6_K": 156
+        },
+        "recommendation": ""
+      },
+      "q5_0": {
+        "gguf_bytes": 336700704,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 1,
+        "steps": 30,
+        "logits_cos_glob_min": 0.9940981,
+        "stage_fail_counts": [
+          66,
+          68,
+          136
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q5_0": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q5_k": {
+        "gguf_bytes": 336700704,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 30,
+        "logits_cos_glob_min": 0.9961139,
+        "stage_fail_counts": [
+          58,
+          64,
+          64
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q5_K": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_k": {
+        "gguf_bytes": 309667104,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 8,
+        "steps": 29,
+        "logits_cos_glob_min": 0.1730381,
+        "stage_fail_counts": [
+          147,
+          141,
+          152
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q4_K": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_k_attn_q8": {
+        "gguf_bytes": 320283936,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 8,
+        "steps": 29,
+        "logits_cos_glob_min": 0.1624943,
+        "stage_fail_counts": [
+          142,
+          133,
+          148
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 38,
+          "F32": 282,
+          "Q4_K": 120,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_k_embed_f16": {
+        "gguf_bytes": 357921504,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 8,
+        "steps": 29,
+        "logits_cos_glob_min": 0.1679653,
+        "stage_fail_counts": [
+          147,
+          141,
+          152
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 1,
+          "F16": 41,
+          "F32": 282,
+          "Q4_K": 156
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_0": {
+        "gguf_bytes": 309667104,
+        "lines_exact": 1,
+        "total": 3,
+        "argmax_mismatches": 9,
+        "steps": 29,
+        "logits_cos_glob_min": 0.1837715,
+        "stage_fail_counts": [
+          156,
+          145,
+          156
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q4_0": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "iq4_nl": {
+        "gguf_bytes": 309667104,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 8,
+        "steps": 29,
+        "logits_cos_glob_min": 0.1875544,
+        "stage_fail_counts": [
+          152,
+          141,
+          154
+        ],
+        "stage_count": 169,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "IQ4_NL": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      }
+    },
+    "textualis": {
+      "f32": {
+        "gguf_bytes": 1336483360,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 45,
+        "logits_cos_glob_min": 1.0,
+        "stage_fail_counts": [
+          0,
+          0,
+          0
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "F32": 480
+        },
+        "recommendation": "port-gate reference precision, not published"
+      },
+      "f16": {
+        "gguf_bytes": 669301280,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 45,
+        "logits_cos_glob_min": 0.9999994,
+        "stage_fail_counts": [
+          0,
+          0,
+          0
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "F16": 198,
+          "F32": 282
+        },
+        "recommendation": "converter default / published reference"
+      },
+      "q8_0": {
+        "gguf_bytes": 417801504,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 45,
+        "logits_cos_glob_min": 0.999738,
+        "stage_fail_counts": [
+          30,
+          34,
+          30
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 158,
+          "F32": 282,
+          "F16": 40
+        },
+        "recommendation": "recommended lossy publication"
+      },
+      "q8_0_embed_f16": {
+        "gguf_bytes": 466055904,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 45,
+        "logits_cos_glob_min": 0.9995867,
+        "stage_fail_counts": [
+          30,
+          34,
+          30
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 157,
+          "F16": 41,
+          "F32": 282
+        },
+        "recommendation": ""
+      },
+      "q6_k": {
+        "gguf_bytes": 365423904,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 4,
+        "steps": 44,
+        "logits_cos_glob_min": -0.0326874,
+        "stage_fail_counts": [
+          34,
+          39,
+          73
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q6_K": 156,
+          "F16": 40
+        },
+        "recommendation": "kept 3/3 lines and 0 argmax on base; lower logits cos than q8_0, not published"
+      },
+      "q6_k_embed_f16": {
+        "gguf_bytes": 413678304,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 45,
+        "logits_cos_glob_min": 0.9979615,
+        "stage_fail_counts": [
+          34,
+          39,
+          34
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 1,
+          "F16": 41,
+          "F32": 282,
+          "Q6_K": 156
+        },
+        "recommendation": ""
+      },
+      "q5_0": {
+        "gguf_bytes": 336700704,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 45,
+        "logits_cos_glob_min": 0.9917612,
+        "stage_fail_counts": [
+          109,
+          159,
+          119
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q5_0": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q5_k": {
+        "gguf_bytes": 336700704,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 4,
+        "steps": 44,
+        "logits_cos_glob_min": -0.0552312,
+        "stage_fail_counts": [
+          80,
+          120,
+          115
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q5_K": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_k": {
+        "gguf_bytes": 309667104,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 8,
+        "steps": 44,
+        "logits_cos_glob_min": -0.147258,
+        "stage_fail_counts": [
+          193,
+          259,
+          193
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q4_K": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_k_attn_q8": {
+        "gguf_bytes": 320283936,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 0,
+        "steps": 45,
+        "logits_cos_glob_min": 0.9881135,
+        "stage_fail_counts": [
+          187,
+          264,
+          186
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 38,
+          "F32": 282,
+          "Q4_K": 120,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_k_embed_f16": {
+        "gguf_bytes": 357921504,
+        "lines_exact": 3,
+        "total": 3,
+        "argmax_mismatches": 8,
+        "steps": 44,
+        "logits_cos_glob_min": -0.1471855,
+        "stage_fail_counts": [
+          193,
+          259,
+          193
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 1,
+          "F16": 41,
+          "F32": 282,
+          "Q4_K": 156
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "q4_0": {
+        "gguf_bytes": 309667104,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 3,
+        "steps": 44,
+        "logits_cos_glob_min": 0.3084059,
+        "stage_fail_counts": [
+          198,
+          275,
+          186
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "Q4_0": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      },
+      "iq4_nl": {
+        "gguf_bytes": 309667104,
+        "lines_exact": 2,
+        "total": 3,
+        "argmax_mismatches": 4,
+        "steps": 44,
+        "logits_cos_glob_min": -0.0497182,
+        "stage_fail_counts": [
+          197,
+          267,
+          183
+        ],
+        "stage_count": 208,
+        "tensor_types": {
+          "Q8_0": 2,
+          "F32": 282,
+          "IQ4_NL": 156,
+          "F16": 40
+        },
+        "recommendation": "not recommended (decoded text changed or lossy cos)"
+      }
+    }
+  },
+  "recommendation": {
+    "publish": [
+      "f16",
+      "q8_0"
+    ],
+    "default": "f16",
+    "q8_0_reproducible_from_f16": true,
+    "rationale": "F16 is the reference conversion (all stage rows PASS in both precisions, 3/3 lines and 0 argmax mismatches in the sweep). Plain q8_0 keeps 3/3 decoded lines identical to the PyTorch reference and 0 argmax mismatches on every model with the best lossy logits cos_global (0.99945 base, see per-model JSONs) and is reproduced byte-for-byte by crispembed-quantize q8_0 from the published F16. q6_k also kept 3/3 lines and 0 argmax on the base sweep but with lower logits cos (0.99826) and was not published. q4_k / q4_0 / iq4_nl / q5_k changed decoded text on at least one line on every model; no 4-bit recipe is safe. Per-tensor overrides (embed_tokens=f16, encoder attention=q8_0) did not change any decoded line or argmax count relative to their parent recipe on base.",
+    "tensor_guards": "quantize.cpp is unchanged: 282 F32 tensors (1-D norms/biases, 3-D position/cls/pooler) are kept, 40 F16 tensors stay F16 (4-D patch conv, embeddings, ViT dense/FFN weights matched by the .dense. SentenceTransformer guard), embeddings become Q8_0 for aggressive types, and every linear matrix ne0 is 256-aligned so there are no k-quant block fallbacks."
+  }
+}

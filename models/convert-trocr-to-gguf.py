@@ -295,6 +295,12 @@ def main():
         writer.add_float32("encoder.image_std", float(img_std[0]))
     elif isinstance(img_std, (int, float)):
         writer.add_float32("encoder.image_std", float(img_std))
+    # PIL resample code from preprocessor_config.json (0 nearest, 1 lanczos,
+    # 2 bilinear, 3 bicubic; HF ViTImageProcessor default = 3). The medieval-data
+    # fine-tunes ship resample=2 (bilinear), so the runtime must not assume
+    # bicubic for every RGB ViT image processor.
+    if "resample" in proc_cfg and proc_cfg["resample"] is not None:
+        writer.add_uint32("encoder.resample", int(proc_cfg["resample"]))
 
     # ViTImageProcessor feeds 3-channel RGB resized via PIL (critical for color
     # medieval manuscripts with rubrication and parchment tint).

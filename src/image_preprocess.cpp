@@ -663,6 +663,12 @@ static inline double pil_cubic_filter(double x) {
     return 0.0;
 }
 
+static inline double pil_bilinear_filter(double x) {
+    if (x < 0.0) x = -x;
+    if (x < 1.0) return 1.0 - x;
+    return 0.0;
+}
+
 struct pil_coeffs {
     int out_size = 0;
     int kmax = 0;
@@ -671,10 +677,11 @@ struct pil_coeffs {
     std::vector<int64_t> k;  // (out_size, kmax) fixed-point, row-major
 };
 
-static void pil_precompute_coeffs(int in_size, int out_size, pil_coeffs & c) {
+static void pil_precompute_coeffs(int in_size, int out_size, pil_coeffs & c, bool bilinear = false) {
     const double scale = (double)in_size / (double)out_size;
     const double filterscale = scale < 1.0 ? 1.0 : scale;
-    const double support = 2.0 * filterscale; // bicubic support is 2.0
+    // Pillow filter support: bilinear 1.0, bicubic 2.0 (both * filterscale).
+    const double support = (bilinear ? 1.0 : 2.0) * filterscale;
     const double ss = 1.0 / filterscale;
     const double one = (double)(1 << kPilPrecisionBits);
 
@@ -699,7 +706,8 @@ static void pil_precompute_coeffs(int in_size, int out_size, pil_coeffs & c) {
 
         double ww = 0.0;
         for (int x = 0; x < xmax; x++) {
-            const double w = pil_cubic_filter(((double)(x + xmin) - center + 0.5) * ss);
+            const double w = bilinear ? pil_bilinear_filter(((double)(x + xmin) - center + 0.5) * ss)
+                                      : pil_cubic_filter(((double)(x + xmin) - center + 0.5) * ss);
             kd[x] = w;
             ww += w;
         }
@@ -719,12 +727,12 @@ static inline int pil_clip8(int64_t acc) {
     return v <= 0 ? 0 : (v >= 256 ? 255 : (int)v);
 }
 
-void resize_bicubic_pil_u8_hwc(const uint8_t * src, int src_h, int src_w, float * dst, int dst_h, int dst_w,
-                               int channels) {
+static void resize_pil_u8_hwc(const uint8_t * src, int src_h, int src_w, float * dst, int dst_h, int dst_w,
+                              int channels, bool bilinear) {
     if (dst_h <= 0 || dst_w <= 0 || src_h <= 0 || src_w <= 0) return;
     pil_coeffs cx, cy;
-    pil_precompute_coeffs(src_w, dst_w, cx);
-    pil_precompute_coeffs(src_h, dst_h, cy);
+    pil_precompute_coeffs(src_w, dst_w, cx, bilinear);
+    pil_precompute_coeffs(src_h, dst_h, cy, bilinear);
 
     const int64_t half = (int64_t)1 << (kPilPrecisionBits - 1);
 
@@ -765,6 +773,16 @@ void resize_bicubic_pil_u8_hwc(const uint8_t * src, int src_h, int src_w, float 
 
 void resize_bicubic_u8_hwc(const uint8_t * src, int src_h, int src_w, float * dst, int dst_h, int dst_w, int channels) {
     bicubic_resize_u8_to_f32(src, src_h, src_w, dst, dst_h, dst_w, channels);
+}
+
+void resize_bicubic_pil_u8_hwc(const uint8_t * src, int src_h, int src_w, float * dst, int dst_h, int dst_w,
+                               int channels) {
+    resize_pil_u8_hwc(src, src_h, src_w, dst, dst_h, dst_w, channels, false);
+}
+
+void resize_bilinear_pil_u8_hwc(const uint8_t * src, int src_h, int src_w, float * dst, int dst_h, int dst_w,
+                                int channels) {
+    resize_pil_u8_hwc(src, src_h, src_w, dst, dst_h, dst_w, channels, true);
 }
 
 } // namespace image_preproc

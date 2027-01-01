@@ -1,0 +1,618 @@
+{
+ "model": "medieval-data/trocr-medieval-print",
+ "dataset": "CATMuS/medieval",
+ "dataset_revision": "e11965909ba89dea89476f665fc4d8541b0bf7a1",
+ "dataset_license": "cc-by-4.0",
+ "config": "default",
+ "split": "test",
+ "filter_parts": [
+  [
+   "Print",
+   0,
+   60
+  ]
+ ],
+ "note": "Bounded CATMuS/medieval test rows fetched through datasets-server /filter; reference text is CC-BY-4.0 CATMuS data (Clérice et al.), quoted for scoring. The models were trained on the CATMuS train split; this test split is held out.",
+ "rows": [
+  {
+   "row_idx": 5199,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Etsi couste cher uis ion",
+   "width": 616,
+   "height": 98,
+   "image_file": "line_000.jpg",
+   "image_sha256": "fb2a742a06988868731e9de14f49bfd40f19321f1acb5fc4af5f3a70b9f6b079"
+  },
+  {
+   "row_idx": 5200,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Se nest pas trop commune chose",
+   "width": 847,
+   "height": 97,
+   "image_file": "line_001.jpg",
+   "image_sha256": "562e8097cab620881e205660859e60b94f45eb0f102d7811a83c047e8a64d2a6"
+  },
+  {
+   "row_idx": 5201,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "¶Menus propos sur la chasse",
+   "width": 813,
+   "height": 100,
+   "image_file": "line_002.jpg",
+   "image_sha256": "6548dcc56f282c4a590e7d0b419a8a9f3bd0ea060d515cfe3f47ac39fff97742"
+  },
+  {
+   "row_idx": 5202,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Chasser souuent on se dispose",
+   "width": 768,
+   "height": 100,
+   "image_file": "line_003.jpg",
+   "image_sha256": "640f215d1197f2277ab388ce136bc21bf90d91c02386a964c55896cbc25acb59"
+  },
+  {
+   "row_idx": 5203,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Il fault auoir par tout raison",
+   "width": 794,
+   "height": 97,
+   "image_file": "line_004.jpg",
+   "image_sha256": "a0860baa25acad9bc7c183200f21b72e31b3220e35f9363871a7a45d75be1c36"
+  },
+  {
+   "row_idx": 5204,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "c.iii.",
+   "width": 141,
+   "height": 104,
+   "image_file": "line_005.jpg",
+   "image_sha256": "537248c32257ae4dbd1ec8685089699c4ee33b913def5adbf97313bdced0cfc5"
+  },
+  {
+   "row_idx": 5205,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "du sanglier moralisee.",
+   "width": 579,
+   "height": 80,
+   "image_file": "line_006.jpg",
+   "image_sha256": "82a7b3f1745bbe190cae65709ab2c0d507804df9a037a2b1026b1b6ec767b4bf"
+  },
+  {
+   "row_idx": 5206,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Dultraige nuyt,simple a repas a cours",
+   "width": 1037,
+   "height": 91,
+   "image_file": "line_007.jpg",
+   "image_sha256": "5213b3303dfdd698d80249a4c2cdeed89508a01e02b8a14d1ddd02d3da1e9860"
+  },
+  {
+   "row_idx": 5207,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "¶Bratuler don de tous princes la grace",
+   "width": 1047,
+   "height": 94,
+   "image_file": "line_008.jpg",
+   "image_sha256": "bcbd1a332c1a6649ba57e004f8b61a75f57688358d26658e696f020b82a120c6"
+  },
+  {
+   "row_idx": 5208,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Iournellement chascun son cas pourchasse",
+   "width": 1081,
+   "height": 97,
+   "image_file": "line_009.jpg",
+   "image_sha256": "96336396729bd393f954d9032a7f42f6235c4de04db0f99b67b0f86641c6434b"
+  },
+  {
+   "row_idx": 5209,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Gloire y a bruyt audace y est en cours",
+   "width": 973,
+   "height": 95,
+   "image_file": "line_010.jpg",
+   "image_sha256": "1c4be0a2c78a709242ee1c0c08122f8c932c8fe7d19eb8fd207f409a42d9d99f"
+  },
+  {
+   "row_idx": 5210,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Rememorant les grans dangiers des cours",
+   "width": 1098,
+   "height": 86,
+   "image_file": "line_011.jpg",
+   "image_sha256": "7930b3d1fa7924fb6c9c23b0c205be69a8404d68c64a64fe0f01b8de11153f61"
+  },
+  {
+   "row_idx": 5211,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "En court ne aduient tout ce que lon propose",
+   "width": 1119,
+   "height": 101,
+   "image_file": "line_012.jpg",
+   "image_sha256": "74aff349564b4097ebdd69ed28c9717933110137735ed654d929cab87ad02914"
+  },
+  {
+   "row_idx": 5212,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Raison par tout.",
+   "width": 451,
+   "height": 92,
+   "image_file": "line_013.jpg",
+   "image_sha256": "85fa2629c357b7ea7d918d36603d6d1b16f121c3e0aa4012019404ad2875be63"
+  },
+  {
+   "row_idx": 5213,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "¶Lacteur.",
+   "width": 303,
+   "height": 92,
+   "image_file": "line_014.jpg",
+   "image_sha256": "d73d429ef9137581d52580bb14a698cdd3673f1480951f2094aa57bf2b3c2974"
+  },
+  {
+   "row_idx": 5214,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Royses y sont on y trompe et cabasse",
+   "width": 942,
+   "height": 94,
+   "image_file": "line_015.jpg",
+   "image_sha256": "06fbc83e3f751d79e02b4d2c505694a295f89f9d565aeec2c5433c1352986e85"
+  },
+  {
+   "row_idx": 5215,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Raison par tout faict sur le texte ⁊ glose",
+   "width": 1051,
+   "height": 97,
+   "image_file": "line_016.jpg",
+   "image_sha256": "72ca65ee74f716d0c3afbca9be0b782d27ded18db5c1d1c1625591c1ec6ba961"
+  },
+  {
+   "row_idx": 5216,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Qui aux buissons secretz se latiterent",
+   "width": 987,
+   "height": 92,
+   "image_file": "line_017.jpg",
+   "image_sha256": "914e9ec468c397bacea84fec9270d283c5769601929aacd7eb5aa7ca135500da"
+  },
+  {
+   "row_idx": 5217,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "E ueis la paix regner pour ung espasse",
+   "width": 1003,
+   "height": 96,
+   "image_file": "line_018.jpg",
+   "image_sha256": "ef22bbb58051264a6f5af946827fe93019d559e190eaeb6ac44f3affc20b6563"
+  },
+  {
+   "row_idx": 5218,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Simples bergiers et de rusticque race",
+   "width": 977,
+   "height": 81,
+   "image_file": "line_019.jpg",
+   "image_sha256": "ae621c89eb709f4fcd4e6066b264bc4e8cd5dc0308d1e4a9fe7ebec4078d41ea"
+  },
+  {
+   "row_idx": 5219,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Premier moteur:fust a droit ou a tort",
+   "width": 966,
+   "height": 84,
+   "image_file": "line_020.jpg",
+   "image_sha256": "4f072a01f961dd811ffd9de109beeed56e130d90681799523733993cee0e4be0"
+  },
+  {
+   "row_idx": 5220,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Plusieurs chasseurs a prendre uenoison",
+   "width": 1051,
+   "height": 101,
+   "image_file": "line_021.jpg",
+   "image_sha256": "5aeee14df7e865310004736d5381a9de8be2768e8e0d3555073a99100d092bca"
+  },
+  {
+   "row_idx": 5221,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Les elemenes ne peurent faire accord",
+   "width": 915,
+   "height": 83,
+   "image_file": "line_022.jpg",
+   "image_sha256": "dbae3f84eb6aa1af07c6897de1bd8d683d595e15a3f0411c1d0900ae2f3c5653"
+  },
+  {
+   "row_idx": 5222,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Le qui luy plaist allegua leur nature",
+   "width": 957,
+   "height": 99,
+   "image_file": "line_023.jpg",
+   "image_sha256": "b3106b55ab08fe83c6c23733ae35ac1594a3c8168c8c0dcdf4ddbb16b7bb52b1"
+  },
+  {
+   "row_idx": 5223,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Et sans le sceu de Minerue inciterent",
+   "width": 971,
+   "height": 76,
+   "image_file": "line_024.jpg",
+   "image_sha256": "11cb07a50eba3787f589af82a10665a0d498de91d6601a9d9bb2ae380870912d"
+  },
+  {
+   "row_idx": 5224,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Pout son plaisir faisoit:neiges:glassons",
+   "width": 1043,
+   "height": 104,
+   "image_file": "line_025.jpg",
+   "image_sha256": "c187ebb21fc105f756a5199dc11a91da42ec43f0b3861d5741832056c175ca6f"
+  },
+  {
+   "row_idx": 5225,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Plus que de Medee au depart de Iason",
+   "width": 1016,
+   "height": 84,
+   "image_file": "line_026.jpg",
+   "image_sha256": "d85d4a9126f3a8e2829332816880a15e331f0640604c1763a1955c756a950637"
+  },
+  {
+   "row_idx": 5226,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Demogorgon print a Lahos discord",
+   "width": 949,
+   "height": 103,
+   "image_file": "line_027.jpg",
+   "image_sha256": "380e78549d75f5d990c558b50d1959de4facb4fbde3907134daf9533fc723e29"
+  },
+  {
+   "row_idx": 5227,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Les gens de paix et ses amys troublerent",
+   "width": 1074,
+   "height": 94,
+   "image_file": "line_028.jpg",
+   "image_sha256": "85fee5f5a4ebeddc9c1dd1b1ed3a6a63e7125097be76804ccd3aafa8f208eaa7"
+  },
+  {
+   "row_idx": 5228,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Dyseaulx en lair par diuerses fassons",
+   "width": 997,
+   "height": 95,
+   "image_file": "line_029.jpg",
+   "image_sha256": "555a9e884136bed80322675e7ff32adb835996f8603c3e69af36d81943546701"
+  },
+  {
+   "row_idx": 5229,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Auoir crees:auissi les clements",
+   "width": 779,
+   "height": 78,
+   "image_file": "line_030.jpg",
+   "image_sha256": "1920d4b66086970da6f84a4aa4059089cbe963a07e92743a79593a825a8edc0a"
+  },
+  {
+   "row_idx": 5230,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Par prez et boys donnerent grant audace",
+   "width": 1050,
+   "height": 92,
+   "image_file": "line_031.jpg",
+   "image_sha256": "3e1b1dc741f462d8ba6de4741363ef3c5d2d1418873bfe3e802365a12a378994"
+  },
+  {
+   "row_idx": 5231,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Tel est grant clerc qui ne use de raison",
+   "width": 1003,
+   "height": 103,
+   "image_file": "line_032.jpg",
+   "image_sha256": "f4548abf4ba0059240155e9a688f2cf547e134d0075bbdd63350910ca8ebf99e"
+  },
+  {
+   "row_idx": 5232,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Et que la terre auoit la couuerture",
+   "width": 918,
+   "height": 80,
+   "image_file": "line_033.jpg",
+   "image_sha256": "54f4976335299ca4023d58ca575badf7719e43faeba28ecfe43b8fcce7474459"
+  },
+  {
+   "row_idx": 5233,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Aux fauniens que disons dieux des chãps",
+   "width": 1103,
+   "height": 92,
+   "image_file": "line_034.jpg",
+   "image_sha256": "92fe8f8646d06a385ca62f326805a491b24593b1ef525f6afd2fdb4dc45d2fd5"
+  },
+  {
+   "row_idx": 5234,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Quãt par les boys ⁊ buyssõs sassemblerẽt",
+   "width": 1096,
+   "height": 102,
+   "image_file": "line_035.jpg",
+   "image_sha256": "db00d2ae2ce12e778dcf142472103fb51c7c44a3c3267b4841b852dde8a0a061"
+  },
+  {
+   "row_idx": 5235,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Eternite qui brusle:rompt:ou tord",
+   "width": 894,
+   "height": 71,
+   "image_file": "line_036.jpg",
+   "image_sha256": "a416094cb6f35428ce2e20891419472374b62ecc8d852f937d13f727fa20029c"
+  },
+  {
+   "row_idx": 5236,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Par son moyen mer nourrissoit poissons",
+   "width": 1048,
+   "height": 94,
+   "image_file": "line_037.jpg",
+   "image_sha256": "d7443ce24e23406d5592392be317da5c81048dfd3d02fe529c5969409101aa59"
+  },
+  {
+   "row_idx": 5237,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Mais mars mist sus un tas ď gẽs meschãs",
+   "width": 1101,
+   "height": 98,
+   "image_file": "line_038.jpg",
+   "image_sha256": "caf91715fa4cdacb118683aeb1878c11a0df22423aad0dc0036fd8aecbe0d1d0"
+  },
+  {
+   "row_idx": 5238,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Et soustenoit tous humains:or pensons",
+   "width": 1036,
+   "height": 119,
+   "image_file": "line_039.jpg",
+   "image_sha256": "fd53c2a300947b2141416bc479d529e265eb8fe708e6188d1336b9b622bc9a91"
+  },
+  {
+   "row_idx": 5239,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Chascun diceulx se disoit sans droicture",
+   "width": 1030,
+   "height": 103,
+   "image_file": "line_040.jpg",
+   "image_sha256": "bceed6276cb0d93e307d82ef113a262310d42997ed728895212c2f54bfe02c53"
+  },
+  {
+   "row_idx": 5240,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Par le uouloir diuin qui tout compasse",
+   "width": 983,
+   "height": 78,
+   "image_file": "line_041.jpg",
+   "image_sha256": "3b8910f20772c9bd41690c798d8d92390bed3e5857babdf5da5c3e5c9cbc3898"
+  },
+  {
+   "row_idx": 5241,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Pan faisoit lors ses armonicques chantz",
+   "width": 1006,
+   "height": 103,
+   "image_file": "line_042.jpg",
+   "image_sha256": "86d3f7f516412a1473c5eaec8522cc48f9068da70464ec9afc640fd6d141c2ae"
+  },
+  {
+   "row_idx": 5242,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Considerant quil nest homme parfaict",
+   "width": 1041,
+   "height": 93,
+   "image_file": "line_043.jpg",
+   "image_sha256": "a7677f5c27528f05dd478cd694c1a10ce952fdc4bce9ba72d33cccabe96dc1cf"
+  },
+  {
+   "row_idx": 5243,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Tres illustre et hault prince excellent",
+   "width": 972,
+   "height": 95,
+   "image_file": "line_044.jpg",
+   "image_sha256": "a9d7036ced878fa51fb570179fdad732eb78cb96f5957a493336157e497635ee"
+  },
+  {
+   "row_idx": 5244,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Deu que ung tel homme en science parfaict",
+   "width": 1131,
+   "height": 97,
+   "image_file": "line_045.jpg",
+   "image_sha256": "0d1464437d40ab849ec913a5d59b3f7e32110cc4f790fa2026ec685651ea4174"
+  },
+  {
+   "row_idx": 5245,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "¶ Ensuyuent  plusieurs menus propos",
+   "width": 1042,
+   "height": 104,
+   "image_file": "line_046.jpg",
+   "image_sha256": "4d8263df0f99cd7fc7ce1aea29f115a8016966b915e33d2b1276c989f948da12"
+  },
+  {
+   "row_idx": 5246,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Conte et seigneur prens en gre ceste hystoire",
+   "width": 1147,
+   "height": 105,
+   "image_file": "line_047.jpg",
+   "image_sha256": "b3240848ec098b1ae3b5cc3987a1c050db1dc8748e99e8ba6e5a045d179c0dd0"
+  },
+  {
+   "row_idx": 5247,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Sur icelluy faignant lacheuaucher",
+   "width": 928,
+   "height": 96,
+   "image_file": "line_048.jpg",
+   "image_sha256": "e22b61e99cb117e209356405a0f243c4b339fa7ce98503dc5236d7f3bfba0a4f"
+  },
+  {
+   "row_idx": 5248,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Dit Daudemont petit present te faict",
+   "width": 988,
+   "height": 92,
+   "image_file": "line_049.jpg",
+   "image_sha256": "ca81811ac340c84da3bc4927aa85066c4bd6b3c4d4e130350b304a41b1719b3b"
+  },
+  {
+   "row_idx": 5249,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Cest ingere dung tresardant couraige",
+   "width": 998,
+   "height": 97,
+   "image_file": "line_050.jpg",
+   "image_sha256": "9ed8183d692aa3bf99242a54f9e819b9c862ab09bec724ff70a8e2dcc0a464a9"
+  },
+  {
+   "row_idx": 5250,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Aussi de Bar marchis marquis du Pont",
+   "width": 1078,
+   "height": 104,
+   "image_file": "line_051.jpg",
+   "image_sha256": "c002904297463daa35b7357571f15877fc16a38f2d368ab802fda24684eb812f"
+  },
+  {
+   "row_idx": 5251,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "En exposant aussi la naturalle",
+   "width": 817,
+   "height": 120,
+   "image_file": "line_052.jpg",
+   "image_sha256": "17b2d328442fa5be5e9390ffacaf3754b4a21b332112990924bde162213d23ab"
+  },
+  {
+   "row_idx": 5252,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "¶Pource que aucuns figurent aristote",
+   "width": 1021,
+   "height": 98,
+   "image_file": "line_053.jpg",
+   "image_sha256": "3980a574614338a9373b49550cdab6d6b4ee6e44d75a52f85b4c37deb883a8aa"
+  },
+  {
+   "row_idx": 5253,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "De ton herault nomme Pierre Gringoire",
+   "width": 1115,
+   "height": 96,
+   "image_file": "line_054.jpg",
+   "image_sha256": "2f3a4331853473029cafe8ea93b1121dbdd654b504ff82eb8ec6bf65f92ee818"
+  },
+  {
+   "row_idx": 5254,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "moraulx et ioyeulx",
+   "width": 518,
+   "height": 109,
+   "image_file": "line_055.jpg",
+   "image_sha256": "76ff8c37a563750b7cac628cd99be440386626c5886e276e9d4362ee5e66ca2c"
+  },
+  {
+   "row_idx": 5255,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Vng uiateur mon grant amy trescher",
+   "width": 1012,
+   "height": 97,
+   "image_file": "line_056.jpg",
+   "image_sha256": "017aa7de4c9fbeffb6ff4ccde173f7109e2e598fffdd256537445030ad0a2eb3"
+  },
+  {
+   "row_idx": 5256,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Ma supplie que vers mondains procure",
+   "width": 1052,
+   "height": 86,
+   "image_file": "line_057.jpg",
+   "image_sha256": "2f89c630847cff4918ce9b016be96ad08936b89469cb652580852e84e0a9ef02"
+  },
+  {
+   "row_idx": 5257,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Si possible est luy oster ceste iniure",
+   "width": 919,
+   "height": 97,
+   "image_file": "line_058.jpg",
+   "image_sha256": "844dcbbadde89ffdbdf2adb64d9a4d69a853d8ced6bc2fb9e4d9abd7a0c67bbe"
+  },
+  {
+   "row_idx": 5258,
+   "filter_script_type": "Print",
+   "script_type": "Print",
+   "text": "Ne permist onc commettre ung lasche faict",
+   "width": 1133,
+   "height": 98,
+   "image_file": "line_059.jpg",
+   "image_sha256": "3a22b102238a18646ffe98016938dba74dbeda613176f83326d34f12fab25ab6"
+  }
+ ]
+}

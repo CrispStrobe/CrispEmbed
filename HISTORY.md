@@ -552,6 +552,109 @@ now 40.7). Time falls by about a fifth.
 `CRISPEMBED_WORD_ALIGN_SENTENCES=0` brings the older method back. Texts without
 sentence ends still use it. The original projects' output is not affected.
 
+## medieval-data TrOCR medieval-script recognizers — 1 January 2027
+
+- Landed in [PR pending](https://github.com/CrispStrobe/CrispEmbed/pulls)
+  (branch `feat/htr11-trocr-medieval-20261231`).
+- Ported `medieval-data/trocr-medieval-{base,print,textualis}` (MIT on the HF
+  cards; base `microsoft/trocr-base-handwritten` MIT; fine-tune chain base ->
+  `latin-caroline` -> script; trained on CATMuS/medieval CC-BY-4.0), all
+  standard TrOCR `VisionEncoderDecoderModel` checkpoints (333,921,792 params,
+  480 tensors, fp32 safetensors 1,335,747,032 B; encoder 12L ViT-B 768d/patch16/
+  image 384/eps 1e-12, decoder 12L d_model 1024/16 heads/FFN 4096/vocab 50265/
+  gelu/no scale_embedding/tied `lm_head` via embed_tokens/eps 1e-5, Byte-Level
+  BPE tokenizer, top-level `decoder_start_token_id=0`, `eos=2`, `pad=1`).
+  Revisions: base `2b54c9eba9966d12e7cfe9ac7f033648897d0561`, print
+  `e15c028415041fd1d48f03ba48a2b2559b896191`, textualis
+  `ac8495f9960fde66e3923e1334303469d4e9b3e1`. `dh-unibe/trocr-medieval-*`
+  remain gated (401) and excluded. HTR-07 (`cyttic/hebrew-ocr-android`) was
+  recorded as licence-blocked in the claim commit: HF card YAML says
+  `cc-by-nc-sa-4.0` while the body claims MIT for their files; source repo
+  `github.com/cyttic/android-hwrg` returns 404; file list and sizes recorded in
+  PLAN.
+- Converter/runtime fixes found by real upstream parity:
+  `models/convert-trocr-to-gguf.py` now stores `encoder.resample` from
+  `preprocessor_config.json` (these cards ship `resample: 2`, Pillow bilinear;
+  the runtime previously assumed bicubic and preprocessed canvases differed by
+  up to 11/255); `src/image_preprocess.{h,cpp}` gained
+  `resize_bilinear_pil_u8_hwc` (same 22-bit fixed-point path as the bicubic
+  variant, Pillow golden resizes 5x5/7x4/16x16 in `tests/test_pil_resize.cpp`);
+  `src/math_ocr.cpp` reads `encoder.resample` (2 -> bilinear, default 3 keeps
+  old behaviour), sanitises invalid byte-level BPE UTF-8 to U+FFFD like
+  `tokenizer.decode`, and exposes full per-stage captures plus
+  `math_ocr_diff()`. Special-token precedence (config -> decoder ->
+  generation_config) was verified empirically against upstream
+  `model.generate` (top-level 0 wins; generation_config says 2). No new engine
+  id and no new environment variable (reuses `MATH_OCR_DIFF_REF`).
+- Added `tests/test_trocr_diff.cpp` (`build/test-trocr-diff`) and
+  `tools/dump_trocr_medieval_reference.py`: transformers 4.57.1 + torch 2.7.1
+  hooks on `VisionEncoderDecoderModel`/`TrOCRProcessor` capture `input_image`,
+  `enc_embed`, 12 encoder layers, `enc_output`, 12 cross-attn K/V pairs and
+  for every greedy step the logits and 12 decoder layer outputs (221/169/208
+  stage rows for base/print/textualis); the cached greedy loop is validated
+  token-for-token against `model.generate(num_beams=1, do_sample=False,
+  use_cache=True)`. Committed lossless PNG fixtures
+  `tests/data/trocr-medieval/<model>-panel000.png` (CATMuS test lines,
+  `fixture.json`): F32 all stages PASS at cos_min 1.0000000 (input_image
+  bit-exact, decoded/tokens/argmax identical; base/print/textualis 14/10/13
+  steps); F16 all stages PASS at cos_min min 0.9999761 / 0.9999594 /
+  0.9997663 with identical decoded text, token sequences and 0 argmax
+  mismatches. Outputs: `tests/results/trocr-medieval/20270101/stage-parity-*`.
+- Quantization sweep (`crispembed-quantize` from each F16; 3 real CATMuS test
+  lines per model, `tools/sweep_trocr_medieval_quant.py` + test-trocr-diff;
+  `tests/results/trocr-medieval/20270101/quant-sweep.json` and per-model JSONs):
+  F16 3/3 lines and 0 argmax every model; plain `q8_0` (417,801,504 B) is the
+  only lossy recipe that keeps 3/3 decoded lines identical to PyTorch and 0
+  argmax mismatches on all models (base 0/43 steps cos 0.999455, print 0/30
+  cos 0.999799, textualis 0/45 cos 0.999738); `q8_0` is reproducible
+  byte-for-byte from the published F16 with a CPU Release build. `q6_k` kept
+  3/3 lines on base (0/43, cos 0.998255) but failed print (2/3, 8/29, cos
+  0.169462) and textualis (2/3, 4/44, cos -0.032687); q5_0/q5_k/q4_k/q4_0/
+  iq4_nl changed decoded text or argmax on at least one model. Per-tensor
+  overrides (`dec.d.embed_tokens.weight=f16`, encoder attention `*=q8_0`) did
+  not rescue 4-bit recipes (base/print still 2/3; textualis q4_k_attn_q8 3/3
+  with 0/45 but cos 0.988113). Quantizer guards observed: 282 F32 tensors,
+  40 F16 tensors (4-D patch conv, embeddings, ViT dense FFN matched by the
+  `.dense.` guard), 158 Q8_0 matrices in q8_0; all matrix ne0 are
+  256-aligned (no block fallback); `tools/quantize.cpp` untouched.
+- CATMuS/medieval held-out test panels (revision
+  `e11965909ba89dea89476f665fc4d8541b0bf7a1`, config `default`, split `test`,
+  CC-BY-4.0; datasets-server `/filter`; models trained on CATMuS train;
+  manifests with exact row indices, script labels, source JPEG SHA-256 and
+  reference lines, PNG fixture metadata; driver
+  `tools/bench_trocr_medieval_panel.py`, F16 greedy): print 60 rows
+  (`script_type='Print'`, offset 0) CER raw 0.0852 micro / 0.0962 macro, norm
+  0.0835 / 0.0948, WER norm 0.3417 / 0.4096, exact 8/60; textualis 60 rows
+  (`Textualis`, offset 0) raw 0.1356 / 0.1450, norm 0.1320 / 0.1383, WER
+  0.5108 / 0.5327, exact 5/60; base 60 rows (10 each Textualis, Hybrida,
+  Semihybrida, Cursiva, Humanistica, Praegothica from offset 100 per filter)
+  raw 0.1819 / 0.1715, norm 0.1810 / 0.1703, WER 0.4811 / 0.4688, exact 4/60.
+  Raw = whitespace-collapsed; norm = NFKC + lowercase + whitespace collapse
+  (ſ, combining marks, ⁊, ꝑ preserved). Base per-script norm CER: Semihybrida
+  0.0598, Hybrida 0.0844, Praegothica 0.1272, Textualis 0.1612, Cursiva
+  0.2230, Humanistica 0.3663. Files: `cer-panel-*.json`,
+  `cer-panel-manifest-*.json`.
+- Published `cstr/trocr-medieval-{base,print,textualis}-GGUF` via private
+  upload -> SHA-256/size readback -> public flip -> anonymous resolve
+  download matching both digests (`publish-*.json` / `publish.json`):
+  base @`5e3e90c7fcad2a62570e10f7b253aa94c1b23efe` (f16 669,301,280 B
+  `f7f8c9d7...`, q8_0 417,801,504 B `d9b0c6be...`), print
+  @`50ec3edbc4d76fbce3eac112f92f7d8badb7e611` (f16 `431102e7...`, q8_0
+  `35f175fe...`), textualis @`611db8a96acd440be297b1f660ec675c0808f9cf` (f16
+  `9c4ba59e...`, q8_0 `d61c8038...`); each repo carries README (MIT,
+  provenance, CATMuS CC-BY-4.0 credit, SHA-256, evidence, limits), LICENSE,
+  NOTICE, UPSTREAM.md and manifest.json. Registry aliases
+  `trocr-medieval-{base,print,textualis}`, `-f16`, `-q8_0` added to
+  `examples/cli/model_mgr.cpp` with pins in `examples/cli/model_hashes.h`.
+- Docs `docs/trocr-medieval.md`, README matrix row, offline checks in
+  `tests/test_trocr_medieval.py`. Open gates: bounded 60-line greedy panels
+  (no beam/LM comparison or full 22,590-line test), hosted CI consumer test
+  and WASM not run, JPEG decoder alignment (stb_image vs libjpeg; parity
+  fixtures are PNG), other seven medieval-data scripts not converted,
+  no 4-bit/Q6_K publication, runtime greedy keeps its 3-token no-repeat guard
+  while upstream generation_config has none (tokens matched on all parity/
+  sweep lines).
+
 ## Kraken Genizah BLLA segmenter — 1 January 2027
 
 - Landed in [#452](https://github.com/CrispStrobe/CrispEmbed/pull/452)

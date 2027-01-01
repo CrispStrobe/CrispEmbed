@@ -163,4 +163,10 @@ void resize_bicubic_u8_hwc(const uint8_t * src, int src_h, int src_w, float * ds
 void resize_bicubic_pil_u8_hwc(const uint8_t * src, int src_h, int src_w, float * dst, int dst_h, int dst_w,
                                int channels);
 
+// Pillow-exact BILINEAR (`resample: 2`, ViTImageProcessor's config value on
+// the medieval-data TrOCR fine-tunes) with the same 22-bit fixed-point,
+// 8-bit-intermediate code path as the bicubic variant.
+void resize_bilinear_pil_u8_hwc(const uint8_t * src, int src_h, int src_w, float * dst, int dst_h, int dst_w,
+                                int channels);
+
 } // namespace image_preproc

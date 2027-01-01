@@ -1,0 +1,51 @@
+{
+ "licence": "CC-BY-4.0 (CATMuS/medieval test split; images and reference lines)",
+ "attribution": "CATMuS Medieval (Clérice et al.), https://huggingface.co/datasets/CATMuS/medieval",
+ "fixtures": {
+  "base": {
+   "model": "medieval-data/trocr-medieval-base",
+   "dataset": "CATMuS/medieval",
+   "dataset_revision": "e11965909ba89dea89476f665fc4d8541b0bf7a1",
+   "dataset_license": "cc-by-4.0",
+   "config": "default",
+   "split": "test",
+   "row_idx": 1871,
+   "script_type": "Textualis",
+   "text": "roismes proudoms ⁊de grant",
+   "image_file": "base-panel000.png",
+   "image_sha256": "876073d8229ed209ac4b7819925be44080e6d2fa90f7dfc294158a768df295cc",
+   "committed_png_sha256": "a08c0d886927f75679b985577bf5799262a0eea899ce57ebf5f7cb34dc9a9ea4",
+   "note": "PNG conversion (Pillow) of the CATMuS test JPEG so stb_image and Pillow decode identical pixels; the source JPEG sha256 is image_sha256."
+  },
+  "print": {
+   "model": "medieval-data/trocr-medieval-print",
+   "dataset": "CATMuS/medieval",
+   "dataset_revision": "e11965909ba89dea89476f665fc4d8541b0bf7a1",
+   "dataset_license": "cc-by-4.0",
+   "config": "default",
+   "split": "test",
+   "row_idx": 5199,
+   "script_type": "Print",
+   "text": "Etsi couste cher uis ion",
+   "image_file": "print-panel000.png",
+   "image_sha256": "fb2a742a06988868731e9de14f49bfd40f19321f1acb5fc4af5f3a70b9f6b079",
+   "committed_png_sha256": "3b96a39ac15db58a7bc5d45e6fc68f829feec35de6c20103594fa1e6bbcf0d6c",
+   "note": "PNG conversion (Pillow) of the CATMuS test JPEG so stb_image and Pillow decode identical pixels; the source JPEG sha256 is image_sha256."
+  },
+  "textualis": {
+   "model": "medieval-data/trocr-medieval-textualis",
+   "dataset": "CATMuS/medieval",
+   "dataset_revision": "e11965909ba89dea89476f665fc4d8541b0bf7a1",
+   "dataset_license": "cc-by-4.0",
+   "config": "default",
+   "split": "test",
+   "row_idx": 1771,
+   "script_type": "Textualis",
+   "text": "ie pooie estre en lardour dou so",
+   "image_file": "textualis-panel000.png",
+   "image_sha256": "1692fb1b2bb84c48672b2a43ab93f4c2dbf69236cc09b1cba6927a483984526d",
+   "committed_png_sha256": "b3a93956328284b7a4dabb5d785bbe58e80fc52c9152a1372d232542678515f9",
+   "note": "PNG conversion (Pillow) of the CATMuS test JPEG so stb_image and Pillow decode identical pixels; the source JPEG sha256 is image_sha256."
+  }
+ }
+}

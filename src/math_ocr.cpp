@@ -131,6 +131,7 @@ struct math_ocr_context {
     bool ffn_gelu = false;       // decoder FFN activation: false=ReLU (pix2tex), true=GELU (TexTeller/medieval TrOCR)
     bool byte_level_bpe = false; // RoBERTa/GPT-2 ByteLevel BPE UTF-8 detokenizer (trocr.byte_level_bpe / gpt2)
     bool rgb_input = false;      // ViTImageProcessor 3-channel RGB + PIL bicubic resize (encoder.rgb_input)
+    int image_resample = 3;      // PIL resample code from encoder.resample (3 bicubic default, 2 bilinear)
     float enc_ln_eps = 1e-6f;    // encoder LayerNorm epsilon (1e-12 for ViT, 1e-6 legacy default)
     float dec_ln_eps = 1e-6f;    // decoder LayerNorm epsilon (1e-5 for HF TrOCRDecoder, 1e-6 legacy default)
 
@@ -181,6 +182,17 @@ struct math_ocr_context {
     } dkv;
 
     bool bench = false;
+
+    // Per-stage diff capture (enabled when MATH_OCR_DIFF_REF is set at init).
+    bool diff_capture = false;
+    std::vector<float> diff_input;                                 // [n_channels*S*S] normalized CHW
+    std::vector<float> diff_embed;                                 // [T*H] patch+cls+pos embedding
+    std::vector<std::vector<float>> diff_enc_layers;               // per layer [T*H]
+    std::vector<std::vector<float>> diff_cross_k;                  // per layer [n_enc*D]
+    std::vector<std::vector<float>> diff_cross_v;                  // per layer [n_enc*D]
+    std::vector<std::vector<float>> diff_step_logits;              // per step [V]
+    std::vector<std::vector<std::vector<float>>> diff_step_layers; // [step][layer][D]
+    std::vector<int> diff_tokens;                                  // start token + generated (pre-EOS)
 };
 
 // ---------------------------------------------------------------------------
@@ -580,6 +592,10 @@ static void precompute_cross_kv(math_ocr_context * ctx) {
         ggml_tensor * vt = ggml_graph_get_tensor(gf, name);
         if (vt) ggml_backend_tensor_get(vt, ctx->cross_v_cache[li].data(), 0, n_enc * D * sizeof(float));
     }
+    if (ctx->diff_capture) {
+        ctx->diff_cross_k = ctx->cross_k_cache;
+        ctx->diff_cross_v = ctx->cross_v_cache;
+    }
     ggml_free(g);
 }
 
@@ -705,6 +721,21 @@ static void run_encoder(math_ocr_context * ctx, const float * pixels_rgb, int im
             fwrite(ctx->enc_out.data(), sizeof(float), (size_t)T * H, fp);
             fclose(fp);
             fprintf(stderr, "math_ocr: dumped enc_out [%d,%d] to %s\n", T, H, dp);
+        }
+    }
+
+    if (ctx->diff_capture) {
+        ctx->diff_embed = embedded;
+        ctx->diff_enc_layers.assign((size_t)hp.enc_layers, std::vector<float>());
+        std::vector<float> buf((size_t)T * H);
+        for (int il = 0; il < hp.enc_layers; il++) {
+            char lname[24];
+            snprintf(lname, sizeof(lname), "enc_layer_%d", il);
+            ggml_tensor * lt = ggml_graph_get_tensor(ctx->enc_graph, lname);
+            if (lt) {
+                ggml_backend_tensor_get(lt, buf.data(), 0, (size_t)T * H * sizeof(float));
+                ctx->diff_enc_layers[(size_t)il] = buf;
+            }
         }
     }
 
@@ -1108,7 +1139,8 @@ static std::vector<int> run_decoder_beam_scalar(math_ocr_context * ctx, int beam
 // into the cache via ggml_cpy at position n_kv, and full K/V history
 // is read via ggml_view. Cross-attention K/V are also in the persistent
 // cache — no per-step CPU→GPU upload.
-static ggml_cgraph * build_decoder_step_graph(math_ocr_context * ctx, ggml_context * g, int n_kv, int n_enc) {
+static ggml_cgraph * build_decoder_step_graph(math_ocr_context * ctx, ggml_context * g, int n_kv, int n_enc,
+                                              bool diff_layers = false) {
     const auto & hp = ctx->hparams;
     const int D = hp.dec_d_model;
     const int V = hp.vocab_size;
@@ -1177,6 +1209,12 @@ static ggml_cgraph * build_decoder_step_graph(math_ocr_context * ctx, ggml_conte
             cur = ggml_add(g, residual, down);
             cur = g_ln(g, cur, l.ff_ln_w, l.ff_ln_b, ctx->dec_ln_eps);
         }
+        if (diff_layers) {
+            char lname[32];
+            snprintf(lname, sizeof(lname), "dec_l%d", li);
+            ggml_set_name(cur, lname);
+            ggml_set_output(cur);
+        }
     }
 
     if (ctx->dec_final_ln_w) cur = g_ln(g, cur, ctx->dec_final_ln_w, ctx->dec_final_ln_b, ctx->dec_ln_eps);
@@ -1213,6 +1251,11 @@ static float cosine_sim(const float * a, const float * b, int n) {
 // Eliminates per-step CPU→GPU cache re-uploads.
 static std::vector<int> run_decoder_graph(math_ocr_context * ctx) {
     ctx->char_confidences.clear();
+    if (ctx->diff_capture) {
+        ctx->diff_step_logits.clear();
+        ctx->diff_step_layers.clear();
+        ctx->diff_tokens.clear();
+    }
     const auto & hp = ctx->hparams;
     const int D = hp.dec_d_model;
     const int V = hp.vocab_size;
@@ -1252,7 +1295,7 @@ static std::vector<int> run_decoder_graph(math_ocr_context * ctx) {
     // node count is constant per step (only the self-attn KV read length grows
     // with n_kv), so every per-step alloc takes the no-realloc fast path and the
     // sched's split_graph is skipped. Output-identical. Same trick as got_ocr.
-    static const bool use_cache = core_env::on("MATH_OCR_DECODE_CACHE");
+    static const bool use_cache = core_env::on("MATH_OCR_DECODE_CACHE") && !ctx->diff_capture;
     if (use_cache && !ctx->decode_galloc) {
         ctx->decode_galloc = ggml_gallocr_new(ggml_backend_get_default_buffer_type(ctx->backend));
         ggml_context * rg = ggml_init(ip);
@@ -1292,7 +1335,7 @@ static std::vector<int> run_decoder_graph(math_ocr_context * ctx) {
         }
 
         ggml_context * g = ggml_init(ip);
-        ggml_cgraph * gf = build_decoder_step_graph(ctx, g, n_kv, n_enc);
+        ggml_cgraph * gf = build_decoder_step_graph(ctx, g, n_kv, n_enc, ctx->diff_capture);
 
         if (ctx->decode_galloc) {
             if (!ggml_gallocr_alloc_graph(ctx->decode_galloc, gf)) {
@@ -1322,6 +1365,21 @@ static std::vector<int> run_decoder_graph(math_ocr_context * ctx) {
         std::vector<float> logits(V);
         ggml_tensor * logits_t = ggml_graph_get_tensor(gf, "logits");
         if (logits_t) ggml_backend_tensor_get(logits_t, logits.data(), 0, V * sizeof(float));
+
+        if (ctx->diff_capture) {
+            ctx->diff_step_logits.push_back(logits);
+            std::vector<std::vector<float>> layers((size_t)n_dec);
+            for (int li = 0; li < n_dec; li++) {
+                char lname[32];
+                snprintf(lname, sizeof(lname), "dec_l%d", li);
+                ggml_tensor * lt = ggml_graph_get_tensor(gf, lname);
+                if (lt) {
+                    layers[(size_t)li].resize((size_t)D);
+                    ggml_backend_tensor_get(lt, layers[(size_t)li].data(), 0, (size_t)D * sizeof(float));
+                }
+            }
+            ctx->diff_step_layers.push_back(std::move(layers));
+        }
 
         ggml_free(g);
 
@@ -1377,6 +1435,7 @@ static std::vector<int> run_decoder_graph(math_ocr_context * ctx) {
 
     // Restore multi-threading for subsequent encoder runs
     if (ggml_backend_is_cpu(ctx->backend)) ggml_backend_cpu_set_n_threads(ctx->backend, ctx->n_threads);
+    if (ctx->diff_capture) ctx->diff_tokens = tokens;
 
     return tokens;
 }
@@ -1447,6 +1506,7 @@ math_ocr_context * math_ocr_init(const char * model_path, int n_threads) {
     }
     ctx->rgb_input =
         core_gguf::kv_bool(gctx, "encoder.rgb_input", false) && !core_env::explicitly_off("CRISPEMBED_TROCR_RGB");
+    ctx->image_resample = (int)core_gguf::kv_u32(gctx, "encoder.resample", 3);
     ctx->vocab = core_gguf::kv_str_array(gctx, "tokenizer.tokens");
     if (ctx->vocab.empty()) ctx->vocab = core_gguf::kv_str_array(gctx, "tokenizer.ggml.tokens");
     core_gguf::free_metadata(gctx);
@@ -1515,6 +1575,7 @@ math_ocr_context * math_ocr_init(const char * model_path, int n_threads) {
     }
 
     ctx->bench = core_env::on("CRISPEMBED_MATH_OCR_BENCH");
+    ctx->diff_capture = core_env::value("MATH_OCR_DIFF_REF") != nullptr;
 
     fprintf(stderr, "math_ocr: init complete, returning context\n");
     return ctx.release();
@@ -1563,7 +1624,8 @@ static bool trocr_pillow(const math_ocr_hparams & hp) {
 }
 
 static void preprocess_image(const math_ocr_hparams & hp, int n_channels, const float * gray, int width, int height,
-                             std::vector<float> & rgb, const uint8_t * bytes = nullptr, int channels = 1) {
+                             std::vector<float> & rgb, const uint8_t * bytes = nullptr, int channels = 1,
+                             int resample = 3) {
     const int S = hp.image_size;
     const float mean = hp.image_mean, std_ = hp.image_std;
     rgb.assign((size_t)n_channels * S * S, 0.0f);
@@ -1578,7 +1640,10 @@ static void preprocess_image(const math_ocr_hparams & hp, int n_channels, const 
             channels = 1;
         }
         std::vector<float> resized(size_t(S) * S * channels);
-        image_preproc::resize_bicubic_pil_u8_hwc(bytes, height, width, resized.data(), S, S, channels);
+        if (resample == 2)
+            image_preproc::resize_bilinear_pil_u8_hwc(bytes, height, width, resized.data(), S, S, channels);
+        else
+            image_preproc::resize_bicubic_pil_u8_hwc(bytes, height, width, resized.data(), S, S, channels);
         for (int c = 0; c < n_channels; ++c)
             for (int i = 0; i < S * S; ++i)
                 rgb[size_t(c) * S * S + i] = (resized[i * channels + std::min(c, channels - 1)] / 255.0f - mean) / std_;
@@ -1671,6 +1736,75 @@ static const int16_t * gpt2_unicode_to_byte() {
     return table;
 }
 
+// Replace invalid UTF-8 sequences with U+FFFD (Python bytes.decode(
+// "utf-8", errors="replace") maximal-subpart rule), so a rare byte-level BPE
+// token sequence that splits a multi-byte glyph still yields valid UTF-8 as
+// HuggingFace tokenizer.decode does.
+static void sanitize_utf8(std::string & s) {
+    std::string out;
+    out.reserve(s.size());
+    const size_t n = s.size();
+    size_t i = 0;
+    while (i < n) {
+        const unsigned char c = (unsigned char)s[i];
+        if (c < 0x80) {
+            out += s[i++];
+            continue;
+        }
+        int need = 0;
+        unsigned char lo = 0x80, hi = 0xBF;
+        if (c >= 0xC2 && c <= 0xDF)
+            need = 1;
+        else if (c == 0xE0) {
+            need = 2;
+            lo = 0xA0;
+        } else if (c >= 0xE1 && c <= 0xEC)
+            need = 2;
+        else if (c == 0xED) {
+            need = 2;
+            hi = 0x9F;
+        } else if (c >= 0xEE && c <= 0xEF)
+            need = 2;
+        else if (c == 0xF0) {
+            need = 3;
+            lo = 0x90;
+        } else if (c >= 0xF1 && c <= 0xF3)
+            need = 3;
+        else if (c == 0xF4) {
+            need = 3;
+            hi = 0x8F;
+        } else {
+            out += "\xEF\xBF\xBD";
+            i++;
+            continue;
+        }
+        int got = 0;
+        bool ok = true;
+        for (int k = 0; k < need; k++) {
+            if (i + 1 + (size_t)k >= n) {
+                ok = false;
+                break;
+            }
+            const unsigned char cc = (unsigned char)s[i + 1 + (size_t)k];
+            const unsigned char cl = (k == 0) ? lo : 0x80;
+            const unsigned char ch = (k == 0) ? hi : 0xBF;
+            if (cc < cl || cc > ch) {
+                ok = false;
+                break;
+            }
+            got++;
+        }
+        if (ok) {
+            out.append(s, i, (size_t)need + 1);
+            i += (size_t)need + 1;
+        } else {
+            out += "\xEF\xBF\xBD";
+            i += 1 + (size_t)got;
+        }
+    }
+    s.swap(out);
+}
+
 static void detokenize_tokens(const math_ocr_context * ctx, const std::vector<int> & tokens, size_t start_idx,
                               std::string & out) {
     out.clear();
@@ -1738,6 +1872,7 @@ static void detokenize_tokens(const math_ocr_context * ctx, const std::vector<in
         }
     }
     // Trim leading/trailing ASCII spaces
+    if (ctx->byte_level_bpe) sanitize_utf8(out);
     while (!out.empty() && out.front() == ' ') out.erase(out.begin());
     while (!out.empty() && out.back() == ' ') out.pop_back();
 }
@@ -1773,11 +1908,12 @@ static const char * recognize_image(math_ocr_context * ctx, const float * pixels
         if (fp) fclose(fp);
         if (rgb.empty()) return nullptr;
     } else {
-        preprocess_image(ctx->hparams, n_channels, pixels, width, height, rgb, bytes, channels);
+        preprocess_image(ctx->hparams, n_channels, pixels, width, height, rgb, bytes, channels, ctx->image_resample);
     }
     if (bench)
         fprintf(stderr, "[math_ocr-bench] preprocess: %.1f ms\n",
                 std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - tb0).count());
+    if (ctx->diff_capture) ctx->diff_input = rgb;
 
     // Encoder (ggml graph — fast)
     fprintf(stderr, "math_ocr: about to run encoder S=%d\n", S);
@@ -2102,4 +2238,126 @@ const char * math_ocr_decode_batch_crop(math_ocr_context * ctx, int crop_idx, in
 
     if (out_len) *out_len = (int)ctx->result_buf.size();
     return ctx->result_buf.c_str();
+}
+
+
+// ---------------------------------------------------------------------------
+// Per-stage parity diff against a tools/dump_trocr_medieval_reference.py archive
+// ---------------------------------------------------------------------------
+extern "C" int math_ocr_diff(math_ocr_context * ctx, const char * ref_path) {
+    if (!ctx || !ref_path) return 1;
+    if (!ctx->diff_capture) {
+        fprintf(stderr, "math_ocr_diff: MATH_OCR_DIFF_REF was not set when the context was loaded\n");
+        return 1;
+    }
+    crispembed_diff::Ref ref;
+    if (!ref.load(ref_path)) return 1;
+    int failures = 0;
+    auto check = [&](const std::string & name, const float * data, size_t n, int row_dim = -1) {
+        if (!ref.has(name)) {
+            fprintf(stderr, "trocr-diff: reference is missing '%s'\n", name.c_str());
+            failures++;
+            return;
+        }
+        if (!data || n == 0) {
+            fprintf(stderr, "trocr-diff: native capture for '%s' is empty\n", name.c_str());
+            failures++;
+            return;
+        }
+        auto r = ref.compare(name, data, n, row_dim);
+        const bool pass = r.is_pass(0.999f);
+        printf("%-18s cos_min=%.7f cos_global=%.7f max_abs=%.3e rms=%.3e mine=%.4g ref=%.4g %s\n", name.c_str(),
+               r.cos_min, r.cos_global, r.max_abs, r.rms, r.mine_norm, r.ref_norm, pass ? "PASS" : "FAIL");
+        if (!pass) failures++;
+    };
+
+    const int nc = ctx->patch_proj_w ? (int)(ggml_nelements(ctx->patch_proj_w) / ctx->hparams.enc_hidden) /
+                                           (ctx->hparams.patch_size * ctx->hparams.patch_size)
+                                     : 3;
+    const size_t input_n = (size_t)nc * ctx->hparams.image_size * ctx->hparams.image_size;
+    check("input_image", ctx->diff_input.data(), std::min(input_n, ctx->diff_input.size()));
+    check("enc_embed", ctx->diff_embed.data(), ctx->diff_embed.size());
+    for (int il = 0; il < ctx->hparams.enc_layers; il++) {
+        char nm[32];
+        snprintf(nm, sizeof(nm), "enc_layer_%d", il);
+        check(nm, ctx->diff_enc_layers[(size_t)il].data(), ctx->diff_enc_layers[(size_t)il].size());
+    }
+    check("enc_output", ctx->enc_out.data(), ctx->enc_out.size());
+    for (int li = 0; li < ctx->hparams.dec_layers; li++) {
+        char nm[32];
+        snprintf(nm, sizeof(nm), "cross_k_%d", li);
+        check(nm, ctx->diff_cross_k[(size_t)li].data(), ctx->diff_cross_k[(size_t)li].size());
+        snprintf(nm, sizeof(nm), "cross_v_%d", li);
+        check(nm, ctx->diff_cross_v[(size_t)li].data(), ctx->diff_cross_v[(size_t)li].size());
+    }
+    for (size_t s = 0; s < ctx->diff_step_logits.size(); s++) {
+        char nm[32];
+        snprintf(nm, sizeof(nm), "step%zu_logits", s);
+        check(nm, ctx->diff_step_logits[s].data(), ctx->diff_step_logits[s].size());
+        if (s < ctx->diff_step_layers.size()) {
+            for (int li = 0; li < ctx->hparams.dec_layers; li++) {
+                snprintf(nm, sizeof(nm), "step%zu_dec%d", s, li);
+                const auto & lv = ctx->diff_step_layers[s][(size_t)li];
+                check(nm, lv.data(), lv.size());
+            }
+        }
+    }
+
+    const std::string expected = ref.meta("trocr.decoded");
+    if (!expected.empty()) {
+        const bool match = expected == ctx->result_buf;
+        printf("decoded_vs_ref     mine=%s ref=%s %s\n", ctx->result_buf.c_str(), expected.c_str(),
+               match ? "PASS" : "FAIL");
+        if (!match) failures++;
+    }
+
+    // Token sequence identity (start token + generated tokens before EOS/pad)
+    const std::string ref_tok = ref.meta("trocr.tokens");
+    if (!ref_tok.empty()) {
+        std::vector<int> rt;
+        const char * p = ref_tok.c_str();
+        while (*p) {
+            char * end = nullptr;
+            long v = strtol(p, &end, 10);
+            if (end == p) break;
+            rt.push_back((int)v);
+            p = end;
+            while (*p == ',' || *p == ' ') p++;
+        }
+        size_t mm = 0;
+        const size_t nn = std::max(rt.size(), ctx->diff_tokens.size());
+        for (size_t i = 0; i < nn; i++) {
+            int a = i < ctx->diff_tokens.size() ? ctx->diff_tokens[i] : -999;
+            int b = i < rt.size() ? rt[i] : -999;
+            if (a != b) mm++;
+        }
+        printf("tokens_vs_ref      mismatches=%zu/%zu PASS=%d %s\n", mm, nn, mm == 0 ? 1 : 0,
+               mm == 0 ? "PASS" : "FAIL");
+        if (mm != 0) failures++;
+    }
+
+    // Raw logits argmax identity over all decode steps
+    {
+        size_t mismatches = 0, steps = 0;
+        for (size_t s = 0; s < ctx->diff_step_logits.size(); s++) {
+            char nm[32];
+            snprintf(nm, sizeof(nm), "step%zu_logits", s);
+            auto rl = ref.get_f32(nm);
+            if (!rl.first || rl.second == 0) continue;
+            const int V = (int)std::min(rl.second, ctx->diff_step_logits[s].size());
+            if (V <= 0) continue;
+            const float * a = ctx->diff_step_logits[s].data();
+            const float * b = rl.first;
+            int am = 0, bm = 0;
+            for (int k = 1; k < V; k++) {
+                if (a[k] > a[am]) am = k;
+                if (b[k] > b[bm]) bm = k;
+            }
+            if (am != bm) mismatches++;
+            steps++;
+        }
+        printf("logits_argmax      mismatches=%zu/%zu %s\n", mismatches, steps, mismatches == 0 ? "PASS" : "FAIL");
+        if (mismatches != 0) failures++;
+    }
+    return failures;
 }
