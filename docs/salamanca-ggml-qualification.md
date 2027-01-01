@@ -29,3 +29,18 @@ python tools/salamanca_quant_audit.py source-f32.gguf trial-q8.gguf trial-tensor
 ```
 
 Use the receipt beside the quantizer logs and model-specific diff. An unaligned GGML row can force a type fallback. A higher-precision storage type alone provides no evidence that restoring that tensor improves output. Use restoration pairs on the same inputs to measure the effect.
+
+## Measured CPU results
+
+| Port | Q8_0 file bytes | Final logit cosine | Exact agreement with the pinned original |
+|---|---:|---:|---:|
+| ByT5 | 619,531,552 | 0.9999547601 minimum on matched histories | 5/5 generated token sequences |
+| CANINE | 126,879,360 | 0.999897599 over the complete logit vector | 52/52 threshold decisions |
+
+F32 and F16 agree with the original decisions or generated sequences for all tested cases. On the same held-input CLI probe, ByT5 Q8_0 produced the same stdout in 1.896 seconds versus 6.014 seconds at F32, including loading with warm file pages. On the same 52 inputs and two-thread Colab CPU, CANINE Q8_0 ran without stage taps in 19.060 seconds versus 29.980 seconds at F32. [ByT5 graph and receipts](https://github.com/CrispStrobe/CrispEmbed/pull/468) · [CANINE native summary](https://github.com/CrispStrobe/CrispEmbed/blob/44c785456613975556dd78caea43b772c77897b7/tests/results/salamanca-canine/20270101/native/summary.json)
+
+ByT5 Q8_0 retains 56 RMSNorm vectors and two learned relative-position bias tables in F32. Its 346,148,128-byte Q4_K-class variant changed one generated sequence despite a minimum teacher-forced cosine of 0.999776125. Restoring the 18 encoder FFN output matrices from Q4_0 to Q8_0 costs 54,853,632 bytes and improves encoder and logit cosine. The changed sequence persists.
+
+CANINE Q4_K keeps all decisions with final cosine 0.998010993 and maximum raw-logit error 2.434596. The eight width-96 hash embeddings are already stored at Q8_0 by the actual quantizer. Restoring the four final molecule-layer matrices to Q8_0 costs 3,538,944 bytes and improves the worst-stage cosine from 0.903384507 to 0.918685794 and raw-logit RMS error from 0.74257 to 0.60176. The maximum absolute error is 2.46490 after restoration. The F32 classifier head retains its exact payload in the audited variants.
+
+Q8_0 is the compact candidate supported by both development panels. Use independent folios and near-threshold controls before picking a default for CrispFolio.
