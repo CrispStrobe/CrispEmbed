@@ -1,0 +1,35 @@
+{
+  "date_utc": "2027-01-01",
+  "worker": "Colab CPU",
+  "cpu": "Intel Xeon CPU @ 2.20 GHz, x86_64",
+  "compiler": "GCC 13.3.0 (Ubuntu 24.04)",
+  "threads": 2,
+  "ggml_revision": "1954f130d2ba20a40cd026b321edb61603b67906",
+  "ggml_config": [
+    "GGML_NATIVE=OFF",
+    "GGML_OPENMP=OFF",
+    "CMAKE_BUILD_TYPE=Release"
+  ],
+  "compile_flags": [
+    "-std=c++17",
+    "-O3"
+  ],
+  "transformers": "4.57.6",
+  "weights_sha256": "6fecd146edea5865f484cb6c5ced7c7083daa275bbf1e2ea569688487c6dd50a",
+  "source_reference_sha256": "0a8ac8d42524ce7182952cfba6b0f9639d8be64dfaa633e51999d0f1fe7d272a",
+  "native_binary_sha256": "ba12c9f67e89d55a8a75a44c70a1115c785f0dc54697394b59de036a4148eada",
+  "panel_json_sha256": "3a8caa6331f32ef82cc6fcbb6a6be649bd827de5c2b203835d4a3e1262386f96",
+  "panel_tsv_sha256": "a2c0facc6f9a2f5ef06f7feeb845a1960e4035a8beab8de71db530e6a2be879d",
+  "native_code_sha256": {
+    "src/salamanca_canine.cpp": "c63050ce6e205aff8684ef238792038823446220c1fdc2318fee6e344d0b24c8",
+    "tools/salamanca_canine_main.cpp": "2d984f5a5e3ec33a06daf2d17aea379a32eccb715031b36720375d4e039cddfd"
+  },
+  "scope": "47 Bamberg development boundaries and five synthetic controls, no held-out editioning labels",
+  "tap_neutrality": "F32 and Q8_0 output TSVs are byte-identical with and without taps",
+  "audit_sha256": {
+    "q8_0.audit.json": "30a503cce9695f1a4a63c38d4830ed5556206890eea69d85b0562163cf177b5d",
+    "f16.audit.json": "955617a132109ce09fb30f2703c2564810814b9b229a4e6ecc3480b1c9ed9be7",
+    "q4_k.audit.json": "e341440952c7cf5258b26e0e02bb7ca5f0c6b078f0e6531e08f18ba911967ead",
+    "q4_molecule11_q8.audit.json": "ed56891b6cb03bfb794e780ff64e158be3cb2e23410309abdbd2baf6017453e6"
+  }
+}
