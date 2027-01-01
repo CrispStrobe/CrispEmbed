@@ -1,3 +1,22 @@
+## OCR integration — 1 January 2027
+
+Combined [Nuqta and Polish Tesseract](https://github.com/CrispStrobe/CrispEmbed/pull/389),
+[Hebrew and Persian line order](https://github.com/CrispStrobe/CrispEmbed/pull/401)
+and [Eynollah, Kraken and PAGE XML](https://github.com/CrispStrobe/CrispEmbed/pull/391)
+on ggml `1954f130d`. Engine 28 remains Waraqa. Eynollah uses selector 33
+with two explicit models. Nuqta uses unified stage 14. The RTL switch
+remains off by default. No model or consumer release was published here.
+
+At `2276fccdf` the [hosted build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/53164327588)
+includes model-free checks for PAGE XML, Kraken crops and RTL ordering.
+The [first build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/53164000675)
+exposed a missing dependency rule for the selector check and was superseded.
+The 85 workflow-selection checks passed after updating all path filters.
+Focused Python checks passed 130 cases across OCR and selector wiring.
+The optional OCR-D integration and PDF replay need additional dependencies.
+C++17 syntax checks covered the dispatcher, orchestrator, CLI, server,
+BLLA, Nuqta and both Eynollah engines. No fresh model inference was run.
+
 ## Arabic literal component POS and joint training
 
 Arabic v3 JSON now supplies POS labels for literal clitic splits through
