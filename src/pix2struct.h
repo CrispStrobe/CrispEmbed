@@ -42,6 +42,21 @@ int pix2struct_decode_step0(pix2struct_context * ctx, float * out_logits);
 /// Returns encoder output [n_patches, hidden_size].
 const float * pix2struct_encode_patches(pix2struct_context * ctx, const float * patches, int n_patches, int * out_dim);
 
+// Experimental ByT5 text candidate. Uses Pix2Struct's T5-style decoder.
+pix2struct_context * byt5_init(const char * model_path, int n_threads);
+int byt5_vocabulary_size(const pix2struct_context * ctx);
+
+// Single literal UTF-8 input of at most 511 bytes. Output has room for size + 1 IDs.
+// Returns the count including EOS, or -1. ByT5 added-token spellings are outside this literal path.
+int byt5_tokenize_utf8(const char * text, int size, int32_t * ids);
+
+// Returns encoder output [(size + 1), hidden_size] for the literal byte sequence.
+const float * byt5_encode_utf8(pix2struct_context * ctx, const char * text, int size, int * out_dim);
+
+// Run greedy decode on the current encoder output. Caller allocates max_tokens + 1 IDs.
+// The count includes the decoder start ID and any generated EOS. Returns -1 on failure.
+int byt5_generate_ids(pix2struct_context * ctx, int max_tokens, int32_t * out);
+
 #ifdef __cplusplus
 }
 #endif

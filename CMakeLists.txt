@@ -1960,6 +1960,9 @@ target_link_libraries(test-adair-diff PRIVATE crispembed)
 add_executable(test-pix2struct-diff tests/test_pix2struct_diff.cpp)
 target_link_libraries(test-pix2struct-diff PRIVATE crispembed)
 
+add_executable(test-byt5-diff tests/test_byt5_diff.cpp)
+target_link_libraries(test-byt5-diff PRIVATE crispembed)
+
 add_executable(test-lfm2-diff tests/test_lfm2_diff.cpp)
 target_link_libraries(test-lfm2-diff PRIVATE crispembed)
 

@@ -1,3 +1,14 @@
+## Salamanca ByT5 expansion candidate — 1 January 2027
+
+The [ByT5 text probe](docs/byt5-salamanca.md) reuses the Pix2Struct decoder
+and adds UTF-8 token input with bidirectional encoder relative bias. The
+asymmetric synthetic checkpoint matches all three generated sequences in
+both F32 CPU decoder modes. Maximum absolute encoder and first-logit
+differences are `1.20e-6` and `6.92e-6`. The initial probe generated the
+same IDs despite a `9.06e-2` encoder error. The training checkpoint and
+Dux expansion quality have separate qualification gates.
+[Receipts](docs/validation/byt5-salamanca/synthetic.json)
+
 ## OCR integration — 1 January 2027
 
 Combined [Nuqta and Polish Tesseract](https://github.com/CrispStrobe/CrispEmbed/pull/389),
