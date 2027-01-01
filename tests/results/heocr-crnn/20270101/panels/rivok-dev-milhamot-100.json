@@ -1,0 +1,811 @@
+{
+ "dataset": "Rivok/tesseract-heb-rivok-v2-lines",
+ "dataset_revision": "ec1c76b0170c6defd02a00a8d8c8600c90a197f0",
+ "licence": "CC-BY-SA-4.0",
+ "licence_note": "CC BY-SA 4.0 per the dataset card (https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines)",
+ "split": "dev/milhamot",
+ "selection": "first 100 dev/milhamot PNG lines in sorted path order (all 208 in the split available); real held-out dev lines for modern v1.1 (modern v1.1 was trained without the Rivok benchmark lines); note the dataset card says dev lines were not used for training either",
+ "credit": "Rivok Labs; transcriptions from Hebrew Wikisource contributors (CC BY-SA 4.0) of public-domain Wikimedia Commons scans",
+ "rows": [
+  {
+   "row_idx": 0,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l001.png",
+   "file": "p0005_l001.png",
+   "text": "(תהלה לאל)",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l001.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l001.gt.txt"
+  },
+  {
+   "row_idx": 1,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l003.png",
+   "file": "p0005_l003.png",
+   "text": "להם. כשלמה עטהו. ויוציא לאור תעלומה. ברוחו שמים שפרה.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l003.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l003.gt.txt"
+  },
+  {
+   "row_idx": 2,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l008.png",
+   "file": "p0005_l008.png",
+   "text": "תהו ואבני בהו. וישם אפל צלמות אבן שלמה. יבשת ידיו יצרו.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l008.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l008.gt.txt"
+  },
+  {
+   "row_idx": 3,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l009.png",
+   "file": "p0005_l009.png",
+   "text": "למען עשה כיום הזה מעשהו על פני תבל ארצה. ולהשביע לכל",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l009.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l009.gt.txt"
+  },
+  {
+   "row_idx": 4,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l011.png",
+   "file": "p0005_l011.png",
+   "text": "לעשות כל אשר יצוום. שמם משטרו בארץ. שם אותותם אותות.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l011.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l011.gt.txt"
+  },
+  {
+   "row_idx": 5,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l014.png",
+   "file": "p0005_l014.png",
+   "text": "חי. ואם המשחית הציבו באישיהם. על נדיבותו יקומו מיניהם. יבחר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l014.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l014.gt.txt"
+  },
+  {
+   "row_idx": 6,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l015.png",
+   "file": "p0005_l015.png",
+   "text": "לו אלהים מדבר מתוך המורכבות. הוא לבדו יאור באור פני מלך",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l015.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l015.gt.txt"
+  },
+  {
+   "row_idx": 7,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l021.png",
+   "file": "p0005_l021.png",
+   "text": "מאד מציאותו ומי יכילהו. שכל משכיל לא ישכילהו. עוצם התהלות",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l021.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l021.gt.txt"
+  },
+  {
+   "row_idx": 8,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l023.png",
+   "file": "p0005_l023.png",
+   "text": "מסולה. בקרוב איש להשתחוות לו יאות לו מאשר ירים קול דממה.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l023.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0005_l023.gt.txt"
+  },
+  {
+   "row_idx": 9,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0007_l007.png",
+   "file": "p0007_l007.png",
+   "text": "ממאמר ירמיה ע\"ה לחנניה בן עזור.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0007_l007.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0007_l007.gt.txt"
+  },
+  {
+   "row_idx": 10,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0007_l016.png",
+   "file": "p0007_l016.png",
+   "text": "עצם העולם או מצד משיגיו, טבעיים היו או למודיים, אן מצד הפועל,",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0007_l016.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0007_l016.gt.txt"
+  },
+  {
+   "row_idx": 11,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0008_l010.png",
+   "file": "p0008_l010.png",
+   "text": "נזר החכמים עטרת תפארת בעלי התורה הרב רבינו משה בר מיימון",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0008_l010.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0008_l010.gt.txt"
+  },
+  {
+   "row_idx": 12,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0008_l018.png",
+   "file": "p0008_l018.png",
+   "text": "בזאת החקירה אם היו צודקים, יהיה מה שיחשבו בו גנות שבח, רוצה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0008_l018.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0008_l018.gt.txt"
+  },
+  {
+   "row_idx": 13,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0008_l034.png",
+   "file": "p0008_l034.png",
+   "text": "ידעהו בסבותיו, וזה בטל. והוא אפשר שתהיינה בכאן מושכלות לא ישיגם",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0008_l034.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0008_l034.gt.txt"
+  },
+  {
+   "row_idx": 14,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0009_l006.png",
+   "file": "p0009_l006.png",
+   "text": "מושכלות ראשונות לבעלי העיון, כאמרו וירא אלהים את כל אשר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0009_l006.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0009_l006.gt.txt"
+  },
+  {
+   "row_idx": 15,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0009_l017.png",
+   "file": "p0009_l017.png",
+   "text": "שאין זה טענה עלינו, אם לא ביאר לנו חיוב היותו מהחלק ההוא.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0009_l017.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0009_l017.gt.txt"
+  },
+  {
+   "row_idx": 16,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0010_l004.png",
+   "file": "p0010_l004.png",
+   "text": "אלו החקירות הקשות, אבל ראוי שנשובח על השתדלותינו בחקירה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0010_l004.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0010_l004.gt.txt"
+  },
+  {
+   "row_idx": 17,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l022.png",
+   "file": "p0011_l022.png",
+   "text": "תעלומות סדור זה הספר, עד אשר לא נצטרך להזכיר הסבה בכל ענין.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l022.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l022.gt.txt"
+  },
+  {
+   "row_idx": 18,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l025.png",
+   "file": "p0011_l025.png",
+   "text": "בדברים ההם וזה אצלנו לשבע סבות. קצתם על צד החיוב, וזה אם",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l025.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l025.gt.txt"
+  },
+  {
+   "row_idx": 19,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l026.png",
+   "file": "p0011_l026.png",
+   "text": "מצד הענין ומצד המעיין אם מצד המעיין לבד. וקצתם על צד היותר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l026.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l026.gt.txt"
+  },
+  {
+   "row_idx": 20,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l030.png",
+   "file": "p0011_l030.png",
+   "text": "ואם בשתי חכמות, כמו שהעניינים הלמודיים תקדם ידיעתם בטבע",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l030.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0011_l030.gt.txt"
+  },
+  {
+   "row_idx": 21,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l012.png",
+   "file": "p0012_l012.png",
+   "text": "וזה כי בזה ירגיל ויחנך עצמו בחכמה ההיא עד שישוב לו בזה הדרך",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l012.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l012.gt.txt"
+  },
+  {
+   "row_idx": 22,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l026.png",
+   "file": "p0012_l026.png",
+   "text": "הסדור כונתינו למעיין מבוארת עם עמקה, לא שיסתיר ממנו עומק",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l026.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l026.gt.txt"
+  },
+  {
+   "row_idx": 23,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l034.png",
+   "file": "p0012_l034.png",
+   "text": "סבה גם כן שלא ישמיט מהם דבר מן המחבר ושיהיו מקומות דרושי",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l034.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l034.gt.txt"
+  },
+  {
+   "row_idx": 24,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l035.png",
+   "file": "p0012_l035.png",
+   "text": "המספר יותר ידועים. וזה המין מן הקדימה הוא מצד העניין והמעיין",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l035.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0012_l035.gt.txt"
+  },
+  {
+   "row_idx": 25,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l002.png",
+   "file": "p0013_l002.png",
+   "text": "אחת לבאר ממנה ענינים חלוקים. וכאשר הזדמן שיהיה הראות אמתת",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l002.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l002.gt.txt"
+  },
+  {
+   "row_idx": 26,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l004.png",
+   "file": "p0013_l004.png",
+   "text": "ראוי למחבר שיקדים הענין ההוא מזה הצד, ואם היה אפשר בו שיהיה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l004.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l004.gt.txt"
+  },
+  {
+   "row_idx": 27,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l007.png",
+   "file": "p0013_l007.png",
+   "text": "חלק מחלקי הסותר ובטול סותרו, ראוי שיקדים המחבר בטול הסותר לקיום",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l007.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l007.gt.txt"
+  },
+  {
+   "row_idx": 28,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l008.png",
+   "file": "p0013_l008.png",
+   "text": "החלק אשר יקיימהו כשיהיה אפשר לו זה, כמו שיחויב לרופא שישתדל להסיר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l008.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l008.gt.txt"
+  },
+  {
+   "row_idx": 29,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l021.png",
+   "file": "p0013_l021.png",
+   "text": "שיעתיקוהו אל הענינים הרפואיים מעט, עד שלא יהיה מרגיש בהם",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l021.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l021.gt.txt"
+  },
+  {
+   "row_idx": 30,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l022.png",
+   "file": "p0013_l022.png",
+   "text": "הרגש חזק. ולזה כאשר יראה המחבר דעות במעיין אשר יאמת הוא",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l022.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l022.gt.txt"
+  },
+  {
+   "row_idx": 31,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l027.png",
+   "file": "p0013_l027.png",
+   "text": "ממנו, בצד שלא ירגיש בו הרגש חזק, עד שיסור חליו וירפא. ולזה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l027.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l027.gt.txt"
+  },
+  {
+   "row_idx": 32,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l031.png",
+   "file": "p0013_l031.png",
+   "text": "עד שיעדרו כל המזונות אשר יזון בהם השרש ההוא, ואז יקל לו לעקור",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l031.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0013_l031.gt.txt"
+  },
+  {
+   "row_idx": 33,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l002.png",
+   "file": "p0014_l002.png",
+   "text": "המעיין על צד היותר טוב, וכמעט שהוא מחויב לפי מה שהקדמנו זכרו.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l002.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l002.gt.txt"
+  },
+  {
+   "row_idx": 34,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l008.png",
+   "file": "p0014_l008.png",
+   "text": "מבואר לפי הסבות הקודמות שאפשר היות שם שני ענינים ראוי להקדים",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l008.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l008.gt.txt"
+  },
+  {
+   "row_idx": 35,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l014.png",
+   "file": "p0014_l014.png",
+   "text": "והוא מבואר שאם עשינו הענין בהפך תפול השאלה גם כן. וממה שאין",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l014.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l014.gt.txt"
+  },
+  {
+   "row_idx": 36,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l019.png",
+   "file": "p0014_l019.png",
+   "text": "לו זה, ישען במאוחר מדבריו במה שהתבאר בקודם, ולזה לא ירחיב",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l019.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l019.gt.txt"
+  },
+  {
+   "row_idx": 37,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l020.png",
+   "file": "p0014_l020.png",
+   "text": "בו הבאור במקום ההוא. שאם הרחיב בו הבאור, עוד היה זה ממנו",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l020.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l020.gt.txt"
+  },
+  {
+   "row_idx": 38,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l022.png",
+   "file": "p0014_l022.png",
+   "text": "שלא יבינהו, או יבינהו בזולת כונת המחבר. ובהיות הענין כן, ראוי לך",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l022.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l022.gt.txt"
+  },
+  {
+   "row_idx": 39,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l024.png",
+   "file": "p0014_l024.png",
+   "text": "בסדור אשר סדרנוהו אנחנו, שאם לא נהגת בו זה המנהג, תבולבל",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l024.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l024.gt.txt"
+  },
+  {
+   "row_idx": 40,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l025.png",
+   "file": "p0014_l025.png",
+   "text": "בלבול חזק ברוב עניניו, והבלבול ההוא הוא ממה שלא יעלם ממך בעמדך",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l025.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l025.gt.txt"
+  },
+  {
+   "row_idx": 41,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l030.png",
+   "file": "p0014_l030.png",
+   "text": "למעיין בחכמות והרגיש בספקות ההם וקיומו בו עם זה הפנות התוריות",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l030.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0014_l030.gt.txt"
+  },
+  {
+   "row_idx": 42,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0015_l003.png",
+   "file": "p0015_l003.png",
+   "text": "והשני הוא בהודעת העתידות.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0015_l003.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0015_l003.gt.txt"
+  },
+  {
+   "row_idx": 43,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0015_l014.png",
+   "file": "p0015_l014.png",
+   "text": "מאויבי תחכמני מצותך כי לעולם היא לי:",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0015_l014.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0015_l014.gt.txt"
+  },
+  {
+   "row_idx": 44,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l003.png",
+   "file": "p0016_l003.png",
+   "text": "שיש מאופני ההראות לדעת דעת מאלו הדעות. פרק שלישי נזכור בו מה שיבוטל בו דעת",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l003.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l003.gt.txt"
+  },
+  {
+   "row_idx": 45,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l007.png",
+   "file": "p0016_l007.png",
+   "text": "בזה המקום. פרק שביעי נזכור בו דעות הקודמים בענין השארות השכל ההיולאני.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l007.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l007.gt.txt"
+  },
+  {
+   "row_idx": 46,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l009.png",
+   "file": "p0016_l009.png",
+   "text": "בו שלא ימצא באלו ההוראות מה שיקוים או יבוטל בה דעת מאלו קיום אמתי או בטול אמתי.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l009.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l009.gt.txt"
+  },
+  {
+   "row_idx": 47,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l014.png",
+   "file": "p0016_l014.png",
+   "text": "המושכלות אשר יקנם. פרק ארבעה עשר נישיר בו המעיינים בדברינו אל שאין ראוי",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l014.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l014.gt.txt"
+  },
+  {
+   "row_idx": 48,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l016.png",
+   "file": "p0016_l016.png",
+   "text": "פרק ראשון",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l016.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l016.gt.txt"
+  },
+  {
+   "row_idx": 49,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l018.png",
+   "file": "p0016_l018.png",
+   "text": "בעבור שהיה השכל היותר ראוי מחלקי הנפש שיחשב בו ההשארות",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l018.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l018.gt.txt"
+  },
+  {
+   "row_idx": 50,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l023.png",
+   "file": "p0016_l023.png",
+   "text": "האנושית הם ממשיגיו, ואין ראוי שנחקור ממשיגי הדבר קודם שנדע",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l023.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l023.gt.txt"
+  },
+  {
+   "row_idx": 51,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l028.png",
+   "file": "p0016_l028.png",
+   "text": "הקודמים אשר הם בלתי ישרות, ולא ימנעם מה שגדלו עליו והרגילו",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l028.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0016_l028.gt.txt"
+  },
+  {
+   "row_idx": 52,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l003.png",
+   "file": "p0017_l003.png",
+   "text": "בנושא, כאלו תאמר הנפש בכללה או חלק מחלקיה, כמו הנפש המדמה או",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l003.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l003.gt.txt"
+  },
+  {
+   "row_idx": 53,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l005.png",
+   "file": "p0017_l005.png",
+   "text": "ההכנה. - והדעת השנית היא דעת תמסטיוס והנמשכים אחריו, והוא",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l005.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l005.gt.txt"
+  },
+  {
+   "row_idx": 54,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l009.png",
+   "file": "p0017_l009.png",
+   "text": "הכנה וימצא לו כח על שישכיל מה שבכאן, ר\"ל אלו המושכלות",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l009.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l009.gt.txt"
+  },
+  {
+   "row_idx": 55,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l023.png",
+   "file": "p0017_l023.png",
+   "text": "יקל לנו יותר לבאר מהם מה שיש לו רושם בהגעת האמת בזאת החקירה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l023.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l023.gt.txt"
+  },
+  {
+   "row_idx": 56,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l027.png",
+   "file": "p0017_l027.png",
+   "text": "קרא אותו שכל היולאני, וזה ממה שיורה, כי ארסטוטלוס יראה שזאת",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l027.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l027.gt.txt"
+  },
+  {
+   "row_idx": 57,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l030.png",
+   "file": "p0017_l030.png",
+   "text": "ר\"ל השכל ההיולאני, שאינה דבר מהנמצאות, ודמה אותה מפני זה אל",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l030.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l030.gt.txt"
+  },
+  {
+   "row_idx": 58,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l031.png",
+   "file": "p0017_l031.png",
+   "text": "ההכנה אשר בלוח לקבל הכתיבה. וזה אשר השרישו ארסטוטלוס מענין",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l031.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0017_l031.gt.txt"
+  },
+  {
+   "row_idx": 59,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l006.png",
+   "file": "p0018_l006.png",
+   "text": "בכאן צורה נבדלת עומדת בעצמה אינה דבר מן הנמצאות. ואולם כאשר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l006.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l006.gt.txt"
+  },
+  {
+   "row_idx": 60,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l008.png",
+   "file": "p0018_l008.png",
+   "text": "שאינה דבר מהצורות הנמצאות, אבל היא כחיית עליהם ואינה העדר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l008.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l008.gt.txt"
+  },
+  {
+   "row_idx": 61,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l017.png",
+   "file": "p0018_l017.png",
+   "text": "מאחד משני פנים. אם שנניח שצורת ראובן, דרך משל, היתה נחבאת",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l017.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l017.gt.txt"
+  },
+  {
+   "row_idx": 62,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l024.png",
+   "file": "p0018_l024.png",
+   "text": "אשר יתהוה ממנו זה החמר. וכאשר היה שקר שתהיה נעתקת, הנה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l024.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l024.gt.txt"
+  },
+  {
+   "row_idx": 63,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l026.png",
+   "file": "p0018_l026.png",
+   "text": "מזה שתהיה נחבאת בחמר שלישי, וזה אל לא תכלית, עד שיתחייב מזה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l026.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l026.gt.txt"
+  },
+  {
+   "row_idx": 64,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l030.png",
+   "file": "p0018_l030.png",
+   "text": "היה זה כולו שקר, הנה יראה מזה כי זאת ההכנה אינה נבדלת ושהיא",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l030.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l030.gt.txt"
+  },
+  {
+   "row_idx": 65,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l033.png",
+   "file": "p0018_l033.png",
+   "text": "וזה כי מפני שהיא נבדלת לא יונח מציאותה עם החמר, ולזה לא תצטרך",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l033.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0018_l033.gt.txt"
+  },
+  {
+   "row_idx": 66,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l010.png",
+   "file": "p0019_l010.png",
+   "text": "מתים. אבל נרצה, כשנקרא זאת הצורה נבדלת, שלא תהיה פעולתה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l010.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l010.gt.txt"
+  },
+  {
+   "row_idx": 67,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l011.png",
+   "file": "p0019_l011.png",
+   "text": "בכלי גופיי כמו העניין בצורות ההיולאניות, וזה מבואאר למי שעיין בדברי",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l011.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l011.gt.txt"
+  },
+  {
+   "row_idx": 68,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l013.png",
+   "file": "p0019_l013.png",
+   "text": "רקים מהצורה הנבדלת, הנה לא תחויב מפני זה ההודאה בשהחמר אשר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l013.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l013.gt.txt"
+  },
+  {
+   "row_idx": 69,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l016.png",
+   "file": "p0019_l016.png",
+   "text": "באיש אחד יודעת ובאיש אחר סכלה, או טועה במה שהיתה יודעת באיש",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l016.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l016.gt.txt"
+  },
+  {
+   "row_idx": 70,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l019.png",
+   "file": "p0019_l019.png",
+   "text": "יודעת וטועה בדבר אחד. ובהיות הענין כן, הנה יחויב שתהיה זאת",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l019.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l019.gt.txt"
+  },
+  {
+   "row_idx": 71,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l035.png",
+   "file": "p0019_l035.png",
+   "text": "שתתרבה ברבוי הנושאים לה כאשר הונחה על האופן אשר זכר אלכסנדר.",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l035.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0019_l035.gt.txt"
+  },
+  {
+   "row_idx": 72,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l001.png",
+   "file": "p0020_l001.png",
+   "text": "ואולם כאשר הונחה על האופן אשר זכר תמסטיוס, לא יהיה אפשר בה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l001.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l001.gt.txt"
+  },
+  {
+   "row_idx": 73,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l002.png",
+   "file": "p0020_l002.png",
+   "text": "שתתרבה, כי העצמים הנבדלים לא יתרבו אלא אם יהיו מתחלפים",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l002.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l002.gt.txt"
+  },
+  {
+   "row_idx": 74,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l005.png",
+   "file": "p0020_l005.png",
+   "text": "והנה לדעת תמסטיוס גם כן פנים מההראות. - מהם, כי כבר יראה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l005.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l005.gt.txt"
+  },
+  {
+   "row_idx": 75,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l006.png",
+   "file": "p0020_l006.png",
+   "text": "כזאת ההכנה שהיא נבדלת, לפי שכבר תתחזק השגתה בעת חולשת",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l006.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l006.gt.txt"
+  },
+  {
+   "row_idx": 76,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l011.png",
+   "file": "p0020_l011.png",
+   "text": "ששכל הזקן יותר. ולזה יראה שתהיה זאת ההכנה נבדלת. - ומהם, שכבר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l011.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l011.gt.txt"
+  },
+  {
+   "row_idx": 77,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l012.png",
+   "file": "p0020_l012.png",
+   "text": "יראה בכחות המשיגות ההיולאניות שלא ישיגו רבוי הבלתי בעל תכלית,",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l012.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l012.gt.txt"
+  },
+  {
+   "row_idx": 78,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l020.png",
+   "file": "p0020_l020.png",
+   "text": "אשר כל אחד מהם הוא משפט על רבוי בלתי בעל תכלית. הנה גם",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l020.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l020.gt.txt"
+  },
+  {
+   "row_idx": 79,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l022.png",
+   "file": "p0020_l022.png",
+   "text": "ההכנה שהיא צורה ואינה הכנה גמורה כמו שיאמר אלכסנדר. וזה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l022.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l022.gt.txt"
+  },
+  {
+   "row_idx": 80,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l023.png",
+   "file": "p0020_l023.png",
+   "text": "שאנחנו נמצא השכל ההיולאני, עם היות מדרכו להשיג הצורות, הנה הוא",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l023.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l023.gt.txt"
+  },
+  {
+   "row_idx": 81,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l030.png",
+   "file": "p0020_l030.png",
+   "text": "הוא בעינו החום אשר במחמם, וזה מחוייב להם מפני קבלם הדבר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l030.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l030.gt.txt"
+  },
+  {
+   "row_idx": 82,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l033.png",
+   "file": "p0020_l033.png",
+   "text": "בה ההשגה והמושג דבר אחד בעינו, וזה שהמושכל אשר תשכילהו הוא",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l033.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0020_l033.gt.txt"
+  },
+  {
+   "row_idx": 83,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l001.png",
+   "file": "p0021_l001.png",
+   "text": "אשר הוא מין לא ימצאו ממנו שנים במספר, ואמנם יתרבה הטבע",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l001.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l001.gt.txt"
+  },
+  {
+   "row_idx": 84,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l007.png",
+   "file": "p0021_l007.png",
+   "text": "אותו אל אמיתתו, וכן העניין בשאר החושים, וזה מחוייב להם מצד קבלם מה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l007.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l007.gt.txt"
+  },
+  {
+   "row_idx": 85,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l008.png",
+   "file": "p0021_l008.png",
+   "text": "שיקבלוהו קבול היולאני באופן מה. ואולם בזאת ההכנה אשר בנו הוא בהפך,",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l008.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l008.gt.txt"
+  },
+  {
+   "row_idx": 86,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l011.png",
+   "file": "p0021_l011.png",
+   "text": "ומהם, שזאת ההכנה, מפני שנתעצמנו בה והיא הבדל לנו, יחויב שתהיה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l011.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l011.gt.txt"
+  },
+  {
+   "row_idx": 87,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l022.png",
+   "file": "p0021_l022.png",
+   "text": "בנו לקבל המושכלות. ולפי שמי שיקבל המושכלות הוא שכל, ראוי",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l022.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l022.gt.txt"
+  },
+  {
+   "row_idx": 88,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l025.png",
+   "file": "p0021_l025.png",
+   "text": "כמו שיחויב לדעת אלכסנדר, ואמר אלכסנדר גם כן בביאור, ר\"ל שזאת",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l025.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l025.gt.txt"
+  },
+  {
+   "row_idx": 89,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l026.png",
+   "file": "p0021_l026.png",
+   "text": "ההכנה תקבל המושכלות קיבול לא יתערב בו נושאה, ר\"ל הנפש המדמה או",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l026.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l026.gt.txt"
+  },
+  {
+   "row_idx": 90,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l027.png",
+   "file": "p0021_l027.png",
+   "text": "הנפש ככללה או איזה שהונח נושא לה, לפי שדעת אלכסנדר שאם היה",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l027.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l027.gt.txt"
+  },
+  {
+   "row_idx": 91,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l029.png",
+   "file": "p0021_l029.png",
+   "text": "לפי שאין מדרך הכח אשר לנושאה שיקבל כי אם הדברים הפרטיים,",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l029.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l029.gt.txt"
+  },
+  {
+   "row_idx": 92,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l030.png",
+   "file": "p0021_l030.png",
+   "text": "הנה תמנענה הצורה אשר לנושאה מלקבל צורה מן הצורות, כמו שהתבאר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l030.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0021_l030.gt.txt"
+  },
+  {
+   "row_idx": 93,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l004.png",
+   "file": "p0022_l004.png",
+   "text": "שתי אלו הדעות באופן. וכבר יראה יותר דעת בן רשד מדעת תמסטיוס",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l004.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l004.gt.txt"
+  },
+  {
+   "row_idx": 94,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l007.png",
+   "file": "p0022_l007.png",
+   "text": "יחויב למסטיוס שתהיה בכאן הכנה בעצם נבדל, ר\"ל ההכנה לקבל",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l007.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l007.gt.txt"
+  },
+  {
+   "row_idx": 95,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l016.png",
+   "file": "p0022_l016.png",
+   "text": "השכל ההיולאני, והשלמות האחרון אשר היה ראוי שיהיה יותר נכבד",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l016.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l016.gt.txt"
+  },
+  {
+   "row_idx": 96,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l017.png",
+   "file": "p0022_l017.png",
+   "text": "ממנו יהיה הווה ונפסד, לפי שהוא יראה שהמושכלות מתחדשות בשכל",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l017.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l017.gt.txt"
+  },
+  {
+   "row_idx": 97,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l026.png",
+   "file": "p0022_l026.png",
+   "text": "הנה מה שאמרו בה שהיא הווה, תקיים אותו הראייה השלישית מהראיות",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l026.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l026.gt.txt"
+  },
+  {
+   "row_idx": 98,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l032.png",
+   "file": "p0022_l032.png",
+   "text": "ואך על פי שלא ימצאו בזה האופן מהשלמות. והנה השלמנו המאמר",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l032.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l032.gt.txt"
+  },
+  {
+   "row_idx": 99,
+   "path": "dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l035.png",
+   "file": "p0022_l035.png",
+   "text": "שיטעון לקיים כל אחד מחלקי המותר, ואז יתאמת יותר ביטול הדעת",
+   "url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l035.png",
+   "label_url": "https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines/resolve/ec1c76b0170c6defd02a00a8d8c8600c90a197f0/dev/milhamot/1923_Milhamot_Hashem_1320559d/p0022_l035.gt.txt"
+  }
+ ]
+}

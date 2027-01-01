@@ -1753,6 +1753,191 @@ static const ModelEntry k_registry[] = {
       "heocr-handwriting-v1.4-q8_0.gguf",
       "HeOCR Hebrew handwriting line reader v1.4 Q8_0 (--ocr-engine heocr)", "41 MB", "apache-2.0",
       "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF" },
+    // HeOCR 48 px CRNN print family (heocr.crnn.line.v1; Apache-2.0), converted by
+    // models/convert-heocr-crnn-to-gguf.py (print v1.1 / modern v1.1 / literature v1.0 /
+    // pointed v2.0 / fullypointed v1.0 / table v1.2). Engine 32, gate CRISPEMBED_HEOCR_CRNN_OCR;
+    // unified -m arch heocr_crnn. F16 is the default alias, Q8_0 the conservative quant
+    // (tests/results/heocr-crnn/20270101/quant-sweep.json).
+    { "heocr-print", "heocr-print-v1.1-f16.gguf",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF/resolve/e1492d4e7881f4eb666a6552d0c2b5470f6a0dce/"
+      "heocr-print-v1.1-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 F16 (default, --ocr-engine heocr-crnn)", "29 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF" },
+    { "heocr-print-v1.1", "heocr-print-v1.1-f16.gguf",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF/resolve/e1492d4e7881f4eb666a6552d0c2b5470f6a0dce/"
+      "heocr-print-v1.1-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 F16 (default, --ocr-engine heocr-crnn)", "29 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF" },
+    { "heocr-print-f16", "heocr-print-v1.1-f16.gguf",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF/resolve/e1492d4e7881f4eb666a6552d0c2b5470f6a0dce/"
+      "heocr-print-v1.1-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 F16 (default, --ocr-engine heocr-crnn)", "29 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF" },
+    { "heocr-print-v1.1-f16", "heocr-print-v1.1-f16.gguf",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF/resolve/e1492d4e7881f4eb666a6552d0c2b5470f6a0dce/"
+      "heocr-print-v1.1-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 F16 (default, --ocr-engine heocr-crnn)", "29 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF" },
+    { "heocr-print-q8_0", "heocr-print-v1.1-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF/resolve/e1492d4e7881f4eb666a6552d0c2b5470f6a0dce/"
+      "heocr-print-v1.1-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 Q8_0 (--ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF" },
+    { "heocr-print-v1.1-q8_0", "heocr-print-v1.1-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF/resolve/e1492d4e7881f4eb666a6552d0c2b5470f6a0dce/"
+      "heocr-print-v1.1-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 Q8_0 (--ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-print-v1.1-GGUF" },
+    { "heocr-modern", "heocr-modern-v1.1-f16.gguf",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF/resolve/ad4de4cdde2dfd1dc02f9d60369b66fa78451e05/"
+      "heocr-modern-v1.1-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 F16 (default, --ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF" },
+    { "heocr-modern-v1.1", "heocr-modern-v1.1-f16.gguf",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF/resolve/ad4de4cdde2dfd1dc02f9d60369b66fa78451e05/"
+      "heocr-modern-v1.1-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 F16 (default, --ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF" },
+    { "heocr-modern-f16", "heocr-modern-v1.1-f16.gguf",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF/resolve/ad4de4cdde2dfd1dc02f9d60369b66fa78451e05/"
+      "heocr-modern-v1.1-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 F16 (default, --ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF" },
+    { "heocr-modern-v1.1-f16", "heocr-modern-v1.1-f16.gguf",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF/resolve/ad4de4cdde2dfd1dc02f9d60369b66fa78451e05/"
+      "heocr-modern-v1.1-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 F16 (default, --ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF" },
+    { "heocr-modern-q8_0", "heocr-modern-v1.1-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF/resolve/ad4de4cdde2dfd1dc02f9d60369b66fa78451e05/"
+      "heocr-modern-v1.1-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 Q8_0 (--ocr-engine heocr-crnn)", "9 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF" },
+    { "heocr-modern-v1.1-q8_0", "heocr-modern-v1.1-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF/resolve/ad4de4cdde2dfd1dc02f9d60369b66fa78451e05/"
+      "heocr-modern-v1.1-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v1.1 Q8_0 (--ocr-engine heocr-crnn)", "9 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-modern-v1.1-GGUF" },
+    { "heocr-literature", "heocr-literature-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF/resolve/3f816680ffa652e74a83984874a22038ab1dec1d/"
+      "heocr-literature-v1.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 F16 (default, --ocr-engine heocr-crnn)", "29 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF" },
+    { "heocr-literature-v1.0", "heocr-literature-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF/resolve/3f816680ffa652e74a83984874a22038ab1dec1d/"
+      "heocr-literature-v1.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 F16 (default, --ocr-engine heocr-crnn)", "29 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF" },
+    { "heocr-literature-f16", "heocr-literature-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF/resolve/3f816680ffa652e74a83984874a22038ab1dec1d/"
+      "heocr-literature-v1.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 F16 (default, --ocr-engine heocr-crnn)", "29 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF" },
+    { "heocr-literature-v1.0-f16", "heocr-literature-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF/resolve/3f816680ffa652e74a83984874a22038ab1dec1d/"
+      "heocr-literature-v1.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 F16 (default, --ocr-engine heocr-crnn)", "29 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF" },
+    { "heocr-literature-q8_0", "heocr-literature-v1.0-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF/resolve/3f816680ffa652e74a83984874a22038ab1dec1d/"
+      "heocr-literature-v1.0-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 Q8_0 (--ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF" },
+    { "heocr-literature-v1.0-q8_0", "heocr-literature-v1.0-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF/resolve/3f816680ffa652e74a83984874a22038ab1dec1d/"
+      "heocr-literature-v1.0-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 Q8_0 (--ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-literature-v1.0-GGUF" },
+    { "heocr-pointed", "heocr-pointed-v2.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF/resolve/dcdcf897573565b4cba90847afed2e8f6611a1cf/"
+      "heocr-pointed-v2.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v2.0 F16 (default, --ocr-engine heocr-crnn)", "30 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF" },
+    { "heocr-pointed-v2.0", "heocr-pointed-v2.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF/resolve/dcdcf897573565b4cba90847afed2e8f6611a1cf/"
+      "heocr-pointed-v2.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v2.0 F16 (default, --ocr-engine heocr-crnn)", "30 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF" },
+    { "heocr-pointed-f16", "heocr-pointed-v2.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF/resolve/dcdcf897573565b4cba90847afed2e8f6611a1cf/"
+      "heocr-pointed-v2.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v2.0 F16 (default, --ocr-engine heocr-crnn)", "30 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF" },
+    { "heocr-pointed-v2.0-f16", "heocr-pointed-v2.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF/resolve/dcdcf897573565b4cba90847afed2e8f6611a1cf/"
+      "heocr-pointed-v2.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v2.0 F16 (default, --ocr-engine heocr-crnn)", "30 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF" },
+    { "heocr-pointed-q8_0", "heocr-pointed-v2.0-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF/resolve/dcdcf897573565b4cba90847afed2e8f6611a1cf/"
+      "heocr-pointed-v2.0-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v2.0 Q8_0 (--ocr-engine heocr-crnn)", "18 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF" },
+    { "heocr-pointed-v2.0-q8_0", "heocr-pointed-v2.0-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF/resolve/dcdcf897573565b4cba90847afed2e8f6611a1cf/"
+      "heocr-pointed-v2.0-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v2.0 Q8_0 (--ocr-engine heocr-crnn)", "18 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-pointed-v2.0-GGUF" },
+    { "heocr-fullypointed", "heocr-fullypointed-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF/resolve/b541b51062848132fac64fc8ea5af867978c0541/"
+      "heocr-fullypointed-v1.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 F16 (default, --ocr-engine heocr-crnn)", "30 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF" },
+    { "heocr-fullypointed-v1.0", "heocr-fullypointed-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF/resolve/b541b51062848132fac64fc8ea5af867978c0541/"
+      "heocr-fullypointed-v1.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 F16 (default, --ocr-engine heocr-crnn)", "30 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF" },
+    { "heocr-fullypointed-f16", "heocr-fullypointed-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF/resolve/b541b51062848132fac64fc8ea5af867978c0541/"
+      "heocr-fullypointed-v1.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 F16 (default, --ocr-engine heocr-crnn)", "30 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF" },
+    { "heocr-fullypointed-v1.0-f16", "heocr-fullypointed-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF/resolve/b541b51062848132fac64fc8ea5af867978c0541/"
+      "heocr-fullypointed-v1.0-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 F16 (default, --ocr-engine heocr-crnn)", "30 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF" },
+    { "heocr-fullypointed-q8_0", "heocr-fullypointed-v1.0-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF/resolve/b541b51062848132fac64fc8ea5af867978c0541/"
+      "heocr-fullypointed-v1.0-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 Q8_0 (--ocr-engine heocr-crnn)", "18 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF" },
+    { "heocr-fullypointed-v1.0-q8_0", "heocr-fullypointed-v1.0-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF/resolve/b541b51062848132fac64fc8ea5af867978c0541/"
+      "heocr-fullypointed-v1.0-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v1.0 Q8_0 (--ocr-engine heocr-crnn)", "18 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-fullypointed-v1.0-GGUF" },
+    { "heocr-table", "heocr-table-v1.2-f16.gguf",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF/resolve/7b8800ac1618a55a36a43355a1a3aefdf2192e91/"
+      "heocr-table-v1.2-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.2 F16 (default, --ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF" },
+    { "heocr-table-v1.2", "heocr-table-v1.2-f16.gguf",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF/resolve/7b8800ac1618a55a36a43355a1a3aefdf2192e91/"
+      "heocr-table-v1.2-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.2 F16 (default, --ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF" },
+    { "heocr-table-f16", "heocr-table-v1.2-f16.gguf",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF/resolve/7b8800ac1618a55a36a43355a1a3aefdf2192e91/"
+      "heocr-table-v1.2-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.2 F16 (default, --ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF" },
+    { "heocr-table-v1.2-f16", "heocr-table-v1.2-f16.gguf",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF/resolve/7b8800ac1618a55a36a43355a1a3aefdf2192e91/"
+      "heocr-table-v1.2-f16.gguf",
+      "HeOCR 48 px CRNN line reader v1.2 F16 (default, --ocr-engine heocr-crnn)", "16 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF" },
+    { "heocr-table-q8_0", "heocr-table-v1.2-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF/resolve/7b8800ac1618a55a36a43355a1a3aefdf2192e91/"
+      "heocr-table-v1.2-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v1.2 Q8_0 (--ocr-engine heocr-crnn)", "9 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF" },
+    { "heocr-table-v1.2-q8_0", "heocr-table-v1.2-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF/resolve/7b8800ac1618a55a36a43355a1a3aefdf2192e91/"
+      "heocr-table-v1.2-q8_0.gguf",
+      "HeOCR 48 px CRNN line reader v1.2 Q8_0 (--ocr-engine heocr-crnn)", "9 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-table-v1.2-GGUF" },
     // HeOCR Hebrew handwriting mobile line reader (HeOCR/heocr-reader-handwriting-mobile
     // v1.0, 7.32M, Apache-2.0, HTR-VT + CTC, 4 layers 256d): converted by the
     // generalised models/convert-heocr-to-gguf.py (per-channel int8 DequantizeLinear

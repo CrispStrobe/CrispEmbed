@@ -4448,6 +4448,9 @@ OCR_ENGINE_PYLAIA = 30
 # Muharaf Arabic handwriting line CTC needs CRISPEMBED_MUHARAF_OCR=1.
 OCR_ENGINE_MUHARAF = 31
 
+# HeOCR 48 px CRNN Hebrew print line readers need CRISPEMBED_HEOCR_CRNN_OCR=1.
+OCR_ENGINE_HEOCR_CRNN = 32
+
 
 class _CrispOcrStage(ctypes.Structure):
     """Exact native stage layout; engine20 is Qwen3.5, engine21 is gated OvisOCR2, engine22 gated OvisOCR3, engine24 gated TeleOCR."""

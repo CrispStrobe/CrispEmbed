@@ -381,8 +381,11 @@ pub const CRISPEMBED_OCR_ENGINE_HEOCR: c_int = 29;
 pub const CRISPEMBED_OCR_ENGINE_PYLAIA: c_int = 30;
 /// Muharaf Arabic handwriting line OCR stage (needs `CRISPEMBED_MUHARAF_OCR=1`).
 pub const CRISPEMBED_OCR_ENGINE_MUHARAF: c_int = 31;
+
+/// HeOCR 48 px CRNN Hebrew print line readers (needs `CRISPEMBED_HEOCR_CRNN_OCR=1`).
+pub const CRISPEMBED_OCR_ENGINE_HEOCR_CRNN: c_int = 32;
 /// One past the highest assigned selector.
-pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 32;
+pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 33;
 
 /// One fully-specified OCR pipeline stage (full per-stage builder). Field order
 /// must match `crispembed_ocr_stage` in crispembed.h exactly.

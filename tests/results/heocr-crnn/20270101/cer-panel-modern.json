@@ -1,0 +1,54 @@
+{
+ "label": "modern-v1.1-rivok-dev-milhamot-100",
+ "model": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/gguf/heocr-modern-v1.1-f16.gguf",
+ "manifest": "tests/results/heocr-crnn/20270101/panels/rivok-dev-milhamot-100.json",
+ "dataset": "Rivok/tesseract-heb-rivok-v2-lines",
+ "dataset_revision": null,
+ "licence": "CC-BY-SA-4.0",
+ "split": "dev/milhamot",
+ "lines": 100,
+ "normalization": {
+  "raw": "NFC source and hypothesis, trailing whitespace stripped",
+  "norm": "NFC, Hebrew points/cantillation U+0591..U+05BD/U+05BF/U+05C1/U+05C2/U+05C4/U+05C5/U+05C7 removed, Unicode punctuation removed, whitespace collapsed"
+ },
+ "raw": {
+  "lines": 100,
+  "exact": 38,
+  "exact_rate": 0.38,
+  "char_edits": 306,
+  "ref_chars": 5687,
+  "cer_micro": 0.05380692808158959,
+  "cer_macro": 0.05239241582982915,
+  "word_edits": 166,
+  "ref_words": 1091,
+  "wer_micro": 0.152153987167736,
+  "wer_macro": 0.1521307287483758
+ },
+ "norm": {
+  "lines": 100,
+  "exact": 42,
+  "exact_rate": 0.42,
+  "char_edits": 111,
+  "ref_chars": 5534,
+  "cer_micro": 0.02005782435851102,
+  "cer_macro": 0.019610339417108835,
+  "word_edits": 107,
+  "ref_words": 1088,
+  "wer_micro": 0.09834558823529412,
+  "wer_macro": 0.0984760043877691
+ },
+ "timing": {
+  "wall_s": 109.29896116256714,
+  "total_ms_sum": 107965.36300000001,
+  "mean_ms_per_line": 1079.65363,
+  "max_ms": 6255.854
+ },
+ "confidence": {
+  "mean": 0.9542958062699997,
+  "accepted": 89,
+  "rejected_below_min_confidence": 11
+ },
+ "conventions": {
+  "0": 100
+ }
+}

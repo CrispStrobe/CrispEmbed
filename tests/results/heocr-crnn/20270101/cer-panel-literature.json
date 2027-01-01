@@ -1,0 +1,54 @@
+{
+ "label": "literature-v1.0-ia-commons-100",
+ "model": "/Volumes/PortableSSD/mac-offload/work/heocr-crnn-scratch/gguf/heocr-literature-v1.0-f16.gguf",
+ "manifest": "tests/results/heocr-crnn/20270101/panels/print-ia-commons-100.json",
+ "dataset": "HeOCR/hebrew-print-line-pairs",
+ "dataset_revision": "lines100_ia_commons",
+ "licence": "CC-BY-SA-4.0",
+ "split": "train",
+ "lines": 100,
+ "normalization": {
+  "raw": "NFC source and hypothesis, trailing whitespace stripped",
+  "norm": "NFC, Hebrew points/cantillation U+0591..U+05BD/U+05BF/U+05C1/U+05C2/U+05C4/U+05C5/U+05C7 removed, Unicode punctuation removed, whitespace collapsed"
+ },
+ "raw": {
+  "lines": 100,
+  "exact": 89,
+  "exact_rate": 0.89,
+  "char_edits": 11,
+  "ref_chars": 3702,
+  "cer_micro": 0.002971366828741221,
+  "cer_macro": 0.0030433715600677734,
+  "word_edits": 11,
+  "ref_words": 764,
+  "wer_micro": 0.014397905759162303,
+  "wer_macro": 0.01498302574618364
+ },
+ "norm": {
+  "lines": 100,
+  "exact": 98,
+  "exact_rate": 0.98,
+  "char_edits": 2,
+  "ref_chars": 3543,
+  "cer_micro": 0.0005644933672029354,
+  "cer_macro": 0.00045918367346938773,
+  "word_edits": 2,
+  "ref_words": 762,
+  "wer_micro": 0.0026246719160104987,
+  "wer_macro": 0.0021929824561403508
+ },
+ "timing": {
+  "wall_s": 74.18841814994812,
+  "total_ms_sum": 72975.59199999998,
+  "mean_ms_per_line": 729.7559199999997,
+  "max_ms": 2211.244
+ },
+ "confidence": {
+  "mean": 0.9730138892199993,
+  "accepted": 100,
+  "rejected_below_min_confidence": 0
+ },
+ "conventions": {
+  "0": 100
+ }
+}

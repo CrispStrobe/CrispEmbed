@@ -369,6 +369,7 @@ list(APPEND CRISPEMBED_SOURCES src/pplcnet_orientation.cpp)
 list(APPEND CRISPEMBED_SOURCES src/easyocr_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/waraqa_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/heocr_ocr.cpp)
+list(APPEND CRISPEMBED_SOURCES src/heocr_crnn_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/pylaia_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/muharaf_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/easyocr_layout.cpp)
@@ -416,7 +417,7 @@ if(NOT MSVC)
     # Waraqa embeds the same OpenCV uint8 cubic/area resize arithmetic.
     set_source_files_properties(src/waraqa_ocr.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
     # HeOCR embeds Pillow bilinear resize fixed-point arithmetic and torch-style floats.
-    set_source_files_properties(src/heocr_ocr.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+    set_source_files_properties(src/heocr_ocr.cpp src/heocr_crnn_ocr.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
     # PyLaia embeds Pillow LANCZOS fixed-point resize and PyTorch-ordered LSTM gates.
     set_source_files_properties(src/pylaia_ocr.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
     # Muharaf embeds the same Pillow bilinear resize and sinusoidal/torch float math.
@@ -732,6 +733,14 @@ target_link_libraries(test-heocr PRIVATE crispembed)
 add_executable(test-heocr-diff tests/test_heocr_diff.cpp)
 target_include_directories(test-heocr-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-heocr-diff PRIVATE crispembed)
+
+add_executable(test-heocr-crnn tests/test_heocr_crnn.cpp)
+target_include_directories(test-heocr-crnn PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-heocr-crnn PRIVATE crispembed)
+
+add_executable(test-heocr-crnn-diff tests/test_heocr_crnn_diff.cpp)
+target_include_directories(test-heocr-crnn-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-heocr-crnn-diff PRIVATE crispembed)
 
 add_executable(test-pylaia tests/test_pylaia.cpp)
 target_include_directories(test-pylaia PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)

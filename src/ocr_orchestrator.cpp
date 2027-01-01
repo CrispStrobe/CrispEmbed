@@ -38,6 +38,7 @@
 #include "heocr_ocr.h"
 #include "pylaia_ocr.h"
 #include "muharaf_ocr.h"
+#include "heocr_crnn_ocr.h"
 #include "ocr_detect.h"
 #include "ppocrv6_det.h"
 #include "ppocrv6_ocr.h"
@@ -382,20 +383,22 @@ struct context {
     ppocrv6_det::context * tess_ppdet = nullptr; // PP-OCRv6 detection for the tesseract engine (CJK line boxes)
     tesseract_lstm_context * tess = nullptr;     // Tesseract-LSTM line recognizer
     std::vector<tesseract_lstm_context *> tess_workers;
-    ocr_detect::context * parseq_det = nullptr;  // DBNet detection for the parseq engine
-    parseq_ocr_context * parseq = nullptr;       // PARSeq scene-text recognizer (per-char conf)
-    ocr_detect::context * waraqa_det = nullptr;  // DBNet detection for the waraqa engine
-    ocr_detect::context * heocr_det = nullptr;   // DBNet detection for the heocr engine
-    ocr_detect::context * pylaia_det = nullptr;  // DBNet detection for the pylaia engine
-    ocr_detect::context * muharaf_det = nullptr; // DBNet detection for the muharaf engine
-    waraqa_ocr_context * waraqa = nullptr;       // Waraqa v1 Arabic line CTC recognizer
-    heocr_ocr_context * heocr = nullptr;         // HeOCR Hebrew line reader
-    pylaia_ocr_context * pylaia = nullptr;       // PyLaia HOME-Alcar medieval Latin line reader
-    muharaf_ocr_context * muharaf = nullptr;     // Muharaf Arabic handwriting line reader
-    scan_cleanup_ctx * clean1 = nullptr;         // tier-1 classical (model = NULL)
-    scan_cleanup_ctx * clean2 = nullptr;         // tier-2 NAFNet (model = nafnet_model)
-    text_sr_context * sr = nullptr;              // NAFNet-SR (low-DPI upscale)
-    pan_sr_context * pan = nullptr;              // PAN 4x SR (alternative upscaler)
+    ocr_detect::context * parseq_det = nullptr;     // DBNet detection for the parseq engine
+    parseq_ocr_context * parseq = nullptr;          // PARSeq scene-text recognizer (per-char conf)
+    ocr_detect::context * waraqa_det = nullptr;     // DBNet detection for the waraqa engine
+    ocr_detect::context * heocr_det = nullptr;      // DBNet detection for the heocr engine
+    ocr_detect::context * pylaia_det = nullptr;     // DBNet detection for the pylaia engine
+    ocr_detect::context * muharaf_det = nullptr;    // DBNet detection for the muharaf engine
+    ocr_detect::context * heocr_crnn_det = nullptr; // DBNet detection for the heocr_crnn engine
+    waraqa_ocr_context * waraqa = nullptr;          // Waraqa v1 Arabic line CTC recognizer
+    heocr_ocr_context * heocr = nullptr;            // HeOCR Hebrew line reader
+    pylaia_ocr_context * pylaia = nullptr;          // PyLaia HOME-Alcar medieval Latin line reader
+    muharaf_ocr_context * muharaf = nullptr;        // Muharaf Arabic handwriting line reader
+    heocr_crnn_context * heocr_crnn = nullptr;      // HeOCR 48 px CRNN Hebrew print line reader
+    scan_cleanup_ctx * clean1 = nullptr;            // tier-1 classical (model = NULL)
+    scan_cleanup_ctx * clean2 = nullptr;            // tier-2 NAFNet (model = nafnet_model)
+    text_sr_context * sr = nullptr;                 // NAFNet-SR (low-DPI upscale)
+    pan_sr_context * pan = nullptr;                 // PAN 4x SR (alternative upscaler)
     enum { SR_NONE, SR_NAFNET, SR_PAN } sr_kind = SR_NONE;
 #if CRISPEMBED_HAS_LID
     text_lid_context * lid = nullptr; // text LID for language routing
@@ -1855,6 +1858,62 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         stbi_image_free(rgb);
         return results;
     }
+    case engine::heocr_crnn: {
+        // DBNet detection (model_a) + HeOCR 48 px CRNN Hebrew print line
+        // recognition (model_b). Each detected region is cropped (RGB) and
+        // recognized in turn; greedy CTC with the upstream clean-up.
+        if (!core_env::on("CRISPEMBED_HEOCR_CRNN_OCR")) {
+            ctx->stage_error = "heocr_crnn engine requires CRISPEMBED_HEOCR_CRNN_OCR=1";
+            return {};
+        }
+        if (!ctx->heocr_crnn_det) {
+            if (st.model_a.empty() || st.model_b.empty()) {
+                fprintf(stderr, "ocr_orchestrator: heocr-crnn stage missing models (model_a=det, model_b=line)\n");
+                return {};
+            }
+            if (!ocr_detect::load(&ctx->heocr_crnn_det, st.model_a.c_str(), ctx->n_threads)) {
+                fprintf(stderr, "ocr_orchestrator: heocr-crnn detection load failed\n");
+                ctx->heocr_crnn_det = nullptr;
+                return {};
+            }
+        }
+        if (!ctx->heocr_crnn) {
+            ctx->heocr_crnn = heocr_crnn_init(st.model_b.c_str(), ctx->n_threads);
+            if (!ctx->heocr_crnn) {
+                fprintf(stderr, "ocr_orchestrator: heocr-crnn load failed: %s\n", st.model_b.c_str());
+                return {};
+            }
+        }
+        auto boxes = ocr_detect::detect_file_ex(ctx->heocr_crnn_det, path, geometry);
+        if (boxes.empty()) return {};
+        int w = 0, h = 0, c = 0;
+        unsigned char * rgb = stbi_load(path, &w, &h, &c, 3);
+        if (!rgb) return {};
+        std::vector<ocr_pipeline::ocr_result> results;
+        results.reserve(boxes.size());
+        const int pad = 2;
+        for (auto & b : boxes) {
+            int cw = 0, chh = 0;
+            auto crop = ocr_crop::extract(rgb, w, h, 3, (int)b.x, (int)b.y, (int)b.w, (int)b.h, pad, &cw, &chh);
+            if (crop.empty()) continue;
+            int len = 0;
+            const char * t = heocr_crnn_recognize(ctx->heocr_crnn, crop.data(), cw, chh, 3, &len);
+            if (!t || len <= 0) continue;
+            ocr_pipeline::ocr_result r;
+            r.box = b;
+            float conf = heocr_crnn_last_confidence(ctx->heocr_crnn);
+            int n_conf = 0;
+            const float * char_conf = heocr_crnn_last_confidences(ctx->heocr_crnn, &n_conf);
+            if (conf <= 0.0f) conf = b.score;
+            if (char_conf && n_conf > 0) r.char_conf.assign(char_conf, char_conf + n_conf);
+            r.confidence = conf;
+            r.rec_confidence = conf;
+            r.text = std::string(t, len);
+            if (!r.text.empty()) results.push_back(std::move(r));
+        }
+        stbi_image_free(rgb);
+        return results;
+    }
     case engine::pylaia: {
         // DBNet detection (model_a) + PyLaia HOME-Alcar medieval Latin line
         // recognition (model_b). Each detected region is cropped (RGB) and
@@ -2822,6 +2881,8 @@ static const char * engine_name(engine e) {
         return "pylaia";
     case engine::muharaf:
         return "muharaf";
+    case engine::heocr_crnn:
+        return "heocr-crnn";
     case engine::olmocr:
         return "olmocr";
     default:
@@ -3215,6 +3276,8 @@ void free(context * ctx) {
     if (ctx->pylaia) pylaia_ocr_free(ctx->pylaia);
     if (ctx->muharaf_det) ocr_detect::free(ctx->muharaf_det);
     if (ctx->muharaf) muharaf_ocr_free(ctx->muharaf);
+    if (ctx->heocr_crnn_det) ocr_detect::free(ctx->heocr_crnn_det);
+    if (ctx->heocr_crnn) heocr_crnn_free(ctx->heocr_crnn);
     if (ctx->clean1) scan_cleanup_free(ctx->clean1);
     if (ctx->clean2) scan_cleanup_free(ctx->clean2);
     if (ctx->sr) text_sr_free(ctx->sr);

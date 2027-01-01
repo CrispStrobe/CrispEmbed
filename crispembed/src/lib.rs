@@ -3240,6 +3240,9 @@ pub const OCR_ENGINE_HEOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_HEOCR;
 pub const OCR_ENGINE_PYLAIA: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_PYLAIA;
 /// Muharaf Arabic handwriting line OCR (`CRISPEMBED_MUHARAF_OCR=1`).
 pub const OCR_ENGINE_MUHARAF: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_MUHARAF;
+
+/// HeOCR 48 px CRNN Hebrew print line readers (`CRISPEMBED_HEOCR_CRNN_OCR=1`).
+pub const OCR_ENGINE_HEOCR_CRNN: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_HEOCR_CRNN;
 /// One past the highest stage selector this binding knows.
 pub const OCR_ENGINE_COUNT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_COUNT;
 

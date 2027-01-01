@@ -4212,6 +4212,9 @@ const int crispOcrEnginePylaia = 30;
 /// Muharaf Arabic handwriting line CTC (CRISPEMBED_MUHARAF_OCR=1, DBNet + line GGUF).
 const int crispOcrEngineMuharaf = 31;
 
+/// HeOCR 48 px CRNN Hebrew print line readers (CRISPEMBED_HEOCR_CRNN_OCR=1, DBNet + line GGUF).
+const int crispOcrEngineHeocrCrnn = 32;
+
 /// Stage selection for the native explicit builder (cleanup disabled).
 class CrispOcrStageSpec {
   final int engine, sourceType, maxTokens, minChars;

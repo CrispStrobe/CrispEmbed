@@ -71,6 +71,7 @@ enum class engine {
     heocr,             // 29, DBNet + HeOCR Hebrew line reader (CRISPEMBED_HEOCR_OCR)
     pylaia,            // 30, DBNet + PyLaia HOME-Alcar medieval Latin line CRNN-CTC (CRISPEMBED_PYLAIA_OCR)
     muharaf,           // 31, DBNet + Muharaf Arabic handwriting line CTC (CRISPEMBED_MUHARAF_OCR)
+    heocr_crnn,        // 32, DBNet + HeOCR 48 px CRNN Hebrew print line readers (CRISPEMBED_HEOCR_CRNN_OCR)
 };
 
 // Image category used to pick a chain. `auto_detect` runs the classifier.

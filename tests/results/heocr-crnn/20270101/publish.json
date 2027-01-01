@@ -1,0 +1,180 @@
+{
+ "published": true,
+ "repositories": [
+  {
+   "destination": "cstr/heocr-print-v1.1-GGUF",
+   "upstream": "HeOCR/heocr-reader-print",
+   "upstream_revision": "0670b7c5d5b5a9feb6c5b0cb877e0af62f2890be",
+   "upstream_file": "heocr-reader-print-v1.1.onnx",
+   "upstream_file_sha256": "5575f751902fc9095c83d5ea8aaff2692ae770585e180a789f901690e8b9796d",
+   "files": {
+    "f16": {
+     "filename": "heocr-print-v1.1-f16.gguf",
+     "bytes": 30778240,
+     "sha256": "6a5f07bacb9e3a2c71d8ae8b4fea2682c8b706ef12f8cea6c2ce122bd2809418"
+    },
+    "q8_0": {
+     "filename": "heocr-print-v1.1-q8_0.gguf",
+     "bytes": 17324544,
+     "sha256": "5943d0c872475550e2577bb4dc47384fe482f4b9a25f7caeb2c4898683779167"
+    }
+   },
+   "hub_revision": "e1492d4e7881f4eb666a6552d0c2b5470f6a0dce",
+   "published": true,
+   "visibility_after_checks": "public"
+  },
+  {
+   "destination": "cstr/heocr-modern-v1.1-GGUF",
+   "upstream": "HeOCR/heocr-reader-modern",
+   "upstream_revision": "7ca65fcb8852730958cdcaa22084f0a135b40292",
+   "upstream_file": "heocr-reader-modern-v1.1.onnx",
+   "upstream_file_sha256": "e046c16fda0c3e34742eb8c97c26761621a1771e260a321ff3771068a0fe0a87",
+   "files": {
+    "f16": {
+     "filename": "heocr-modern-v1.1-f16.gguf",
+     "bytes": 17044608,
+     "sha256": "4d6e79c0cd1ffa57437f1e4d189ebd8c3873fa7c4de4f96f71c94f232a16c352"
+    },
+    "q8_0": {
+     "filename": "heocr-modern-v1.1-q8_0.gguf",
+     "bytes": 9971968,
+     "sha256": "db1cd8da2f1f9623fd4a82a0ede8771940f1b7564d50e57b2b4a47ba48ad0a03"
+    }
+   },
+   "hub_revision": "ad4de4cdde2dfd1dc02f9d60369b66fa78451e05",
+   "published": true,
+   "visibility_after_checks": "public"
+  },
+  {
+   "destination": "cstr/heocr-literature-v1.0-GGUF",
+   "upstream": "HeOCR/heocr-reader-literature",
+   "upstream_revision": "63cf8292158e39846b64795730564657df670491",
+   "upstream_file": "heocr-reader-literature-v1.0.onnx",
+   "upstream_file_sha256": "447d2f77ccddcdef0ddf54db659af1cbdca666f51fc1a075f2f912268a2762d8",
+   "files": {
+    "f16": {
+     "filename": "heocr-literature-v1.0-f16.gguf",
+     "bytes": 30778240,
+     "sha256": "159da859d11b5d4689fbafdda5f0d9d610b8b1687db2797f340d3a4d74067005"
+    },
+    "q8_0": {
+     "filename": "heocr-literature-v1.0-q8_0.gguf",
+     "bytes": 17324544,
+     "sha256": "90d1d035e06aba9777c2c17c268cbc548e7863d63a386e30ab11d139be5c94bc"
+    }
+   },
+   "hub_revision": "3f816680ffa652e74a83984874a22038ab1dec1d",
+   "published": true,
+   "visibility_after_checks": "public"
+  },
+  {
+   "destination": "cstr/heocr-pointed-v2.0-GGUF",
+   "upstream": "HeOCR/heocr-reader-pointed",
+   "upstream_revision": "b99dfddcf22816d9bbdd36ebac5519787ac2864e",
+   "upstream_file": "heocr-reader-pointed-v2.0.onnx",
+   "upstream_file_sha256": "03d83ac70f09017ae4d05502a6a24add2699e4ef7ee5d394edae01dd8113bfc1",
+   "files": {
+    "f16": {
+     "filename": "heocr-pointed-v2.0-f16.gguf",
+     "bytes": 32465344,
+     "sha256": "b1896af785b8bd1e8641a92b8c7b8a21ffec54d98aeda6c73e4a802d69f853fc"
+    },
+    "q8_0": {
+     "filename": "heocr-pointed-v2.0-q8_0.gguf",
+     "bytes": 19011648,
+     "sha256": "156cc0fa1a7a6722987f7d9e1d67b026f61eaa1172eb4c903fac5c8ba12570fd"
+    }
+   },
+   "hub_revision": "dcdcf897573565b4cba90847afed2e8f6611a1cf",
+   "published": true,
+   "visibility_after_checks": "public"
+  },
+  {
+   "destination": "cstr/heocr-fullypointed-v1.0-GGUF",
+   "upstream": "HeOCR/heocr-reader-fullypointed",
+   "upstream_revision": "9a6ccc8a68ea2eb50dd2246618be300f48746ce4",
+   "upstream_file": "heocr-reader-fullypointed-v1.0.onnx",
+   "upstream_file_sha256": "e9adb8295069d0f5f93480f4f0d2d1a79807d38c4f30f7da1e31009e6a7f86ed",
+   "files": {
+    "f16": {
+     "filename": "heocr-fullypointed-v1.0-f16.gguf",
+     "bytes": 32465344,
+     "sha256": "01d08acd3780a69bca6925e655755f5ec2b69cc6133238679998a93e0d9c18dd"
+    },
+    "q8_0": {
+     "filename": "heocr-fullypointed-v1.0-q8_0.gguf",
+     "bytes": 19011680,
+     "sha256": "8e0957836cfb79792c1ff0b62f262305c1999f6059a3da8f7df9a43f6c4943d8"
+    }
+   },
+   "hub_revision": "b541b51062848132fac64fc8ea5af867978c0541",
+   "published": true,
+   "visibility_after_checks": "public"
+  },
+  {
+   "destination": "cstr/heocr-table-v1.2-GGUF",
+   "upstream": "HeOCR/heocr-reader-table",
+   "upstream_revision": "823f29079553903ebbebc3d8dff60ea280f7d646",
+   "upstream_file": "heocr-reader-table-v1.2.onnx",
+   "upstream_file_sha256": "86a1fa32c2577c47ef88a48432130165a488af6215089cd29b9843c80f5c1622",
+   "files": {
+    "f16": {
+     "filename": "heocr-table-v1.2-f16.gguf",
+     "bytes": 17044608,
+     "sha256": "bcb6b536e9a9f58cb63d26880aefbd0db4a7be76bd9c94769657cc3d636169f8"
+    },
+    "q8_0": {
+     "filename": "heocr-table-v1.2-q8_0.gguf",
+     "bytes": 9971968,
+     "sha256": "8536a5c1df6613dba25455fdb987b6ad9ed583b0fc2a6860ae6384a5213c796e"
+    }
+   },
+   "hub_revision": "7b8800ac1618a55a36a43355a1a3aefdf2192e91",
+   "published": true,
+   "visibility_after_checks": "public"
+  }
+ ],
+ "registry": {
+  "aliases": {
+   "heocr-print": "heocr-print-v1.1-f16.gguf",
+   "heocr-print-v1.1": "heocr-print-v1.1-f16.gguf",
+   "heocr-print-f16": "heocr-print-v1.1-f16.gguf",
+   "heocr-print-v1.1-f16": "heocr-print-v1.1-f16.gguf",
+   "heocr-print-q8_0": "heocr-print-v1.1-q8_0.gguf",
+   "heocr-print-v1.1-q8_0": "heocr-print-v1.1-q8_0.gguf",
+   "heocr-modern": "heocr-modern-v1.1-f16.gguf",
+   "heocr-modern-v1.1": "heocr-modern-v1.1-f16.gguf",
+   "heocr-modern-f16": "heocr-modern-v1.1-f16.gguf",
+   "heocr-modern-v1.1-f16": "heocr-modern-v1.1-f16.gguf",
+   "heocr-modern-q8_0": "heocr-modern-v1.1-q8_0.gguf",
+   "heocr-modern-v1.1-q8_0": "heocr-modern-v1.1-q8_0.gguf",
+   "heocr-literature": "heocr-literature-v1.0-f16.gguf",
+   "heocr-literature-v1.0": "heocr-literature-v1.0-f16.gguf",
+   "heocr-literature-f16": "heocr-literature-v1.0-f16.gguf",
+   "heocr-literature-v1.0-f16": "heocr-literature-v1.0-f16.gguf",
+   "heocr-literature-q8_0": "heocr-literature-v1.0-q8_0.gguf",
+   "heocr-literature-v1.0-q8_0": "heocr-literature-v1.0-q8_0.gguf",
+   "heocr-pointed": "heocr-pointed-v2.0-f16.gguf",
+   "heocr-pointed-v2.0": "heocr-pointed-v2.0-f16.gguf",
+   "heocr-pointed-f16": "heocr-pointed-v2.0-f16.gguf",
+   "heocr-pointed-v2.0-f16": "heocr-pointed-v2.0-f16.gguf",
+   "heocr-pointed-q8_0": "heocr-pointed-v2.0-q8_0.gguf",
+   "heocr-pointed-v2.0-q8_0": "heocr-pointed-v2.0-q8_0.gguf",
+   "heocr-fullypointed": "heocr-fullypointed-v1.0-f16.gguf",
+   "heocr-fullypointed-v1.0": "heocr-fullypointed-v1.0-f16.gguf",
+   "heocr-fullypointed-f16": "heocr-fullypointed-v1.0-f16.gguf",
+   "heocr-fullypointed-v1.0-f16": "heocr-fullypointed-v1.0-f16.gguf",
+   "heocr-fullypointed-q8_0": "heocr-fullypointed-v1.0-q8_0.gguf",
+   "heocr-fullypointed-v1.0-q8_0": "heocr-fullypointed-v1.0-q8_0.gguf",
+   "heocr-table": "heocr-table-v1.2-f16.gguf",
+   "heocr-table-v1.2": "heocr-table-v1.2-f16.gguf",
+   "heocr-table-f16": "heocr-table-v1.2-f16.gguf",
+   "heocr-table-v1.2-f16": "heocr-table-v1.2-f16.gguf",
+   "heocr-table-q8_0": "heocr-table-v1.2-q8_0.gguf",
+   "heocr-table-v1.2-q8_0": "heocr-table-v1.2-q8_0.gguf"
+  }
+ },
+ "source": "HeOCR 48 px CRNN family (heocr.crnn.line.v1), Apache-2.0",
+ "visibility_after_checks": "public",
+ "readback": "each repo created private, both GGUFs uploaded, SHA-256 read back from the Hub, flipped public, anonymous (no-token) resolve download matched the same digests"
+}

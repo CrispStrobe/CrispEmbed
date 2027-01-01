@@ -5199,6 +5199,7 @@ extern "C" int crispembed_colbert_score_batch(const float * query_vecs, int n_qu
 #include "ppocrv6_ocr.h"
 #include "waraqa_ocr.h"
 #include "heocr_ocr.h"
+#include "heocr_crnn_ocr.h"
 #include "pylaia_ocr.h"
 #include "muharaf_ocr.h"
 #include "core/gguf_loader.h"
@@ -5248,7 +5249,8 @@ enum ocr_model_type {
     OCR_MODEL_WARAQA,
     OCR_MODEL_HEOCR,
     OCR_MODEL_PYLAIA,
-    OCR_MODEL_MUHARAF
+    OCR_MODEL_MUHARAF,
+    OCR_MODEL_HEOCR_CRNN
 };
 
 struct ocr_model {
@@ -5303,6 +5305,7 @@ static ocr_model_type detect_arch(const char * path, bool & unqualified_4b) {
     if (arch == "heocr") return OCR_MODEL_HEOCR;
     if (arch == "pylaia") return OCR_MODEL_PYLAIA;
     if (arch == "muharaf") return OCR_MODEL_MUHARAF;
+    if (arch == "heocr_crnn") return OCR_MODEL_HEOCR_CRNN;
     if (arch == "lfm2_vl" || arch == "lfm2") return OCR_MODEL_LFM2_VL;
     return OCR_MODEL_PIX2TEX;
 }
@@ -5415,6 +5418,9 @@ extern "C" void * crispembed_ocr_model_init(const char * path, int n_threads) {
     case OCR_MODEL_MUHARAF:
         inner = muharaf_ocr_init(path, n_threads);
         break;
+    case OCR_MODEL_HEOCR_CRNN:
+        inner = heocr_crnn_init(path, n_threads);
+        break;
     case OCR_MODEL_LFM2_VL:
         inner = lfm2_vl_ocr_init(path, n_threads);
         break;
@@ -5518,6 +5524,9 @@ extern "C" void crispembed_ocr_model_free(void * ctx) {
     case OCR_MODEL_MUHARAF:
         muharaf_ocr_free((muharaf_ocr_context *)u->ctx);
         break;
+    case OCR_MODEL_HEOCR_CRNN:
+        heocr_crnn_free((heocr_crnn_context *)u->ctx);
+        break;
     case OCR_MODEL_LFM2_VL:
         lfm2_vl_ocr_free((lfm2_vl_ocr_context *)u->ctx);
         break;
@@ -5608,6 +5617,8 @@ extern "C" const char * crispembed_ocr_model_recognize(void * ctx, const uint8_t
         return pylaia_ocr_recognize((pylaia_ocr_context *)u->ctx, px, w, h, ch, ol);
     case OCR_MODEL_MUHARAF:
         return muharaf_ocr_recognize((muharaf_ocr_context *)u->ctx, px, w, h, ch, ol);
+    case OCR_MODEL_HEOCR_CRNN:
+        return heocr_crnn_recognize((heocr_crnn_context *)u->ctx, px, w, h, ch, ol);
     case OCR_MODEL_LFM2_VL:
         return lfm2_vl_ocr_recognize_raw((lfm2_vl_ocr_context *)u->ctx, px, w, h, ch, ol);
     }
@@ -5752,6 +5763,11 @@ extern "C" const char * crispembed_ocr_model_recognize_gray(void * ctx, const fl
         for (int i = 0; i < w * h; i++) gray[i] = (uint8_t)std::clamp(int(px[i] * 255.0f + 0.5f), 0, 255);
         return muharaf_ocr_recognize_gray((muharaf_ocr_context *)u->ctx, gray.data(), w, h, ol);
     }
+    case OCR_MODEL_HEOCR_CRNN: {
+        std::vector<uint8_t> gray(w * h);
+        for (int i = 0; i < w * h; i++) gray[i] = (uint8_t)std::clamp(int(px[i] * 255.0f + 0.5f), 0, 255);
+        return heocr_crnn_recognize_gray((heocr_crnn_context *)u->ctx, gray.data(), w, h, ol);
+    }
     case OCR_MODEL_LFM2_VL: {
         std::vector<uint8_t> gray(w * h);
         for (int i = 0; i < w * h; i++) gray[i] = (uint8_t)std::clamp(int(px[i] * 255.0f + 0.5f), 0, 255);
@@ -5814,6 +5830,8 @@ extern "C" const float * crispembed_ocr_model_confidences(const void * ctx, int 
         return pylaia_ocr_last_confidences((const pylaia_ocr_context *)u->ctx, n_tokens);
     case OCR_MODEL_MUHARAF:
         return muharaf_ocr_last_confidences((const muharaf_ocr_context *)u->ctx, n_tokens);
+    case OCR_MODEL_HEOCR_CRNN:
+        return heocr_crnn_last_confidences((const heocr_crnn_context *)u->ctx, n_tokens);
     case OCR_MODEL_LFM2_VL:
         return lfm2_vl_ocr_confidences((const lfm2_vl_ocr_context *)u->ctx, n_tokens);
     default:
@@ -6655,6 +6673,8 @@ static ocr_orchestrator::engine map_engine(int e) {
         return E::pylaia;
     case 31:
         return E::muharaf;
+    case 32:
+        return E::heocr_crnn;
     default:
         return E::dbnet_trocr;
     }

@@ -1,0 +1,1012 @@
+{
+ "dataset": "HeOCR/hebrew-print-line-pairs",
+ "config": "lines100_ia_commons",
+ "split": "train",
+ "licence": "CC-BY-SA-4.0",
+ "dataset_card_licence": "CC-BY-SA-4.0 (HeOCR/hebrew-print-line-pairs)",
+ "selection": "first 100 rows (row_idx 0..99) of config lines100_ia_commons at the revision served by datasets-server when fetched 2027-01-01; row image_sha256 in the row metadata",
+ "note": "NOT held-out for print/literature (training data of this family); reported as a development panel with the caveat stated",
+ "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons public-domain scans",
+ "rows": [
+  {
+   "row_idx": 0,
+   "id": "859e4791d06511509ba8-p162-l026",
+   "file": "row0000.jpg",
+   "text": "לכך נאמר אהבתי כי ישמע ה'. את קולי תחנוני, אינו אומר",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Adolph Jellinek. Bet Ha-Midrasch. Vol.V.pdf"
+  },
+  {
+   "row_idx": 1,
+   "id": "9eb3505be983de79ec42-p372-l015",
+   "file": "row0001.jpg",
+   "text": "הנה הדבר ידוע כי בעלות ר׳ אלעזר בן עזריה \"בו ביום\" לנשיאות הי׳ בן",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 2,
+   "id": "0f72c9120352145291ce-p207-l170",
+   "file": "row0002.jpg",
+   "text": "ראש בין של יד",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "משנה תורה דפוס ווארשא-ווילנא כרך ראשון 1.pdf"
+  },
+  {
+   "row_idx": 3,
+   "id": "e22f11a36abf5b02f5d7-p358-l004",
+   "file": "row0003.jpg",
+   "text": "תיסמי.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 4,
+   "id": "eb6ef337b5e3a00f7669-p197-l081",
+   "file": "row0004.jpg",
+   "text": "נבקעת ונופלת לו על פניו וכו', והיא",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 5,
+   "id": "9eb3505be983de79ec42-p191-l007",
+   "file": "row0005.jpg",
+   "text": "הרבה בציונים מר׳ אליעזר בן יעקב השני ועשה לו פלפולים גדולים והשגות",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 6,
+   "id": "e22f11a36abf5b02f5d7-p161-l071",
+   "file": "row0006.jpg",
+   "text": "כבר בארתי בערך רבא שלא היה כהן.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 7,
+   "id": "e22f11a36abf5b02f5d7-p284-l071",
+   "file": "row0007.jpg",
+   "text": "רב אחא סבא (בן רב מרי בר איסור)",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 8,
+   "id": "eb6ef337b5e3a00f7669-p181-l054",
+   "file": "row0008.jpg",
+   "text": "בן כמותו נאמר בו שכיבה — קשה עניות",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 9,
+   "id": "eb6ef337b5e3a00f7669-p26-l043",
+   "file": "row0009.jpg",
+   "text": "סימון בשמו, אך צ\"ל בר פרטא כדמובא",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 10,
+   "id": "e22f11a36abf5b02f5d7-p107-l038",
+   "file": "row0010.jpg",
+   "text": "השיבו מיסתיא את ורבה בר רב חנן.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 11,
+   "id": "e22f11a36abf5b02f5d7-p227-l024",
+   "file": "row0011.jpg",
+   "text": "אם נאמר שט\"ס נפל בדבריו וצ\"ל ר'",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 12,
+   "id": "e22f11a36abf5b02f5d7-p129-l034",
+   "file": "row0012.jpg",
+   "text": "אבונא ספרא קרא שירת הבאר ובירך",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 13,
+   "id": "e22f11a36abf5b02f5d7-p314-l016",
+   "file": "row0013.jpg",
+   "text": "צפונית מנשבת אין רוח דרומית מנשבת",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 14,
+   "id": "e22f11a36abf5b02f5d7-p203-l072",
+   "file": "row0014.jpg",
+   "text": "כדרכו שלא לדקדק הביא כמה מאמרים",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 15,
+   "id": "e22f11a36abf5b02f5d7-p303-l023",
+   "file": "row0015.jpg",
+   "text": "במקדש על נעילת שערים.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 16,
+   "id": "9eb3505be983de79ec42-p436-l027",
+   "file": "row0016.jpg",
+   "text": "שמו מימי חרבן בית המקדש הוסיפו עתה אות אבל חדש לבלי תצא כלה",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 17,
+   "id": "eb6ef337b5e3a00f7669-p189-l035",
+   "file": "row0017.jpg",
+   "text": "בפומבדיתא ור\"פ מלך בנרש. והאמת כן",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 18,
+   "id": "e22f11a36abf5b02f5d7-p289-l073",
+   "file": "row0018.jpg",
+   "text": "מס' סנהדרין ומחזקת קלב דפים, אך לא",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 19,
+   "id": "e22f11a36abf5b02f5d7-p305-l062",
+   "file": "row0019.jpg",
+   "text": "וכל הנכנס לביתו רעב ככלב יצא כשהוא",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 20,
+   "id": "0f72c9120352145291ce-p273-l048",
+   "file": "row0020.jpg",
+   "text": "שיהא עסק זה לי לרפואה כי רופא",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "משנה תורה דפוס ווארשא-ווילנא כרך ראשון 1.pdf"
+  },
+  {
+   "row_idx": 21,
+   "id": "e22f11a36abf5b02f5d7-p335-l076",
+   "file": "row0021.jpg",
+   "text": "רבן (צ\"ל רבי) גמליאל ברבי איניונא קומי",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 22,
+   "id": "e22f11a36abf5b02f5d7-p346-l001",
+   "file": "row0022.jpg",
+   "text": "בן אחי ר' יהושע והלך ר' יוסף (הכהן)",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 23,
+   "id": "618dc722179c623007c7-p105-l046",
+   "file": "row0023.jpg",
+   "text": "וכו', אתא לקמיה דרבא וכו'. ובקידושין",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. II. 1910.pdf"
+  },
+  {
+   "row_idx": 24,
+   "id": "eb6ef337b5e3a00f7669-p190-l060",
+   "file": "row0024.jpg",
+   "text": "רב בר שרביא אתא לקמיה דר\"פ",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 25,
+   "id": "9eb3505be983de79ec42-p387-l030",
+   "file": "row0025.jpg",
+   "text": "וזו היא באמת רעה חולה גדולה מאד כי בשנאת החוקרים האלה לישראל",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 26,
+   "id": "9eb3505be983de79ec42-p408-l020",
+   "file": "row0026.jpg",
+   "text": "דיא קאסיוס יזכיר את דבר מצרים רק כלאחר יד, אבל אייזעביוס יזכיר",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 27,
+   "id": "9eb3505be983de79ec42-p181-l011",
+   "file": "row0027.jpg",
+   "text": "וכל עיקר דרכם נגד בני ישראל הי' כבר מלשינות עליהם ועל תורתם.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 28,
+   "id": "eb6ef337b5e3a00f7669-p166-l035",
+   "file": "row0028.jpg",
+   "text": "ואליו נתייחס ספר אותיות דר\"ע וספר",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 29,
+   "id": "0f72c9120352145291ce-p65-l089",
+   "file": "row0029.jpg",
+   "text": "ה) המזלזל בדבר אחד מדברי סופרים ואין צריך לומר",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "משנה תורה דפוס ווארשא-ווילנא כרך ראשון 1.pdf"
+  },
+  {
+   "row_idx": 30,
+   "id": "9eb3505be983de79ec42-p188-l022",
+   "file": "row0030.jpg",
+   "text": "\"אבל אך בא שמעון לירושלים ויהי לראש העיר התנהג עם כל אלה אשר",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 31,
+   "id": "eb6ef337b5e3a00f7669-p21-l014",
+   "file": "row0031.jpg",
+   "text": "ושם פי\"ג-ג מים העליונים זכרים",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 32,
+   "id": "935be67781386d07bb0f-p39-l010",
+   "file": "row0032.jpg",
+   "text": "הידיעות האלה אצלינו, יען כי על ידי מבוכות ומהומות מלחמות ורוב הגלות והצרות",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "יוסף יהודה הלוי טשארני. המסעות בארץ קוקז ובמדינות אשר מעבר לקוקז. 1884.pdf"
+  },
+  {
+   "row_idx": 33,
+   "id": "eb6ef337b5e3a00f7669-p373-l017",
+   "file": "row0033.jpg",
+   "text": "בן ננס אני אכריע.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 34,
+   "id": "eb6ef337b5e3a00f7669-p381-l024",
+   "file": "row0034.jpg",
+   "text": "דאפשר גם על הסנהדרין עד שהתייראו",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 35,
+   "id": "eb6ef337b5e3a00f7669-p140-l064",
+   "file": "row0035.jpg",
+   "text": "זירא לא תיסמי וכו', ומע\"ש פ\"ב ה\"ג",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 36,
+   "id": "859e4791d06511509ba8-p183-l030",
+   "file": "row0036.jpg",
+   "text": "וליתומים את המעשר, ולי דניאל נתן עשר רב, וישב ללכת אל",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Adolph Jellinek. Bet Ha-Midrasch. Vol.V.pdf"
+  },
+  {
+   "row_idx": 37,
+   "id": "859e4791d06511509ba8-p266-l013",
+   "file": "row0037.jpg",
+   "text": "שם: אפשר שהיו אוכלין פסחיהן בלא הלל וכו' עיין פסחים",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Adolph Jellinek. Bet Ha-Midrasch. Vol.V.pdf"
+  },
+  {
+   "row_idx": 38,
+   "id": "e22f11a36abf5b02f5d7-p236-l020",
+   "file": "row0038.jpg",
+   "text": "וזה ר\"א בר' צדוק הוליד בן בשם",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 39,
+   "id": "618dc722179c623007c7-p60-l012",
+   "file": "row0039.jpg",
+   "text": "חנינא ב„ב קיג:.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. II. 1910.pdf"
+  },
+  {
+   "row_idx": 40,
+   "id": "9eb3505be983de79ec42-p152-l025",
+   "file": "row0040.jpg",
+   "text": "רבן יוחנן בן זכאי עולה למעון יהודה ראה ריבה אחת מלקטת שעורים",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 41,
+   "id": "eb6ef337b5e3a00f7669-p183-l036",
+   "file": "row0041.jpg",
+   "text": "אז תוכלו לעשות כן.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 42,
+   "id": "9eb3505be983de79ec42-p182-l005",
+   "file": "row0042.jpg",
+   "text": "שפיל לסיפיה דקרא ד׳ צבאות שמו אמר ליה נקוט לי זימנא תלתא",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 43,
+   "id": "eb6ef337b5e3a00f7669-p28-l048",
+   "file": "row0043.jpg",
+   "text": "ישב בראש אך ר' חנינא לא קביל עליה",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 44,
+   "id": "9eb3505be983de79ec42-p212-l020",
+   "file": "row0044.jpg",
+   "text": "עליו רבו ראש כל הדור רבן יוחנן בן זכאי:",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 45,
+   "id": "e22f11a36abf5b02f5d7-p369-l013",
+   "file": "row0045.jpg",
+   "text": "וכלתיה דר\"ה, ור\"ה שהיה איש גוצא",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 46,
+   "id": "e22f11a36abf5b02f5d7-p234-l061",
+   "file": "row0046.jpg",
+   "text": "וטעה טעות גדול) וזה ראב\"רצ היה עם אביו",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 47,
+   "id": "e22f11a36abf5b02f5d7-p276-l016",
+   "file": "row0047.jpg",
+   "text": "אמריתא לשמעתא קמיה דר\"כ וכו', ובזה",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 48,
+   "id": "eb6ef337b5e3a00f7669-p22-l031",
+   "file": "row0048.jpg",
+   "text": "ביניהם וכו'.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 49,
+   "id": "e22f11a36abf5b02f5d7-p158-l032",
+   "file": "row0049.jpg",
+   "text": "וגרסא שלנו בנוסח הבבלי ר' יוסי בשם",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 50,
+   "id": "eb6ef337b5e3a00f7669-p199-l012",
+   "file": "row0050.jpg",
+   "text": "לו זכות ופטרוהו, קם בר חמא נשקיה",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 51,
+   "id": "935be67781386d07bb0f-p34-l020",
+   "file": "row0051.jpg",
+   "text": "מחמד, ואם לא מלא את החוק הזה, אז אחת דתו להמית. בעתות אלה הם יושבים",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "יוסף יהודה הלוי טשארני. המסעות בארץ קוקז ובמדינות אשר מעבר לקוקז. 1884.pdf"
+  },
+  {
+   "row_idx": 52,
+   "id": "eb6ef337b5e3a00f7669-p199-l057",
+   "file": "row0052.jpg",
+   "text": "בירושלמי תרומות פ\"יא ה\"ב ר' פריגורי",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 53,
+   "id": "e22f11a36abf5b02f5d7-p328-l005",
+   "file": "row0053.jpg",
+   "text": "בשם ר' אבא האדמוני תנחומא",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 54,
+   "id": "9eb3505be983de79ec42-p411-l011",
+   "file": "row0054.jpg",
+   "text": "\"ויהי כראות היהודים כי ידם תושיע להם לעמוד נגד אויביהם התגודדו",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 55,
+   "id": "e22f11a36abf5b02f5d7-p123-l080",
+   "file": "row0055.jpg",
+   "text": "עאל ואמר קומיהון כהדא דתני חכם שמת",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 56,
+   "id": "e22f11a36abf5b02f5d7-p330-l059",
+   "file": "row0056.jpg",
+   "text": "לבית ק\"הק שלהם מפני שאתה ערל,",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 57,
+   "id": "e22f11a36abf5b02f5d7-p224-l064",
+   "file": "row0057.jpg",
+   "text": "שהיה רבו אך אין הכונה רבו ממש כידוע שלא",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 58,
+   "id": "eb6ef337b5e3a00f7669-p196-l034",
+   "file": "row0058.jpg",
+   "text": "ובב\"ב צ: שתיקן כיילא בת ג' קפיזי",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 59,
+   "id": "9eb3505be983de79ec42-p242-l018",
+   "file": "row0059.jpg",
+   "text": "בסדר טהרות:",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 60,
+   "id": "eb6ef337b5e3a00f7669-p383-l014",
+   "file": "row0060.jpg",
+   "text": "(היא אחותו) משתה לבנה ונטמאו כל",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 61,
+   "id": "e22f11a36abf5b02f5d7-p177-l034",
+   "file": "row0061.jpg",
+   "text": "דברי שמואל ואח\"כ דבריו ואחריו דברי",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 62,
+   "id": "eb6ef337b5e3a00f7669-p409-l033",
+   "file": "row0062.jpg",
+   "text": "כתב לא מצאתי). ושם ספ\"ז, ופ\"ט ה\"ה",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 63,
+   "id": "e22f11a36abf5b02f5d7-p79-l037",
+   "file": "row0063.jpg",
+   "text": "אמרה א\"ל ר' חזקיה לא אמרה ר' ירמיה",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 64,
+   "id": "618dc722179c623007c7-p27-l046",
+   "file": "row0064.jpg",
+   "text": "נזכר ב\"ר",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. II. 1910.pdf"
+  },
+  {
+   "row_idx": 65,
+   "id": "9eb3505be983de79ec42-p176-l011",
+   "file": "row0065.jpg",
+   "text": "ובמעמד נורא כזה הדבר מובן מעצמו כי לא הי׳ אז יין בבית רוב העם",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 66,
+   "id": "9eb3505be983de79ec42-p352-l026",
+   "file": "row0066.jpg",
+   "text": "לא נאסף הוועד בכללו, וכי גם נוסף על כל זה נאספו שם אז גם המון תלמידים",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 67,
+   "id": "e22f11a36abf5b02f5d7-p302-l032",
+   "file": "row0067.jpg",
+   "text": "נזכר חלה ספ\"ד שהעלה בכורות מבבל",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 68,
+   "id": "9eb3505be983de79ec42-p353-l022",
+   "file": "row0068.jpg",
+   "text": "\"דאמיטיאנוס הוציא פקודה להמית את כל משפחת בית דוד\".",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 69,
+   "id": "935be67781386d07bb0f-p15-l047",
+   "file": "row0069.jpg",
+   "text": "בקשות וסליחות וקינות לא כמו אצל האשכנזים.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "יוסף יהודה הלוי טשארני. המסעות בארץ קוקז ובמדינות אשר מעבר לקוקז. 1884.pdf"
+  },
+  {
+   "row_idx": 70,
+   "id": "eb6ef337b5e3a00f7669-p136-l077",
+   "file": "row0070.jpg",
+   "text": "וב\"ב כב: רבא שרא לרב יאשיה ולרב",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 71,
+   "id": "eb6ef337b5e3a00f7669-p187-l061",
+   "file": "row0071.jpg",
+   "text": "מרבו רבא שמלך תחת אביי. וזה שמצינו",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 72,
+   "id": "e22f11a36abf5b02f5d7-p231-l026",
+   "file": "row0072.jpg",
+   "text": "גדול הדור וחבר לר' חנינא בן תרדיון,",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 73,
+   "id": "eb6ef337b5e3a00f7669-p196-l042",
+   "file": "row0073.jpg",
+   "text": "אמר תמיד בשם רב כקידושין עא:,",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 74,
+   "id": "9eb3505be983de79ec42-p179-l011",
+   "file": "row0074.jpg",
+   "text": "שהערנו כבר.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 75,
+   "id": "9eb3505be983de79ec42-p321-l037",
+   "file": "row0075.jpg",
+   "text": "חפשית להעמידם על מה שהם.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 76,
+   "id": "eb6ef337b5e3a00f7669-p378-l040",
+   "file": "row0076.jpg",
+   "text": "ולא קם ממנו ואיקפד, ואתא ואמר",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 77,
+   "id": "859e4791d06511509ba8-p171-l027",
+   "file": "row0077.jpg",
+   "text": "חזרו ונשתעבדו אבל גאולה זו שוב אין גלות אחריה שנא' ואמרתם",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Adolph Jellinek. Bet Ha-Midrasch. Vol.V.pdf"
+  },
+  {
+   "row_idx": 78,
+   "id": "e22f11a36abf5b02f5d7-p355-l012",
+   "file": "row0078.jpg",
+   "text": "שמין להן וכו', שקסבר יד פועל על",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 79,
+   "id": "e22f11a36abf5b02f5d7-p217-l011",
+   "file": "row0079.jpg",
+   "text": "בירושה) ובפרט בדור דעה כדור חכמי",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 80,
+   "id": "eb6ef337b5e3a00f7669-p133-l025",
+   "file": "row0080.jpg",
+   "text": "אף טלפי החיות וכו'. וקרוב מאוד לומר",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 81,
+   "id": "e22f11a36abf5b02f5d7-p270-l025",
+   "file": "row0081.jpg",
+   "text": "היה שזכה עוד לקבל מרבא וכדעת",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 82,
+   "id": "e22f11a36abf5b02f5d7-p147-l011",
+   "file": "row0082.jpg",
+   "text": "דנשיא בכל יום ודר' הושעיא עלין קדמאי.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 83,
+   "id": "e22f11a36abf5b02f5d7-p127-l052",
+   "file": "row0083.jpg",
+   "text": "מליצה איך בא השטן להסית את אברהם",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 84,
+   "id": "e22f11a36abf5b02f5d7-p311-l040",
+   "file": "row0084.jpg",
+   "text": "ומנו ר' נהוראי וקל מאוד להתחלף מתיבת",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 85,
+   "id": "eb6ef337b5e3a00f7669-p183-l021",
+   "file": "row0085.jpg",
+   "text": "אין לי פנאי כי עוסק אני במצוה אך",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 86,
+   "id": "e22f11a36abf5b02f5d7-p289-l077",
+   "file": "row0086.jpg",
+   "text": "משנת ר\"פ עד ב' כסלו רפג' ושם מנין",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 87,
+   "id": "e22f11a36abf5b02f5d7-p147-l068",
+   "file": "row0087.jpg",
+   "text": "ושם נשא אשה בת ר' שמואל בר יצחק,",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 88,
+   "id": "e22f11a36abf5b02f5d7-p188-l066",
+   "file": "row0088.jpg",
+   "text": "ישראל לסופדו ולא הניחן ר\"ט, ודעת",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 89,
+   "id": "eb6ef337b5e3a00f7669-p152-l077",
+   "file": "row0089.jpg",
+   "text": "שהיה לביש ערב שבת בגדים פשוטים",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 90,
+   "id": "e22f11a36abf5b02f5d7-p213-l075",
+   "file": "row0090.jpg",
+   "text": "ותרצו שאין זה (רש\"בג) אותו שהיה בימי",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 91,
+   "id": "eb6ef337b5e3a00f7669-p177-l013",
+   "file": "row0091.jpg",
+   "text": "פזי אין טוב אלא תורה.",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 92,
+   "id": "9eb3505be983de79ec42-p256-l006",
+   "file": "row0092.jpg",
+   "text": "\"וכמה הוא שיעור (של עירוב) מזון שתי סעודות לכל אחד ואחד\".",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 93,
+   "id": "eb6ef337b5e3a00f7669-p7-l011",
+   "file": "row0093.jpg",
+   "text": "וגם עוד קודם להם לפעמים, אחד היה",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. III. 1910.pdf"
+  },
+  {
+   "row_idx": 94,
+   "id": "e22f11a36abf5b02f5d7-p262-l058",
+   "file": "row0094.jpg",
+   "text": "כונת הגר\"א שם רבי אומר ג' — הוסיף",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 95,
+   "id": "e22f11a36abf5b02f5d7-p374-l024",
+   "file": "row0095.jpg",
+   "text": "לר\"ה על שקראו הונא חברין ואפשר שידע גם",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Aaron Hyman. Toldoth Tannaim veAmoraim. I. 1910.pdf"
+  },
+  {
+   "row_idx": 96,
+   "id": "0f72c9120352145291ce-p165-l067",
+   "file": "row0096.jpg",
+   "text": "קרי ונדה שפלטה שכבת זרע אין בהן מנהג אלא",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "משנה תורה דפוס ווארשא-ווילנא כרך ראשון 1.pdf"
+  },
+  {
+   "row_idx": 97,
+   "id": "9eb3505be983de79ec42-p347-l014",
+   "file": "row0097.jpg",
+   "text": "\"תנו רבנן מנין לבכור שנאכל לשני ימים ולילה וכו׳ וזו שאלה נשאלה",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  },
+  {
+   "row_idx": 98,
+   "id": "0f72c9120352145291ce-p48-l019",
+   "file": "row0098.jpg",
+   "text": "לא הקפידה תורה אלא על המשטמה: י חייב אדם להזהר ביתומים ואלמנות מפני שנפשן שפלה למאד ורוחם נמוכה אע\"פ",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "משנה תורה דפוס ווארשא-ווילנא כרך ראשון 1.pdf"
+  },
+  {
+   "row_idx": 99,
+   "id": "9eb3505be983de79ec42-p219-l007",
+   "file": "row0099.jpg",
+   "text": "של הוראה:",
+   "licence": "CC-BY-SA-4.0",
+   "credit": "Hebrew Wikisource contributors (CC BY-SA 4.0); Wikimedia Commons",
+   "source": "Wikimedia Commons public-domain scan + Hebrew Wikisource transcription",
+   "work_or_edition": "Dorot Rishonim part 3, Hebrewbooks org 20125.pdf"
+  }
+ ]
+}
