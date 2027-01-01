@@ -1,0 +1,4260 @@
+{
+  "schema": "crispembed.salamanca-quant-audit.v1",
+  "source": {
+    "name": "f32.gguf",
+    "bytes": 475999840,
+    "sha256": "50a69740043b4e019737d06da61cb09c90d524a0f6402c32eb3d57dc21fbf9b1",
+    "architecture": "salamanca_canine"
+  },
+  "candidate": {
+    "name": "q4_molecule11_q8.gguf",
+    "bytes": 77334144,
+    "sha256": "cff0ebaf717862c2cedff63be8f6a997442535372fd53efac1397ac6e680bcb7",
+    "architecture": "salamanca_canine"
+  },
+  "transitions": {
+    "F32->F32": 125,
+    "F32->Q4_K": 56,
+    "F32->Q8_0": 13
+  },
+  "required_types": [
+    {
+      "glob": "classifier.weight",
+      "type": "F32"
+    },
+    {
+      "glob": "molecule.11.qkv.weight",
+      "type": "Q8_0"
+    },
+    {
+      "glob": "molecule.11.attn_out.weight",
+      "type": "Q8_0"
+    },
+    {
+      "glob": "molecule.11.ffn_in.weight",
+      "type": "Q8_0"
+    },
+    {
+      "glob": "molecule.11.ffn_out.weight",
+      "type": "Q8_0"
+    }
+  ],
+  "keep_exact": [
+    "classifier.weight"
+  ],
+  "failures": [],
+  "tensors": [
+    {
+      "name": "classifier.bias",
+      "source": {
+        "shape_ggml": [
+          1
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 4,
+        "sha256": "4383d5e54ee019146a12fef6bde78fc6e3079a250b44b636a1897dafa57754a3"
+      },
+      "candidate": {
+        "shape_ggml": [
+          1
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 4,
+        "sha256": "4383d5e54ee019146a12fef6bde78fc6e3079a250b44b636a1897dafa57754a3"
+      }
+    },
+    {
+      "name": "classifier.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "77ce8d81570f04a9b3333badc8dca300e95cdc42952760aaab05b6bc3ffa34b3"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "77ce8d81570f04a9b3333badc8dca300e95cdc42952760aaab05b6bc3ffa34b3"
+      }
+    },
+    {
+      "name": "down.norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0e8ce8b6f516abbc4f2cfc4e1a78f255a6f3cc84560eddd03800965c31537e69"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0e8ce8b6f516abbc4f2cfc4e1a78f255a6f3cc84560eddd03800965c31537e69"
+      }
+    },
+    {
+      "name": "down.norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "48cd3bd401bf2c8544415261efc92ba6ef256a81edb201834f6ad996c718a126"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "48cd3bd401bf2c8544415261efc92ba6ef256a81edb201834f6ad996c718a126"
+      }
+    },
+    {
+      "name": "down.window.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "26948fe79f96e6955d188613858b47a0ea9e0cee3072b8d52ddd0406ad9d3fe2"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "26948fe79f96e6955d188613858b47a0ea9e0cee3072b8d52ddd0406ad9d3fe2"
+      }
+    },
+    {
+      "name": "down.window.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "8e42f350fb02018a24d23959249b88ba54bf81b8f70f0eafd5d2d736c6e98a6c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "708192548521d4ad545a28843c7c96616e40fb2475976a2dbaffd13fd4b13433"
+      }
+    },
+    {
+      "name": "embedding.hash.0",
+      "source": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 6291456,
+        "sha256": "215c2cfce9e3d0d04358b2529dd595fe8c2ac6ba23709a39648c5fbfc70e6850"
+      },
+      "candidate": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 1671168,
+        "sha256": "a4ab944725cb0622e96fbaed00f845d6778bf763123f21a15f2bea1122795e48"
+      }
+    },
+    {
+      "name": "embedding.hash.1",
+      "source": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 6291456,
+        "sha256": "6bd4b5c7926a8f646529cffad7779f6a469a36ca25eac1ea26fe6f0c51fa3fbe"
+      },
+      "candidate": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 1671168,
+        "sha256": "328873112e36458b14a5df69619826a727b1807d7031e0d38e354e3d9bcdfec6"
+      }
+    },
+    {
+      "name": "embedding.hash.2",
+      "source": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 6291456,
+        "sha256": "dbe952a9e40cf4f3d1714b4dc74f65123367495acc5727d68944585e2a24ae3a"
+      },
+      "candidate": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 1671168,
+        "sha256": "2c735a4755f3b49df9aa6b8092334f827f61d8200dc4cf0805b9b7e92e5eb29d"
+      }
+    },
+    {
+      "name": "embedding.hash.3",
+      "source": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 6291456,
+        "sha256": "8330bff0cf6c77870dce2b823c6e63f6719bda20c744065664b65fa811aa7f78"
+      },
+      "candidate": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 1671168,
+        "sha256": "ff8e1477fe0539b82252912caa19c31f8e0438380bf7de7273d18794cec48bc9"
+      }
+    },
+    {
+      "name": "embedding.hash.4",
+      "source": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 6291456,
+        "sha256": "e1a02d691d64b7b60e25bcf822911b07ec99d065ed61f1bff7f5acd968ba34d2"
+      },
+      "candidate": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 1671168,
+        "sha256": "7146a55fc05925fd16d0c6f3f1d70685485cbd64af7905958869008602c587d8"
+      }
+    },
+    {
+      "name": "embedding.hash.5",
+      "source": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 6291456,
+        "sha256": "ff857dbaf27325d9f577f89d9c4eb915417e181cb5da4457f6360e9c5c6c653a"
+      },
+      "candidate": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 1671168,
+        "sha256": "587ce14f4e5d14e51c67c6643bdd42dbdfd2cd0a445107204477b53962c9fdd8"
+      }
+    },
+    {
+      "name": "embedding.hash.6",
+      "source": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 6291456,
+        "sha256": "e58f6b36ca63f957ae66c76c5e5ca5d96d0aded66358427fd3c28c414a77dcd1"
+      },
+      "candidate": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 1671168,
+        "sha256": "48a136835b23b43f61271c8bc86c1e57e3a5e4bfb0039fa8f5f9468b3a282aaa"
+      }
+    },
+    {
+      "name": "embedding.hash.7",
+      "source": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 6291456,
+        "sha256": "27c4ffba918eb62f192dc9f984c6e72428c6c17386403b3c56d4821fd3d37159"
+      },
+      "candidate": {
+        "shape_ggml": [
+          96,
+          16384
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 1671168,
+        "sha256": "7b315bcadd4d118251e49a9b6e805ce120b6c9b48b26abe4cd70fa3169a500da"
+      }
+    },
+    {
+      "name": "embedding.norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "bc63de141fc9aa980126161785cee1e0485509dca3d20cbad291be64600a773d"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "bc63de141fc9aa980126161785cee1e0485509dca3d20cbad291be64600a773d"
+      }
+    },
+    {
+      "name": "embedding.norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "4fb574ca3e83218b434449b8c8382cc141b742540700d25b537d7a57f446eda3"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "4fb574ca3e83218b434449b8c8382cc141b742540700d25b537d7a57f446eda3"
+      }
+    },
+    {
+      "name": "embedding.position",
+      "source": {
+        "shape_ggml": [
+          768,
+          128
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 393216,
+        "sha256": "2e101c563d7b4b14578e76bf3de304baa03ef47d7c9d63f679e4444c562c468e"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          128
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 104448,
+        "sha256": "07de61a35a559c234c1eccacd30f22075da3498aa1b8c1a160a0c4240c060caa"
+      }
+    },
+    {
+      "name": "embedding.type",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "9b133ac43720b2806d0869a4186bb74e8734d98a2306d77f533b2d25f20614e5"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "9b133ac43720b2806d0869a4186bb74e8734d98a2306d77f533b2d25f20614e5"
+      }
+    },
+    {
+      "name": "final.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "9cf5ee2f29ddae8c37072c4c7d01cf0ae94ed3e44d3f6a0c4ad241d3fbb1cfc1"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "9cf5ee2f29ddae8c37072c4c7d01cf0ae94ed3e44d3f6a0c4ad241d3fbb1cfc1"
+      }
+    },
+    {
+      "name": "final.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "a90ec18cd67bd050258bfdefc66280b24d70deee76a71eaed2a6b2152036beb2"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "a90ec18cd67bd050258bfdefc66280b24d70deee76a71eaed2a6b2152036beb2"
+      }
+    },
+    {
+      "name": "final.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e5627cf3b973663bb65aee00a3b5185d897bd044d10285079d02f95205f24533"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e5627cf3b973663bb65aee00a3b5185d897bd044d10285079d02f95205f24533"
+      }
+    },
+    {
+      "name": "final.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "b82edec37142afb3aab32f03e1dc7b61a5bb617f7ea6bd50850763783ee28686"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "6bf18559181b495b1ac5319307336ce441ac60835cd5f76b0dceaaedc9e11d3f"
+      }
+    },
+    {
+      "name": "final.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "d643411032575815a8f3a5e2423d5b5be076728ce84497ea92f1d48bea351517"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "d643411032575815a8f3a5e2423d5b5be076728ce84497ea92f1d48bea351517"
+      }
+    },
+    {
+      "name": "final.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "228471ad7c1b4a088f16dd41d8bf08ae0e67aff8ceb61aef2fea0a3e96e45f35"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "adbdd70eb9663c4d8a1422f47e17f2fb46502514d429ac8ac44b3ca3d9f80db1"
+      }
+    },
+    {
+      "name": "final.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "a5f41a39e31cc99409f60a996ea58aae3583093ae4646961aa0b2b53e79aaf14"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "a5f41a39e31cc99409f60a996ea58aae3583093ae4646961aa0b2b53e79aaf14"
+      }
+    },
+    {
+      "name": "final.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f5f962d8b3d4b08a855ecf5c7a83b88157ee313a2abac7eea9a62e8af14dbbe2"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f5f962d8b3d4b08a855ecf5c7a83b88157ee313a2abac7eea9a62e8af14dbbe2"
+      }
+    },
+    {
+      "name": "final.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "41b1585bf20c0365c2cfc485b4dbfd78dad1d5ae1105a9826a227507a4c9cd05"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "41b1585bf20c0365c2cfc485b4dbfd78dad1d5ae1105a9826a227507a4c9cd05"
+      }
+    },
+    {
+      "name": "final.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "47d161f5c94eaf34a0108c5a70aed54a0a6489d79612052d8a16f0a3b3e3f00e"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "355b3b28a9957f4d679591dc261aa1d55b797b44aec5aace357eab93466f6a50"
+      }
+    },
+    {
+      "name": "final.key.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6e1bf6ff34dcc6fdf2b500bde4be8785613ce4f414722b12626e5d62026b5e7f"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6e1bf6ff34dcc6fdf2b500bde4be8785613ce4f414722b12626e5d62026b5e7f"
+      }
+    },
+    {
+      "name": "final.key.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "b03b86d845b65b61b0849eff8e390885766fdd50be39d1ee02399829131e8b59"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "7e61c6e665f3a1aab5ca620a122acfa24fb75d6414acb5d0f3f561d47cf2e3cf"
+      }
+    },
+    {
+      "name": "final.query.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "4ace16a983d9eacd8b342ef829c54a9ff559745c24017871ad39293537f95c5e"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "4ace16a983d9eacd8b342ef829c54a9ff559745c24017871ad39293537f95c5e"
+      }
+    },
+    {
+      "name": "final.query.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "0d63f14a70e9b87ad788cc867dd114688d2652de23bcc6125131dc17851420b1"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "910f2b439a17ce31ab3c1a6081e15c5e569ebcaf1d10525b03eec1f586f4c460"
+      }
+    },
+    {
+      "name": "final.value.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e03ff20f4b1fddcb929d84f80c49a1ba1fd445867df5a30909da557d83a647f9"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e03ff20f4b1fddcb929d84f80c49a1ba1fd445867df5a30909da557d83a647f9"
+      }
+    },
+    {
+      "name": "final.value.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "2369f55d6c13b47a486456ca39d414b68b20f7e2e6fe2608f3b3809867096e51"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "68f513dfea3f7c4f1c9fa17d5311aca92b10baf9ccacf3888be5e06dcebc57f5"
+      }
+    },
+    {
+      "name": "initial.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "ca2270c6facec2a4059fb85b75cda27528f14bc507ad867f4196cb5907e0e112"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "ca2270c6facec2a4059fb85b75cda27528f14bc507ad867f4196cb5907e0e112"
+      }
+    },
+    {
+      "name": "initial.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "78446131e41deec083380f5bfde4b576d8c4e9fb5952cd40d95c1ffe85cae667"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "78446131e41deec083380f5bfde4b576d8c4e9fb5952cd40d95c1ffe85cae667"
+      }
+    },
+    {
+      "name": "initial.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "12323f59f3825646d56e10f5a2889a6e998b0079c6b20fa91fef00e640960756"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "12323f59f3825646d56e10f5a2889a6e998b0079c6b20fa91fef00e640960756"
+      }
+    },
+    {
+      "name": "initial.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "c988ad9a8035031f16309df875e42702ab5f1f7f1466dcf17ff8bd2606b14d77"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "c3227f4b8ae7383537a2684641a2b4c1c560431dccf85b083b8e9528261bc0f1"
+      }
+    },
+    {
+      "name": "initial.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "3404abb3f0269925a7e8424407453e9fdd8daa00db8b962fed9f080da11a9994"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "3404abb3f0269925a7e8424407453e9fdd8daa00db8b962fed9f080da11a9994"
+      }
+    },
+    {
+      "name": "initial.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "09243e71496f91b6199a07108dc8504d6c3e45f1261943e0bc643c5cc632297d"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "198e4008567f2b1c9152619d60b1399564572663c41d70f31fb05f05bd07a4eb"
+      }
+    },
+    {
+      "name": "initial.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "822f40dbc822ba5299e22fef9fd2481088b166e439f517d31bd8c902c2b0e086"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "822f40dbc822ba5299e22fef9fd2481088b166e439f517d31bd8c902c2b0e086"
+      }
+    },
+    {
+      "name": "initial.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "00dc9a419e1a8885fb1e2758aaef8b2cccd959a1d9c53d274efbe5a7f5983e61"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "00dc9a419e1a8885fb1e2758aaef8b2cccd959a1d9c53d274efbe5a7f5983e61"
+      }
+    },
+    {
+      "name": "initial.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0e0a722ed0d743f3203aae3bc8eceb46ff477f84839fe65fdde2b5137bd8d64f"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0e0a722ed0d743f3203aae3bc8eceb46ff477f84839fe65fdde2b5137bd8d64f"
+      }
+    },
+    {
+      "name": "initial.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "833cfba2cbcae174e7e97cbf416524ad9ad1e30e5b2d4f512936538c90e2b8d3"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "6b5589be2418305e50a00e197b07f2efbfa111296c0da1f851ffb26dc73cb6fe"
+      }
+    },
+    {
+      "name": "initial.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "e432b0cf674f25e4df2f92f70da6498734839ecbeec367f2bd90e9f27a940dcc"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "e432b0cf674f25e4df2f92f70da6498734839ecbeec367f2bd90e9f27a940dcc"
+      }
+    },
+    {
+      "name": "initial.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "7c55f29dab6bdce604ae0408d70c3b5361d2d67b5d9099ff364e4239f0e7efd5"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "5ad67b02d764bd26f81f4ee694bb1ef8020631c7ecfcba308e903cc83429ff97"
+      }
+    },
+    {
+      "name": "molecule.0.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "3e9cc6bff8eb504601daa2e1d2de5d02ea592d63ae0bbafeec8268c0f524dfda"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "3e9cc6bff8eb504601daa2e1d2de5d02ea592d63ae0bbafeec8268c0f524dfda"
+      }
+    },
+    {
+      "name": "molecule.0.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "aa76a0303284f9c3ac9b3fafc9a138365f0c6be830e7766af1abf86a5b477c6a"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "aa76a0303284f9c3ac9b3fafc9a138365f0c6be830e7766af1abf86a5b477c6a"
+      }
+    },
+    {
+      "name": "molecule.0.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "aa8dfa0a4c7a2be3a7711af26dd01a1c082b9e6452097e1be3fd1dcdc99eeca8"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "aa8dfa0a4c7a2be3a7711af26dd01a1c082b9e6452097e1be3fd1dcdc99eeca8"
+      }
+    },
+    {
+      "name": "molecule.0.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "6e86f432ed1fe799f8d0103ef89270fecc265fc552503ad26a304b2adefe5903"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "904f79273f4e8e895961e161e04dceb9b5ec082d9ee3f52eaf703a2da7f4dba0"
+      }
+    },
+    {
+      "name": "molecule.0.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "da9361a9b7b7febdbd6f8f81b17e6b9b6a4909dee99617c0a46a4ff0be3b481c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "da9361a9b7b7febdbd6f8f81b17e6b9b6a4909dee99617c0a46a4ff0be3b481c"
+      }
+    },
+    {
+      "name": "molecule.0.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "441ac9ec70b825b782668b55f3dc86e7ddcd4363738d21f47797f9e32b4cc9cc"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "6a5e9bddbc91317b9e8898bd6c1e7e8948931752c9ba8a09df714a9bfbde6ce1"
+      }
+    },
+    {
+      "name": "molecule.0.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "494d0c974d733bc44823d02b679a094ed352708e0f65104e81b417d335b15f76"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "494d0c974d733bc44823d02b679a094ed352708e0f65104e81b417d335b15f76"
+      }
+    },
+    {
+      "name": "molecule.0.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "c14eed0bed584b66c4d3eb9ebf94c904fa6d3505c77ec6db12f1da210de23219"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "c14eed0bed584b66c4d3eb9ebf94c904fa6d3505c77ec6db12f1da210de23219"
+      }
+    },
+    {
+      "name": "molecule.0.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "85e84d34f1fcc6dae533b181a7c7361ba502166df3bde9f21bf2d2510f206f64"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "85e84d34f1fcc6dae533b181a7c7361ba502166df3bde9f21bf2d2510f206f64"
+      }
+    },
+    {
+      "name": "molecule.0.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "c1dafc6209fa27edd3a71322fca96ce50786fd111a7040c7a13ee3bb5a689817"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "b66e6170ba401866e372425afe66a0f8762e899e031c16795f45d84caaaa69f0"
+      }
+    },
+    {
+      "name": "molecule.0.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "fdf6bd7df92ad8de2652773ef361b22f98d799dd65d9a68c7d977019f5d6b2e0"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "fdf6bd7df92ad8de2652773ef361b22f98d799dd65d9a68c7d977019f5d6b2e0"
+      }
+    },
+    {
+      "name": "molecule.0.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "b59ff58efd54cbdce249bc4f8a5f120a6f1fff6d160cfc653deccf4c20a6325f"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "c2f978a8f90f3b511683a0e1149c88ab56c23ddc18c1c113ceac2c4f0ed800f2"
+      }
+    },
+    {
+      "name": "molecule.1.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6e7b9a45ed873b7b66d62df20b1e0234070065c929a660dc89c713491ad12372"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6e7b9a45ed873b7b66d62df20b1e0234070065c929a660dc89c713491ad12372"
+      }
+    },
+    {
+      "name": "molecule.1.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "50a27eb20b9228ca234dd64ec62b14388fd3cbe7c220cd6537088dad713d6dae"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "50a27eb20b9228ca234dd64ec62b14388fd3cbe7c220cd6537088dad713d6dae"
+      }
+    },
+    {
+      "name": "molecule.1.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "3ac73c3328a1eea70221e888162335b93e2807dc6058ee396be443be3173bfd6"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "3ac73c3328a1eea70221e888162335b93e2807dc6058ee396be443be3173bfd6"
+      }
+    },
+    {
+      "name": "molecule.1.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "4dc3d895f67a463a58a3e2699cc6cc3a29396799d199c9a0d7003c5383a43ea7"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "39ae31b0c00ece9f9a53d218f367f76d8235a46acca3d1b69aafe45d10d6c582"
+      }
+    },
+    {
+      "name": "molecule.1.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "3582bb1dcdacf62aa8240114a9e19ce92cb96a63965d14472db757428f3e3d85"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "3582bb1dcdacf62aa8240114a9e19ce92cb96a63965d14472db757428f3e3d85"
+      }
+    },
+    {
+      "name": "molecule.1.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "f466ce000145b6228174cc62bd9f1959ca7f85027e9e0bc7ed104ebe1dff3ee7"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "505cba96af727d6964afbd4d0382c49c70adb329952a3cf236f7add35c65dc8e"
+      }
+    },
+    {
+      "name": "molecule.1.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "d011d79fb4b211faa035176fd56302e98eaa741cf666562d60bb83ce61813dd3"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "d011d79fb4b211faa035176fd56302e98eaa741cf666562d60bb83ce61813dd3"
+      }
+    },
+    {
+      "name": "molecule.1.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "ccfc7e0d9632d8a7d88c32da69eaabb3289c8d61a12577ce877ad68425d7f5e8"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "ccfc7e0d9632d8a7d88c32da69eaabb3289c8d61a12577ce877ad68425d7f5e8"
+      }
+    },
+    {
+      "name": "molecule.1.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "cd1b72c76b87dda6230c173a7534813127a77915e15da3719e6e2ae859b608d8"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "cd1b72c76b87dda6230c173a7534813127a77915e15da3719e6e2ae859b608d8"
+      }
+    },
+    {
+      "name": "molecule.1.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "e4a584da6266417e36dcf4a32a73c184d973cdd870d76bd92cb199edd95f9098"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "6f502a8dd5c364db1fcff8454dd34f60777ea4542c32271e9f23b2352d154f74"
+      }
+    },
+    {
+      "name": "molecule.1.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "4de6d8e8fe0bbc3b7b75d0bbaf1e1a4e2d6af971dbdd11355a53b3048afaf218"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "4de6d8e8fe0bbc3b7b75d0bbaf1e1a4e2d6af971dbdd11355a53b3048afaf218"
+      }
+    },
+    {
+      "name": "molecule.1.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "b3ba06aa94ca3ba55a924d25d298adb2ac14417ab542daec36f88755bdbd6dd3"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "4732935a73c68e4d8581af91111818f32ecf6b57a499ddb1fe301bab59ffe1f7"
+      }
+    },
+    {
+      "name": "molecule.10.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "4b2878b23add17ce4bb1202b95ec92be1d705de6eb2806daf5bdc44bde41fd1f"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "4b2878b23add17ce4bb1202b95ec92be1d705de6eb2806daf5bdc44bde41fd1f"
+      }
+    },
+    {
+      "name": "molecule.10.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0493e3726cd26bc0787fc074b3cf0951c38e87e074f0b378281d7ffe1e4d0188"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0493e3726cd26bc0787fc074b3cf0951c38e87e074f0b378281d7ffe1e4d0188"
+      }
+    },
+    {
+      "name": "molecule.10.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f341e01a729c024812edee6398c0b42ececf8252972205098d668a6a6e53cbdf"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f341e01a729c024812edee6398c0b42ececf8252972205098d668a6a6e53cbdf"
+      }
+    },
+    {
+      "name": "molecule.10.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "650bd1307a5c678ef9c7f9e3c7c7c25452df866157054dec5c2c05b3c0e20976"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "d488961cfe4b6997d14fce7abcc5d3fce99327e32517b045e43c166fd993568b"
+      }
+    },
+    {
+      "name": "molecule.10.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "077cbbbe10dd84ece76a081f29df44c50051d1d70900002238ec3c321de877ca"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "077cbbbe10dd84ece76a081f29df44c50051d1d70900002238ec3c321de877ca"
+      }
+    },
+    {
+      "name": "molecule.10.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "ef11991cbcfbe29dbdd953db50995bcf93b4c168a4ef4b442b8dd996de311fae"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "ddead9972140d7a3c69158ed9b6d387c967f4182308ba59f41bd033c692ad582"
+      }
+    },
+    {
+      "name": "molecule.10.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "1e843e9e79953120b1f935558e59c7cd2389d50d6372cfdc5f39d3874c4060a0"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "1e843e9e79953120b1f935558e59c7cd2389d50d6372cfdc5f39d3874c4060a0"
+      }
+    },
+    {
+      "name": "molecule.10.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6ba59eb0ba93ea35211852b76b7ff60e20c13f242095937436cda4efba657b0c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6ba59eb0ba93ea35211852b76b7ff60e20c13f242095937436cda4efba657b0c"
+      }
+    },
+    {
+      "name": "molecule.10.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "222c8399e495e1575b752e6d4f6622d296d788ce8b64d69a7a31d42b2698921a"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "222c8399e495e1575b752e6d4f6622d296d788ce8b64d69a7a31d42b2698921a"
+      }
+    },
+    {
+      "name": "molecule.10.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "2aa0785b15496a985852628aad316331378235aaa55675c9c48c46194131d946"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "e665662836aa364a0fe6a7e62b792893d565925ff0df0a251d801763914934df"
+      }
+    },
+    {
+      "name": "molecule.10.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "97195d14ea4f3e9409e8a26523adb6b535d773cc15fdf614e1d16b75c6723f31"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "97195d14ea4f3e9409e8a26523adb6b535d773cc15fdf614e1d16b75c6723f31"
+      }
+    },
+    {
+      "name": "molecule.10.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "76266fb7bdcca5cebd262646e5b16aa7254822964f91023db715ad28314fb424"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "e38b515a2e8997e97ef8cded5e189bbdd47bfe8db0991398297aa8b8dd8d82e1"
+      }
+    },
+    {
+      "name": "molecule.11.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e9b2fed0daadb3647427f1573ffc251d054a6e641852d569b87bf3f339975575"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e9b2fed0daadb3647427f1573ffc251d054a6e641852d569b87bf3f339975575"
+      }
+    },
+    {
+      "name": "molecule.11.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "bca8af9230cfd64f29d9cb6b52a0d493542293496c0d9d3d60d349742fe4eb86"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "bca8af9230cfd64f29d9cb6b52a0d493542293496c0d9d3d60d349742fe4eb86"
+      }
+    },
+    {
+      "name": "molecule.11.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "1c70f13aa8a33fd36e7c66f32d7f22edaf266c55781541790b9e10b6f26d1000"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "1c70f13aa8a33fd36e7c66f32d7f22edaf266c55781541790b9e10b6f26d1000"
+      }
+    },
+    {
+      "name": "molecule.11.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "1ee546371a73e5ad13d3422238b777b49956c78a61aee9aab99d5556d6728b9f"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 626688,
+        "sha256": "de2df9d9995faf0306644f477e0a6a2002a539edf79a6da8d129f2f91e422539"
+      }
+    },
+    {
+      "name": "molecule.11.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "c287ed2aa9d195f519bc13c985cc8e9d2fe7095da5ce1d73ae1986df735acbb9"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "c287ed2aa9d195f519bc13c985cc8e9d2fe7095da5ce1d73ae1986df735acbb9"
+      }
+    },
+    {
+      "name": "molecule.11.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "5f4e36e1c78c0a08a81e6d49c4845a0e6dd129bf7fe618e5089e53bacb6d1083"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 2506752,
+        "sha256": "a30830ca984368e11bac4f436d8fc8d9ce93d923f646cdcc640b70a9e5b1409c"
+      }
+    },
+    {
+      "name": "molecule.11.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6ef89bce01c397bad4454d6339a1170154f1086e03ca254b82e750a76d7b101b"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6ef89bce01c397bad4454d6339a1170154f1086e03ca254b82e750a76d7b101b"
+      }
+    },
+    {
+      "name": "molecule.11.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "790b8628009baa946e4c27d86111c585daf303a3c433e5fed017c2bb9374e01b"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "790b8628009baa946e4c27d86111c585daf303a3c433e5fed017c2bb9374e01b"
+      }
+    },
+    {
+      "name": "molecule.11.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "583de60dcc9d026e45d76e0b367014f4a5abe13a6940a913fbf4b4807785558c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "583de60dcc9d026e45d76e0b367014f4a5abe13a6940a913fbf4b4807785558c"
+      }
+    },
+    {
+      "name": "molecule.11.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "ef72fdbe3f15c0bcd2dcfedda14a0542da3d046b2f33208e6b523fecd9e2ff2f"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 2506752,
+        "sha256": "73f22915f23869380d275f1d97326e585c126d058c6eba80ca2467a79e9c3c8d"
+      }
+    },
+    {
+      "name": "molecule.11.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "42ed98e33a28d98c5e85f12de9be7c31eb889cad49a100c7620899c655def488"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "42ed98e33a28d98c5e85f12de9be7c31eb889cad49a100c7620899c655def488"
+      }
+    },
+    {
+      "name": "molecule.11.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "bb8cdf504bfed28072702897e589161135400fb435bf08c00dbe1df544e78eb4"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q8_0",
+        "elements_per_block": 32,
+        "bytes": 1880064,
+        "sha256": "63b436296a69570e6ff9d454ee7a33882055f50d104a9b173c7623f0588fd073"
+      }
+    },
+    {
+      "name": "molecule.2.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6c44536deb79fe621c20979929a5a4087a925c0a910c369c0e43240bceb4452c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6c44536deb79fe621c20979929a5a4087a925c0a910c369c0e43240bceb4452c"
+      }
+    },
+    {
+      "name": "molecule.2.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6c3118b40f87312eee3a53024e9a9fef594baa640f864c598365f5585ed51ce5"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "6c3118b40f87312eee3a53024e9a9fef594baa640f864c598365f5585ed51ce5"
+      }
+    },
+    {
+      "name": "molecule.2.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "96533d729bc0ca623db1da6b6783e264e438d2be58106127815459f825c61a16"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "96533d729bc0ca623db1da6b6783e264e438d2be58106127815459f825c61a16"
+      }
+    },
+    {
+      "name": "molecule.2.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "813326668493a9f51f59860c2cc23629f485ae45e450997b051e46f7bc69c657"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "7371725d4661ed3b5645a3194bc3189c563d8f96b2cfb21caf6b2f85315f0a50"
+      }
+    },
+    {
+      "name": "molecule.2.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "a88d7f2081e60d8b6d637d5acdca9587034bbb060f1a1ae94add0bc0e8cc438d"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "a88d7f2081e60d8b6d637d5acdca9587034bbb060f1a1ae94add0bc0e8cc438d"
+      }
+    },
+    {
+      "name": "molecule.2.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "8149b671704dc13f2ccc3b168f1f30d1e7d2d6e2777b9ab00ecd574a152f9d62"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "2df33dba001f788cb2bf2f1c4f44321bfd4e6887d7098d83cc17de7927628a53"
+      }
+    },
+    {
+      "name": "molecule.2.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "1bef9dba6dfff1cea394d84e7a16986211ff1c15d033567df234d7c4fe2cf5dd"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "1bef9dba6dfff1cea394d84e7a16986211ff1c15d033567df234d7c4fe2cf5dd"
+      }
+    },
+    {
+      "name": "molecule.2.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "5b5c2a0768b67c9bf342c9aef2bd9d7e0cb04b5fe9db6d88df3af888454297a5"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "5b5c2a0768b67c9bf342c9aef2bd9d7e0cb04b5fe9db6d88df3af888454297a5"
+      }
+    },
+    {
+      "name": "molecule.2.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "8b973b4462128cb8df518445913a988fed8daddc6d99806182c6f22b9766fa46"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "8b973b4462128cb8df518445913a988fed8daddc6d99806182c6f22b9766fa46"
+      }
+    },
+    {
+      "name": "molecule.2.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "0ff8814f259c435567808fe97af8f0704d37586cba6f52ad271adba4f7df8db3"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "00c52edb203727300837cdf9df1c7399298bf38e9e8aecf7675b201f0a0e0b3c"
+      }
+    },
+    {
+      "name": "molecule.2.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "63cd9bd9e7be8feb93780c4524018791fb4f4eed0021d38c87c0770690d12ee5"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "63cd9bd9e7be8feb93780c4524018791fb4f4eed0021d38c87c0770690d12ee5"
+      }
+    },
+    {
+      "name": "molecule.2.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "a00dc855336b8dcedfb04c92076f485fe6f5ab9bcb80b2af08d1c591ae10cdbc"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "e01cdbcfd7d2661cfaa5385ae3539b38337fa0366e200d442fccb6b500cd2e92"
+      }
+    },
+    {
+      "name": "molecule.3.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "3696d5cfa91125818af0362cc00e43047ec36f57708d66db7fe58ae47c342428"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "3696d5cfa91125818af0362cc00e43047ec36f57708d66db7fe58ae47c342428"
+      }
+    },
+    {
+      "name": "molecule.3.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e3effea468b90cab9f7dd09b35c42a35f1a014deb6a0f8d9c28efd706e0f8801"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e3effea468b90cab9f7dd09b35c42a35f1a014deb6a0f8d9c28efd706e0f8801"
+      }
+    },
+    {
+      "name": "molecule.3.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "a145c2fac4216921c2179ed42361c07bc4d8eeebd72194f4a0aed1c640d3e8ee"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "a145c2fac4216921c2179ed42361c07bc4d8eeebd72194f4a0aed1c640d3e8ee"
+      }
+    },
+    {
+      "name": "molecule.3.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "b23b96b3fabad39a56c110f5c9a61d79f3dea8302cbf9b2053fa15e3798048b8"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "895c605ccf4db1ba872a11e635ca4d4b425acc145f89dd842b855a70dcc5a556"
+      }
+    },
+    {
+      "name": "molecule.3.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "15d60e04e4579ed9759b8913f340178f95c38e1f13817f96d7c2bbb4bedb3d85"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "15d60e04e4579ed9759b8913f340178f95c38e1f13817f96d7c2bbb4bedb3d85"
+      }
+    },
+    {
+      "name": "molecule.3.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "696899ddb1574864c085ece83e29eed7618facee267fa64ea9d3187fdc2f4d40"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "31fa9fb5897773db64dc705979cf9254a9f9a135aa1bb89e3ac7feec41a41136"
+      }
+    },
+    {
+      "name": "molecule.3.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "b790bcac26d1f2099ad1ab3d51388dae5001d2e86af99e9fedf6f18c1943daf3"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "b790bcac26d1f2099ad1ab3d51388dae5001d2e86af99e9fedf6f18c1943daf3"
+      }
+    },
+    {
+      "name": "molecule.3.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "d67829473c4ff69d244b68c2f8bba6ca1ab6c038163fa2ca7405a80940000e61"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "d67829473c4ff69d244b68c2f8bba6ca1ab6c038163fa2ca7405a80940000e61"
+      }
+    },
+    {
+      "name": "molecule.3.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "d571db381b7dbf6c9b7f51a84ccf7395fcb601bb9c3f7dab9fbcbb2510e2956a"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "d571db381b7dbf6c9b7f51a84ccf7395fcb601bb9c3f7dab9fbcbb2510e2956a"
+      }
+    },
+    {
+      "name": "molecule.3.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "cbf7ccec7140e0f8c3f5dcc58c01cb20f59c6b4976aed551ae25fa63be89fb47"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "865b6ae0918f7181ecdad37e448d5ba4f11b033fced5105a7ac69246b616ba40"
+      }
+    },
+    {
+      "name": "molecule.3.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "164cbd18ab4d5e29515f1c2e422917fd458e4815fd0a0dea3dbbea6e397014dc"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "164cbd18ab4d5e29515f1c2e422917fd458e4815fd0a0dea3dbbea6e397014dc"
+      }
+    },
+    {
+      "name": "molecule.3.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "99f6a576a0d2e7f17beeea0e6950cbdd93cc7f1c39089c8b8379a5035939be52"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "1d41501a518e5f8e37d02d17462a38f8328f37f644f6e38b5d6da31b946d9b5c"
+      }
+    },
+    {
+      "name": "molecule.4.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "27ea03f84630650e0fca3c481c41f1ae8f178a14977ba92abec15372853970ad"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "27ea03f84630650e0fca3c481c41f1ae8f178a14977ba92abec15372853970ad"
+      }
+    },
+    {
+      "name": "molecule.4.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "b588510e4cb7a3ebbef902e409bf9c83d5238c99f8935667d578ebb7963d99a7"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "b588510e4cb7a3ebbef902e409bf9c83d5238c99f8935667d578ebb7963d99a7"
+      }
+    },
+    {
+      "name": "molecule.4.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "42791bcede1c2a500335c0acdc24fa8e7b904fa4d5c7012bd84deede04cb7ff1"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "42791bcede1c2a500335c0acdc24fa8e7b904fa4d5c7012bd84deede04cb7ff1"
+      }
+    },
+    {
+      "name": "molecule.4.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "355dd1a9533c4dd01426811c3d378dabc480ee50cfed2897a7d72758ed55ae68"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "ea0e941fdba5d64f15e26c67c289cbc8ff4bb8c8158ad89d73c9e3134516446a"
+      }
+    },
+    {
+      "name": "molecule.4.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "8806a9a2aebafc9b60c5d155693bc0c8f41870d38be1b6cf7f5c8eccd10435e8"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "8806a9a2aebafc9b60c5d155693bc0c8f41870d38be1b6cf7f5c8eccd10435e8"
+      }
+    },
+    {
+      "name": "molecule.4.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "c8cd3bb7cf210061d22e7249124ed25b2282dd3f1ba64b6670a5104114135f27"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "9c027638d9abcc64d3e77c63a5870ea17a29d0887eade6009dc5a905655fe139"
+      }
+    },
+    {
+      "name": "molecule.4.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e0a8371b3b49eb6751b4f0f323ea0e4c9bcf508b945a9fd837fa282adf2b823c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e0a8371b3b49eb6751b4f0f323ea0e4c9bcf508b945a9fd837fa282adf2b823c"
+      }
+    },
+    {
+      "name": "molecule.4.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "5743d0c6472e8bf7f6ded9742f863b74986a92bc15e4e3f52feba902420ddde0"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "5743d0c6472e8bf7f6ded9742f863b74986a92bc15e4e3f52feba902420ddde0"
+      }
+    },
+    {
+      "name": "molecule.4.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "1b4a287898059e022b33813a7bc94eca0e9a36d667171bfe4d1bed4218866baa"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "1b4a287898059e022b33813a7bc94eca0e9a36d667171bfe4d1bed4218866baa"
+      }
+    },
+    {
+      "name": "molecule.4.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "ebbce3387ed32071a9c76763284403bd8d26d7d54af647d5c2205623afa0e15c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "5d7099b276b02b57e5c8a72d6f07cefdf7520f7c98e0d0f0c0baf963eedbea31"
+      }
+    },
+    {
+      "name": "molecule.4.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "710d21fe551da389fe2a4438d0355bac3187513e46cfcf84d8dab605dd6d4eed"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "710d21fe551da389fe2a4438d0355bac3187513e46cfcf84d8dab605dd6d4eed"
+      }
+    },
+    {
+      "name": "molecule.4.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "f255d6c516765f479e35dd42b67500f765c41165be7fe68fc171638a8caeb68d"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "b3cdfa517c93b2478896b5435de7d35061f00cae788ca59c5e2a8faa8e4cfabf"
+      }
+    },
+    {
+      "name": "molecule.5.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "d45fdfa833858987a98c23fa01d693f2986449d9b0bb920900ca8b8ed9c1391e"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "d45fdfa833858987a98c23fa01d693f2986449d9b0bb920900ca8b8ed9c1391e"
+      }
+    },
+    {
+      "name": "molecule.5.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "5759c869a15be68da28a20216e5f2eadf5e8816db4210bb35e559010c92aa2ca"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "5759c869a15be68da28a20216e5f2eadf5e8816db4210bb35e559010c92aa2ca"
+      }
+    },
+    {
+      "name": "molecule.5.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "63292346a19364efb5651caa3227efff5ddaab99b55ba336984ad0c9b4f0af48"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "63292346a19364efb5651caa3227efff5ddaab99b55ba336984ad0c9b4f0af48"
+      }
+    },
+    {
+      "name": "molecule.5.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "ea5dbdedaa8c27a2189e7452c288d7527597741fb5bf410679000d5fc69c4bce"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "6d050361b54eeae88ee4b94edbc307dcdabcbd04ec093ada6758116a16444146"
+      }
+    },
+    {
+      "name": "molecule.5.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "1dad7476a1a578292c076fc88994c0053e8db3c885bb252464b4287865313e98"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "1dad7476a1a578292c076fc88994c0053e8db3c885bb252464b4287865313e98"
+      }
+    },
+    {
+      "name": "molecule.5.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "5f3ebb22cd24d7110f9b38232c0184be915abf6133f4fe9cc14c73120ae24a0c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "5c4aadb92c0af36ab0c3aa2667eec39113f391a28b4b783048c323c8c3b90a2e"
+      }
+    },
+    {
+      "name": "molecule.5.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f2c40c8afc3283bf514041a77760afbf9f688f79e3be9d320394b18eba4b66ab"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f2c40c8afc3283bf514041a77760afbf9f688f79e3be9d320394b18eba4b66ab"
+      }
+    },
+    {
+      "name": "molecule.5.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "cb897e2787708f894e4ec75baabc7e60f0e56b96be1bded8da0020299d32acc3"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "cb897e2787708f894e4ec75baabc7e60f0e56b96be1bded8da0020299d32acc3"
+      }
+    },
+    {
+      "name": "molecule.5.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "9fe92349b1901de63b53c0e5794cb28f0af1cd6046eb7f7d3af66c52d74c96a8"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "9fe92349b1901de63b53c0e5794cb28f0af1cd6046eb7f7d3af66c52d74c96a8"
+      }
+    },
+    {
+      "name": "molecule.5.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "22ea8e2e700119b61b89bd47dda5efb602b598c2fdf2b26d2ac5e4f1bb344d29"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "a6fe3a9449f4953cf8c898e4e373255f9f8829b12d85266d2dbc8b154f08be23"
+      }
+    },
+    {
+      "name": "molecule.5.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "ed494139b07cb1c861c12754b8a96231ef1b2c56dda0694c3353732fad619204"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "ed494139b07cb1c861c12754b8a96231ef1b2c56dda0694c3353732fad619204"
+      }
+    },
+    {
+      "name": "molecule.5.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "9a3f55f54fb2a5c3fb50f35dddf797632b4c65fa1f0654e00ffcf3fbe2d85bad"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "009011dbc34e1fad14927dfa465f9555a11422e7bbd8c90311cee6c1cf2c527a"
+      }
+    },
+    {
+      "name": "molecule.6.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "54b67ba5c1e92312a61eadbc121dbb6ccc33897965ff9c0a991eef3b79a0e581"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "54b67ba5c1e92312a61eadbc121dbb6ccc33897965ff9c0a991eef3b79a0e581"
+      }
+    },
+    {
+      "name": "molecule.6.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "9ab9f721d6beb65b92ab6b7f0af5b966ea94260c9ca1799c7be2c7b86358f731"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "9ab9f721d6beb65b92ab6b7f0af5b966ea94260c9ca1799c7be2c7b86358f731"
+      }
+    },
+    {
+      "name": "molecule.6.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "51a1763e9623e0b92dfaba1b888622783e392d00ecf057f6150be52b3a61bf05"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "51a1763e9623e0b92dfaba1b888622783e392d00ecf057f6150be52b3a61bf05"
+      }
+    },
+    {
+      "name": "molecule.6.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "574910540e9d7baee6ffca647c46b7eedfb572d5455c052910b9ae965e182e5f"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "f7692436cee80e53f53dc43653fa74ca2a65dcc3dd2939a9725a443bb502dd17"
+      }
+    },
+    {
+      "name": "molecule.6.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "d0d07bdf4d069f8db31b3cb2324c7464ef493c46ec3246e41ad26534c891ef97"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "d0d07bdf4d069f8db31b3cb2324c7464ef493c46ec3246e41ad26534c891ef97"
+      }
+    },
+    {
+      "name": "molecule.6.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "43524c20702d4959bf383d0914fd3a01da146e0d9c2ea1e097b41945c410c1b0"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "1d6bb40f2399891c924b4b5f4ce8a2291e24a9b738c46ce6685b84fc96b5c0ee"
+      }
+    },
+    {
+      "name": "molecule.6.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "7a770b355574053e3c9d7ed2021c56dabdd031fb810347b584d8081ac6880c4a"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "7a770b355574053e3c9d7ed2021c56dabdd031fb810347b584d8081ac6880c4a"
+      }
+    },
+    {
+      "name": "molecule.6.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "ae6ca833a68ecc4cb8865a92fb365f9e717e7bf973cc8de91210062fa9945fa4"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "ae6ca833a68ecc4cb8865a92fb365f9e717e7bf973cc8de91210062fa9945fa4"
+      }
+    },
+    {
+      "name": "molecule.6.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f5435344be4d5d2a9dd8a8082e19be0cb79704cce8d1fc2bd3c15a25cc66c5cd"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f5435344be4d5d2a9dd8a8082e19be0cb79704cce8d1fc2bd3c15a25cc66c5cd"
+      }
+    },
+    {
+      "name": "molecule.6.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "139cff4c490e2ed05315bfcf69b38ee6c269d5d91bd479324310003583fb99d9"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "4f2c08c46f390329c9401f0ef8cdd947ce02ef79b0b2d515a7405d5c642d3cc7"
+      }
+    },
+    {
+      "name": "molecule.6.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "bd6fc7c54a93b78ffb7814139e0a9e60b3b6b278f64855c156dad984502d7b82"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "bd6fc7c54a93b78ffb7814139e0a9e60b3b6b278f64855c156dad984502d7b82"
+      }
+    },
+    {
+      "name": "molecule.6.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "27c604f11b91e9dee3fb8290d2effa86dbbfd32064cb72e8ec481324700fa12c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "957f77b928b16f757219f06bd4cccc3c01afe20f12fc399a5fdad38e0ffd618e"
+      }
+    },
+    {
+      "name": "molecule.7.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0fc78704db297fc4de7e7dbaf2b409c45fce8ac6ad231c2f9605d1d5ad159369"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0fc78704db297fc4de7e7dbaf2b409c45fce8ac6ad231c2f9605d1d5ad159369"
+      }
+    },
+    {
+      "name": "molecule.7.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "773fdfca4b4c37c06c974f82f2508cb16e46e8c8a87ab047371fbc3f9e586c3c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "773fdfca4b4c37c06c974f82f2508cb16e46e8c8a87ab047371fbc3f9e586c3c"
+      }
+    },
+    {
+      "name": "molecule.7.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e9523f187b66d6f2470ebbb5efa2aa377342fea4ad3a95a2667df9f448ee53d6"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "e9523f187b66d6f2470ebbb5efa2aa377342fea4ad3a95a2667df9f448ee53d6"
+      }
+    },
+    {
+      "name": "molecule.7.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "ee8d884bc742018e698943120a0b4516b26355444772bf0eaf235e58742faac7"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "6c55ade8656deb04aeef56a9e2644d1ea6f5c502d219a254b6662d89f7117348"
+      }
+    },
+    {
+      "name": "molecule.7.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "ade1be7040f955049f24138f6c283591c19e9f1be0c8a6106a107e064b17761c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "ade1be7040f955049f24138f6c283591c19e9f1be0c8a6106a107e064b17761c"
+      }
+    },
+    {
+      "name": "molecule.7.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "393fe7f83b6fa2035df56cf8ac6b281d20d4df9323c40a9e5dc50dcbad168ddd"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "a22fad24ee0ed420f267d6779800b7aafa989db63eaff66dc95ca9e01a77d42a"
+      }
+    },
+    {
+      "name": "molecule.7.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "2157353594110a3cf71a19247a43ed6c2237b10ff8e49c2373fc46f1a43555b8"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "2157353594110a3cf71a19247a43ed6c2237b10ff8e49c2373fc46f1a43555b8"
+      }
+    },
+    {
+      "name": "molecule.7.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "976814c3f76243e512841f844316b198f9ee80a72109220ebb6b31b0a588a3bd"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "976814c3f76243e512841f844316b198f9ee80a72109220ebb6b31b0a588a3bd"
+      }
+    },
+    {
+      "name": "molecule.7.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f5dedee816b08231666ac373b9adbc7f129fb5d3945a198f3f564f6044c2ccbc"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f5dedee816b08231666ac373b9adbc7f129fb5d3945a198f3f564f6044c2ccbc"
+      }
+    },
+    {
+      "name": "molecule.7.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "96863a4e1c6b9e2d47a07db72cae02f627d3d13729c8657f279fa2d57684fab6"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "a0f44de6a35bd2fe2c942063b9286f63f9d5512b4826b9af0ff32abb35cac4d7"
+      }
+    },
+    {
+      "name": "molecule.7.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "2935aca2ca0f2742b3c142c793b99baab781aba410988e1681bceb4e7e4fee9b"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "2935aca2ca0f2742b3c142c793b99baab781aba410988e1681bceb4e7e4fee9b"
+      }
+    },
+    {
+      "name": "molecule.7.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "29f48901eea6ced7ec89b0eabd8bcbd7a785679fe0fbbd8de66f5b2c47caeca1"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "3054a4162c27195109cdab3606929c28dbbb65f3fa123dfad95d7ef01d47df68"
+      }
+    },
+    {
+      "name": "molecule.8.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f88c02d0f0317103126a9434ff7af0aa2116b5e6c07a84770286c15c1c0ca3de"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f88c02d0f0317103126a9434ff7af0aa2116b5e6c07a84770286c15c1c0ca3de"
+      }
+    },
+    {
+      "name": "molecule.8.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f8fd2f9f3d881c9fce5f13968b202f5daa68edac2c85df05dd728ec7f4e8828c"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f8fd2f9f3d881c9fce5f13968b202f5daa68edac2c85df05dd728ec7f4e8828c"
+      }
+    },
+    {
+      "name": "molecule.8.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "b81b1d9488a628b5da27e83279207060edd37fb8ca43b97a65e86969da114df2"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "b81b1d9488a628b5da27e83279207060edd37fb8ca43b97a65e86969da114df2"
+      }
+    },
+    {
+      "name": "molecule.8.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "d1889e7765fa5cae6a60141168acdf729744c161b12f294223fec667e35975c0"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "372e8d7c166d6ea992e8e4652aedffa52abbb2178952b27b745510ed08210569"
+      }
+    },
+    {
+      "name": "molecule.8.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "e6b48187b04354d8105709b450f9eb84b322d8023c296a8fb3bb7194b338bfaf"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "e6b48187b04354d8105709b450f9eb84b322d8023c296a8fb3bb7194b338bfaf"
+      }
+    },
+    {
+      "name": "molecule.8.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "12a2e2c69c64573e80bcfc71f276b3e8d823aed6aca9b3c6dff8e2beb2c1cb50"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "6e27c23167ca2f0ba158c1d5cc0551063b6575d0498a779b824bccc5ae433a4e"
+      }
+    },
+    {
+      "name": "molecule.8.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "262d6a61357ba48d3fa41fb4fe63a8d746f4439209b2eab3baeaf4dd815e2932"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "262d6a61357ba48d3fa41fb4fe63a8d746f4439209b2eab3baeaf4dd815e2932"
+      }
+    },
+    {
+      "name": "molecule.8.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f747ca55e010d8f806bd5cb7bf6192bf5b0cf7a176e3c80ab6dfd623f4fc6f98"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f747ca55e010d8f806bd5cb7bf6192bf5b0cf7a176e3c80ab6dfd623f4fc6f98"
+      }
+    },
+    {
+      "name": "molecule.8.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "3ede910a346e15f127bf72e4de37b242d3c9b79a82b9279168ae4028fe6529f0"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "3ede910a346e15f127bf72e4de37b242d3c9b79a82b9279168ae4028fe6529f0"
+      }
+    },
+    {
+      "name": "molecule.8.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "24a854691d076a87e24cf50c2aec50f25e54a25dd2bab58a16acc3604684bf87"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "f5b99c6b5c83d6dbc0724f1cbf6f9848d332b0b31ab27c8cb15786b6602706e4"
+      }
+    },
+    {
+      "name": "molecule.8.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "b24a9c9d63284a45b67594a360a210c67a4e6eb438cb0f87cc951b36834ec2c4"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "b24a9c9d63284a45b67594a360a210c67a4e6eb438cb0f87cc951b36834ec2c4"
+      }
+    },
+    {
+      "name": "molecule.8.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "602a63c597a251d8a3616bf2b16e0ccc20673d3e50fb916b6c337f90077c723a"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "44b166a034ebabbc51054078c3c780517c7dde394a983c65aee58a3122d01b8f"
+      }
+    },
+    {
+      "name": "molecule.9.attn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "30580e91d1a40b603969f4be978d7302107be8b9a1ab3eef6fb72f42abab0866"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "30580e91d1a40b603969f4be978d7302107be8b9a1ab3eef6fb72f42abab0866"
+      }
+    },
+    {
+      "name": "molecule.9.attn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0cd7b421d5ad38b9bab8a546f066969f76f3611948a931cb980693ac8971109d"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0cd7b421d5ad38b9bab8a546f066969f76f3611948a931cb980693ac8971109d"
+      }
+    },
+    {
+      "name": "molecule.9.attn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "cf35d1c7b67f7529de05f05f6c50e2dd52b74e7cfa1ab93768e70579413e723d"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "cf35d1c7b67f7529de05f05f6c50e2dd52b74e7cfa1ab93768e70579413e723d"
+      }
+    },
+    {
+      "name": "molecule.9.attn_out.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 2359296,
+        "sha256": "757942e17916c9a8139656e53b8d8aa2925cacb835b7c5878a62abf1d7b06409"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 331776,
+        "sha256": "320660a095af29157b519a4b024e2a8554e19c10b7cd1ff0268b3fb16c7cff48"
+      }
+    },
+    {
+      "name": "molecule.9.ffn_in.bias",
+      "source": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "dba96f8c57caced1152a073aff215115b695b9c0e2b3eaaf75d42f9e76fa7548"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 12288,
+        "sha256": "dba96f8c57caced1152a073aff215115b695b9c0e2b3eaaf75d42f9e76fa7548"
+      }
+    },
+    {
+      "name": "molecule.9.ffn_in.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "125e9f50586abf240819d9eeab220c42353875217e9664f6d98304021730ae69"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          3072
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "80d42dbb1e5f6065ef2b23277d475e935b382619985ebb722b9d4924e9cba457"
+      }
+    },
+    {
+      "name": "molecule.9.ffn_norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0854a30da529bef0f18d8a9b0c2c0ba2c4a85f2e898767fa2964d6b14d4c8e12"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "0854a30da529bef0f18d8a9b0c2c0ba2c4a85f2e898767fa2964d6b14d4c8e12"
+      }
+    },
+    {
+      "name": "molecule.9.ffn_norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "336e2f530c4530af3f73f99468cd748b70a848e47ae27bca19c8e9ee72a42feb"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "336e2f530c4530af3f73f99468cd748b70a848e47ae27bca19c8e9ee72a42feb"
+      }
+    },
+    {
+      "name": "molecule.9.ffn_out.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "9580f5c21540c9c56e0bb8895f811ff1b55c21da47e2c22a2724af19531f2b87"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "9580f5c21540c9c56e0bb8895f811ff1b55c21da47e2c22a2724af19531f2b87"
+      }
+    },
+    {
+      "name": "molecule.9.ffn_out.weight",
+      "source": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9437184,
+        "sha256": "b06af755f1460d10ead3cd1ca0fec34d21f397b8b8fc52c5b5d98898e4a0396f"
+      },
+      "candidate": {
+        "shape_ggml": [
+          3072,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 1327104,
+        "sha256": "9ee390725712410225a54f9beaa7b481bf96118fd7b026f8f15d54fee716b15c"
+      }
+    },
+    {
+      "name": "molecule.9.qkv.bias",
+      "source": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "16ccb5d31d3650c43c60b807829a23b25c7dded790db7d006cf7aa92380dc5c6"
+      },
+      "candidate": {
+        "shape_ggml": [
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 9216,
+        "sha256": "16ccb5d31d3650c43c60b807829a23b25c7dded790db7d006cf7aa92380dc5c6"
+      }
+    },
+    {
+      "name": "molecule.9.qkv.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 7077888,
+        "sha256": "fca7f1d529d1cc09fdee00bb7ce829d2d6958d18c822193d8c8b6d984f29634e"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768,
+          2304
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 995328,
+        "sha256": "30ca03d22cc686643300b3f4078609524af22029357fa70d626ac267ef4db6f8"
+      }
+    },
+    {
+      "name": "projection.norm.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f4cce723069c2ce4f72bf9beaff24406426d236228f2e69c77f9dfb6716a9177"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "f4cce723069c2ce4f72bf9beaff24406426d236228f2e69c77f9dfb6716a9177"
+      }
+    },
+    {
+      "name": "projection.norm.weight",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "a7c99102ba680751980ab6e2d6a9e273ff4e9ee9eb1807d39f6455ac45400e0a"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "a7c99102ba680751980ab6e2d6a9e273ff4e9ee9eb1807d39f6455ac45400e0a"
+      }
+    },
+    {
+      "name": "projection.window.bias",
+      "source": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "845fccb23c338d365023923aa8c744a6ada56a5a5e017e99558da17bc64695a2"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "845fccb23c338d365023923aa8c744a6ada56a5a5e017e99558da17bc64695a2"
+      }
+    },
+    {
+      "name": "projection.window.weight",
+      "source": {
+        "shape_ggml": [
+          6144,
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 18874368,
+        "sha256": "d529da1f56eb01113f2b1c7ade836efaa66d56093173729706c2167da4f56a05"
+      },
+      "candidate": {
+        "shape_ggml": [
+          6144,
+          768
+        ],
+        "type": "Q4_K",
+        "elements_per_block": 256,
+        "bytes": 2654208,
+        "sha256": "8bd4f529ab746c315674411126dd9219cd80bbd209facf94448dfd654ffb2cb1"
+      }
+    }
+  ]
+}

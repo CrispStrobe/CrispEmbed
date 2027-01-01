@@ -40,6 +40,8 @@
 - [x] [Benchmark literal Arabic clitic spans on NoorGhateh](validation/nlp/arabic-noorghateh/README.md) with the two published GGUFs and the public classical jurisprudence sample.
 - [x] [Cross-check modern clitic spans on QCRI WikiNews](validation/nlp/arabic-wikinews/README.md) with lookup-free native inference and evaluation-only annotations.
 - [x] [Calibrate literal Arabic component selection](validation/nlp/arabic-literal-selection/README.md) on permitted replay and verify both treebanks, WikiNews and NoorGhateh with explicit article conventions.
+- [x] [Distill Arabic literal split consensus into one GGUF](validation/nlp/arabic-single-pass/README.md) with a matched control, native Q8 verification and independent POS, clitic and timing checks.
+- [x] [Fit Arabic POS on native distilled-splitter activations](validation/nlp/arabic-native-pos/README.md) and compare matched F32, F16 and Q8 exports. The fit recovers PADT tags and loses PUD tags.
 - [x] [Verify one Arabic POS selector on both PADT and PUD](validation/nlp/arabic-dual-pos/README.md) against the released Q8 and reproduced earlier chooser.
 - [x] [Fit Arabic decimal and closed-class repairs](validation/nlp/arabic-lexical-pos/README.md) and [compare neighboring-word evidence](validation/nlp/arabic-context-prior/README.md) against the same selector.
 - [x] [Check guarded Arabic proper-name repairs](validation/nlp/arabic-name-repair/README.md) and [manually tagged dialect word evidence](validation/nlp/arabic-dialect-prior/README.md) for cross-register POS gains.

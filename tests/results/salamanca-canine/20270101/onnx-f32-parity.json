@@ -1,0 +1,31 @@
+{
+  "schema": "crispembed-salamanca-canine-hosted-evidence-v1",
+  "date_utc": "2027-01-01",
+  "runtime": {
+    "platform": "Colab CPU",
+    "threads": 2,
+    "torch": "2.14.1+cpu",
+    "transformers": "4.57.6",
+    "onnx": "1.20.1",
+    "onnxruntime": "1.24.4"
+  },
+  "source": "mpilhlt/canine-salamanca-boundary-classifier",
+  "checkpoint_revision": "5502953e716422f146b277b7f8967d33fef011f3",
+  "checkpoint_sha256": "6fecd146edea5865f484cb6c5ced7c7083daa275bbf1e2ea569688487c6dd50a",
+  "backbone_revision": "75d6d0b3f4d0bffed0ca7ddd0b73949977d4ca02",
+  "graph_sha256": "3a8a31b031e011daa800398474d4ff4a1d80d0734df28cb4f1d4d4e5ebafe5df",
+  "graph_input_shape": [4, 128],
+  "opset": 17,
+  "threshold": 0.0016470615519210696,
+  "pytorch_upsampling_rewrite_max_logit_error": 0.0,
+  "max_absolute_logit_error": 0.000010013580322265625,
+  "tokenizer_mismatches": 0,
+  "threshold_mismatches": 0,
+  "pairs": [
+    {"id": "split", "pytorch": 11.077529907226562, "onnx": 11.077535629272461, "join": true},
+    {"id": "complete", "pytorch": -13.492450714111328, "onnx": -13.492449760437012, "join": false},
+    {"id": "combining", "pytorch": 10.341198921203613, "onnx": 10.341202735900879, "join": true},
+    {"id": "window", "pytorch": -6.279040336608887, "onnx": -6.2790303230285645, "join": true},
+    {"id": "separate", "pytorch": -10.281745910644531, "onnx": -10.281745910644531, "join": false}
+  ]
+}

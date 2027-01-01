@@ -44,6 +44,47 @@ The optional OCR-D integration and PDF replay need additional dependencies.
 C++17 syntax checks covered the dispatcher, orchestrator, CLI, server,
 BLLA, Nuqta and both Eynollah engines. No fresh model inference was run.
 
+## Arabic POS adaptation on native splitter output
+
+Added a native UPOS activation diagnostic and fitted two classifier heads
+on 67,999 permissive replay words. Both preserved most of the distilled
+splitter's literal F1 gains. The head fitted on distilled activations gained
+four PADT tags and lost three PUD tags against the frozen distilled head.
+The diagnostic and three native tests passed on Kaggle CPU. The fitted
+heads remain experimental.
+[Sealed benchmark and precision verification](docs/validation/nlp/arabic-native-pos/README.md)
+
+## Single-pass Arabic clitic distillation
+
+Trained a gold-only control and a consensus-distilled splitter on 99,997
+permitted replay words with the Q8 POS and syntax tensors frozen. The
+distilled candidate improves raw literal span and tag F1 on both
+treebanks and loses two written POS tags on PADT and seven on PUD.
+The tested one-pass runtime uses one third of the three-pass consensus
+elapsed time on the same WikiNews sample.
+[Fit, precision and held-out results](docs/validation/nlp/arabic-single-pass/README.md)
+
+## Salamanca quantizer audit
+
+The [shared audit](https://github.com/CrispStrobe/CrispEmbed/pull/470) records each
+GGUF tensor's actual type, shape and payload hash and checks declared type and
+byte-retention requirements. The [portable hosted C quantizer run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/53195072365)
+passed all three tests. The quantizer wrote a 256-wide matrix as Q4_K, used
+Q4_0 for 96 columns, and preserved the original bytes of a matrix kept at F32.
+The [Salamanca port lanes](docs/salamanca-ggml-qualification.md) use the audit
+with their own model-specific precision comparisons.
+
+## Salamanca CANINE native boundary classifier
+
+The [native GGML classifier](https://github.com/CrispStrobe/CrispEmbed/pull/467)
+merged at `e19a5f300` with a GGUF converter and standalone CPU CLI. The portable
+Colab replay matched all 52 original threshold decisions across F32, F16, Q8_0
+and Q4_K, with 18 named stages and 194-tensor audits. Q8_0 reduced untapped
+CPU time from 29.980 to 19.060 seconds on the same panel. The mixed final-block
+restoration reduced Q4's raw-logit RMS error and slightly increased its maximum
+error. Independent editorial and other-backend tests remain open before default
+registration. [Native graph and results](docs/salamanca-canine-boundaries.md)
+
 ## Arabic literal clitic selection and annotation conventions
 
 A rule calibrated on permitted replay improves exact span and tag F1

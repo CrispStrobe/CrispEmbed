@@ -1,0 +1,2649 @@
+{
+  "arms": {
+    "f32": {
+      "file_sha256": "50a69740043b4e019737d06da61cb09c90d524a0f6402c32eb3d57dc21fbf9b1",
+      "bytes": 475999840,
+      "stages": [
+        {
+          "name": "embedding",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 1.90734863e-06,
+          "rms": 4.17953103e-08,
+          "l2_native": 1324.22876,
+          "l2_reference": 1324.22876
+        },
+        {
+          "name": "initial",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 9.53674316e-07,
+          "rms": 6.58216521e-08,
+          "l2_native": 327.524292,
+          "l2_reference": 327.524292
+        },
+        {
+          "name": "down",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.86102295e-05,
+          "rms": 9.69829671e-07,
+          "l2_native": 876.336609,
+          "l2_reference": 876.336609
+        },
+        {
+          "name": "molecule.0",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.52723694e-05,
+          "rms": 1.18984576e-06,
+          "l2_native": 925.426636,
+          "l2_reference": 925.426636
+        },
+        {
+          "name": "molecule.1",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.0980835e-05,
+          "rms": 1.22245024e-06,
+          "l2_native": 946.482605,
+          "l2_reference": 946.482605
+        },
+        {
+          "name": "molecule.2",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.00271606e-05,
+          "rms": 1.27853536e-06,
+          "l2_native": 948.083252,
+          "l2_reference": 948.083252
+        },
+        {
+          "name": "molecule.3",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.24113464e-05,
+          "rms": 1.28640511e-06,
+          "l2_native": 906.403809,
+          "l2_reference": 906.403809
+        },
+        {
+          "name": "molecule.4",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.57492065e-05,
+          "rms": 1.2217937e-06,
+          "l2_native": 863.912537,
+          "l2_reference": 863.912537
+        },
+        {
+          "name": "molecule.5",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 3.29017639e-05,
+          "rms": 1.22673043e-06,
+          "l2_native": 834.575684,
+          "l2_reference": 834.575684
+        },
+        {
+          "name": "molecule.6",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 3.1709671e-05,
+          "rms": 1.26897385e-06,
+          "l2_native": 769.734314,
+          "l2_reference": 769.734314
+        },
+        {
+          "name": "molecule.7",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.67028809e-05,
+          "rms": 1.44912588e-06,
+          "l2_native": 787.633545,
+          "l2_reference": 787.633545
+        },
+        {
+          "name": "molecule.8",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.57492065e-05,
+          "rms": 1.57593809e-06,
+          "l2_native": 807.050476,
+          "l2_reference": 807.050415
+        },
+        {
+          "name": "molecule.9",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.67028809e-05,
+          "rms": 1.57198951e-06,
+          "l2_native": 793.751221,
+          "l2_reference": 793.751221
+        },
+        {
+          "name": "molecule.10",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 5.91278076e-05,
+          "rms": 1.63459981e-06,
+          "l2_native": 1064.96936,
+          "l2_reference": 1064.96936
+        },
+        {
+          "name": "molecule.11",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.69711018e-06,
+          "rms": 1.70053028e-07,
+          "l2_native": 108.682732,
+          "l2_reference": 108.682724
+        },
+        {
+          "name": "projection",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 3.24845314e-05,
+          "rms": 1.38209919e-06,
+          "l2_native": 1388.50122,
+          "l2_reference": 1388.50122
+        },
+        {
+          "name": "final",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 2.00271606e-05,
+          "rms": 2.88448132e-06,
+          "l2_native": 355.519196,
+          "l2_reference": 355.519196
+        },
+        {
+          "name": "logits",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 1.62124634e-05,
+          "rms": 5.17323087e-06,
+          "l2_native": 73.9541931,
+          "l2_reference": 73.9541931
+        }
+      ],
+      "case_margins": [
+        {
+          "id": "split",
+          "logit": 11.0775318,
+          "score": 0.999984545,
+          "join": 1,
+          "score_margin": 0.9983374834480789,
+          "logit_margin": 17.484645836891985
+        },
+        {
+          "id": "complete",
+          "logit": -13.4924507,
+          "score": 1.38134611e-06,
+          "join": 0,
+          "score_margin": -0.0016456802058110696,
+          "logit_margin": -7.085336663108015
+        },
+        {
+          "id": "combining",
+          "logit": 10.341198,
+          "score": 0.999967725,
+          "join": 1,
+          "score_margin": 0.9983206634480789,
+          "logit_margin": 16.748312036891985
+        },
+        {
+          "id": "window",
+          "logit": -6.27903605,
+          "score": 0.00187169752,
+          "join": 1,
+          "score_margin": 0.00022463596807893033,
+          "logit_margin": 0.12807798689198435
+        },
+        {
+          "id": "separate",
+          "logit": -10.2817516,
+          "score": 3.42513052e-05,
+          "join": 0,
+          "score_margin": -0.0016128102467210697,
+          "logit_margin": -3.874637563108015
+        },
+        {
+          "id": "bamberg214-2-3",
+          "logit": -13.3763103,
+          "score": 1.55146347e-06,
+          "join": 0,
+          "score_margin": -0.0016455100884510696,
+          "logit_margin": -6.9691962631080155
+        },
+        {
+          "id": "bamberg214-3-4",
+          "logit": -11.545167,
+          "score": 9.68263336e-06,
+          "join": 0,
+          "score_margin": -0.0016373789185610695,
+          "logit_margin": -5.138052963108015
+        },
+        {
+          "id": "bamberg214-4-5",
+          "logit": 7.25887632,
+          "score": 0.999296597,
+          "join": 1,
+          "score_margin": 0.9976495354480789,
+          "logit_margin": 13.665990356891985
+        },
+        {
+          "id": "bamberg214-5-6",
+          "logit": -13.2482567,
+          "score": 1.76341472e-06,
+          "join": 0,
+          "score_margin": -0.0016452981372010696,
+          "logit_margin": -6.841142663108016
+        },
+        {
+          "id": "bamberg214-6-7",
+          "logit": -12.1009731,
+          "score": 5.5540749e-06,
+          "join": 0,
+          "score_margin": -0.0016415074770210697,
+          "logit_margin": -5.693859063108015
+        },
+        {
+          "id": "bamberg214-7-8",
+          "logit": -12.2480221,
+          "score": 4.79456835e-06,
+          "join": 0,
+          "score_margin": -0.0016422669835710697,
+          "logit_margin": -5.8409080631080155
+        },
+        {
+          "id": "bamberg214-8-9",
+          "logit": 8.84851646,
+          "score": 0.999856426,
+          "join": 1,
+          "score_margin": 0.998209364448079,
+          "logit_margin": 15.255630496891985
+        },
+        {
+          "id": "bamberg214-9-10",
+          "logit": 4.0156312,
+          "score": 0.982287809,
+          "join": 1,
+          "score_margin": 0.9806407474480789,
+          "logit_margin": 10.422745236891984
+        },
+        {
+          "id": "bamberg214-10-11",
+          "logit": -10.966116,
+          "score": 1.72770206e-05,
+          "join": 0,
+          "score_margin": -0.0016297845313210696,
+          "logit_margin": -4.559001963108015
+        },
+        {
+          "id": "bamberg214-11-12",
+          "logit": 9.96287727,
+          "score": 0.999952885,
+          "join": 1,
+          "score_margin": 0.9983058234480789,
+          "logit_margin": 16.369991306891983
+        },
+        {
+          "id": "bamberg214-12-13",
+          "logit": -0.987769186,
+          "score": 0.27135293,
+          "join": 1,
+          "score_margin": 0.2697058684480789,
+          "logit_margin": 5.419344850891985
+        },
+        {
+          "id": "bamberg214-13-14",
+          "logit": 11.0746412,
+          "score": 0.9999845,
+          "join": 1,
+          "score_margin": 0.998337438448079,
+          "logit_margin": 17.481755236891985
+        },
+        {
+          "id": "bamberg214-14-15",
+          "logit": 10.1323261,
+          "score": 0.999960229,
+          "join": 1,
+          "score_margin": 0.998313167448079,
+          "logit_margin": 16.539440136891983
+        },
+        {
+          "id": "bamberg214-15-16",
+          "logit": 10.1809082,
+          "score": 0.999962115,
+          "join": 1,
+          "score_margin": 0.9983150534480789,
+          "logit_margin": 16.588022236891984
+        },
+        {
+          "id": "bamberg214-16-17",
+          "logit": 11.1469154,
+          "score": 0.999985581,
+          "join": 1,
+          "score_margin": 0.9983385194480789,
+          "logit_margin": 17.554029436891984
+        },
+        {
+          "id": "bamberg214-17-18",
+          "logit": 11.4932356,
+          "score": 0.999989801,
+          "join": 1,
+          "score_margin": 0.9983427394480789,
+          "logit_margin": 17.900349636891985
+        },
+        {
+          "id": "bamberg214-18-19",
+          "logit": 9.34687996,
+          "score": 0.99991277,
+          "join": 1,
+          "score_margin": 0.9982657084480789,
+          "logit_margin": 15.753993996891985
+        },
+        {
+          "id": "bamberg214-19-20",
+          "logit": -11.073945,
+          "score": 1.55110086e-05,
+          "join": 0,
+          "score_margin": -0.0016315505433210696,
+          "logit_margin": -4.666830963108016
+        },
+        {
+          "id": "bamberg214-20-21",
+          "logit": -12.2833824,
+          "score": 4.62799401e-06,
+          "join": 0,
+          "score_margin": -0.0016424335579110696,
+          "logit_margin": -5.876268363108016
+        },
+        {
+          "id": "bamberg214-21-22",
+          "logit": -11.3012123,
+          "score": 1.23577808e-05,
+          "join": 0,
+          "score_margin": -0.0016347037711210697,
+          "logit_margin": -4.894098263108015
+        },
+        {
+          "id": "bamberg214-22-23",
+          "logit": 9.75908279,
+          "score": 0.999942236,
+          "join": 1,
+          "score_margin": 0.9982951744480789,
+          "logit_margin": 16.166196826891984
+        },
+        {
+          "id": "bamberg214-23-24",
+          "logit": 10.2577524,
+          "score": 0.999964917,
+          "join": 1,
+          "score_margin": 0.9983178554480789,
+          "logit_margin": 16.664866436891984
+        },
+        {
+          "id": "bamberg214-24-25",
+          "logit": 11.0782719,
+          "score": 0.999984556,
+          "join": 1,
+          "score_margin": 0.998337494448079,
+          "logit_margin": 17.485385936891987
+        },
+        {
+          "id": "bamberg214-25-26",
+          "logit": -13.5137444,
+          "score": 1.35224321e-06,
+          "join": 0,
+          "score_margin": -0.0016457093087110697,
+          "logit_margin": -7.106630363108016
+        },
+        {
+          "id": "bamberg214-26-27",
+          "logit": 7.04691553,
+          "score": 0.999130668,
+          "join": 1,
+          "score_margin": 0.997483606448079,
+          "logit_margin": 13.454029566891984
+        },
+        {
+          "id": "bamberg214-27-28",
+          "logit": 7.20306253,
+          "score": 0.999256251,
+          "join": 1,
+          "score_margin": 0.997609189448079,
+          "logit_margin": 13.610176566891985
+        },
+        {
+          "id": "bamberg214-28-29",
+          "logit": -10.279707,
+          "score": 3.43214074e-05,
+          "join": 0,
+          "score_margin": -0.0016127401445210697,
+          "logit_margin": -3.8725929631080156
+        },
+        {
+          "id": "bamberg214-29-30",
+          "logit": 4.54176092,
+          "score": 0.989457696,
+          "join": 1,
+          "score_margin": 0.9878106344480789,
+          "logit_margin": 10.948874956891984
+        },
+        {
+          "id": "bamberg214-30-31",
+          "logit": -2.83564401,
+          "score": 0.0554281585,
+          "join": 1,
+          "score_margin": 0.05378109694807893,
+          "logit_margin": 3.5714700268919843
+        },
+        {
+          "id": "bamberg214-31-32",
+          "logit": -4.20369816,
+          "score": 0.0147202987,
+          "join": 1,
+          "score_margin": 0.01307323714807893,
+          "logit_margin": 2.2034158768919845
+        },
+        {
+          "id": "bamberg214-32-33",
+          "logit": 12.2610817,
+          "score": 0.999995268,
+          "join": 1,
+          "score_margin": 0.998348206448079,
+          "logit_margin": 18.668195736891985
+        },
+        {
+          "id": "bamberg214-33-34",
+          "logit": 9.56739616,
+          "score": 0.999930032,
+          "join": 1,
+          "score_margin": 0.9982829704480789,
+          "logit_margin": 15.974510196891984
+        },
+        {
+          "id": "bamberg214-34-35",
+          "logit": -6.83953953,
+          "score": 0.00106945132,
+          "join": 0,
+          "score_margin": -0.0005776102319210697,
+          "logit_margin": -0.43242549310801515
+        },
+        {
+          "id": "bamberg214-35-36",
+          "logit": 9.11266136,
+          "score": 0.999889751,
+          "join": 1,
+          "score_margin": 0.9982426894480789,
+          "logit_margin": 15.519775396891985
+        },
+        {
+          "id": "bamberg214-36-37",
+          "logit": 11.6857624,
+          "score": 0.999991587,
+          "join": 1,
+          "score_margin": 0.998344525448079,
+          "logit_margin": 18.092876436891984
+        },
+        {
+          "id": "bamberg214-37-38",
+          "logit": -12.2779827,
+          "score": 4.65305128e-06,
+          "join": 0,
+          "score_margin": -0.0016424085006410695,
+          "logit_margin": -5.870868663108016
+        },
+        {
+          "id": "bamberg214-38-39",
+          "logit": -12.1468973,
+          "score": 5.30477807e-06,
+          "join": 0,
+          "score_margin": -0.0016417567738510697,
+          "logit_margin": -5.739783263108015
+        },
+        {
+          "id": "bamberg214-39-40",
+          "logit": 9.31661987,
+          "score": 0.999910091,
+          "join": 1,
+          "score_margin": 0.9982630294480789,
+          "logit_margin": 15.723733906891985
+        },
+        {
+          "id": "bamberg214-40-41",
+          "logit": -13.4434261,
+          "score": 1.45075335e-06,
+          "join": 0,
+          "score_margin": -0.0016456107985710696,
+          "logit_margin": -7.036312063108015
+        },
+        {
+          "id": "bamberg214-41-42",
+          "logit": -14.2317705,
+          "score": 6.59508369e-07,
+          "join": 0,
+          "score_margin": -0.0016464020435520697,
+          "logit_margin": -7.824656463108015
+        },
+        {
+          "id": "bamberg214-42-43",
+          "logit": 9.89929485,
+          "score": 0.999949792,
+          "join": 1,
+          "score_margin": 0.9983027304480789,
+          "logit_margin": 16.306408886891987
+        },
+        {
+          "id": "bamberg214-43-44",
+          "logit": -14.2383499,
+          "score": 6.55183446e-07,
+          "join": 0,
+          "score_margin": -0.0016464063684750697,
+          "logit_margin": -7.831235863108015
+        },
+        {
+          "id": "bamberg214-44-45",
+          "logit": 6.83479929,
+          "score": 0.998925473,
+          "join": 1,
+          "score_margin": 0.9972784114480789,
+          "logit_margin": 13.241913326891986
+        },
+        {
+          "id": "bamberg214-45-46",
+          "logit": 9.41168404,
+          "score": 0.999918244,
+          "join": 1,
+          "score_margin": 0.9982711824480789,
+          "logit_margin": 15.818798076891985
+        },
+        {
+          "id": "bamberg214-46-47",
+          "logit": 4.45640421,
+          "score": 0.988529095,
+          "join": 1,
+          "score_margin": 0.9868820334480789,
+          "logit_margin": 10.863518246891985
+        },
+        {
+          "id": "bamberg214-47-48",
+          "logit": 7.93046713,
+          "score": 0.999640511,
+          "join": 1,
+          "score_margin": 0.9979934494480789,
+          "logit_margin": 14.337581166891985
+        },
+        {
+          "id": "bamberg214-48-49",
+          "logit": 11.4867506,
+          "score": 0.999989735,
+          "join": 1,
+          "score_margin": 0.9983426734480789,
+          "logit_margin": 17.893864636891983
+        }
+      ],
+      "first_stage": {
+        "name": "embedding",
+        "cos_min": 1.0,
+        "cos_global": 1.0,
+        "max_abs": 1.90734863e-06,
+        "rms": 4.17953103e-08,
+        "l2_native": 1324.22876,
+        "l2_reference": 1324.22876
+      },
+      "worst_hidden_stage": {
+        "name": "embedding",
+        "cos_min": 1.0,
+        "cos_global": 1.0,
+        "max_abs": 1.90734863e-06,
+        "rms": 4.17953103e-08,
+        "l2_native": 1324.22876,
+        "l2_reference": 1324.22876
+      },
+      "closest_margin": {
+        "id": "window",
+        "logit": -6.27903605,
+        "score": 0.00187169752,
+        "join": 1,
+        "score_margin": 0.00022463596807893033,
+        "logit_margin": 0.12807798689198435
+      },
+      "measurement": [
+        "CANINE pairs=52 threads=2 seconds=29.40552 pairs_per_second=1.7684",
+        "CANINE parity stages=18 minimum_stage_cosine=1 final_cosine=1 maximum_logit_error=1.62124634e-05 sign_mismatches=0 decision_mismatches=0 PASS"
+      ]
+    },
+    "f16": {
+      "file_sha256": "c025f9c1dc91f77b0d0ac3461ced536de19495312f0447cf60e874f3e80148d1",
+      "bytes": 238300800,
+      "stages": [
+        {
+          "name": "embedding",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 0.00155258179,
+          "rms": 0.000112758804,
+          "l2_native": 1324.20605,
+          "l2_reference": 1324.22876
+        },
+        {
+          "name": "initial",
+          "cos_min": 0.99999994,
+          "cos_global": 0.99999994,
+          "max_abs": 0.000546336174,
+          "rms": 3.98030388e-05,
+          "l2_native": 327.526154,
+          "l2_reference": 327.524292
+        },
+        {
+          "name": "down",
+          "cos_min": 0.99999994,
+          "cos_global": 1.0,
+          "max_abs": 0.00186657906,
+          "rms": 0.000129063774,
+          "l2_native": 876.336609,
+          "l2_reference": 876.336609
+        },
+        {
+          "name": "molecule.0",
+          "cos_min": 0.99999994,
+          "cos_global": 0.99999994,
+          "max_abs": 0.00188660622,
+          "rms": 0.000203043877,
+          "l2_native": 925.427429,
+          "l2_reference": 925.426636
+        },
+        {
+          "name": "molecule.1",
+          "cos_min": 0.999999881,
+          "cos_global": 0.99999994,
+          "max_abs": 0.00171661377,
+          "rms": 0.000247594522,
+          "l2_native": 946.482361,
+          "l2_reference": 946.482605
+        },
+        {
+          "name": "molecule.2",
+          "cos_min": 0.999999881,
+          "cos_global": 0.99999994,
+          "max_abs": 0.00158798695,
+          "rms": 0.000288990181,
+          "l2_native": 948.081055,
+          "l2_reference": 948.083252
+        },
+        {
+          "name": "molecule.3",
+          "cos_min": 0.999999821,
+          "cos_global": 0.99999994,
+          "max_abs": 0.00197821856,
+          "rms": 0.000315271842,
+          "l2_native": 906.400269,
+          "l2_reference": 906.403809
+        },
+        {
+          "name": "molecule.4",
+          "cos_min": 0.999999821,
+          "cos_global": 0.99999994,
+          "max_abs": 0.00210738182,
+          "rms": 0.000310531497,
+          "l2_native": 863.912537,
+          "l2_reference": 863.912537
+        },
+        {
+          "name": "molecule.5",
+          "cos_min": 0.999999762,
+          "cos_global": 0.99999994,
+          "max_abs": 0.00364458561,
+          "rms": 0.000310934818,
+          "l2_native": 834.57135,
+          "l2_reference": 834.575684
+        },
+        {
+          "name": "molecule.6",
+          "cos_min": 0.999999642,
+          "cos_global": 0.999999881,
+          "max_abs": 0.00617039204,
+          "rms": 0.000322607899,
+          "l2_native": 769.733643,
+          "l2_reference": 769.734314
+        },
+        {
+          "name": "molecule.7",
+          "cos_min": 0.999999166,
+          "cos_global": 0.999999821,
+          "max_abs": 0.0040088892,
+          "rms": 0.000382508268,
+          "l2_native": 787.632874,
+          "l2_reference": 787.633545
+        },
+        {
+          "name": "molecule.8",
+          "cos_min": 0.999998748,
+          "cos_global": 0.999999821,
+          "max_abs": 0.00438570976,
+          "rms": 0.000418541662,
+          "l2_native": 807.046753,
+          "l2_reference": 807.050415
+        },
+        {
+          "name": "molecule.9",
+          "cos_min": 0.999998927,
+          "cos_global": 0.999999821,
+          "max_abs": 0.004966259,
+          "rms": 0.000422575948,
+          "l2_native": 793.751709,
+          "l2_reference": 793.751221
+        },
+        {
+          "name": "molecule.10",
+          "cos_min": 0.999999285,
+          "cos_global": 0.999999881,
+          "max_abs": 0.0118236542,
+          "rms": 0.000448690844,
+          "l2_native": 1064.96204,
+          "l2_reference": 1064.96936
+        },
+        {
+          "name": "molecule.11",
+          "cos_min": 0.999999285,
+          "cos_global": 0.999999881,
+          "max_abs": 0.000519633293,
+          "rms": 4.87579782e-05,
+          "l2_native": 108.682114,
+          "l2_reference": 108.682724
+        },
+        {
+          "name": "projection",
+          "cos_min": 0.999999404,
+          "cos_global": 0.99999994,
+          "max_abs": 0.00773012638,
+          "rms": 0.000224617819,
+          "l2_native": 1388.50598,
+          "l2_reference": 1388.50122
+        },
+        {
+          "name": "final",
+          "cos_min": 0.999999642,
+          "cos_global": 0.99999994,
+          "max_abs": 0.00515711308,
+          "rms": 0.000661248981,
+          "l2_native": 355.501648,
+          "l2_reference": 355.519196
+        },
+        {
+          "name": "logits",
+          "cos_min": 1.0,
+          "cos_global": 1.0,
+          "max_abs": 0.010931015,
+          "rms": 0.00198358134,
+          "l2_native": 73.9524078,
+          "l2_reference": 73.9541931
+        }
+      ],
+      "case_margins": [
+        {
+          "id": "split",
+          "logit": 11.0774937,
+          "score": 0.999984544,
+          "join": 1,
+          "score_margin": 0.998337482448079,
+          "logit_margin": 17.484607736891984
+        },
+        {
+          "id": "complete",
+          "logit": -13.4937639,
+          "score": 1.3795333e-06,
+          "join": 0,
+          "score_margin": -0.0016456820186210696,
+          "logit_margin": -7.086649863108015
+        },
+        {
+          "id": "combining",
+          "logit": 10.3426876,
+          "score": 0.999967773,
+          "join": 1,
+          "score_margin": 0.9983207114480789,
+          "logit_margin": 16.749801636891984
+        },
+        {
+          "id": "window",
+          "logit": -6.27801085,
+          "score": 0.00187361377,
+          "join": 1,
+          "score_margin": 0.00022655221807893044,
+          "logit_margin": 0.1291031868919843
+        },
+        {
+          "id": "separate",
+          "logit": -10.2807808,
+          "score": 3.42845728e-05,
+          "join": 0,
+          "score_margin": -0.0016127769791210696,
+          "logit_margin": -3.873666763108016
+        },
+        {
+          "id": "bamberg214-2-3",
+          "logit": -13.3764496,
+          "score": 1.55124746e-06,
+          "join": 0,
+          "score_margin": -0.0016455103044610696,
+          "logit_margin": -6.969335563108016
+        },
+        {
+          "id": "bamberg214-3-4",
+          "logit": -11.543499,
+          "score": 9.69879709e-06,
+          "join": 0,
+          "score_margin": -0.0016373627548310697,
+          "logit_margin": -5.136384963108016
+        },
+        {
+          "id": "bamberg214-4-5",
+          "logit": 7.25821829,
+          "score": 0.999296134,
+          "join": 1,
+          "score_margin": 0.9976490724480789,
+          "logit_margin": 13.665332326891985
+        },
+        {
+          "id": "bamberg214-5-6",
+          "logit": -13.248312,
+          "score": 1.76331718e-06,
+          "join": 0,
+          "score_margin": -0.0016452982347410696,
+          "logit_margin": -6.841197963108016
+        },
+        {
+          "id": "bamberg214-6-7",
+          "logit": -12.1010294,
+          "score": 5.5537624e-06,
+          "join": 0,
+          "score_margin": -0.0016415077895210696,
+          "logit_margin": -5.693915363108015
+        },
+        {
+          "id": "bamberg214-7-8",
+          "logit": -12.2460737,
+          "score": 4.80391894e-06,
+          "join": 0,
+          "score_margin": -0.0016422576329810695,
+          "logit_margin": -5.838959663108016
+        },
+        {
+          "id": "bamberg214-8-9",
+          "logit": 8.84713936,
+          "score": 0.999856228,
+          "join": 1,
+          "score_margin": 0.9982091664480789,
+          "logit_margin": 15.254253396891984
+        },
+        {
+          "id": "bamberg214-9-10",
+          "logit": 4.02131224,
+          "score": 0.98238638,
+          "join": 1,
+          "score_margin": 0.9807393184480789,
+          "logit_margin": 10.428426276891985
+        },
+        {
+          "id": "bamberg214-10-11",
+          "logit": -10.9655361,
+          "score": 1.72870411e-05,
+          "join": 0,
+          "score_margin": -0.0016297745108210695,
+          "logit_margin": -4.558422063108015
+        },
+        {
+          "id": "bamberg214-11-12",
+          "logit": 9.96245861,
+          "score": 0.999952866,
+          "join": 1,
+          "score_margin": 0.9983058044480789,
+          "logit_margin": 16.369572646891985
+        },
+        {
+          "id": "bamberg214-12-13",
+          "logit": -0.988408566,
+          "score": 0.27122653,
+          "join": 1,
+          "score_margin": 0.26957946844807895,
+          "logit_margin": 5.418705470891984
+        },
+        {
+          "id": "bamberg214-13-14",
+          "logit": 11.0719585,
+          "score": 0.999984458,
+          "join": 1,
+          "score_margin": 0.998337396448079,
+          "logit_margin": 17.479072536891984
+        },
+        {
+          "id": "bamberg214-14-15",
+          "logit": 10.1321068,
+          "score": 0.99996022,
+          "join": 1,
+          "score_margin": 0.9983131584480789,
+          "logit_margin": 16.539220836891985
+        },
+        {
+          "id": "bamberg214-15-16",
+          "logit": 10.1822329,
+          "score": 0.999962165,
+          "join": 1,
+          "score_margin": 0.9983151034480789,
+          "logit_margin": 16.589346936891985
+        },
+        {
+          "id": "bamberg214-16-17",
+          "logit": 11.1466885,
+          "score": 0.999985577,
+          "join": 1,
+          "score_margin": 0.998338515448079,
+          "logit_margin": 17.553802536891986
+        },
+        {
+          "id": "bamberg214-17-18",
+          "logit": 11.4930344,
+          "score": 0.999989799,
+          "join": 1,
+          "score_margin": 0.9983427374480789,
+          "logit_margin": 17.900148436891985
+        },
+        {
+          "id": "bamberg214-18-19",
+          "logit": 9.34569931,
+          "score": 0.999912667,
+          "join": 1,
+          "score_margin": 0.998265605448079,
+          "logit_margin": 15.752813346891985
+        },
+        {
+          "id": "bamberg214-19-20",
+          "logit": -11.0736122,
+          "score": 1.55161719e-05,
+          "join": 0,
+          "score_margin": -0.0016315453800210696,
+          "logit_margin": -4.666498163108015
+        },
+        {
+          "id": "bamberg214-20-21",
+          "logit": -12.282568,
+          "score": 4.63176474e-06,
+          "join": 0,
+          "score_margin": -0.0016424297871810696,
+          "logit_margin": -5.875453963108015
+        },
+        {
+          "id": "bamberg214-21-22",
+          "logit": -11.3029289,
+          "score": 1.23365857e-05,
+          "join": 0,
+          "score_margin": -0.0016347249662210697,
+          "logit_margin": -4.895814863108015
+        },
+        {
+          "id": "bamberg214-22-23",
+          "logit": 9.75859928,
+          "score": 0.999942208,
+          "join": 1,
+          "score_margin": 0.9982951464480789,
+          "logit_margin": 16.165713316891985
+        },
+        {
+          "id": "bamberg214-23-24",
+          "logit": 10.2581081,
+          "score": 0.999964929,
+          "join": 1,
+          "score_margin": 0.9983178674480789,
+          "logit_margin": 16.665222136891984
+        },
+        {
+          "id": "bamberg214-24-25",
+          "logit": 11.0783424,
+          "score": 0.999984557,
+          "join": 1,
+          "score_margin": 0.9983374954480789,
+          "logit_margin": 17.485456436891987
+        },
+        {
+          "id": "bamberg214-25-26",
+          "logit": -13.5133829,
+          "score": 1.35273206e-06,
+          "join": 0,
+          "score_margin": -0.0016457088198610697,
+          "logit_margin": -7.106268863108015
+        },
+        {
+          "id": "bamberg214-26-27",
+          "logit": 7.04579401,
+          "score": 0.999129693,
+          "join": 1,
+          "score_margin": 0.9974826314480789,
+          "logit_margin": 13.452908046891984
+        },
+        {
+          "id": "bamberg214-27-28",
+          "logit": 7.20384169,
+          "score": 0.99925683,
+          "join": 1,
+          "score_margin": 0.9976097684480789,
+          "logit_margin": 13.610955726891984
+        },
+        {
+          "id": "bamberg214-28-29",
+          "logit": -10.278121,
+          "score": 3.43758811e-05,
+          "join": 0,
+          "score_margin": -0.0016126856708210697,
+          "logit_margin": -3.871006963108016
+        },
+        {
+          "id": "bamberg214-29-30",
+          "logit": 4.54273653,
+          "score": 0.989467868,
+          "join": 1,
+          "score_margin": 0.9878208064480789,
+          "logit_margin": 10.949850566891985
+        },
+        {
+          "id": "bamberg214-30-31",
+          "logit": -2.84656191,
+          "score": 0.0548593089,
+          "join": 1,
+          "score_margin": 0.05321224734807893,
+          "logit_margin": 3.5605521268919844
+        },
+        {
+          "id": "bamberg214-31-32",
+          "logit": -4.20487738,
+          "score": 0.0147032055,
+          "join": 1,
+          "score_margin": 0.01305614394807893,
+          "logit_margin": 2.2022366568919844
+        },
+        {
+          "id": "bamberg214-32-33",
+          "logit": 12.2608585,
+          "score": 0.999995267,
+          "join": 1,
+          "score_margin": 0.9983482054480789,
+          "logit_margin": 18.667972536891984
+        },
+        {
+          "id": "bamberg214-33-34",
+          "logit": 9.56627655,
+          "score": 0.999929953,
+          "join": 1,
+          "score_margin": 0.9982828914480789,
+          "logit_margin": 15.973390586891984
+        },
+        {
+          "id": "bamberg214-34-35",
+          "logit": -6.83802748,
+          "score": 0.00107106787,
+          "join": 0,
+          "score_margin": -0.0005759936819210696,
+          "logit_margin": -0.4309134431080155
+        },
+        {
+          "id": "bamberg214-35-36",
+          "logit": 9.11304665,
+          "score": 0.999889794,
+          "join": 1,
+          "score_margin": 0.9982427324480789,
+          "logit_margin": 15.520160686891984
+        },
+        {
+          "id": "bamberg214-36-37",
+          "logit": 11.6846027,
+          "score": 0.999991578,
+          "join": 1,
+          "score_margin": 0.998344516448079,
+          "logit_margin": 18.091716736891982
+        },
+        {
+          "id": "bamberg214-37-38",
+          "logit": -12.277442,
+          "score": 4.65556801e-06,
+          "join": 0,
+          "score_margin": -0.0016424059839110696,
+          "logit_margin": -5.870327963108016
+        },
+        {
+          "id": "bamberg214-38-39",
+          "logit": -12.1461029,
+          "score": 5.3089939e-06,
+          "join": 0,
+          "score_margin": -0.0016417525580210697,
+          "logit_margin": -5.738988863108016
+        },
+        {
+          "id": "bamberg214-39-40",
+          "logit": 9.31605721,
+          "score": 0.99991004,
+          "join": 1,
+          "score_margin": 0.998262978448079,
+          "logit_margin": 15.723171246891985
+        },
+        {
+          "id": "bamberg214-40-41",
+          "logit": -13.4430037,
+          "score": 1.45136639e-06,
+          "join": 0,
+          "score_margin": -0.0016456101855310697,
+          "logit_margin": -7.035889663108016
+        },
+        {
+          "id": "bamberg214-41-42",
+          "logit": -14.2320633,
+          "score": 6.59315308e-07,
+          "join": 0,
+          "score_margin": -0.0016464022366130696,
+          "logit_margin": -7.8249492631080155
+        },
+        {
+          "id": "bamberg214-42-43",
+          "logit": 9.89819622,
+          "score": 0.999949737,
+          "join": 1,
+          "score_margin": 0.9983026754480789,
+          "logit_margin": 16.305310256891985
+        },
+        {
+          "id": "bamberg214-43-44",
+          "logit": -14.2375755,
+          "score": 6.55691006e-07,
+          "join": 0,
+          "score_margin": -0.0016464058609150696,
+          "logit_margin": -7.830461463108016
+        },
+        {
+          "id": "bamberg214-44-45",
+          "logit": 6.83641052,
+          "score": 0.998927201,
+          "join": 1,
+          "score_margin": 0.9972801394480789,
+          "logit_margin": 13.243524556891984
+        },
+        {
+          "id": "bamberg214-45-46",
+          "logit": 9.41053963,
+          "score": 0.99991815,
+          "join": 1,
+          "score_margin": 0.9982710884480789,
+          "logit_margin": 15.817653666891985
+        },
+        {
+          "id": "bamberg214-46-47",
+          "logit": 4.45530272,
+          "score": 0.988516598,
+          "join": 1,
+          "score_margin": 0.986869536448079,
+          "logit_margin": 10.862416756891985
+        },
+        {
+          "id": "bamberg214-47-48",
+          "logit": 7.92901659,
+          "score": 0.999639989,
+          "join": 1,
+          "score_margin": 0.9979929274480789,
+          "logit_margin": 14.336130626891984
+        },
+        {
+          "id": "bamberg214-48-49",
+          "logit": 11.4869518,
+          "score": 0.999989737,
+          "join": 1,
+          "score_margin": 0.998342675448079,
+          "logit_margin": 17.894065836891983
+        }
+      ],
+      "first_stage": {
+        "name": "embedding",
+        "cos_min": 1.0,
+        "cos_global": 1.0,
+        "max_abs": 0.00155258179,
+        "rms": 0.000112758804,
+        "l2_native": 1324.20605,
+        "l2_reference": 1324.22876
+      },
+      "worst_hidden_stage": {
+        "name": "molecule.8",
+        "cos_min": 0.999998748,
+        "cos_global": 0.999999821,
+        "max_abs": 0.00438570976,
+        "rms": 0.000418541662,
+        "l2_native": 807.046753,
+        "l2_reference": 807.050415
+      },
+      "closest_margin": {
+        "id": "window",
+        "logit": -6.27801085,
+        "score": 0.00187361377,
+        "join": 1,
+        "score_margin": 0.00022655221807893044,
+        "logit_margin": 0.1291031868919843
+      },
+      "measurement": [
+        "CANINE pairs=52 threads=2 seconds=26.27391 pairs_per_second=1.9791",
+        "CANINE parity stages=18 minimum_stage_cosine=0.999998748 final_cosine=1 maximum_logit_error=0.010931015 sign_mismatches=0 decision_mismatches=0 PASS"
+      ],
+      "transitions": {
+        "F32->F16": 69,
+        "F32->F32": 125
+      },
+      "storage_audit_failures": [],
+      "hash_embedding_types": {
+        "embedding.hash.0": "F16",
+        "embedding.hash.1": "F16",
+        "embedding.hash.2": "F16",
+        "embedding.hash.3": "F16",
+        "embedding.hash.4": "F16",
+        "embedding.hash.5": "F16",
+        "embedding.hash.6": "F16",
+        "embedding.hash.7": "F16"
+      },
+      "classifier": {
+        "name": "classifier.weight",
+        "source": {
+          "shape_ggml": [
+            768
+          ],
+          "type": "F32",
+          "elements_per_block": 1,
+          "bytes": 3072,
+          "sha256": "77ce8d81570f04a9b3333badc8dca300e95cdc42952760aaab05b6bc3ffa34b3"
+        },
+        "candidate": {
+          "shape_ggml": [
+            768
+          ],
+          "type": "F32",
+          "elements_per_block": 1,
+          "bytes": 3072,
+          "sha256": "77ce8d81570f04a9b3333badc8dca300e95cdc42952760aaab05b6bc3ffa34b3"
+        }
+      }
+    },
+    "q8_0": {
+      "file_sha256": "83e7031e2cc5c9cb1e605c8b1e841a0437fd0e0644bbf8729af7d1f74ac36540",
+      "bytes": 126879360,
+      "stages": [
+        {
+          "name": "embedding",
+          "cos_min": 0.99997443,
+          "cos_global": 0.999982357,
+          "max_abs": 0.0290522575,
+          "rms": 0.00347686978,
+          "l2_native": 1324.19702,
+          "l2_reference": 1324.22876
+        },
+        {
+          "name": "initial",
+          "cos_min": 0.999509335,
+          "cos_global": 0.999866009,
+          "max_abs": 0.019243652,
+          "rms": 0.002371351,
+          "l2_native": 327.556244,
+          "l2_reference": 327.524292
+        },
+        {
+          "name": "down",
+          "cos_min": 0.999898374,
+          "cos_global": 0.999948621,
+          "max_abs": 0.155778646,
+          "rms": 0.00785995927,
+          "l2_native": 876.222046,
+          "l2_reference": 876.336609
+        },
+        {
+          "name": "molecule.0",
+          "cos_min": 0.99973774,
+          "cos_global": 0.999903619,
+          "max_abs": 0.144265041,
+          "rms": 0.0113639394,
+          "l2_native": 925.430603,
+          "l2_reference": 925.426636
+        },
+        {
+          "name": "molecule.1",
+          "cos_min": 0.999511302,
+          "cos_global": 0.999869943,
+          "max_abs": 0.11720264,
+          "rms": 0.0135025699,
+          "l2_native": 946.43866,
+          "l2_reference": 946.482605
+        },
+        {
+          "name": "molecule.2",
+          "cos_min": 0.999192297,
+          "cos_global": 0.999831676,
+          "max_abs": 0.109855533,
+          "rms": 0.0153870508,
+          "l2_native": 948.041748,
+          "l2_reference": 948.083252
+        },
+        {
+          "name": "molecule.3",
+          "cos_min": 0.999118745,
+          "cos_global": 0.999791324,
+          "max_abs": 0.125852108,
+          "rms": 0.016381098,
+          "l2_native": 906.417358,
+          "l2_reference": 906.403809
+        },
+        {
+          "name": "molecule.4",
+          "cos_min": 0.999169052,
+          "cos_global": 0.999786198,
+          "max_abs": 0.132180214,
+          "rms": 0.0158028174,
+          "l2_native": 863.911865,
+          "l2_reference": 863.912537
+        },
+        {
+          "name": "molecule.5",
+          "cos_min": 0.999337018,
+          "cos_global": 0.999770522,
+          "max_abs": 0.124744415,
+          "rms": 0.0158147123,
+          "l2_native": 834.475586,
+          "l2_reference": 834.575684
+        },
+        {
+          "name": "molecule.6",
+          "cos_min": 0.998562276,
+          "cos_global": 0.999716163,
+          "max_abs": 0.222855806,
+          "rms": 0.0162220076,
+          "l2_native": 769.675964,
+          "l2_reference": 769.734314
+        },
+        {
+          "name": "molecule.7",
+          "cos_min": 0.996608198,
+          "cos_global": 0.999632597,
+          "max_abs": 0.177581564,
+          "rms": 0.0188857298,
+          "l2_native": 787.611511,
+          "l2_reference": 787.633545
+        },
+        {
+          "name": "molecule.8",
+          "cos_min": 0.995950758,
+          "cos_global": 0.999592841,
+          "max_abs": 0.220380902,
+          "rms": 0.0203730334,
+          "l2_native": 807.129028,
+          "l2_reference": 807.050415
+        },
+        {
+          "name": "molecule.9",
+          "cos_min": 0.994791389,
+          "cos_global": 0.999579668,
+          "max_abs": 0.234093785,
+          "rms": 0.0203613061,
+          "l2_native": 793.961609,
+          "l2_reference": 793.751221
+        },
+        {
+          "name": "molecule.10",
+          "cos_min": 0.997123361,
+          "cos_global": 0.999736428,
+          "max_abs": 0.369754791,
+          "rms": 0.0216341615,
+          "l2_native": 1065.23584,
+          "l2_reference": 1064.96936
+        },
+        {
+          "name": "molecule.11",
+          "cos_min": 0.995751441,
+          "cos_global": 0.999432325,
+          "max_abs": 0.0292993244,
+          "rms": 0.00323915062,
+          "l2_native": 108.661369,
+          "l2_reference": 108.682724
+        },
+        {
+          "name": "projection",
+          "cos_min": 0.997726858,
+          "cos_global": 0.999728799,
+          "max_abs": 0.321190596,
+          "rms": 0.0143078277,
+          "l2_native": 1387.224,
+          "l2_reference": 1388.50122
+        },
+        {
+          "name": "final",
+          "cos_min": 0.998297453,
+          "cos_global": 0.999792278,
+          "max_abs": 0.3066926,
+          "rms": 0.0362625234,
+          "l2_native": 355.36438,
+          "l2_reference": 355.519196
+        },
+        {
+          "name": "logits",
+          "cos_min": 1.0,
+          "cos_global": 0.999897599,
+          "max_abs": 0.780997336,
+          "rms": 0.14711526,
+          "l2_native": 73.8736954,
+          "l2_reference": 73.9541931
+        }
+      ],
+      "case_margins": [
+        {
+          "id": "split",
+          "logit": 11.0622168,
+          "score": 0.999984306,
+          "join": 1,
+          "score_margin": 0.9983372444480789,
+          "logit_margin": 17.469330836891984
+        },
+        {
+          "id": "complete",
+          "logit": -13.3131819,
+          "score": 1.65256236e-06,
+          "join": 0,
+          "score_margin": -0.0016454089895610697,
+          "logit_margin": -6.9060678631080155
+        },
+        {
+          "id": "combining",
+          "logit": 10.399559,
+          "score": 0.999969555,
+          "join": 1,
+          "score_margin": 0.9983224934480789,
+          "logit_margin": 16.806673036891986
+        },
+        {
+          "id": "window",
+          "logit": -6.29175425,
+          "score": 0.00184808734,
+          "join": 1,
+          "score_margin": 0.00020102578807893031,
+          "logit_margin": 0.11535978689198423
+        },
+        {
+          "id": "separate",
+          "logit": -10.1000805,
+          "score": 4.10745617e-05,
+          "join": 0,
+          "score_margin": -0.0016059869902210696,
+          "logit_margin": -3.692966463108016
+        },
+        {
+          "id": "bamberg214-2-3",
+          "logit": -13.3223763,
+          "score": 1.63743774e-06,
+          "join": 0,
+          "score_margin": -0.0016454241141810697,
+          "logit_margin": -6.915262263108016
+        },
+        {
+          "id": "bamberg214-3-4",
+          "logit": -11.5886765,
+          "score": 9.2703843e-06,
+          "join": 0,
+          "score_margin": -0.0016377911676210696,
+          "logit_margin": -5.1815624631080155
+        },
+        {
+          "id": "bamberg214-4-5",
+          "logit": 7.2185564,
+          "score": 0.999267677,
+          "join": 1,
+          "score_margin": 0.9976206154480789,
+          "logit_margin": 13.625670436891983
+        },
+        {
+          "id": "bamberg214-5-6",
+          "logit": -13.2260818,
+          "score": 1.80295486e-06,
+          "join": 0,
+          "score_margin": -0.0016452585970610696,
+          "logit_margin": -6.818967763108015
+        },
+        {
+          "id": "bamberg214-6-7",
+          "logit": -12.1505775,
+          "score": 5.28529125e-06,
+          "join": 0,
+          "score_margin": -0.0016417762606710695,
+          "logit_margin": -5.743463463108016
+        },
+        {
+          "id": "bamberg214-7-8",
+          "logit": -12.2750502,
+          "score": 4.66671654e-06,
+          "join": 0,
+          "score_margin": -0.0016423948353810696,
+          "logit_margin": -5.867936163108016
+        },
+        {
+          "id": "bamberg214-8-9",
+          "logit": 8.80814743,
+          "score": 0.999850512,
+          "join": 1,
+          "score_margin": 0.9982034504480789,
+          "logit_margin": 15.215261466891985
+        },
+        {
+          "id": "bamberg214-9-10",
+          "logit": 3.83441162,
+          "score": 0.978843232,
+          "join": 1,
+          "score_margin": 0.9771961704480789,
+          "logit_margin": 10.241525656891984
+        },
+        {
+          "id": "bamberg214-10-11",
+          "logit": -10.8887863,
+          "score": 1.86660353e-05,
+          "join": 0,
+          "score_margin": -0.0016283955166210696,
+          "logit_margin": -4.481672263108015
+        },
+        {
+          "id": "bamberg214-11-12",
+          "logit": 9.92995262,
+          "score": 0.999951308,
+          "join": 1,
+          "score_margin": 0.9983042464480789,
+          "logit_margin": 16.337066656891984
+        },
+        {
+          "id": "bamberg214-12-13",
+          "logit": -1.76876676,
+          "score": 0.145695761,
+          "join": 1,
+          "score_margin": 0.14404869944807894,
+          "logit_margin": 4.6383472768919844
+        },
+        {
+          "id": "bamberg214-13-14",
+          "logit": 11.1413078,
+          "score": 0.999985499,
+          "join": 1,
+          "score_margin": 0.9983384374480789,
+          "logit_margin": 17.548421836891983
+        },
+        {
+          "id": "bamberg214-14-15",
+          "logit": 10.1374378,
+          "score": 0.999960432,
+          "join": 1,
+          "score_margin": 0.9983133704480789,
+          "logit_margin": 16.544551836891983
+        },
+        {
+          "id": "bamberg214-15-16",
+          "logit": 10.1517601,
+          "score": 0.999960994,
+          "join": 1,
+          "score_margin": 0.998313932448079,
+          "logit_margin": 16.558874136891987
+        },
+        {
+          "id": "bamberg214-16-17",
+          "logit": 11.1566505,
+          "score": 0.99998572,
+          "join": 1,
+          "score_margin": 0.9983386584480789,
+          "logit_margin": 17.563764536891984
+        },
+        {
+          "id": "bamberg214-17-18",
+          "logit": 11.5598469,
+          "score": 0.999990458,
+          "join": 1,
+          "score_margin": 0.9983433964480789,
+          "logit_margin": 17.966960936891986
+        },
+        {
+          "id": "bamberg214-18-19",
+          "logit": 9.41408062,
+          "score": 0.999918439,
+          "join": 1,
+          "score_margin": 0.9982713774480789,
+          "logit_margin": 15.821194656891985
+        },
+        {
+          "id": "bamberg214-19-20",
+          "logit": -11.0915384,
+          "score": 1.52405081e-05,
+          "join": 0,
+          "score_margin": -0.0016318210438210697,
+          "logit_margin": -4.684424363108015
+        },
+        {
+          "id": "bamberg214-20-21",
+          "logit": -12.2431793,
+          "score": 4.81784349e-06,
+          "join": 0,
+          "score_margin": -0.0016422437084310697,
+          "logit_margin": -5.836065263108015
+        },
+        {
+          "id": "bamberg214-21-22",
+          "logit": -11.340435,
+          "score": 1.18824634e-05,
+          "join": 0,
+          "score_margin": -0.0016351790885210697,
+          "logit_margin": -4.933320963108015
+        },
+        {
+          "id": "bamberg214-22-23",
+          "logit": 9.8040905,
+          "score": 0.999944778,
+          "join": 1,
+          "score_margin": 0.998297716448079,
+          "logit_margin": 16.211204536891984
+        },
+        {
+          "id": "bamberg214-23-24",
+          "logit": 10.2553253,
+          "score": 0.999964832,
+          "join": 1,
+          "score_margin": 0.9983177704480789,
+          "logit_margin": 16.662439336891985
+        },
+        {
+          "id": "bamberg214-24-25",
+          "logit": 11.1100407,
+          "score": 0.999985039,
+          "join": 1,
+          "score_margin": 0.998337977448079,
+          "logit_margin": 17.517154736891985
+        },
+        {
+          "id": "bamberg214-25-26",
+          "logit": -13.5395699,
+          "score": 1.31776799e-06,
+          "join": 0,
+          "score_margin": -0.0016457437839310697,
+          "logit_margin": -7.1324558631080155
+        },
+        {
+          "id": "bamberg214-26-27",
+          "logit": 7.0800643,
+          "score": 0.999158989,
+          "join": 1,
+          "score_margin": 0.9975119274480789,
+          "logit_margin": 13.487178336891985
+        },
+        {
+          "id": "bamberg214-27-28",
+          "logit": 7.18090677,
+          "score": 0.999239601,
+          "join": 1,
+          "score_margin": 0.9975925394480789,
+          "logit_margin": 13.588020806891985
+        },
+        {
+          "id": "bamberg214-28-29",
+          "logit": -10.2977753,
+          "score": 3.37068669e-05,
+          "join": 0,
+          "score_margin": -0.0016133546850210696,
+          "logit_margin": -3.890661263108015
+        },
+        {
+          "id": "bamberg214-29-30",
+          "logit": 4.51133108,
+          "score": 0.989135504,
+          "join": 1,
+          "score_margin": 0.987488442448079,
+          "logit_margin": 10.918445116891984
+        },
+        {
+          "id": "bamberg214-30-31",
+          "logit": -2.36107755,
+          "score": 0.0861892883,
+          "join": 1,
+          "score_margin": 0.08454222674807893,
+          "logit_margin": 4.0460364868919845
+        },
+        {
+          "id": "bamberg214-31-32",
+          "logit": -4.06957388,
+          "score": 0.0167976842,
+          "join": 1,
+          "score_margin": 0.01515062264807893,
+          "logit_margin": 2.3375401568919845
+        },
+        {
+          "id": "bamberg214-32-33",
+          "logit": 12.277338,
+          "score": 0.999995344,
+          "join": 1,
+          "score_margin": 0.9983482824480789,
+          "logit_margin": 18.684452036891983
+        },
+        {
+          "id": "bamberg214-33-34",
+          "logit": 9.53621483,
+          "score": 0.999927816,
+          "join": 1,
+          "score_margin": 0.998280754448079,
+          "logit_margin": 15.943328866891985
+        },
+        {
+          "id": "bamberg214-34-35",
+          "logit": -6.85868931,
+          "score": 0.00104918769,
+          "join": 0,
+          "score_margin": -0.0005978738619210695,
+          "logit_margin": -0.4515752731080154
+        },
+        {
+          "id": "bamberg214-35-36",
+          "logit": 9.14485741,
+          "score": 0.999893244,
+          "join": 1,
+          "score_margin": 0.998246182448079,
+          "logit_margin": 15.551971446891985
+        },
+        {
+          "id": "bamberg214-36-37",
+          "logit": 11.6890259,
+          "score": 0.999991615,
+          "join": 1,
+          "score_margin": 0.9983445534480789,
+          "logit_margin": 18.096139936891987
+        },
+        {
+          "id": "bamberg214-37-38",
+          "logit": -12.2578039,
+          "score": 4.74789752e-06,
+          "join": 0,
+          "score_margin": -0.0016423136544010696,
+          "logit_margin": -5.850689863108016
+        },
+        {
+          "id": "bamberg214-38-39",
+          "logit": -12.207613,
+          "score": 4.99227928e-06,
+          "join": 0,
+          "score_margin": -0.0016420692726410696,
+          "logit_margin": -5.800498963108016
+        },
+        {
+          "id": "bamberg214-39-40",
+          "logit": 9.25318527,
+          "score": 0.999904203,
+          "join": 1,
+          "score_margin": 0.998257141448079,
+          "logit_margin": 15.660299306891984
+        },
+        {
+          "id": "bamberg214-40-41",
+          "logit": -13.4173832,
+          "score": 1.48903145e-06,
+          "join": 0,
+          "score_margin": -0.0016455725204710695,
+          "logit_margin": -7.010269163108015
+        },
+        {
+          "id": "bamberg214-41-42",
+          "logit": -14.2671661,
+          "score": 6.36572976e-07,
+          "join": 0,
+          "score_margin": -0.0016464249789450696,
+          "logit_margin": -7.860052063108016
+        },
+        {
+          "id": "bamberg214-42-43",
+          "logit": 9.81687355,
+          "score": 0.999945479,
+          "join": 1,
+          "score_margin": 0.9982984174480789,
+          "logit_margin": 16.223987586891987
+        },
+        {
+          "id": "bamberg214-43-44",
+          "logit": -14.1960421,
+          "score": 6.83497564e-07,
+          "join": 0,
+          "score_margin": -0.0016463780543570696,
+          "logit_margin": -7.788928063108015
+        },
+        {
+          "id": "bamberg214-44-45",
+          "logit": 6.74937057,
+          "score": 0.998829754,
+          "join": 1,
+          "score_margin": 0.9971826924480789,
+          "logit_margin": 13.156484606891985
+        },
+        {
+          "id": "bamberg214-45-46",
+          "logit": 9.34449673,
+          "score": 0.999912562,
+          "join": 1,
+          "score_margin": 0.9982655004480789,
+          "logit_margin": 15.751610766891984
+        },
+        {
+          "id": "bamberg214-46-47",
+          "logit": 4.15456104,
+          "score": 0.984549777,
+          "join": 1,
+          "score_margin": 0.982902715448079,
+          "logit_margin": 10.561675076891984
+        },
+        {
+          "id": "bamberg214-47-48",
+          "logit": 7.97711229,
+          "score": 0.999656889,
+          "join": 1,
+          "score_margin": 0.998009827448079,
+          "logit_margin": 14.384226326891984
+        },
+        {
+          "id": "bamberg214-48-49",
+          "logit": 11.5172596,
+          "score": 0.999990043,
+          "join": 1,
+          "score_margin": 0.998342981448079,
+          "logit_margin": 17.924373636891985
+        }
+      ],
+      "first_stage": {
+        "name": "embedding",
+        "cos_min": 0.99997443,
+        "cos_global": 0.999982357,
+        "max_abs": 0.0290522575,
+        "rms": 0.00347686978,
+        "l2_native": 1324.19702,
+        "l2_reference": 1324.22876
+      },
+      "worst_hidden_stage": {
+        "name": "molecule.9",
+        "cos_min": 0.994791389,
+        "cos_global": 0.999579668,
+        "max_abs": 0.234093785,
+        "rms": 0.0203613061,
+        "l2_native": 793.961609,
+        "l2_reference": 793.751221
+      },
+      "closest_margin": {
+        "id": "window",
+        "logit": -6.29175425,
+        "score": 0.00184808734,
+        "join": 1,
+        "score_margin": 0.00020102578807893031,
+        "logit_margin": 0.11535978689198423
+      },
+      "measurement": [
+        "CANINE pairs=52 threads=2 seconds=21.00514 pairs_per_second=2.4756",
+        "CANINE parity stages=18 minimum_stage_cosine=0.994791389 final_cosine=0.999897599 maximum_logit_error=0.780997336 sign_mismatches=0 decision_mismatches=0 PASS"
+      ],
+      "transitions": {
+        "F32->F32": 125,
+        "F32->Q8_0": 69
+      },
+      "storage_audit_failures": [],
+      "hash_embedding_types": {
+        "embedding.hash.0": "Q8_0",
+        "embedding.hash.1": "Q8_0",
+        "embedding.hash.2": "Q8_0",
+        "embedding.hash.3": "Q8_0",
+        "embedding.hash.4": "Q8_0",
+        "embedding.hash.5": "Q8_0",
+        "embedding.hash.6": "Q8_0",
+        "embedding.hash.7": "Q8_0"
+      },
+      "classifier": {
+        "name": "classifier.weight",
+        "source": {
+          "shape_ggml": [
+            768
+          ],
+          "type": "F32",
+          "elements_per_block": 1,
+          "bytes": 3072,
+          "sha256": "77ce8d81570f04a9b3333badc8dca300e95cdc42952760aaab05b6bc3ffa34b3"
+        },
+        "candidate": {
+          "shape_ggml": [
+            768
+          ],
+          "type": "F32",
+          "elements_per_block": 1,
+          "bytes": 3072,
+          "sha256": "77ce8d81570f04a9b3333badc8dca300e95cdc42952760aaab05b6bc3ffa34b3"
+        }
+      }
+    },
+    "q4_k": {
+      "file_sha256": "ca69097f51237b6389147118db43006e3779444d8faf112e7c4e76bf9206c962",
+      "bytes": 73795200,
+      "stages": [
+        {
+          "name": "embedding",
+          "cos_min": 0.99997443,
+          "cos_global": 0.999982357,
+          "max_abs": 0.0290522575,
+          "rms": 0.00347686978,
+          "l2_native": 1324.19702,
+          "l2_reference": 1324.22876
+        },
+        {
+          "name": "initial",
+          "cos_min": 0.987987876,
+          "cos_global": 0.995121717,
+          "max_abs": 0.111601025,
+          "rms": 0.0143361613,
+          "l2_native": 328.486298,
+          "l2_reference": 327.524292
+        },
+        {
+          "name": "down",
+          "cos_min": 0.9956038,
+          "cos_global": 0.997803688,
+          "max_abs": 0.679147303,
+          "rms": 0.0513614863,
+          "l2_native": 875.647888,
+          "l2_reference": 876.336609
+        },
+        {
+          "name": "molecule.0",
+          "cos_min": 0.989814281,
+          "cos_global": 0.995413482,
+          "max_abs": 0.77625227,
+          "rms": 0.0784516856,
+          "l2_native": 926.419922,
+          "l2_reference": 925.426636
+        },
+        {
+          "name": "molecule.1",
+          "cos_min": 0.982257664,
+          "cos_global": 0.993728638,
+          "max_abs": 0.627965569,
+          "rms": 0.0937909409,
+          "l2_native": 946.943481,
+          "l2_reference": 946.482605
+        },
+        {
+          "name": "molecule.2",
+          "cos_min": 0.971386135,
+          "cos_global": 0.991664827,
+          "max_abs": 0.754142523,
+          "rms": 0.10830117,
+          "l2_native": 948.389404,
+          "l2_reference": 948.083252
+        },
+        {
+          "name": "molecule.3",
+          "cos_min": 0.960880518,
+          "cos_global": 0.989291668,
+          "max_abs": 0.828322649,
+          "rms": 0.117330022,
+          "l2_native": 906.272827,
+          "l2_reference": 906.403809
+        },
+        {
+          "name": "molecule.4",
+          "cos_min": 0.96091181,
+          "cos_global": 0.988582492,
+          "max_abs": 0.873083949,
+          "rms": 0.115474902,
+          "l2_native": 863.809937,
+          "l2_reference": 863.912537
+        },
+        {
+          "name": "molecule.5",
+          "cos_min": 0.960073769,
+          "cos_global": 0.987700939,
+          "max_abs": 0.826939344,
+          "rms": 0.115878239,
+          "l2_native": 835.818298,
+          "l2_reference": 834.575684
+        },
+        {
+          "name": "molecule.6",
+          "cos_min": 0.949901938,
+          "cos_global": 0.984779179,
+          "max_abs": 0.981162667,
+          "rms": 0.11887271,
+          "l2_native": 770.638611,
+          "l2_reference": 769.734314
+        },
+        {
+          "name": "molecule.7",
+          "cos_min": 0.934490561,
+          "cos_global": 0.980087817,
+          "max_abs": 0.883896887,
+          "rms": 0.139057785,
+          "l2_native": 787.828796,
+          "l2_reference": 787.633545
+        },
+        {
+          "name": "molecule.8",
+          "cos_min": 0.934277713,
+          "cos_global": 0.977491856,
+          "max_abs": 0.929055691,
+          "rms": 0.151570126,
+          "l2_native": 808.082336,
+          "l2_reference": 807.050415
+        },
+        {
+          "name": "molecule.9",
+          "cos_min": 0.918685794,
+          "cos_global": 0.976608396,
+          "max_abs": 0.967391193,
+          "rms": 0.151948273,
+          "l2_native": 794.551086,
+          "l2_reference": 793.751221
+        },
+        {
+          "name": "molecule.10",
+          "cos_min": 0.949012578,
+          "cos_global": 0.985634625,
+          "max_abs": 1.91109085,
+          "rms": 0.159691244,
+          "l2_native": 1065.10632,
+          "l2_reference": 1064.96936
+        },
+        {
+          "name": "molecule.11",
+          "cos_min": 0.903384507,
+          "cos_global": 0.9733904,
+          "max_abs": 0.202138126,
+          "rms": 0.0223826077,
+          "l2_native": 110.259758,
+          "l2_reference": 108.682724
+        },
+        {
+          "name": "projection",
+          "cos_min": 0.936669767,
+          "cos_global": 0.986585498,
+          "max_abs": 2.03224063,
+          "rms": 0.10064882,
+          "l2_native": 1390.02344,
+          "l2_reference": 1388.50122
+        },
+        {
+          "name": "final",
+          "cos_min": 0.976231337,
+          "cos_global": 0.989822388,
+          "max_abs": 1.3948251,
+          "rms": 0.254390687,
+          "l2_native": 346.924835,
+          "l2_reference": 355.519196
+        },
+        {
+          "name": "logits",
+          "cos_min": 1.0,
+          "cos_global": 0.998010993,
+          "max_abs": 2.43459606,
+          "rms": 0.742568254,
+          "l2_native": 71.1730194,
+          "l2_reference": 73.9541931
+        }
+      ],
+      "case_margins": [
+        {
+          "id": "split",
+          "logit": 10.3858719,
+          "score": 0.999969135,
+          "join": 1,
+          "score_margin": 0.9983220734480789,
+          "logit_margin": 16.792985936891984
+        },
+        {
+          "id": "complete",
+          "logit": -13.3894482,
+          "score": 1.53121396e-06,
+          "join": 0,
+          "score_margin": -0.0016455303379610696,
+          "logit_margin": -6.982334163108016
+        },
+        {
+          "id": "combining",
+          "logit": 10.2809372,
+          "score": 0.999965721,
+          "join": 1,
+          "score_margin": 0.998318659448079,
+          "logit_margin": 16.688051236891987
+        },
+        {
+          "id": "window",
+          "logit": -6.23074865,
+          "score": 0.00196411268,
+          "join": 1,
+          "score_margin": 0.0003170511280789303,
+          "logit_margin": 0.17636538689198478
+        },
+        {
+          "id": "separate",
+          "logit": -10.4519901,
+          "score": 2.88898852e-05,
+          "join": 0,
+          "score_margin": -0.0016181716667210697,
+          "logit_margin": -4.044876063108015
+        },
+        {
+          "id": "bamberg214-2-3",
+          "logit": -13.2390594,
+          "score": 1.77970804e-06,
+          "join": 0,
+          "score_margin": -0.0016452818438810696,
+          "logit_margin": -6.831945363108016
+        },
+        {
+          "id": "bamberg214-3-4",
+          "logit": -10.7984419,
+          "score": 2.04308955e-05,
+          "join": 0,
+          "score_margin": -0.0016266306564210696,
+          "logit_margin": -4.391327863108016
+        },
+        {
+          "id": "bamberg214-4-5",
+          "logit": 7.30414248,
+          "score": 0.999327706,
+          "join": 1,
+          "score_margin": 0.9976806444480789,
+          "logit_margin": 13.711256516891986
+        },
+        {
+          "id": "bamberg214-5-6",
+          "logit": -13.0470543,
+          "score": 2.15643007e-06,
+          "join": 0,
+          "score_margin": -0.0016449051218510697,
+          "logit_margin": -6.639940263108015
+        },
+        {
+          "id": "bamberg214-6-7",
+          "logit": -11.1087294,
+          "score": 1.49807526e-05,
+          "join": 0,
+          "score_margin": -0.0016320807993210696,
+          "logit_margin": -4.701615363108015
+        },
+        {
+          "id": "bamberg214-7-8",
+          "logit": -11.8672647,
+          "score": 7.01631951e-06,
+          "join": 0,
+          "score_margin": -0.0016400452324110697,
+          "logit_margin": -5.460150663108015
+        },
+        {
+          "id": "bamberg214-8-9",
+          "logit": 7.20929909,
+          "score": 0.999260871,
+          "join": 1,
+          "score_margin": 0.997613809448079,
+          "logit_margin": 13.616413126891985
+        },
+        {
+          "id": "bamberg214-9-10",
+          "logit": 4.51186562,
+          "score": 0.989141247,
+          "join": 1,
+          "score_margin": 0.9874941854480789,
+          "logit_margin": 10.918979656891985
+        },
+        {
+          "id": "bamberg214-10-11",
+          "logit": -11.1250668,
+          "score": 1.47379981e-05,
+          "join": 0,
+          "score_margin": -0.0016323235538210697,
+          "logit_margin": -4.717952763108016
+        },
+        {
+          "id": "bamberg214-11-12",
+          "logit": 9.51766014,
+          "score": 0.999926464,
+          "join": 1,
+          "score_margin": 0.9982794024480789,
+          "logit_margin": 15.924774176891985
+        },
+        {
+          "id": "bamberg214-12-13",
+          "logit": -1.88966203,
+          "score": 0.13128301,
+          "join": 1,
+          "score_margin": 0.12963594844807894,
+          "logit_margin": 4.517452006891984
+        },
+        {
+          "id": "bamberg214-13-14",
+          "logit": 10.7403212,
+          "score": 0.999978346,
+          "join": 1,
+          "score_margin": 0.998331284448079,
+          "logit_margin": 17.147435236891987
+        },
+        {
+          "id": "bamberg214-14-15",
+          "logit": 10.1416073,
+          "score": 0.999960596,
+          "join": 1,
+          "score_margin": 0.9983135344480789,
+          "logit_margin": 16.548721336891987
+        },
+        {
+          "id": "bamberg214-15-16",
+          "logit": 9.74834061,
+          "score": 0.999941612,
+          "join": 1,
+          "score_margin": 0.9982945504480789,
+          "logit_margin": 16.155454646891982
+        },
+        {
+          "id": "bamberg214-16-17",
+          "logit": 10.4093542,
+          "score": 0.999969852,
+          "join": 1,
+          "score_margin": 0.9983227904480789,
+          "logit_margin": 16.816468236891986
+        },
+        {
+          "id": "bamberg214-17-18",
+          "logit": 11.2223434,
+          "score": 0.999986628,
+          "join": 1,
+          "score_margin": 0.998339566448079,
+          "logit_margin": 17.629457436891983
+        },
+        {
+          "id": "bamberg214-18-19",
+          "logit": 8.38207626,
+          "score": 0.999771118,
+          "join": 1,
+          "score_margin": 0.9981240564480789,
+          "logit_margin": 14.789190296891984
+        },
+        {
+          "id": "bamberg214-19-20",
+          "logit": -10.1501932,
+          "score": 3.90670061e-05,
+          "join": 0,
+          "score_margin": -0.0016079945458210697,
+          "logit_margin": -3.743079163108016
+        },
+        {
+          "id": "bamberg214-20-21",
+          "logit": -11.8737631,
+          "score": 6.97087324e-06,
+          "join": 0,
+          "score_margin": -0.0016400906786810695,
+          "logit_margin": -5.466649063108015
+        },
+        {
+          "id": "bamberg214-21-22",
+          "logit": -11.3981752,
+          "score": 1.12158068e-05,
+          "join": 0,
+          "score_margin": -0.0016358457451210696,
+          "logit_margin": -4.991061163108016
+        },
+        {
+          "id": "bamberg214-22-23",
+          "logit": 9.21720505,
+          "score": 0.999900694,
+          "join": 1,
+          "score_margin": 0.998253632448079,
+          "logit_margin": 15.624319086891985
+        },
+        {
+          "id": "bamberg214-23-24",
+          "logit": 9.90698147,
+          "score": 0.999950177,
+          "join": 1,
+          "score_margin": 0.9983031154480789,
+          "logit_margin": 16.314095506891984
+        },
+        {
+          "id": "bamberg214-24-25",
+          "logit": 10.4147644,
+          "score": 0.999970014,
+          "join": 1,
+          "score_margin": 0.9983229524480789,
+          "logit_margin": 16.821878436891986
+        },
+        {
+          "id": "bamberg214-25-26",
+          "logit": -13.0741882,
+          "score": 2.09870445e-06,
+          "join": 0,
+          "score_margin": -0.0016449628474710697,
+          "logit_margin": -6.6670741631080155
+        },
+        {
+          "id": "bamberg214-26-27",
+          "logit": 6.46223545,
+          "score": 0.998441132,
+          "join": 1,
+          "score_margin": 0.9967940704480789,
+          "logit_margin": 12.869349486891984
+        },
+        {
+          "id": "bamberg214-27-28",
+          "logit": 6.39830923,
+          "score": 0.998338397,
+          "join": 1,
+          "score_margin": 0.996691335448079,
+          "logit_margin": 12.805423266891985
+        },
+        {
+          "id": "bamberg214-28-29",
+          "logit": -10.5837688,
+          "score": 2.5323084e-05,
+          "join": 0,
+          "score_margin": -0.0016217384679210697,
+          "logit_margin": -4.176654763108015
+        },
+        {
+          "id": "bamberg214-29-30",
+          "logit": 4.2037282,
+          "score": 0.985280137,
+          "join": 1,
+          "score_margin": 0.9836330754480789,
+          "logit_margin": 10.610842236891983
+        },
+        {
+          "id": "bamberg214-30-31",
+          "logit": -0.401034832,
+          "score": 0.401063736,
+          "join": 1,
+          "score_margin": 0.39941667444807893,
+          "logit_margin": 6.006079204891985
+        },
+        {
+          "id": "bamberg214-31-32",
+          "logit": -3.13575697,
+          "score": 0.041656176,
+          "join": 1,
+          "score_margin": 0.04000911444807893,
+          "logit_margin": 3.2713570668919845
+        },
+        {
+          "id": "bamberg214-32-33",
+          "logit": 11.673872,
+          "score": 0.999991487,
+          "join": 1,
+          "score_margin": 0.9983444254480789,
+          "logit_margin": 18.080986036891986
+        },
+        {
+          "id": "bamberg214-33-34",
+          "logit": 9.31659317,
+          "score": 0.999910088,
+          "join": 1,
+          "score_margin": 0.998263026448079,
+          "logit_margin": 15.723707206891985
+        },
+        {
+          "id": "bamberg214-34-35",
+          "logit": -6.86767387,
+          "score": 0.00103981317,
+          "join": 0,
+          "score_margin": -0.0006072483819210695,
+          "logit_margin": -0.4605598331080154
+        },
+        {
+          "id": "bamberg214-35-36",
+          "logit": 8.43203354,
+          "score": 0.999782269,
+          "join": 1,
+          "score_margin": 0.9981352074480789,
+          "logit_margin": 14.839147576891985
+        },
+        {
+          "id": "bamberg214-36-37",
+          "logit": 11.2411995,
+          "score": 0.999986878,
+          "join": 1,
+          "score_margin": 0.9983398164480789,
+          "logit_margin": 17.648313536891983
+        },
+        {
+          "id": "bamberg214-37-38",
+          "logit": -11.7349052,
+          "score": 8.00925146e-06,
+          "join": 0,
+          "score_margin": -0.0016390523004610697,
+          "logit_margin": -5.3277911631080155
+        },
+        {
+          "id": "bamberg214-38-39",
+          "logit": -11.5336475,
+          "score": 9.79481561e-06,
+          "join": 0,
+          "score_margin": -0.0016372667363110697,
+          "logit_margin": -5.126533463108016
+        },
+        {
+          "id": "bamberg214-39-40",
+          "logit": 9.96120453,
+          "score": 0.999952806,
+          "join": 1,
+          "score_margin": 0.998305744448079,
+          "logit_margin": 16.368318566891986
+        },
+        {
+          "id": "bamberg214-40-41",
+          "logit": -13.5382662,
+          "score": 1.31948704e-06,
+          "join": 0,
+          "score_margin": -0.0016457420648810697,
+          "logit_margin": -7.131152163108016
+        },
+        {
+          "id": "bamberg214-41-42",
+          "logit": -14.0812292,
+          "score": 7.66654206e-07,
+          "join": 0,
+          "score_margin": -0.0016462948977150696,
+          "logit_margin": -7.674115163108015
+        },
+        {
+          "id": "bamberg214-42-43",
+          "logit": 9.34726715,
+          "score": 0.999912804,
+          "join": 1,
+          "score_margin": 0.998265742448079,
+          "logit_margin": 15.754381186891985
+        },
+        {
+          "id": "bamberg214-43-44",
+          "logit": -13.9503136,
+          "score": 8.73887278e-07,
+          "join": 0,
+          "score_margin": -0.0016461876646430697,
+          "logit_margin": -7.543199563108015
+        },
+        {
+          "id": "bamberg214-44-45",
+          "logit": 4.66383457,
+          "score": 0.990657866,
+          "join": 1,
+          "score_margin": 0.989010804448079,
+          "logit_margin": 11.070948606891985
+        },
+        {
+          "id": "bamberg214-45-46",
+          "logit": 8.20767593,
+          "score": 0.999727521,
+          "join": 1,
+          "score_margin": 0.9980804594480789,
+          "logit_margin": 14.614789966891985
+        },
+        {
+          "id": "bamberg214-46-47",
+          "logit": 3.44881916,
+          "score": 0.969195906,
+          "join": 1,
+          "score_margin": 0.967548844448079,
+          "logit_margin": 9.855933196891986
+        },
+        {
+          "id": "bamberg214-47-48",
+          "logit": 7.4971323,
+          "score": 0.999445635,
+          "join": 1,
+          "score_margin": 0.997798573448079,
+          "logit_margin": 13.904246336891983
+        },
+        {
+          "id": "bamberg214-48-49",
+          "logit": 10.9409027,
+          "score": 0.999982282,
+          "join": 1,
+          "score_margin": 0.9983352204480789,
+          "logit_margin": 17.348016736891985
+        }
+      ],
+      "first_stage": {
+        "name": "embedding",
+        "cos_min": 0.99997443,
+        "cos_global": 0.999982357,
+        "max_abs": 0.0290522575,
+        "rms": 0.00347686978,
+        "l2_native": 1324.19702,
+        "l2_reference": 1324.22876
+      },
+      "worst_hidden_stage": {
+        "name": "molecule.11",
+        "cos_min": 0.903384507,
+        "cos_global": 0.9733904,
+        "max_abs": 0.202138126,
+        "rms": 0.0223826077,
+        "l2_native": 110.259758,
+        "l2_reference": 108.682724
+      },
+      "closest_margin": {
+        "id": "window",
+        "logit": -6.23074865,
+        "score": 0.00196411268,
+        "join": 1,
+        "score_margin": 0.0003170511280789303,
+        "logit_margin": 0.17636538689198478
+      },
+      "measurement": [
+        "CANINE pairs=52 threads=2 seconds=11.66808 pairs_per_second=4.4566",
+        "CANINE parity stages=18 minimum_stage_cosine=0.903384507 final_cosine=0.998010993 maximum_logit_error=2.43459606 sign_mismatches=0 decision_mismatches=0 PASS"
+      ],
+      "transitions": {
+        "F32->F32": 125,
+        "F32->Q4_K": 60,
+        "F32->Q8_0": 9
+      },
+      "storage_audit_failures": [],
+      "hash_embedding_types": {
+        "embedding.hash.0": "Q8_0",
+        "embedding.hash.1": "Q8_0",
+        "embedding.hash.2": "Q8_0",
+        "embedding.hash.3": "Q8_0",
+        "embedding.hash.4": "Q8_0",
+        "embedding.hash.5": "Q8_0",
+        "embedding.hash.6": "Q8_0",
+        "embedding.hash.7": "Q8_0"
+      },
+      "classifier": {
+        "name": "classifier.weight",
+        "source": {
+          "shape_ggml": [
+            768
+          ],
+          "type": "F32",
+          "elements_per_block": 1,
+          "bytes": 3072,
+          "sha256": "77ce8d81570f04a9b3333badc8dca300e95cdc42952760aaab05b6bc3ffa34b3"
+        },
+        "candidate": {
+          "shape_ggml": [
+            768
+          ],
+          "type": "F32",
+          "elements_per_block": 1,
+          "bytes": 3072,
+          "sha256": "77ce8d81570f04a9b3333badc8dca300e95cdc42952760aaab05b6bc3ffa34b3"
+        }
+      }
+    }
+  },
+  "timing": [
+    {
+      "arm": "f32",
+      "pairs": 1,
+      "threads": 2,
+      "wall_seconds": 0.6060046279999369,
+      "peak_rss_kib_sampled": 410040,
+      "model_mmap_detected": true,
+      "graph_timing": "CANINE pairs=1 threads=2 seconds=0.50564 pairs_per_second=1.9777"
+    },
+    {
+      "arm": "f32",
+      "pairs": 52,
+      "threads": 2,
+      "wall_seconds": 30.020270536999305,
+      "peak_rss_kib_sampled": 443512,
+      "model_mmap_detected": true,
+      "graph_timing": "CANINE pairs=52 threads=2 seconds=29.98039 pairs_per_second=1.7345"
+    },
+    {
+      "arm": "q8_0",
+      "pairs": 1,
+      "threads": 2,
+      "wall_seconds": 0.7114944650002144,
+      "peak_rss_kib_sampled": 105088,
+      "model_mmap_detected": true,
+      "graph_timing": "CANINE pairs=1 threads=2 seconds=0.69683 pairs_per_second=1.4351"
+    },
+    {
+      "arm": "q8_0",
+      "pairs": 52,
+      "threads": 2,
+      "wall_seconds": 19.08808613900146,
+      "peak_rss_kib_sampled": 131092,
+      "model_mmap_detected": true,
+      "graph_timing": "CANINE pairs=52 threads=2 seconds=19.06041 pairs_per_second=2.7282"
+    }
+  ],
+  "legacy_head_rank": {
+    "failures": [
+      {
+        "reason": "changed-protected-tensor",
+        "name": "classifier.weight"
+      },
+      {
+        "reason": "changed-shape",
+        "name": "classifier.weight"
+      }
+    ],
+    "head": {
+      "name": "classifier.weight",
+      "source": {
+        "shape_ggml": [
+          768,
+          1
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "77ce8d81570f04a9b3333badc8dca300e95cdc42952760aaab05b6bc3ffa34b3"
+      },
+      "candidate": {
+        "shape_ggml": [
+          768
+        ],
+        "type": "F32",
+        "elements_per_block": 1,
+        "bytes": 3072,
+        "sha256": "77ce8d81570f04a9b3333badc8dca300e95cdc42952760aaab05b6bc3ffa34b3"
+      }
+    }
+  }
+}

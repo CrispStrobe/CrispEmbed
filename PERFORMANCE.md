@@ -1,3 +1,23 @@
+## Arabic POS adaptation on native splitter output
+
+On Kaggle CPU, the head fitted on distilled activations scored 94.80%
+written POS on PADT and 79.14% on PUD. Its literal span and tag F1 was
+93.64% and 74.80%, respectively. The frozen distilled head scored 94.78%
+and 79.16% written POS with 93.64% and 74.82% span and tag F1. The F16
+matched fit preserved all 988 precision-panel decisions against F32, while
+the Q8 fit changed two.
+[Matched fits and independent scores](docs/validation/nlp/arabic-native-pos/README.md)
+
+## Single-pass Arabic clitic distillation
+
+The distilled GGUF raises literal span and tag F1 from 92.80% to 93.64%
+on PADT and from 74.27% to 74.82% on PUD. Written POS loses two and seven
+tags against general Q8. The screened WikiNews gain is 0.79 percentage
+points, with a tie on the small independent NoorGhateh panel. Across
+180 fixed WikiNews windows, the median is 1.09 seconds for the distilled
+GGUF and 3.27 seconds for the archived consensus using fresh evaluator
+processes. [Single-pass evaluation](docs/validation/nlp/arabic-single-pass/README.md)
+
 ## Arabic literal component selection
 
 The permissively calibrated splitter consensus raises raw literal span and

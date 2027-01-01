@@ -2087,6 +2087,10 @@ target_link_libraries(test-ultrabert-profile PRIVATE crispembed-core)
 add_executable(test-ultrabert-diff tests/test_ultrabert_diff.cpp)
 target_link_libraries(test-ultrabert-diff PRIVATE crispembed-core ggml-cpu)
 
+add_executable(crispembed-salamanca-canine EXCLUDE_FROM_ALL
+    tools/salamanca_canine_main.cpp src/salamanca_canine.cpp)
+target_link_libraries(crispembed-salamanca-canine PRIVATE crispembed-core ggml-cpu)
+
 add_executable(test-ultrabert-rope tests/test_ultrabert_rope.cpp)
 target_link_libraries(test-ultrabert-rope PRIVATE crispembed-core ggml-cpu)
 
