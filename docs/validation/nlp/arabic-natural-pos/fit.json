@@ -1,0 +1,696 @@
+{
+  "inputs": {
+    "native": {
+      "split_control": "75debbbccb83e80cff91f002a8589d55e1277df91aaaa24f01c4c4b6a67282a0",
+      "archived_weights_reproduced": true,
+      "earlier_evidence": "b45f9a7e5bc8f58ddc816243dc7b42656cf1ef7dfbf15e3e27e73050bf6670da",
+      "model_sha256": {
+        "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+        "ordinary": "a0ad4af0aa99f45846ca1add7db2a6a7858c419d03ce603e386704945229cac8",
+        "affix": "7dbd23c1309f39fd032c06bd3411902b3ac9d6baf6e7aa709bbb062f21dcf36e",
+        "contextual": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9",
+        "cautious": "865473493d782cbebfa854759b8c0ec77f4089952d48d75549b55cf81861c436",
+        "strict": "46e8170ecb6f59b0e6b6fd8242c02876224ceff941d810473b3d95a75a4cf108"
+      },
+      "corpus": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+      "scorer": "4d134b670f97e1e23fd4d45622d6d9661d9ccfd7958c8baa1b90f2cb4e74b7d4",
+      "binary": "cad5e619bff31ceee834a9467f004ce767e39f5ed981006c16f637166366989f"
+    },
+    "baseline_fit": "391ea590e04fdaa426709d09f00ecda42c350ba8e8773213d5a916549135a0d4",
+    "baseline_scores": "70e02c54ebb5af533ab866745857243f6a11ccde3e19173b4d818efa0cf96091",
+    "dual_evaluator": "4d134b670f97e1e23fd4d45622d6d9661d9ccfd7958c8baa1b90f2cb4e74b7d4",
+    "scorer": "839320533aa98b851c89f287f3c9d69f5a5a1e05a8c61f50a122dd26caeafade",
+    "lexical_fit": "47c7d4a32c3565026f83505dbe7a65e64a5306d4d4fcf37ac93a270bbd31533f",
+    "lexical_scores": "10aa31b4381c30c338f0a794d3d02c9ddc28c899202d47c6253427a28aa61855",
+    "lexical_evidence": "97e5b931d5fe2d40281ebefbfc16c1a60b95e6a26415e7b341f62f44f9f86062",
+    "context_scorer": "4cdda46279ef3c62cde46d4559957179b57ea5a80530350c9d2e98e745cd1e81",
+    "incumbent": "3922925c95486704dfb8bc066b1aff1d570a97e15bbfac1860110bf48af0a0e5",
+    "incumbent_scores": "57efe06a0730f1b7312f33d297e596a524815fb6f065a1067ce47345c88ffc6b",
+    "review": "760e517f6626f320ddc17d8a36318397c8fb67fb5c717d0fbebbffbb1917ed11",
+    "annotation": "6fde11964143a80ce09e98cbe56447a0c56ae35773eba3d23602003202ce464e",
+    "generated_forms": "f62134833d4f7638b5e6e453c88d8f73920613fab8c09c1bb86c6e9ed8ed90bd"
+  },
+  "training": {
+    "weights": [
+      0.5053874761336126,
+      -0.014062967252469034,
+      -0.008710878536628901,
+      0.0,
+      0.0,
+      0.08081344085102138,
+      -0.007410283113819057,
+      0.0,
+      0.0640116234562113,
+      -0.001393532826925304,
+      0.0,
+      0.009487885027169145,
+      0.0,
+      0.0,
+      0.09610284500528865,
+      0.0,
+      0.06026967909379538,
+      5.606783017729391e-07,
+      -0.06930538809458398,
+      0.0007652679195720583,
+      0.04826196298446443,
+      0.0,
+      0.001123483929192002,
+      -0.04858983229540164,
+      0.0,
+      0.07218674438318713,
+      0.0,
+      0.0,
+      0.011036855119493646,
+      0.0,
+      -0.027768670551912983,
+      0.0,
+      0.0,
+      0.056038398673446184,
+      0.4616386540661553
+    ],
+    "trained": 151,
+    "verbs": 110,
+    "nouns": 41
+  },
+  "inventory": {
+    "forms": {
+      "surface_keys": 41070,
+      "new_singleton_keys": 26099
+    },
+    "review": {
+      "train": {
+        "reviewed": 189,
+        "unaligned": 0,
+        "VERB": 135,
+        "NOUN": 54,
+        "retained_sentences": 185
+      },
+      "dev": {
+        "reviewed": 68,
+        "unaligned": 0,
+        "NOUN": 33,
+        "VERB": 35,
+        "retained_sentences": 68
+      }
+    }
+  },
+  "screens": {
+    "hindawi-hallberg-38039429": {
+      "retained": 1209,
+      "excluded": 2
+    },
+    "hindawi-hallberg-97086179": {
+      "retained": 1377,
+      "excluded": 3
+    }
+  },
+  "curves": {
+    "context": {
+      "hindawi-hallberg-38039429": [
+        {
+          "floor": 0.55,
+          "votes": 0,
+          "fixed": 4,
+          "broken": 6,
+          "gain": -2
+        },
+        {
+          "floor": 0.55,
+          "votes": 1,
+          "fixed": 3,
+          "broken": 4,
+          "gain": -1
+        },
+        {
+          "floor": 0.6,
+          "votes": 0,
+          "fixed": 3,
+          "broken": 3,
+          "gain": 0
+        },
+        {
+          "floor": 0.6,
+          "votes": 1,
+          "fixed": 2,
+          "broken": 2,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 1,
+          "gain": -1
+        },
+        {
+          "floor": 0.7,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.8,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.8,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        }
+      ],
+      "hindawi-hallberg-97086179": [
+        {
+          "floor": 0.55,
+          "votes": 0,
+          "fixed": 4,
+          "broken": 7,
+          "gain": -3
+        },
+        {
+          "floor": 0.55,
+          "votes": 1,
+          "fixed": 3,
+          "broken": 7,
+          "gain": -4
+        },
+        {
+          "floor": 0.6,
+          "votes": 0,
+          "fixed": 1,
+          "broken": 4,
+          "gain": -3
+        },
+        {
+          "floor": 0.6,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 4,
+          "gain": -3
+        },
+        {
+          "floor": 0.7,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.8,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.8,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        }
+      ],
+      "modern-replay": [
+        {
+          "floor": 0.55,
+          "votes": 0,
+          "fixed": 1,
+          "broken": 3,
+          "gain": -2
+        },
+        {
+          "floor": 0.55,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 2,
+          "gain": -1
+        },
+        {
+          "floor": 0.6,
+          "votes": 0,
+          "fixed": 1,
+          "broken": 2,
+          "gain": -1
+        },
+        {
+          "floor": 0.6,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 2,
+          "gain": -1
+        },
+        {
+          "floor": 0.7,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.8,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.8,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        }
+      ],
+      "tatoeba-reviewed": [
+        {
+          "floor": 0.55,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.55,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.6,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.6,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.8,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.8,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        }
+      ]
+    },
+    "inflected": {
+      "hindawi-hallberg-38039429": [
+        {
+          "floor": 0.5,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 1,
+          "gain": 0
+        },
+        {
+          "floor": 0.5,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.5,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 0,
+          "gain": 1
+        },
+        {
+          "floor": 0.7,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.85,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 0,
+          "gain": 1
+        },
+        {
+          "floor": 0.85,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.85,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 0,
+          "gain": 1
+        },
+        {
+          "floor": 0.95,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        }
+      ],
+      "hindawi-hallberg-97086179": [
+        {
+          "floor": 0.5,
+          "votes": 1,
+          "fixed": 5,
+          "broken": 4,
+          "gain": 1
+        },
+        {
+          "floor": 0.5,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.5,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 1,
+          "fixed": 2,
+          "broken": 1,
+          "gain": 1
+        },
+        {
+          "floor": 0.7,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.85,
+          "votes": 1,
+          "fixed": 2,
+          "broken": 0,
+          "gain": 2
+        },
+        {
+          "floor": 0.85,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.85,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        }
+      ],
+      "modern-replay": [
+        {
+          "floor": 0.5,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 2,
+          "gain": -1
+        },
+        {
+          "floor": 0.5,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 1,
+          "gain": -1
+        },
+        {
+          "floor": 0.5,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 1,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 1,
+          "gain": -1
+        },
+        {
+          "floor": 0.7,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.85,
+          "votes": 1,
+          "fixed": 1,
+          "broken": 0,
+          "gain": 1
+        },
+        {
+          "floor": 0.85,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.85,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        }
+      ],
+      "tatoeba-reviewed": [
+        {
+          "floor": 0.5,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.5,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.5,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.7,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.85,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.85,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.85,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 3,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0
+        }
+      ]
+    }
+  },
+  "gates": {
+    "context": null,
+    "inflected": {
+      "floor": 0.85,
+      "votes": 1
+    }
+  }
+}

@@ -1,0 +1,779 @@
+{
+  "packet_sha256": "760e517f6626f320ddc17d8a36318397c8fb67fb5c717d0fbebbffbb1917ed11",
+  "annotation": "single model-assisted Arabic review; no model predictions or English clues used",
+  "labels": {
+    "modern-tatoeba-train-review": {
+      "0182f778bca82dae060a5fbb2499024763e43f26b140324c6736f6a28078a565": [
+        "VERB"
+      ],
+      "01a92630ac636bc6021b851896de98f4e8414b582550d031b716dae15bdca40b": [
+        "VERB"
+      ],
+      "0542eb446ae99f0a6158cb654fac1d0d8f8991c7c6f7145f2a247aeb30145b5b": [
+        "NOUN"
+      ],
+      "07793dd10a6914b01bcaffde8b1ee27b924211252be2d7f5640fe5d28dec7a8f": [
+        "VERB"
+      ],
+      "0990b558c1b679f98bea0b8cc1b39e0a18b35cd8d09106b2862472e0fd19f082": [
+        "VERB"
+      ],
+      "0e4ce196746a3cfaeaf81b6fb9f305c90aae4fe0c951fd22c891f500aff323a4": [
+        "VERB"
+      ],
+      "0eeead9ac13d04f72d0a4231a09d95c3e301c6cc7dd6efbb3bc2cb830cb96ce5": [
+        "VERB"
+      ],
+      "0efb69de9e8bd3b0dacc15b123ce5ef4884f18bb91099723485f2e493a1f01d5": [
+        "VERB"
+      ],
+      "125a410dae4c80635f23f0465b4e869fad6ccf77857d979ed750dccd67ba7736": [
+        "VERB"
+      ],
+      "132d953193d4aa505cc95dfa1d4ec057ba9acce2f4e204e1921013fd249a9e76": [
+        "VERB"
+      ],
+      "1799a7a51c21f9331f82514b7aeb6c28ab09c67e3b4a624c9d95a736f4eb3c06": [
+        "NOUN"
+      ],
+      "187b11176dde264949acfe9a7ec10d461eed06076bbc9886c920825f8216355d": [
+        "VERB"
+      ],
+      "1c068e952933e2404364791212bf7f6611a7ca107653083b06cb4876c86a551c": [
+        "VERB"
+      ],
+      "1c09c9fdf08621082996de92c4cc32191718a0f3f2e5653a9323170dc4004d98": [
+        "VERB"
+      ],
+      "1d680dcf5f704f3037da7eb448dde2c6e6b20fabf4de4ee5ebc017d6cc7b9bc3": [
+        "VERB"
+      ],
+      "1fd422d2bd8402e90eed9a4eb9cc6cb6b3d181040c272ec2b0f071b96fccc7ff": [
+        "VERB"
+      ],
+      "1fee63bd86265f994267a7ad92ce5a3eb8d1eee5fba0d1fa2f765a6da78210d4": [
+        "VERB"
+      ],
+      "22dfe3288c1f2bf1971e4e784c2c92dd6bef14335e74611b2085f9324f1cff62": [
+        "VERB"
+      ],
+      "2a642e6c9fd800ebe99b102892a87aa28a722c384bf0885eef736510d6325d9f": [
+        "VERB"
+      ],
+      "2a97b677fc72a8a6ee7318aab717eb424bfb9a942f7d342680d2b3dbd5730d31": [
+        "VERB"
+      ],
+      "2b5e566de03d70a49f11ef4a3c169d460729574ed801d8c3287b28dd7ff951b2": [
+        "VERB"
+      ],
+      "2c74d4427393667e5238f0625c635c8e9663f8ba6065f03ad808cc070bac3cac": [
+        "VERB"
+      ],
+      "30576dbee1ae7bafd14ca217cff15fc1c7dbaa9c13d78af99d063dccee617504": [
+        "VERB"
+      ],
+      "31a8d5d8773c8db7eea6590f301874a2c8d21318a283cd77ad63db4a70ad4293": [
+        "VERB"
+      ],
+      "33005218ec26808ea481ecefd3ed1666bd9b4d404c41b1bfc64699ade6f77c3b": [
+        "VERB"
+      ],
+      "35e1fe2ef91340413cfbacd41260f8116db11d0e9adb52b081374dc2a3d33e14": [
+        "VERB"
+      ],
+      "3cbc949f5038abbf7cd6a81f900d7309c22ddfaae6a4b934e17fe13300f10803": [
+        "VERB"
+      ],
+      "3cf794e9f4bf56221dbe3fbc6ffc1227e86199dd324f83abe566084509a8afbc": [
+        "VERB"
+      ],
+      "3d90f5446d849acb80e53201d438f6cdad91f3af174ba3a21f3c6e00e7789d01": [
+        "VERB"
+      ],
+      "4766a72057f0457e86bb8050938d8238f7ccc9e51be67fbbf7a3a5b14c4dabe8": [
+        "NOUN"
+      ],
+      "48a59e1f0b735db4956199a784fd757b7b32e20e163a362d3cd728ffb41c2779": [
+        "VERB"
+      ],
+      "4bf72b16ee5027039edb5dde0247cef362b1122f021a5a1730dd96fd3cc91130": [
+        "VERB"
+      ],
+      "4ee89a47d704344220af231c5bb8b378d7c5eec25e6b04d60c4999f425daf26f": [
+        "VERB"
+      ],
+      "4efaf7cd646b678390347d44599494ae986efdd210628b5621acf2a65b7d78d6": [
+        "VERB"
+      ],
+      "5001d3644655a5dbdaee16430e3f55f1ffb0706048fe994dbb44de0123761247": [
+        "NOUN"
+      ],
+      "51e45b6e59bec1ab8be5847bbba25791bc2517a882c00f59c8380c056d3be771": [
+        "VERB"
+      ],
+      "536ad39b370c498e51e1f5fcfbd4feb5958a3d2675dbe00bdc22877680a49c8d": [
+        "VERB"
+      ],
+      "57798ad4d86b28a61ef4ace49fe41c4293a1820a03e7ab40fe02fd263dc50213": [
+        "VERB"
+      ],
+      "61886261205f70efa6898f3927ddb321f4bfdad541614d5b5188cb78feb666fe": [
+        "VERB"
+      ],
+      "61cdc3e8e9e334ac39e29c95e4aa9fe68a3d060b84122fbbaa74773acbd7effd": [
+        "VERB"
+      ],
+      "6226f1cf162aef85dd8e49009c2d454e9ab52386ad327b8a0f0cf970da6dbe3f": [
+        "VERB"
+      ],
+      "62c91ea2cf3a827db64790f851ec910c386b0e57fde37fbe152866dea23d03b0": [
+        "VERB"
+      ],
+      "638a26ae4c68f2b1dad641ef34ab8bb83d22b03d106accc4b907934baffbab0b": [
+        "VERB"
+      ],
+      "639cdc544a2d3ae30d9200472c9b416f361708df17764f1f7b4517fafa4ac0ca": [
+        "VERB"
+      ],
+      "6507090ad9307031c2dea271405b188556c79c64fab2b9c2a64e7df4de2d009d": [
+        "VERB"
+      ],
+      "6868a5133238496b9bf3eae0127c3fad37ba274a94ec611e9c160aa3b3d1bc91": [
+        "VERB"
+      ],
+      "6d062ade2f4404b660d4325f86a84986cb8f97c10e7f50afbe1661ad8adbdf7c": [
+        "VERB"
+      ],
+      "70ce9db66b51afe6ef3c6865338d35aeccb028e9bf4a5e7813f53222180f27e2": [
+        "VERB"
+      ],
+      "752bba6153e58180fa75c4c88e9a2034ebb9d34f64405746fe0dee30f4f2cbcc": [
+        "NOUN"
+      ],
+      "75e609c8517cda4040378543507710c291249a81cc6be7b7801cd93324eee002": [
+        "VERB"
+      ],
+      "76cfb035040d6e62612fdbd02ac20ba371a6cb0df3247fd1ec8ee7bab36d2e87": [
+        "VERB"
+      ],
+      "786cd0648d2028e6f866bcb3e3234703f00395002bf9aba5c280b1574265ee63": [
+        "VERB"
+      ],
+      "7956ad919487d7b2697dc92739d3a4e8f55d88ed1200da414be3b9a85bfe626b": [
+        "VERB"
+      ],
+      "7acf0f10b9523e51c60662b476ac1c3df404a5de2a46f29fe1bcebd49ec2545e": [
+        "VERB"
+      ],
+      "7bebdafd6fec0c049a3fd6a0ec7a0bc96512084fccb3c9e5c0ed2525bbb22c5b": [
+        "VERB"
+      ],
+      "7bfebf0f2b89392f6d77ba951774b2306ec94c3ff8193b404f55ea43ca0ab7d0": [
+        "VERB"
+      ],
+      "7c5d60bb717db840b72c72f09cc459e17c19ceac7d5c91fe605838c756b1760b": [
+        "VERB"
+      ],
+      "80da05a02cd8aa9fe73ab67c2aa21c6b34d13c10a457bd2e7a97089e2aebf04f": [
+        "VERB"
+      ],
+      "81e3b41ca6278c522232ac1fb97e9ac5b3bd1f6a3204df2996c859628d034369": [
+        "VERB"
+      ],
+      "834ead4ff9fd9f06629bd9b2a8ca5ad0a1764938edaa1c01b916297f1a1581c0": [
+        "VERB"
+      ],
+      "86c4f03772d1e4a9d1b863440b43ceb45fe12d3e4d3f4a447b3cecc399b8bbc0": [
+        "VERB"
+      ],
+      "876a58709e658819299a9f4e849625edc0eb2660f8bd40d2e02582485c099805": [
+        "VERB"
+      ],
+      "89cfaf4be6bb32f597d4f5ce7eb595a160610c9376b49149c3ed7265c06e18a5": [
+        "VERB"
+      ],
+      "8c521ea7f6b166a96c4b588044ff6078c60e2a4dc416b3bc7df02c899ae8fbc2": [
+        "VERB"
+      ],
+      "8da2b1292ed49d32d5b8f64bb61590cf8e19d26466df60d079a023f636436cd2": [
+        "VERB"
+      ],
+      "8dab211b4b81c14b213f4dad4d830c5be98e39ef98ff39deff7c668903e2d440": [
+        "VERB"
+      ],
+      "924f0d4828a3d31acf28e37b10b927e19b2d2acf03ae4f0566c574eb169c3079": [
+        "VERB"
+      ],
+      "92c77e450a4db963f3dd52c0cc6a20efcf4d4f0969e9ebebad1fa6ff7ab8f941": [
+        "VERB"
+      ],
+      "97483557a52ccfb12198a5a713c226fda2279b24c8171a66a9e811b982781c3e": [
+        "VERB"
+      ],
+      "9abfddb403040b4009e22d55b1f4b15a0d7ee112cd835fb82fd76605efc0119e": [
+        "VERB"
+      ],
+      "9b6412f9486bf4de17b90ffc10ba934e5419c0b00e6fd73bfd511bebc4a6141d": [
+        "NOUN"
+      ],
+      "9c0289ac833d87cf0937d0dbc48d524c9340c648355344f689f14313dc49e57c": [
+        "VERB"
+      ],
+      "9da7c0a68dfce58c7682365e0ca3d28c9eade8b16e6f029ed757a665ee4ee69e": [
+        "VERB"
+      ],
+      "a0ce637aac6c7da0623da2603b20997723ece61ed607b80ba5d97edaafaad81d": [
+        "VERB"
+      ],
+      "a4dca4c1fb99acb81572557e15178294de9ba35cff5d2d7715305338715b4042": [
+        "VERB"
+      ],
+      "aa60c55e2ea3484807998da2dc9e663082aeeb3d3a2ea9a7418362938623a58c": [
+        "VERB"
+      ],
+      "ac43c383535b497ecc02a417c8860cad5a10f4e8405fff817da53386243819db": [
+        "NOUN"
+      ],
+      "af64c26e493f5391cd92dfc99da1c635d30894b8e3c73427707cd95e5d538268": [
+        "NOUN"
+      ],
+      "b22d13c837a9c642fb883d4404b086fcf6879e23e100aa4fa112464d191723a2": [
+        "NOUN"
+      ],
+      "b6fd73a4fb7d4ea0499309d78c1d5cc1e59c95fa87f8071181a5e22d39104ed1": [
+        "VERB"
+      ],
+      "b986b692913ef247f52d71b07f5723579ac4e9944558a19c6d222214fa791329": [
+        "NOUN"
+      ],
+      "ba222b416b1766a8f7ef60fdb9d336c0d9eb734262d5013e0ba19ac01cd873ab": [
+        "VERB"
+      ],
+      "bfd59190a2b781bafec37b646e44063b5b6df4f461ae502b992c68823814579e": [
+        "VERB"
+      ],
+      "cdd2e085e26c4bb2f9c066fef50910d568281f99a6e25bedf85b4b8c7c83ad2c": [
+        "NOUN"
+      ],
+      "ce8d868b8b1b0058811de05a2ba2513302ff964ed17fe7761ff6468973f6e316": [
+        "NOUN"
+      ],
+      "cfa57cf172a8f598681cb2d5bf15923d653d12f3f2256499794c9f5b66b4807a": [
+        "VERB"
+      ],
+      "d76867c6646ec2651eaa8a5aedbb64e699f0e491c3f6216b02b0ac3cbef8634d": [
+        "VERB"
+      ],
+      "d7aee0f99bd7828802aab84886f670d9a62f52875ac623e4cef5df9a3159aa83": [
+        "VERB"
+      ],
+      "dadc605e82bd557de5abadeff8797975420ff06f50afa5767d9441ca939658c6": [
+        "VERB"
+      ],
+      "dc61e19a41574953f55d0d50f88cbc6216d735aaa4682e631da8f6cac9f148c2": [
+        "NOUN"
+      ],
+      "dd9de79e177e659ecdd8b29ffca371ee98c2c592b74d6ca61ccfb90d61cd43e3": [
+        "VERB"
+      ],
+      "e1dfaf43012a5a2cbbf66f57cc1da69bfb278edf284d8392b8d5ea205307514b": [
+        "VERB"
+      ],
+      "e50703b68fcd97b6644db52a72c23c75f74cc72d279131b02c111135385e8c8a": [
+        "VERB"
+      ],
+      "ee10c5027e5c5b0708e0529501698c2e54c91d2a3484f23f60b503a15d0fb3ed": [
+        "NOUN"
+      ],
+      "f026e405d83ff5a39ea1317821078934b4509dc3791ef76c62a63009e24f61ec": [
+        "VERB"
+      ],
+      "f6a16c0723122c6141327cb5a72f36a8c2fd4009ecadd0e1294cdd8d411a6633": [
+        "NOUN"
+      ],
+      "faa437c9f30bb56963c4d314e57050a6ecdc615b7afdf34950e2f9fad9e22672": [
+        "VERB"
+      ],
+      "fab10c4308759d7177cc6d96f240a30de9f2b6772a69e7ef3188d846bd4ebb45": [
+        "VERB"
+      ],
+      "fe0aa3509822cae2e4a59c47d374681015cfcbaf955a387818b5c040c7994265": [
+        "VERB"
+      ],
+      "05b2bfd5eebec0d7958716d9befe460847b8d39bb00fed3b9d059a280a60079b": [
+        "VERB"
+      ],
+      "097ecc842b0e17301c47f108dd291f801ef00a71616aef3a64955a713a63e223": [
+        "NOUN"
+      ],
+      "1e40ca6c0a3019da17520351a3c4b40ba08cdac50a23c3832f41f8ee086d7d7c": [
+        "NOUN"
+      ],
+      "29559dcaa00204726211c5a03328ca9d24a9ef87bdb9b65a584ed452a5a80aac": [
+        "VERB"
+      ],
+      "2967ae9d91df1887be841796240d486fde07fbf40d2ad088a7189153205aa619": [
+        "VERB"
+      ],
+      "3c50cdf6d3c641a52de4525f0060b829e714d74ac1286ab9229d6fb10d6c58d9": [
+        "VERB"
+      ],
+      "5349673a3fd3bb6fc1635bba70bd94ede3868c4d8ec2642f2b93b19cf506600f": [
+        "NOUN"
+      ],
+      "6dae46dbba83019951cc3471a4767b43af308b02d43e0f31aaae379ba7dc3140": [
+        "VERB"
+      ],
+      "77b9c773cfed79e3cfd1e44688db575d7638f5346119c86b1942d5f38e2be552": [
+        "NOUN"
+      ],
+      "89bb4ff5942c6a8a1f94a7527c73ee2d6771a65a8070416c1ef9a9eb74d295a6": [
+        "NOUN"
+      ],
+      "8eb0ff13b8b7210c8c0b61ae4fe30743d177548395d30371fed6fff3d683a66e": [
+        "NOUN"
+      ],
+      "90e2905a6aba8d8429dc343429d743f38ef572c9f1bd0f62b8a819ebfdd0869a": [
+        "VERB"
+      ],
+      "bdd2c3a6557f6de1842af3377a6f0692a7547ca50574211bda45a3b3aad53675": [
+        "VERB"
+      ],
+      "c919f03cac2af096dc22bfdec4496b4e37ff01a5a6a86a5dd03e12ff2d2b1cfb": [
+        "VERB"
+      ],
+      "cdd0bb1cece2be1f18e81595c094835545bd2a4fa5039668f016c63c43fe122e": [
+        "VERB"
+      ],
+      "d2ccb22c6a2740f8bfe5365e8cda2184fb9b3396c262ae75234b9fbd4a1aa554": [
+        "VERB"
+      ],
+      "d59ca73e946b0d94f558c403e62b2b956d83c690d7d3b765fe78c3d4cfdbd462": [
+        "VERB"
+      ],
+      "e783ef52764a6f59ad9a8f7812931c7ec916c527bb2727848a42fde49bd73782": [
+        "VERB",
+        "NOUN"
+      ],
+      "eebe8bfb607bbc78a6b9d48ee6cc70df895e9ef21c2f73c26976b73fbce10c9d": [
+        "NOUN"
+      ],
+      "0950fad24b6204754cf98740341fdd5ed0aac9059d88b440fe3239c7fb763a6e": [
+        "NOUN"
+      ],
+      "49284d497bed06cbee3dfa0fe7f055aa1d233454999b61ff29942a334aec54aa": [
+        "VERB"
+      ],
+      "78dc59eefa412acac3fcdbb359ca3099843aae4e471b16292be2db72dc5eb76b": [
+        "NOUN"
+      ],
+      "80f605c99b20a48456157599c07c3162cf2ba409971fb300b06cb934c5d69eea": [
+        "NOUN"
+      ],
+      "942ad9bedaf8e2da483c18a177c25ac2dbd684c26e6a038182b02f890b33cd98": [
+        "VERB"
+      ],
+      "bdb20831fb3ef20c6264da4ee5c86d1327bbf31b22ca0a648ba3ba3ab9464947": [
+        "NOUN"
+      ],
+      "df812568dea4a1088d200de9bb1e3bf47a6391991f3d2f563c3c507cfe6f2a0b": [
+        "NOUN",
+        "NOUN"
+      ],
+      "0c5fd84527a4106d0fa0673d3f87fbf24c5353656f79e24015f16009f24662d9": [
+        "VERB"
+      ],
+      "0c643ff1ce939df8a20f5b7e6e3cdfee975eca1cf4e5246a1a5d38be56e5ac6d": [
+        "VERB"
+      ],
+      "3123ad2e9ea7f249e78e45d7de1826924cd39fcaed347a945fe254a31e4615dd": [
+        "VERB"
+      ],
+      "38322db443f016a91adeb7f1c9725540a690dcd42dce502408cb28d1d473745b": [
+        "VERB"
+      ],
+      "5b24e2c1315b4f98cb5861ed61b080fa86811b4e626f223136854f96a5079e50": [
+        "VERB"
+      ],
+      "61001a5a9e1f0a5a67770e525c576690a66077e135ace3d2a8f0b972c72a7dca": [
+        "VERB"
+      ],
+      "7fef3c14ba8414af920db4301ff1bba6d210e166169e488f9095e7be94ad6e02": [
+        "VERB"
+      ],
+      "856df606abea979a2db0b973e0b7a33567ec62eebb31c432fb614c84c8e4c0f2": [
+        "NOUN"
+      ],
+      "a51af2925f63aa4be3b78d568cdae154a37b697c01bcf18a50a27796607aa384": [
+        "VERB"
+      ],
+      "a725e4da4f51eef123bbfd390de1f1cd3b611f9f01d83ed34d22d6cd2f1212bf": [
+        "NOUN"
+      ],
+      "a999b5a50ad295e2f139f5080f4d0f8f84ad9ade7fa20709de1f5eb8f18f652f": [
+        "VERB"
+      ],
+      "af3c48897548a1bb6b35e36768dfd908b2b8d6d958ddc323c33e08e7a7883714": [
+        "NOUN"
+      ],
+      "b020c26cd871bbf1abc5d64532f6e5625baf30f5ad4d0e585d9ca192d6fb2a32": [
+        "VERB"
+      ],
+      "bb58526dcc79b1c24d2e063b1d4dabbd4f8907d2106d82eaffaa33f9ee82181e": [
+        "VERB"
+      ],
+      "c6fb52fabd46824b54d4d8c195327234d4ef6f0f29d32f9ac635123f18c19355": [
+        "VERB"
+      ],
+      "d41c20fe51fbf0b49db1269a8e5e4f0249c5fd41a1ff7a001e78d2369930f3d7": [
+        "VERB"
+      ],
+      "db414e4e15e50ee8d0654b2282311af2d93e04c800c9fb46cdba2d19407e0744": [
+        "VERB"
+      ],
+      "dc3f97f8103f237b76bd5dd971c4c79620c15728e3d23535f872682bf9a49230": [
+        "NOUN"
+      ],
+      "0e94dde7b27bac6f7eaf8551064e833312aaadbccf7918b5b743af12782146e0": [
+        "VERB"
+      ],
+      "26b77733d59d5b1f916f9cbb97c94db356d16661535b54db2a76177ff06098fd": [
+        "VERB"
+      ],
+      "33a3ab708e7453b15144759cf193deb2995bcbd02873de3a59ca9034244605b6": [
+        "VERB"
+      ],
+      "3eb63a8d39e486d3cfdfb1dd647c759e0ad596f24ea55bc1afb072e4c0a281e5": [
+        "VERB"
+      ],
+      "96434dddccdee3cb46293c35668c44b04a7c8d7afbe9ca3ed3651ad778129676": [
+        "NOUN"
+      ],
+      "fb378af4ee2af5a3b75fac14da77fcb10b67ec9142077f62e21ea3b2f28fda3c": [
+        "VERB"
+      ],
+      "0f996770459fcfd307e0b05b9f417515dcc751d669a843fb0e4ae65a0eced09e": [
+        "NOUN"
+      ],
+      "47e6497006cfd9b4a355ace8ee11160c614d57b762dbef3bb913fec58a6ef522": [
+        "NOUN"
+      ],
+      "1279881b3b763f4d19f5919b4c5a742b286f527aedd1598bf42a0daee7af4fd7": [
+        "VERB"
+      ],
+      "17d1641710eb5892ae7da230569042aad15f585f590d3a4aaaf27583726fde04": [
+        "VERB"
+      ],
+      "364b411c8286888f4c06287eaa23133341c9bfe6e59023e636c4e3499db783f0": [
+        "VERB"
+      ],
+      "458f7a21b49d429cb6fc5989d7fef7e23984f27b0a20a550769956c00664d819": [
+        "NOUN"
+      ],
+      "60384cd116910b7c4949b5fa0c732797f827187cac813b983e44b5a21e50696d": [
+        "NOUN"
+      ],
+      "9c0b7f02e7b964c6ca3b29ad07a2412a4132ca1f0e2d0e521a28457622e9ed6d": [
+        "NOUN"
+      ],
+      "a6e37f495f0cdb6c3f515910f0dd3cd4bd10e41c8b58d57b4124c39163b0a4f3": [
+        "NOUN"
+      ],
+      "ac784606c6ba9bf7ec4941425ee5c117bff741fe372a5dd36d2edb34fbcb5dba": [
+        "NOUN"
+      ],
+      "c7720c509a5f3dab1aa43d4242ae4cb03235eb9cb28200bd9dd44d0497eb5516": [
+        null
+      ],
+      "cac4e94be05c9a69cdb24fa9a4b9fbf2adbf17349cd0d749df0d470db7b52e5e": [
+        "NOUN",
+        "NOUN"
+      ],
+      "e77e8fcd5aae1ae945f380d0cddd4e44aaf40e7f5c3f302e910109db352047e5": [
+        "VERB"
+      ],
+      "31a86ddd02dc2390035518abc41bd64e25cf05682e086062cc36b3896095002e": [
+        "VERB"
+      ],
+      "370cc4e037c0195431fa4ff305d0cc74af38a1faa003ad0951ea62409d162cd6": [
+        "NOUN"
+      ],
+      "52669142cc3be943e06fe9e4988579459fc1a1fe6d8b5317707778721f942fa3": [
+        null
+      ],
+      "6221f905b113c01b3677e50ac231869301edd6f52c7d49ea4e3af20cbbdb0437": [
+        "NOUN"
+      ],
+      "7dcf228546e875a30ff75d66e781988ac248dccb20b6057ce584d8955b6a783e": [
+        "NOUN"
+      ],
+      "9ed40e47c73c1c4dfdb9804fb78d9c62fadd4d10c5631b4c4de10d63a6bdb41e": [
+        "NOUN"
+      ],
+      "c6faefa310648b31ddfb4b110b7895802b85c1b50089afcf58878d0248285efb": [
+        "VERB"
+      ],
+      "e105194f7af59e404c956118f62e6aa1f2273ddf700bd88b9bb38d5d5175b226": [
+        "NOUN"
+      ],
+      "46e3afcb3931a3511866f250a93d03a71600ebe7a6ac12cda3c135e988640bff": [
+        "VERB"
+      ],
+      "4b43d49c3ada9f53bb7651eb638ab9cab9476d73f2167c871605c7578395d482": [
+        "VERB"
+      ],
+      "548677d2ecbe088e3e21239a2e9e19af9824fd4738d3f1dfaa273c797ee2fd52": [
+        "VERB"
+      ],
+      "66747e0f93fa31f148c5223b25c4506d9a702503d3dddc29da847f652d957d07": [
+        "VERB"
+      ],
+      "75dde02561306580f279e9994c0fba6417f60e5a107a005b40e1c0c21e3cdf06": [
+        "NOUN"
+      ],
+      "8030071e84da1dc315cc670dc70657cde4a055de7613dd3d5902c18f9fed5a1c": [
+        "NOUN",
+        "NOUN"
+      ],
+      "806bdc289f97710086a783fe66cb2bcfc8fa9813058252a8ef0399401859b3a7": [
+        "NOUN"
+      ],
+      "927559adb48a29e0b3d316667f64e16195a07e22742adcd38d5176dd1f8073dc": [
+        "VERB"
+      ],
+      "a21f214d293d03172bbda8f5eb484e582b945ac00e7891e903b9a492ed3be5f7": [
+        "VERB"
+      ],
+      "a37b7d6a09cfc1b1caa5c5794400554ce34e9e898d9ff829ed2db66b126b4a99": [
+        "VERB"
+      ],
+      "aa3a6046ea82af4563e25a29db8b71510593b814d8051b8ef44cc1f677e69404": [
+        "NOUN"
+      ],
+      "ca6fd6bf902cc03e873382b170d5d54181938d09152e28aaf8c2d1fd6687cae6": [
+        "VERB"
+      ],
+      "cc93cf5680dbc41e4532455d0aef76baabf57e65751d7bc73a392c4db62863c4": [
+        "VERB"
+      ],
+      "d5096426d9e09946b47b18cf7ecc3767fdd653c5ab1c02f4e07df43f6e3abcb3": [
+        "VERB"
+      ],
+      "e047546dc83e9684f17201edd688e40a29f314579c70d05356486840f6e56336": [
+        "VERB"
+      ],
+      "ed7811fde7dcb4fda999e1c60e246ba8895d8466d7d23eaa1bc9c51ad347bd1c": [
+        "VERB"
+      ],
+      "f813e1a772a1d5919308a632e2bec7d270c0f508f17c0af3b50c54ffe95ad982": [
+        "NOUN"
+      ]
+    },
+    "modern-tatoeba-dev-review": {
+      "04b13058a959289f1e6b107eddeda809574025fefa24fae536eb2fe17eb762ab": [
+        "NOUN"
+      ],
+      "0e20505c99fc833f1161b84e2092ee9a06630f2dcd7c21d95dada2e15bd67450": [
+        "NOUN"
+      ],
+      "1457116b9812a4986db58f6e8771d9dec788263e7d81ff95c282472ee6760fe2": [
+        "NOUN"
+      ],
+      "169fbf428d70ffdbfd353f795f8258fa7f2a20e1485abcca06754e777e27a9d6": [
+        "VERB"
+      ],
+      "1f0d1a3e1d0a91773281aec8bb3c8579dbb5805070aa29ed950c9e51924a344c": [
+        "NOUN"
+      ],
+      "36ddf03540bf056b8f241c1f2bb3fe2e449e14647fcbbbbe5c815e3d5b8b0938": [
+        "NOUN"
+      ],
+      "3c8b248bed7b29aa8b940cc1b05daf206b7b0fb781a64f489b2660b27bd2b9c8": [
+        "NOUN"
+      ],
+      "437c421889aea6dcb25d6a8d7426dde752ec0642fa97080c66b2d415f9027c6d": [
+        "VERB"
+      ],
+      "478b57299ff573b5cb373bc51623ce4eac341405d825bd8261ffaf291ba41753": [
+        "NOUN"
+      ],
+      "64234b43f32f9215cb05b870c1d64aa82ce773414a9d52386048654d5683bbf1": [
+        "NOUN"
+      ],
+      "694f52eb77970bfae641a1fa3d3c7565cfdcbd919f647db79a49d3c5e583b5ba": [
+        "NOUN"
+      ],
+      "7151d81d253252da5bd7991a3f3fd2a2701a99c14b122a54ab776bc8a87aef8d": [
+        "NOUN"
+      ],
+      "b07a5a0f6ed0618a776a3cce9983f503c4e1ef955f2137f570d3abcc7afcebe9": [
+        "NOUN"
+      ],
+      "c0b1752c73b55a12332fcf832452e65c09864949a975fa7086fef9bfd5b20b8d": [
+        "VERB"
+      ],
+      "e918219ae54a4aa033c04d174c29fe49b0eaf5bea12bce66c550c35cd7125013": [
+        "NOUN"
+      ],
+      "f9291a6a878013f0adaeea5d4be2668006fdcfad07734a0985fb4d2e3fc912cb": [
+        "VERB"
+      ],
+      "fce0a021db1a2dc91e4b08bdf0e53d0b32ae59d697792fe5c174e2f42c26948d": [
+        "NOUN"
+      ],
+      "0800f903035a3ce3c791c6e17d7eabc0be16dbfb4649b1538a0e89a250759a59": [
+        "VERB"
+      ],
+      "11c6c5936828d446b7ed1dff4f87afd9c10116775817394f7d71b133c8d368df": [
+        "NOUN"
+      ],
+      "1460529001afb48771fd575af14f88540bc31a9d8fb77f4b7d6cd94188b6f7df": [
+        "NOUN"
+      ],
+      "1b6febb6f13f9ccda2d31e653fb9faa7cc7f28c1e654602b3eaac9a6f142f8d4": [
+        "NOUN"
+      ],
+      "2579f7fbfe169acf4c3be35bb059529c43b801ad7d5e6e3a7a34c53e71668aee": [
+        "VERB"
+      ],
+      "28dbe9693c1bfaa04edbf4674749eedb76c56bbc05bebaf2dd2595aad6f077b2": [
+        "NOUN"
+      ],
+      "2bb99aef4fe42210c22da25f28da01f332cfcf7ecb46865628a9585d6e15eb8e": [
+        "VERB"
+      ],
+      "2f32e5f1364122e7bfaf94e9d639b87fd41c0889b123689149a07c3beb720647": [
+        "NOUN"
+      ],
+      "32038edbbedbe2bef8d5dfd111e8a0cec692b61196a377b40c4da9470a53ce44": [
+        "VERB"
+      ],
+      "3225a171fcd33bcf4384a3be5186787e49f3f394008b5ea5469b0d01f36c878e": [
+        "NOUN"
+      ],
+      "35c10513e6ca3511c8d3e5568765bbe98488ec5e22e16ca6e9f5963685041311": [
+        "VERB"
+      ],
+      "39ef314e8deb276746c0e663aa00de6d69a41ed33784e280ace16db96b79065b": [
+        "NOUN"
+      ],
+      "416f120015aa5cdc022f073d4103d976fdf4647d370e8348350682ef118c6bfb": [
+        "VERB"
+      ],
+      "427b3c657ad322ca5fd451e8e74b3d5e7345f355a29e077e7bbc11729be9396d": [
+        "VERB"
+      ],
+      "488dad4015a22e2dafb18a038e6a1174a507417125d94dcfa789039368a59538": [
+        "VERB"
+      ],
+      "5291f2771802e8ee792bf275197a5bb8ee621a4fd3da0d37af6c1343bb4d7c33": [
+        "NOUN"
+      ],
+      "548316cbaef54435f1d4af23e6f53023ca8117ae610be11e21b6c89cf7f289de": [
+        "VERB"
+      ],
+      "5814faa5113a65b47dbb9c7ebbbf80ba516ae647d1cea4378671b69edbd012c3": [
+        "NOUN"
+      ],
+      "601200e8bdfa10f384adbd267d41451e82b22e208f45ef20a6c0cf845c1a49e1": [
+        "VERB"
+      ],
+      "62b9dc945ee61034bd999c9ef9ad9b0e5027e4c1de046cbbc20600d4110afb94": [
+        "VERB"
+      ],
+      "646ef8d7d5a70ebb6ba59ebb553b4e3d99ccde8363b7bdd8e515fbcfe6edbdab": [
+        "NOUN"
+      ],
+      "648f0357058897478fafc225281f10da82ec465c7d092020a4c4645e65fd2c66": [
+        "VERB"
+      ],
+      "6b50bf3deeb8d877096daeff7a9a835eb14c8b9c95085f7213429edf161d5f4f": [
+        "VERB"
+      ],
+      "6c343b7c251ff8fefb3423beaad05631ad74fcc80d50e7f6f873b81582ad34df": [
+        "VERB"
+      ],
+      "7fd9d22d553fc284392f67809c8149ab944cfd23be19c0f4146b5e4925ed5e89": [
+        "VERB"
+      ],
+      "8f92e0fa54bd9447fe4c8f66f37434a1041fa3c5a361d30a0f586e1534436eb1": [
+        "VERB"
+      ],
+      "95f9bb555b9f21e3c7aa5cd1a4b8da9606aac8fdcdcfda58703a004b1c4aa3a7": [
+        "VERB"
+      ],
+      "982e64f727c6379a67caac4f9e2c5b8a227ff2e84466bc90e92fa45fa025c1bb": [
+        "VERB"
+      ],
+      "9aa023214b0f94fe5b4bd5099d7836eb996e3ad3e4de676d2a3df62f2761566e": [
+        "VERB"
+      ],
+      "9ea757c33c625b2db14b1d1fa8fe396b1f8c6dff4a777355ed88b486a7084e31": [
+        "VERB"
+      ],
+      "a0783ce444fe913d28662fd07b00ba53b0fbb684243ad5205dcfa508accfe430": [
+        "VERB"
+      ],
+      "a5b6b136dad995a592181c68fcb00dc6b2307ec95303a0ff6e607065c77d540a": [
+        "VERB"
+      ],
+      "b656463adb12fef2b439ca94837f8351e5ead111a05e11a962b5148bd20f87d6": [
+        "NOUN"
+      ],
+      "b686e3a3a8361cc1404ef664fd6e9a6fa185d18015c2197ba537a7ddce7a2ca3": [
+        "VERB"
+      ],
+      "bbbf2664722499563626cc12073f744d42137fc416811920690c859241e38cef": [
+        "VERB"
+      ],
+      "c02a999155da4aefac8d3692cd95192790cb2af00bdfc6aeb8be63e4b5f7eea6": [
+        "VERB"
+      ],
+      "c882d0e3600ac2236909aa34d731d900608915e3fb110dc746c982cb1daca12d": [
+        "NOUN"
+      ],
+      "c8dda51ac9b4a425110648bd1bd453c3c1c63c80c3766b9c2aba815215957925": [
+        "NOUN"
+      ],
+      "d10a79653c2a5ec33bb3002d90b28cb5a66ee92bccd04e1f81f04b21158ad5dd": [
+        "NOUN"
+      ],
+      "d11728603edb2ba124b8a6cced196d9bf4ba0631595cd8b6f45a2fa7fb52c354": [
+        "NOUN"
+      ],
+      "d307ca23bb7fc461e60c99f61f916cdc325d83ef83fbd0300d51fcc35f397e1e": [
+        "VERB"
+      ],
+      "d51fd08f9790ca88ad71ac5032ccdd43f9977488e06d9c37621e315ff81e6877": [
+        "VERB"
+      ],
+      "dee5c6c6b89a7ac3212fca828e61d513e2afb0eecd4107f47d1c6cdb5e8034b7": [
+        "NOUN"
+      ],
+      "ef05364fc626bee8032edec82e247b77aade8520a4c195132c594cc4084ae3e3": [
+        "NOUN"
+      ],
+      "f024ccc8729c8d4eea20b2f4a707b86a5d222d952ffb4ebbdd1399ef1cdfc265": [
+        "VERB"
+      ],
+      "f1eca4002fcc7fa6316e8533d4f27ae232a28c2953064e7ed672cacdf15a8ec7": [
+        "VERB"
+      ],
+      "f9d4c2693eacbd0bfa1cbdfb66f558a1ace92e926e96b062d31f764a938ae4e6": [
+        "NOUN"
+      ],
+      "faab2a808b8a507dfbbe39cb55fb18aa202746d7e4be1650955752c6288a0493": [
+        "VERB"
+      ],
+      "fb57873bac728955990109c3578ecb8a99df99c4c0a3a117d279739bb4aace09": [
+        "NOUN"
+      ],
+      "fc9f5ebc0791011e348c0b9b416476ba6c9d98e0597b907a47aae69c05307192": [
+        "NOUN"
+      ],
+      "fd953b3945679606809cab0f026cd69143d0aa909175826c953de9a776fafd95": [
+        "VERB"
+      ]
+    }
+  }
+}
