@@ -1,0 +1,680 @@
+{
+  "packet_sha256": "09b4e2081015905caf70716829a37d00520407176701ec7ee81f114de86d86a8",
+  "method": "Provisional Arabic-only assistant review without model predictions. Source verification and independent human review are pending.",
+  "x_convention": "X marks quoted foreign glosses that are outside the Arabic syntax in this draft.",
+  "passages": {
+    "gv-ara-20101227-7914:p2:4": {
+      "source_reviewed": false,
+      "tokens": {
+        "2": {
+          "pos": "VERB",
+          "components": null
+        },
+        "3": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 19,
+              "end": 21,
+              "form": "ب",
+              "pos": "ADP"
+            },
+            {
+              "start": 21,
+              "end": 35,
+              "form": "استخدام",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        },
+        "6": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 72,
+              "end": 74,
+              "form": "ل",
+              "pos": "ADP"
+            },
+            {
+              "start": 74,
+              "end": 84,
+              "form": "تعريف",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        },
+        "11": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 141,
+              "end": 143,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 143,
+              "end": 153,
+              "form": "القصص",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        }
+      }
+    },
+    "gv-ara-20120323-20238:p22:1": {
+      "source_reviewed": false,
+      "tokens": {
+        "4": {
+          "pos": "NOUN",
+          "components": null
+        },
+        "7": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 59,
+              "end": 61,
+              "form": "ب",
+              "pos": "ADP"
+            },
+            {
+              "start": 61,
+              "end": 71,
+              "form": "إلغاء",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        },
+        "8": {
+          "pos": "NOUN",
+          "components": null
+        },
+        "21": {
+          "pos": "NOUN",
+          "components": null
+        },
+        "22": {
+          "pos": "PROPN",
+          "components": null
+        }
+      }
+    },
+    "gv-ara-20120505-21840:p25:1": {
+      "source_reviewed": false,
+      "tokens": {
+        "4": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 32,
+              "end": 42,
+              "form": "تغطيت",
+              "pos": "NOUN"
+            },
+            {
+              "start": 42,
+              "end": 46,
+              "form": "نا",
+              "pos": "PRON"
+            }
+          ],
+          "representative": 0
+        },
+        "6": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 60,
+              "end": 62,
+              "form": "ب",
+              "pos": "ADP"
+            },
+            {
+              "start": 62,
+              "end": 72,
+              "form": "الحرب",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        },
+        "10": {
+          "pos": "PROPN",
+          "components": null
+        }
+      }
+    },
+    "gv-ara-20140416-33139:p15:1": {
+      "source_reviewed": false,
+      "tokens": {
+        "2": {
+          "pos": "VERB",
+          "components": null
+        },
+        "12": {
+          "pos": "VERB",
+          "components": null
+        },
+        "20": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 197,
+              "end": 199,
+              "form": "ل",
+              "pos": "ADP"
+            },
+            {
+              "start": 199,
+              "end": 207,
+              "form": "فكرة",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        },
+        "27": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 274,
+              "end": 276,
+              "form": "ل",
+              "pos": "ADP"
+            },
+            {
+              "start": 276,
+              "end": 282,
+              "form": "خنق",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        }
+      }
+    },
+    "gv-ara-20100528-4912:p4:2": {
+      "source_reviewed": false,
+      "tokens": {
+        "1": {
+          "pos": "NOUN",
+          "components": null
+        },
+        "5": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 42,
+              "end": 50,
+              "form": "قدرت",
+              "pos": "NOUN"
+            },
+            {
+              "start": 50,
+              "end": 52,
+              "form": "ه",
+              "pos": "PRON"
+            }
+          ],
+          "representative": 0
+        },
+        "10": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 91,
+              "end": 99,
+              "form": "حيات",
+              "pos": "NOUN"
+            },
+            {
+              "start": 99,
+              "end": 101,
+              "form": "ه",
+              "pos": "PRON"
+            }
+          ],
+          "representative": 0
+        },
+        "12": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 117,
+              "end": 119,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 119,
+              "end": 133,
+              "form": "الكتابة",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        },
+        "13": {
+          "pos": "ADP",
+          "components": [
+            {
+              "start": 134,
+              "end": 138,
+              "form": "عن",
+              "pos": "ADP"
+            },
+            {
+              "start": 138,
+              "end": 142,
+              "form": "ها",
+              "pos": "PRON"
+            }
+          ],
+          "representative": 0
+        },
+        "15": {
+          "pos": "AUX",
+          "components": [
+            {
+              "start": 145,
+              "end": 147,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 147,
+              "end": 153,
+              "form": "ليس",
+              "pos": "AUX"
+            }
+          ],
+          "representative": 1
+        }
+      }
+    },
+    "gv-ara-20080128-523:p3:1": {
+      "source_reviewed": false,
+      "tokens": {
+        "0": {
+          "pos": "PROPN",
+          "components": null
+        },
+        "9": {
+          "pos": "PROPN",
+          "components": null
+        },
+        "10": {
+          "pos": "VERB",
+          "components": [
+            {
+              "start": 83,
+              "end": 85,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 85,
+              "end": 93,
+              "form": "يكتب",
+              "pos": "VERB"
+            }
+          ],
+          "representative": 1
+        },
+        "11": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 94,
+              "end": 96,
+              "form": "ب",
+              "pos": "ADP"
+            },
+            {
+              "start": 96,
+              "end": 112,
+              "form": "الفرنسية",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        }
+      }
+    },
+    "gv-ara-20080515-756:p2:5": {
+      "source_reviewed": false,
+      "tokens": {
+        "0": {
+          "pos": "CCONJ",
+          "components": [
+            {
+              "start": 0,
+              "end": 2,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 2,
+              "end": 8,
+              "form": "لكن",
+              "pos": "CCONJ"
+            }
+          ],
+          "representative": 1
+        },
+        "9": {
+          "pos": "VERB",
+          "components": null
+        },
+        "10": {
+          "pos": "PROPN",
+          "components": null
+        },
+        "11": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 123,
+              "end": 125,
+              "form": "ب",
+              "pos": "ADP"
+            },
+            {
+              "start": 125,
+              "end": 131,
+              "form": "قوة",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        }
+      }
+    },
+    "gv-ara-20100818-6775:p3:2": {
+      "source_reviewed": false,
+      "tokens": {
+        "0": {
+          "pos": "PART",
+          "components": [
+            {
+              "start": 0,
+              "end": 2,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 2,
+              "end": 6,
+              "form": "قد",
+              "pos": "PART"
+            }
+          ],
+          "representative": 1
+        },
+        "1": {
+          "pos": "AUX",
+          "components": null
+        },
+        "5": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 55,
+              "end": 57,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 57,
+              "end": 69,
+              "form": "أديباً",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        },
+        "6": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 70,
+              "end": 72,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 72,
+              "end": 84,
+              "form": "سفيراً",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        },
+        "7": {
+          "pos": "ADV",
+          "components": [
+            {
+              "start": 85,
+              "end": 87,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 87,
+              "end": 99,
+              "form": "أخيراً",
+              "pos": "ADV"
+            }
+          ],
+          "representative": 1
+        }
+      }
+    },
+    "gv-ara-20130613-30016:p11:2": {
+      "source_reviewed": false,
+      "tokens": {
+        "0": {
+          "pos": "ADP",
+          "components": [
+            {
+              "start": 0,
+              "end": 2,
+              "form": "ف",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 2,
+              "end": 6,
+              "form": "من",
+              "pos": "ADP"
+            }
+          ],
+          "representative": 1
+        },
+        "5": {
+          "pos": "VERB",
+          "components": [
+            {
+              "start": 45,
+              "end": 55,
+              "form": "تلقيت",
+              "pos": "VERB"
+            },
+            {
+              "start": 55,
+              "end": 57,
+              "form": "ه",
+              "pos": "PRON"
+            }
+          ],
+          "representative": 0
+        },
+        "12": {
+          "pos": "PART",
+          "components": [
+            {
+              "start": 118,
+              "end": 120,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 120,
+              "end": 124,
+              "form": "ما",
+              "pos": "PART"
+            }
+          ],
+          "representative": 1
+        },
+        "16": {
+          "pos": "NOUN",
+          "components": null
+        }
+      }
+    },
+    "gv-ara-20100905-7113:p5:2": {
+      "source_reviewed": false,
+      "tokens": {
+        "2": {
+          "pos": "NOUN",
+          "components": null
+        },
+        "9": {
+          "pos": "NOUN",
+          "components": [
+            {
+              "start": 107,
+              "end": 109,
+              "form": "ب",
+              "pos": "ADP"
+            },
+            {
+              "start": 109,
+              "end": 123,
+              "form": "العربية",
+              "pos": "NOUN"
+            }
+          ],
+          "representative": 1
+        },
+        "11": {
+          "pos": "PROPN",
+          "components": null
+        }
+      }
+    },
+    "gv-ara-20110612-11565:p18:1": {
+      "source_reviewed": false,
+      "tokens": {
+        "0": {
+          "pos": "VERB",
+          "components": null
+        },
+        "1": {
+          "pos": "PROPN",
+          "components": null
+        },
+        "2": {
+          "pos": "PROPN",
+          "components": null
+        },
+        "4": {
+          "pos": "PRON",
+          "components": [
+            {
+              "start": 35,
+              "end": 37,
+              "form": "و",
+              "pos": "CCONJ"
+            },
+            {
+              "start": 37,
+              "end": 41,
+              "form": "هي",
+              "pos": "PRON"
+            }
+          ],
+          "representative": 1
+        },
+        "10": {
+          "pos": "PROPN",
+          "components": null
+        }
+      }
+    },
+    "gv-ara-20121212-27684:p7:1": {
+      "source_reviewed": false,
+      "tokens": {
+        "8": {
+          "pos": "PROPN",
+          "components": null
+        },
+        "16": {
+          "pos": "NOUN",
+          "components": null
+        },
+        "22": {
+          "pos": "PROPN",
+          "components": null
+        }
+      }
+    },
+    "gv-ara-20151020-39769:p2:1": {
+      "source_reviewed": false,
+      "tokens": {
+        "14": {
+          "pos": "VERB",
+          "components": [
+            {
+              "start": 106,
+              "end": 114,
+              "form": "يخبر",
+              "pos": "VERB"
+            },
+            {
+              "start": 114,
+              "end": 116,
+              "form": "ك",
+              "pos": "PRON"
+            }
+          ],
+          "representative": 0
+        },
+        "15": {
+          "pos": "SCONJ",
+          "components": [
+            {
+              "start": 117,
+              "end": 119,
+              "form": "ب",
+              "pos": "ADP"
+            },
+            {
+              "start": 119,
+              "end": 123,
+              "form": "أن",
+              "pos": "SCONJ"
+            }
+          ],
+          "representative": 1
+        },
+        "20": {
+          "pos": "X",
+          "components": null
+        },
+        "22": {
+          "pos": "X",
+          "components": null
+        }
+      }
+    }
+  }
+}

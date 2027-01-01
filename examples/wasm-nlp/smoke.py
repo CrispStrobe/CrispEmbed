@@ -2,10 +2,15 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
+import sys
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/nlp"))
+from arabic_output_contract import TEXT as ARABIC_CONTRACT_TEXT, component_contract
 
 
 def main():
@@ -13,11 +18,15 @@ def main():
     parser.add_argument("url")
     parser.add_argument("site", type=Path)
     parser.add_argument("binary", type=Path)
+    parser.add_argument("--arabic-contract", action="store_true",
+                        help="Check the shared Arabic written-token and clitic fixture only.")
     args = parser.parse_args()
     models = json.loads((args.site / "models.json").read_text())
     models.update(json.loads((args.site / "variants.json").read_text()))
+    if args.arabic_contract:
+        models = {"ar": models["ar"]}
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"))
         page = browser.new_page(viewport={"width": 1240, "height": 960})
         page.on("pageerror", lambda e: print(e, flush=True))
         page.on(
@@ -35,9 +44,13 @@ def main():
                     )
                 if lang == "he-biblical-library":
                     samples.append("📜 וַיְהִ֗י ׀ דְבַר־יְהוָה֙ אֶל־יוֹנָ֣ה׃")
+                if args.arabic_contract:
+                    samples = [ARABIC_CONTRACT_TEXT]
                 for sample in samples:
                     if sample != model["sample"]:
                         page.locator("#draft").fill(sample)
+                        if args.arabic_contract:
+                            page.locator("#go").click()
                     page.locator("#results").wait_for(timeout=45000)
                     with page.expect_download() as downloaded:
                         page.locator("#download").click()
@@ -53,6 +66,8 @@ def main():
                         ]
                     )
                     assert doc == json.loads(native), (lang, doc, native)
+                    if args.arabic_contract:
+                        component_contract(doc)
                     if lang == "he" and sample.endswith("׃"):
                         assert doc["text"] == sample
                         pointed_splits = []

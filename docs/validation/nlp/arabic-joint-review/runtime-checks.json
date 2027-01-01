@@ -1,0 +1,28 @@
+{
+  "host": "Colab Linux CPU",
+  "crispembed_base": "493a1ab407e82f43b6de3cd00455ca1d791251be",
+  "ggml": "1954f130d2ba20a40cd026b321edb61603b67906",
+  "released_gguf": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+  "fixture": {
+    "written": 9,
+    "literal_component_view": 12,
+    "folio_cli": true,
+    "office_cli": true,
+    "browser": true
+  },
+  "native_tests": 3,
+  "browser_runtime_sha256": {
+    "crispnlp.mjs": "bf9ec07f5e96c594a6d8160940858737f5f71e9e3c9303f3b82419d7ad4373bb",
+    "crispnlp.wasm": "d46fd6c4845068602da3fabf77e6ee1cc18cf34a42dfbe5c2b2f103c6116b7f9"
+  },
+  "reader": {
+    "cli_release": "nlp-linux-preview-11",
+    "gui_source": "cf0e1dc295236a450aa96c44e954277fde1b8fa1",
+    "gui_and_benchmark_tests": 24
+  },
+  "studio": {
+    "cli_release": "nlp-linux-preview-11",
+    "gui_source": "f0f341842a189cb5aa959c21f979e7d4d41eb916",
+    "gui_tests": 14
+  }
+}

@@ -13,7 +13,7 @@ class Tagger {
     using Vec = std::vector<float>;
     using Words = std::vector<std::string>;
     using Index = std::unordered_map<std::string, size_t>;
-    bool compact, strip_hebrew_accents, restore_hebrew_accents, strip_hebrew_vowels;
+    bool compact, strip_hebrew_accents, restore_hebrew_accents, strip_hebrew_vowels, expose_component_pos;
     Splitter splitter;
     Words tags, hebrew_names;
     float hebrew_name_margin = 0;
@@ -148,9 +148,10 @@ class Tagger {
 
 public:
     Tagger(gguf_context * meta, ggml_context * raw, bool strip_accents = false, bool restore_parts = false,
-           bool strip_vowels = false)
+           bool strip_vowels = false, bool arabic_components = false)
         : compact(gguf_find_key(meta, "pos.training_sha256") >= 0), strip_hebrew_accents(strip_accents),
-          restore_hebrew_accents(restore_parts), strip_hebrew_vowels(strip_vowels), splitter(meta, raw),
+          restore_hebrew_accents(restore_parts), strip_hebrew_vowels(strip_vowels),
+          expose_component_pos(restore_parts || arabic_components), splitter(meta, raw),
           tags(strings(meta, "upos")) {
         if (tags.size() > 64) throw std::runtime_error("invalid POS classes");
         const auto names_key = gguf_find_key(meta, "pos.hebrew_name_forms");
@@ -293,7 +294,7 @@ public:
         };
         if (!spans && !trace) {
             for (size_t j = 0; j < indices.size(); ++j) out.pos_tags.push_back(classify(indices[j], &surface[j], true));
-            if (!restore_hebrew_accents) return;
+            if (!expose_component_pos) return;
             out.segment_pos.resize(indices.size());
         }
         // Keep the original surface and its predicted representative for nonliteral edits.

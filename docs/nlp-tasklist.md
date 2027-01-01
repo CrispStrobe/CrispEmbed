@@ -44,6 +44,7 @@
 - [x] [Compare model-assisted natural noun–verb contexts and generated inflections](validation/nlp/arabic-natural-pos/README.md). [Fit punctuation, symbol and compound-number signatures](validation/nlp/arabic-shape-pos/README.md) on the permitted replay.
 - [x] [Check exact grammatical cues](validation/nlp/arabic-grammar-pos/README.md) with conditional support for the competing tags and a lexical guard on unknown words.
 - [x] [Recalibrate the archived local neural ranker](validation/nlp/arabic-local-compose/README.md) over the stronger selector and verify both held-out treebanks.
+- [x] [Expose and verify literal Arabic component POS](validation/nlp/arabic-joint-review/README.md) through the native helper, reader and editor CLIs and GUIs, and the browser. Compare matched split and POS fits and prepare an author-separated modern review packet.
 - [x] [Round-trip blind Tatoeba review](validation/nlp/arabic-tatoeba-review/README.md#independent-review-in-crispfolio) so CrispFolio editor and CLI annotations map back to the credited source byte ranges.
 - [x] [Compare high-precision chooser agreement](validation/nlp/arabic-precision-compose/README.md) after the earlier lexical and decimal repairs.
 - [x] Offer the contextual encoder in the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-5) Linux previews. Verify each picker, packaged startup and live-model CLI output against native inference.

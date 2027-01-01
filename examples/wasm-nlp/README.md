@@ -75,6 +75,8 @@ cmake --build build-nlp --target crisp-ar
 python examples/wasm-nlp/smoke.py http://127.0.0.1:8100/ build-wasm-nlp/site build-nlp/crisp-ar
 ```
 
+Pass `--arabic-contract` to check the Arabic fixture alone, using the same native and WebAssembly revision. It compares original written-token offsets and literal clitic POS with the desktop adapters' fixture. [Arabic output contract](../../docs/validation/nlp/arabic-joint-review/README.md#runtime-contract)
+
 The check compares each exported document against the native helper for one and two copies of each example, exercises selection and reset, and checks narrow layouts. This measures implementation agreement. It does not measure linguistic accuracy.
 
 Pages uses the [published runtime](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3-hebrew-pointed) and checks both files against `runtime.sha256`. The [model manifest](models.json) pins the same five default downloads as the desktop tools. Staging and browser loading each verify the model hash. [Model credits and licenses](https://huggingface.co/cstr/CrispNLP-GGUF) apply. The Pages workflow can reuse a previous successful main deployment's OCR artifact for an NLP-only update. Leave the input empty when the OCR runtime changes.

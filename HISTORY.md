@@ -1,3 +1,12 @@
+## Arabic literal component POS and joint training
+
+Arabic v3 JSON now supplies POS labels for literal clitic splits through
+the existing segment field. One native fixture matches both desktop
+adapters and the browser. The joint training pilot falls short of the
+simultaneous Arabic release gate. The modern news review packet combines
+128 author-separated passages with an initial provisional annotation pass.
+[Runtime contract and benchmark](docs/validation/nlp/arabic-joint-review/README.md)
+
 ## Natural Arabic POS and token-shape comparisons
 
 The generated ChainBank inflection repair recovers one correct tag in
