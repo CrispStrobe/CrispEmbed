@@ -216,8 +216,9 @@ comparison against Tesseract/Qari.
 
 ## Open gates
 
-- No hosted CI run and no WASM/browser build yet; the auto-download smoke of
-  the published aliases ran locally, not in a hosted consumer job.
+- Hosted OCR consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers
+  `muharaf-arabic-ocr-q8_0`; the F16 aliases (`muharaf-arabic-ocr`,
+  `muharaf-arabic-ocr-f16`) and a WASM/browser build remain open.
 - The calibrated beam + character 5-gram LM (~0.1416) and neural-LM + risk
   reranker (~0.1331) pipeline is not ported: the upstream repository ships the
   weights and selected configs but not the N-best decode/rerank driver code

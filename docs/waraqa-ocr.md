@@ -538,11 +538,12 @@ Observations and limits:
 
 ## Open gates
 
-- No hosted CI run and no WASM/browser build yet. The F16/Q6_K/Q8_0 GGUFs are
-  published with pinned digests (plus `q4_k` at the later revision
-  `396c5268` above); the auto-download path was verified by readback from the
-  Hub and a local online smoke (`-m waraqa-v1`, `-m waraqa-v1-q6_k`,
-  `-m waraqa-v1-q8_0`) on 31 December 2026, not by a hosted CI consumer test.
+- No WASM/browser build yet. The F16/Q6_K/Q8_0 GGUFs are published with pinned
+  digests (plus `q4_k` at the later revision `396c5268` above). Hosted OCR
+  consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers `waraqa-v1-q4_k`,
+  `waraqa-v1-q6_k` and `waraqa-v1-q8_0`; the default `waraqa-v1` F16 alias was
+  verified by the earlier local online smoke and Hub readback but is not yet in
+  the hosted consumer step.
 - The 185-line real-scan panel above measures Waraqa F16/`q6_k`/`q8_0` against
   Tesseract-LSTM `ara` and Qari-OCR 0.2.2.1 / v0.3 VL-2B; it is small. The
   4-bit gate measured `q4_k`/`q4_0`/`iq4_nl` on those lines (see above; `q4_k`
