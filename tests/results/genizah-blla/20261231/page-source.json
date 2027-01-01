@@ -1,0 +1,27 @@
+{
+  "title": "Ms. Heb. e. 39.78b",
+  "collection": "Cairo Genizah fragments, Bodleian Libraries (Oxford), MS Heb. e. 39/12 fol. 78b",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ms._Heb._e._39.78b.jpg",
+  "original_download_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Ms._Heb._e._39.78b.jpg",
+  "upstream_credit_url": "https://hebrew.bodleian.ox.ac.uk/fragments/full/MS_HEB_e_39_78b.jpg",
+  "license": "Public domain (Wikimedia Commons LicenseShortName: Public domain; Copyrighted: False; AttributionRequired: false)",
+  "description": "Oxford manuscript Ms heb. e. 39/12 folio 78b: piyyutim from the Yozer cycle for Parashat Noach by Rabbi Shlomo Suleiman al-Sanjari (9th century); crop of the Cairo Genizah scan courtesy of the Bodleian Library.",
+  "original_jpeg": {
+    "bytes": 4094931,
+    "sha1": "dc9edecf70d47087b2b85223ccb01666dd112090",
+    "sha256": "e0a7c719d761393aa3548a21c6e1b7b0910c73f3bd9fbcd757f8dfb2d69acef6",
+    "dimensions": [
+      3293,
+      4385
+    ]
+  },
+  "parity_png": {
+    "note": "lossless PNG decoded once from the original JPEG with Pillow so both pipelines see identical input pixels",
+    "bytes": 17862194,
+    "sha256": "af30ae7c8da698399b94f5b91924c55d93ff30fb2b8f24aa3cb1ea6f4c4dcde0",
+    "dimensions": [
+      3293,
+      4385
+    ]
+  }
+}

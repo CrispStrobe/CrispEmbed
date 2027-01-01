@@ -891,6 +891,10 @@ target_link_libraries(test-diacritizer PRIVATE crispembed)
 add_executable(test-kraken-blla tests/test_kraken_blla.cpp)
 target_link_libraries(test-kraken-blla PRIVATE crispembed)
 
+add_executable(test-kraken-blla-diff tests/test_kraken_blla_diff.cpp)
+target_include_directories(test-kraken-blla-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-kraken-blla-diff PRIVATE crispembed)
+
 add_executable(test-lightonocr tests/test_lightonocr.cpp)
 target_link_libraries(test-lightonocr PRIVATE crispembed)
 

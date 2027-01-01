@@ -1,0 +1,59 @@
+{
+  "profile": "kraken-genizah-blla (isaacmg/kraken-genizah-segmenter, Apache-2.0, kraken 7 TorchVGSL BLLA segmenter, 1,261,540 params)",
+  "upstream": "isaacmg/kraken-genizah-segmenter",
+  "upstream_revision": "0f58d3f88bd0c5a17a493ebd1dde2ba3712952ae",
+  "upstream_file": "ktivseg_e10.safetensors",
+  "upstream_file_bytes": 5054432,
+  "upstream_file_sha256": "c4d29e841c2f1dbf9f712031c6b8cb839d4bfe363fb473e82c0dca4e40546488",
+  "upstream_license": "apache-2.0",
+  "base_model": {
+    "name": "BLLA base model (Kiessling 2026)",
+    "doi": "10.5281/zenodo.22879549",
+    "license": "apache-2.0"
+  },
+  "converter": "models/convert-kraken-safetensors-to-gguf.py",
+  "dumper": "tools/dump_kraken_blla_reference.py",
+  "destination": "cstr/kraken-genizah-blla-GGUF",
+  "hub_revision": "9fadff2e87dddb73c500b6aee62ab1485c33eb3d",
+  "private_during_upload": true,
+  "visibility_after_checks": "public",
+  "files": {
+    "f16": {
+      "filename": "kraken-genizah-blla-f16.gguf",
+      "bytes": 4751200,
+      "sha256": "e1b1e076e43094fb21518180eca3bb2db5e2210132bfaaf909032061d574bd11",
+      "tensor_composition": {"F32": 49, "F16": 1},
+      "note": "qualified F16 policy: only blla.l4.w (C_4 3x3 128->128 conv) is F16; all other tensors F32 (standard body F16 fails the strict 0.999 per-row stage gate on some real crops)"
+    },
+    "q8_0": {
+      "filename": "kraken-genizah-blla-q8_0.gguf",
+      "bytes": 1381728,
+      "sha256": "8729621e9bc4cda835742bd7b71ab8689fcbf7cc9a6cf466c02f30ca4f6c2af3",
+      "tensor_composition": {"F32": 28, "Q8_0": 22}
+    }
+  },
+  "other_recipes_not_published": {
+    "q6_k": {"bytes": 1223008, "note": "9/143550 crop argmax, 48/2431800 full-page argmax, 23/23 baselines; 3 Q6_K + 19 Q8_0 + 28 F32; comparable to Q8_0, left unpublished"},
+    "q5_k": {"bytes": 913920, "note": "49/143550 crop argmax"},
+    "q5_0": {"bytes": 913920, "note": "56/143550 crop argmax"},
+    "q4_k": {"bytes": 757984, "note": "123/143550 crop argmax; 4-bit gate open, not recommended"},
+    "q4_0": {"bytes": 757984, "note": "115/143550 crop argmax; 4-bit gate open, not recommended"},
+    "iq4_nl": {"bytes": 757984, "note": "89/143550 crop argmax; 4-bit gate open, not recommended"}
+  },
+  "registry": {
+    "aliases": {},
+    "note": "segmentation model is exposed through the C ABI crispembed_blla_* and build/test-kraken-blla; it is not in examples/cli/model_mgr.cpp or the unified -m/auto-download path, so no aliases/pins were added"
+  },
+  "commands": [
+    "python3 models/convert-kraken-safetensors-to-gguf.py --input ktivseg_e10.safetensors --output kraken-genizah-blla-f16.gguf",
+    "build/crispembed-quantize kraken-genizah-blla-f16.gguf kraken-genizah-blla-q8_0.gguf q8_0"
+  ],
+  "readback": "uploaded private (commit 9fadff2e87dddb73c500b6aee62ab1485c33eb3d); read back both GGUFs and SHA-256 matched local bytes; flipped public via update_repo_settings(private=False); anonymous (no-token) resolve download of both files at revision 9fadff2e87dddb73c500b6aee62ab1485c33eb3d matched the same SHA-256 digests",
+  "q8_0_reproducible_from_f16": true,
+  "evidence": {
+    "stage_parity": "tests/results/genizah-blla/20261231/stage-parity-{f32,f16}.txt (four real crops, 18 stages each: F32 all PASS cos_min >= 0.9999999; F16 all PASS cos_min >= 0.9995027; class argmax 0/16200, 0/36000, 0/49500, 0/41850)",
+    "real_page_parity": "tests/results/genizah-blla/20261231/parity-msheb-{f32,f16,q8_0,q6_k}.json (public-domain Genizah page: F32 prob cos 1.0000000 max_abs 6.7e-6 argmax 0/2431800, 23/23 baselines, 1/1 region; F16 argmax 0; Q8_0 argmax 64, 23/23 baselines)",
+    "quant_sweep": "tests/results/genizah-blla/20261231/quant-sweep.json",
+    "page_source": "tests/results/genizah-blla/20261231/page-source.json"
+  }
+}

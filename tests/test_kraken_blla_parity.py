@@ -154,21 +154,47 @@ def compare_heatmaps(label: str, ref: np.ndarray, got: np.ndarray, max_tol: floa
     print(f"PASS [{label}] shape={got.shape} cos={cos:.7f} max_abs={max_abs:.4g} mean_abs={mean_abs:.4g}")
 
 
-def build_synthetic_blla_gguf(out_gguf: Path, height: int = 64, seed: int = 77) -> tuple[list[str], dict[str, np.ndarray]]:
+GENIZAH_LIKE_SPECS = [
+    # Same 17-layer topology as isaacmg/kraken-genizah-segmenter (7 convs incl.
+    # 7x7 stride-2 stem, 3x3 stride-2, three 3x3, 1x1 + GN(4), separable
+    # horizontal/vertical BiLSTM pairs, 1x1 output head).
+    "conv:0:3:8:7:7:2:2:relu",
+    "gn:1:4:8",
+    "conv:2:8:12:3:3:2:2:relu",
+    "gn:3:4:12",
+    "conv:4:12:12:3:3:1:1:relu",
+    "gn:5:4:12",
+    "conv:6:12:16:3:3:1:1:relu",
+    "gn:7:4:16",
+    "conv:8:16:16:3:3:1:1:relu",
+    "gn:9:4:16",
+    "bilstm_x:10:16:6",
+    "bilstm_y:11:12:6",
+    "conv:12:12:8:1:1:1:1:relu",
+    "gn:13:4:8",
+    "bilstm_y:14:8:5",
+    "bilstm_x:15:10:5",
+    "conv:16:10:4:1:1:1:1:linear",
+]
+
+
+def build_synthetic_blla_gguf(out_gguf: Path, height: int = 64, seed: int = 77,
+                              specs: list[str] | None = None) -> tuple[list[str], dict[str, np.ndarray]]:
     rng = np.random.default_rng(seed)
-    specs = [
-        "conv:0:3:8:7:7:2:2:relu",
-        "gn:1:4:8",
-        "conv:2:8:16:3:3:2:2:relu",
-        "gn:3:4:16",
-        "bilstm_x:4:16:8",
-        "bilstm_y:5:16:8",
-        "conv:6:16:8:1:1:1:1:relu",
-        "gn:7:4:8",
-        "bilstm_y:8:8:6",
-        "bilstm_x:9:12:6",
-        "conv:10:12:4:1:1:1:1:linear",
-    ]
+    if specs is None:
+        specs = [
+            "conv:0:3:8:7:7:2:2:relu",
+            "gn:1:4:8",
+            "conv:2:8:16:3:3:2:2:relu",
+            "gn:3:4:16",
+            "bilstm_x:4:16:8",
+            "bilstm_y:5:16:8",
+            "conv:6:16:8:1:1:1:1:relu",
+            "gn:7:4:8",
+            "bilstm_y:8:8:6",
+            "bilstm_x:9:12:6",
+            "conv:10:12:4:1:1:1:1:linear",
+        ]
     tensors: dict[str, np.ndarray] = {}
 
     def rw(shape, s=0.18):
@@ -207,6 +233,8 @@ def build_synthetic_blla_gguf(out_gguf: Path, height: int = 64, seed: int = 77) 
     writer.add_uint32("blla.baseline_idx", 2)
     writer.add_uint32("blla.region_idx", 3)
     writer.add_array("blla.layer_specs", specs)
+    named = [f"l{sp.split(':')[1]}" for sp in specs]
+    writer.add_array("blla.layer_names", named)
     for k in sorted(tensors):
         v = tensors[k]
         if v.ndim == 4:
@@ -252,6 +280,29 @@ def main() -> None:
         assert parsed["width"] == 80 and parsed["height"] == 64
         got_hm = read_heatmap_bin(dump_bin)
         compare_heatmaps("synth_blla_f32", ref_hm, got_hm, max_tol=1e-5, cos_tol=0.999999)
+
+        # 2b. Genizah 17-layer topology + Pillow LANCZOS preprocessing path
+        # (source height 96 != model height 64, width = int(w*64/96)).
+        gen_specs = GENIZAH_LIKE_SPECS
+        gen_gguf = tmp / "synth_genizah.gguf"
+        gen_specs, gen_tensors = build_synthetic_blla_gguf(gen_gguf, height=64, seed=123, specs=gen_specs)
+        rng2 = np.random.default_rng(101)
+        img2 = rng2.integers(20, 245, size=(96, 120, 3), dtype=np.uint8)
+        img2_path = tmp / "synth_genizah_page.png"
+        Image.fromarray(img2, mode="RGB").save(img2_path)
+        # Reference preprocessing mirrors kraken's pil_fixed_resize (LANCZOS,
+        # width = int(w*height/h)) + /255 + tensor_invert(max - im).
+        resized = np.asarray(Image.fromarray(img2, mode="RGB").resize((80, 64), Image.Resampling.LANCZOS))
+        ref_gen = numpy_blla_forward(gen_specs, gen_tensors, resized)
+        dump_gen = tmp / "synth_genizah_hm.bin"
+        proc_gen = subprocess.run([str(args.bin), str(gen_gguf), str(img2_path),
+                                   "--dump-heatmap", str(dump_gen), "--threads", "2"],
+                                  capture_output=True, text=True, check=True)
+        parsed_gen = json.loads(proc_gen.stdout)
+        assert parsed_gen["width"] == 120 and parsed_gen["height"] == 96
+        got_gen = read_heatmap_bin(dump_gen)
+        assert got_gen.shape[2] == 20, f"expected resized width 80 -> heatmap W 20, got {got_gen.shape}"
+        compare_heatmaps("synth_genizah_resize_f32", ref_gen, got_gen, max_tol=1e-5, cos_tol=0.999999)
 
         # Verify kill-switch CRISPEMBED_KRAKEN_BLLA=0
         env_off = os.environ.copy()

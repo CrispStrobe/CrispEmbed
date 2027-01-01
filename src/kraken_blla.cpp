@@ -3,6 +3,7 @@
 #include "core/cpu_ops.h"
 #include "core/env_gate.h"
 #include "core/gguf_loader.h"
+#include "crispembed_diff.h"
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "ggml.h"
@@ -12,6 +13,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <functional>
 #include <numeric>
 #include <queue>
 #include <sstream>
@@ -99,52 +101,163 @@ static inline float sigmoid_f(float x) {
     return z / (1.0f + z);
 }
 
-// Preprocess page image matching Kraken ImageInputTransforms:
-// Resize to fixed height H preserving aspect ratio (or keep exact if already H),
-// RGB order, scale to [0, 1], then tensor_invert(im) = im.max() - im.
+// ---------------------------------------------------------------------------
+// Pillow 12.x Resample.c uint8 LANCZOS resize (22-bit fixed point, horizontal
+// then vertical pass), used by kraken's ImageInputTransforms pil_fixed_resize
+// (height 1800, width 0 -> width = int(w * height / h) with LANCZOS). Same
+// routine as src/pylaia_ocr.cpp.
+// ---------------------------------------------------------------------------
+constexpr int kPrecisionBits = 22;
+constexpr int kPrecisionScale = 1 << kPrecisionBits;
+
+struct pillow_coeffs {
+    int ksize = 0;
+    std::vector<int> bounds; // 2 per output index
+    std::vector<int> kk;     // ksize fixed-point ints per output index
+};
+
+inline double lanczos_sinc(double x) {
+    if (x == 0.0) return 1.0;
+    x *= M_PI;
+    return std::sin(x) / x;
+}
+
+inline double lanczos_filter(double x) {
+    if (x < 0.0) x = -x;
+    if (x < 3.0) return lanczos_sinc(x) * lanczos_sinc(x / 3.0);
+    return 0.0;
+}
+
+pillow_coeffs pillow_precompute(int in_size, int out_size) {
+    pillow_coeffs c;
+    const double scale = (double)in_size / (double)out_size;
+    double filterscale = scale;
+    if (filterscale < 1.0) filterscale = 1.0;
+    const double support = 3.0 * filterscale;
+    c.ksize = (int)std::ceil(support) * 2 + 1;
+    c.bounds.assign((size_t)out_size * 2, 0);
+    c.kk.assign((size_t)out_size * (size_t)c.ksize, 0);
+    std::vector<double> kd((size_t)c.ksize);
+    for (int xx = 0; xx < out_size; xx++) {
+        const double center = (xx + 0.5) * scale;
+        double ww = 0.0;
+        const double ss = 1.0 / filterscale;
+        int xmin = (int)(center - support + 0.5);
+        if (xmin < 0) xmin = 0;
+        int xmax = (int)(center + support + 0.5);
+        if (xmax > in_size) xmax = in_size;
+        xmax -= xmin;
+        for (int x = 0; x < xmax; x++) {
+            const double w = lanczos_filter((x + xmin - center + 0.5) * ss);
+            kd[(size_t)x] = w;
+            ww += w;
+        }
+        for (int x = 0; x < xmax; x++) {
+            if (ww != 0.0) kd[(size_t)x] /= ww;
+        }
+        for (int x = xmax; x < c.ksize; x++) kd[(size_t)x] = 0.0;
+        c.bounds[(size_t)xx * 2 + 0] = xmin;
+        c.bounds[(size_t)xx * 2 + 1] = xmax;
+        for (int x = 0; x < c.ksize; x++) {
+            const double v = kd[(size_t)x];
+            c.kk[(size_t)xx * c.ksize + (size_t)x] =
+                v < 0.0 ? (int)(-0.5 + v * (double)kPrecisionScale) : (int)(0.5 + v * (double)kPrecisionScale);
+        }
+    }
+    return c;
+}
+
+inline uint8_t pillow_clip8(int v) {
+    const int idx = v >> kPrecisionBits;
+    if (idx < 0) return 0;
+    if (idx > 255) return 255;
+    return (uint8_t)idx;
+}
+
+std::vector<uint8_t> pillow_lanczos_resize_u8(const uint8_t * src, int w, int h, int dst_w, int dst_h) {
+    const pillow_coeffs ch = pillow_precompute(w, dst_w);
+    const pillow_coeffs cv = pillow_precompute(h, dst_h);
+    std::vector<uint8_t> tmp((size_t)dst_w * h);
+    for (int yy = 0; yy < h; yy++) {
+        const uint8_t * row = src + (size_t)yy * w;
+        for (int xx = 0; xx < dst_w; xx++) {
+            const int xmin = ch.bounds[(size_t)xx * 2 + 0];
+            const int xmax = ch.bounds[(size_t)xx * 2 + 1];
+            const int * k = ch.kk.data() + (size_t)xx * ch.ksize;
+            int ss0 = 1 << (kPrecisionBits - 1);
+            for (int x = 0; x < xmax; x++) ss0 += (int)row[x + xmin] * k[x];
+            tmp[(size_t)yy * dst_w + xx] = pillow_clip8(ss0);
+        }
+    }
+    std::vector<uint8_t> out((size_t)dst_w * dst_h);
+    for (int yy = 0; yy < dst_h; yy++) {
+        const int ymin = cv.bounds[(size_t)yy * 2 + 0];
+        const int ymax = cv.bounds[(size_t)yy * 2 + 1];
+        const int * k = cv.kk.data() + (size_t)yy * cv.ksize;
+        for (int xx = 0; xx < dst_w; xx++) {
+            int ss0 = 1 << (kPrecisionBits - 1);
+            for (int y = 0; y < ymax; y++) ss0 += (int)tmp[(size_t)(y + ymin) * dst_w + xx] * k[y];
+            out[(size_t)yy * dst_w + xx] = pillow_clip8(ss0);
+        }
+    }
+    return out;
+}
+
+// Preprocess page image matching Kraken 7 ImageInputTransforms:
+// PIL convert("RGB") (or "L" for a 1-channel model), pil_fixed_resize to the
+// model input height keeping width = int(w * height / h) with Pillow LANCZOS,
+// PILToTensor -> float32 / 255.0, tensor_invert(im) = im.max() - im, NCHW.
 static void preprocess_blla(const uint8_t * px, int w, int h, int ch, int target_h, int target_c,
                             std::vector<float> & out, int & out_h, int & out_w) {
     out_h = target_h > 0 ? target_h : h;
     out_w = (h == out_h) ? w : std::max(1, (int)((int64_t)w * out_h / std::max(1, h)));
-    out.assign((size_t)target_c * out_h * out_w, 0.0f);
+    const bool resize = (w != out_w || h != out_h);
+    const size_t plane = (size_t)out_h * out_w;
 
-    float max_val = 0.0f;
-    if (w == out_w && h == out_h) {
-        for (int y = 0; y < out_h; ++y) {
-            for (int x = 0; x < out_w; ++x) {
-                for (int c = 0; c < target_c; ++c) {
-                    const int sc = (ch == 1) ? 0 : std::min(c, ch - 1);
-                    const float v = px[(size_t)(y * w + x) * ch + sc] / 255.0f;
-                    out[(size_t)c * out_h * out_w + (size_t)y * out_w + x] = v;
-                    if (v > max_val) max_val = v;
-                }
+    std::vector<uint8_t> planes((size_t)target_c * plane);
+    if (target_c == 1) {
+        std::vector<uint8_t> gray((size_t)w * h);
+        if (ch == 1) {
+            std::memcpy(gray.data(), px, gray.size());
+        } else {
+            for (size_t i = 0; i < (size_t)w * h; ++i) {
+                const uint32_t r = px[i * (size_t)ch + 0];
+                const uint32_t g = px[i * (size_t)ch + 1];
+                const uint32_t b = px[i * (size_t)ch + 2];
+                gray[i] = (uint8_t)((r * 19595u + g * 38470u + b * 7471u + 0x8000u) >> 16);
             }
         }
+        if (resize) {
+            planes = pillow_lanczos_resize_u8(gray.data(), w, h, out_w, out_h);
+        } else {
+            planes.swap(gray);
+        }
     } else {
-        for (int y = 0; y < out_h; ++y) {
-            const float fy = std::max(0.0f, (y + 0.5f) * h / float(out_h) - 0.5f);
-            const int y0 = std::clamp((int)std::floor(fy), 0, h - 1);
-            const int y1 = std::clamp(y0 + 1, 0, h - 1);
-            const float wy = std::clamp(fy - std::floor(fy), 0.0f, 1.0f);
-            for (int x = 0; x < out_w; ++x) {
-                const float fx = std::max(0.0f, (x + 0.5f) * w / float(out_w) - 0.5f);
-                const int x0 = std::clamp((int)std::floor(fx), 0, w - 1);
-                const int x1 = std::clamp(x0 + 1, 0, w - 1);
-                const float wx = std::clamp(fx - std::floor(fx), 0.0f, 1.0f);
-                for (int c = 0; c < target_c; ++c) {
-                    const int sc = (ch == 1) ? 0 : std::min(c, ch - 1);
-                    const float a =
-                        px[(size_t)(y0 * w + x0) * ch + sc] * (1.0f - wx) + px[(size_t)(y0 * w + x1) * ch + sc] * wx;
-                    const float b =
-                        px[(size_t)(y1 * w + x0) * ch + sc] * (1.0f - wx) + px[(size_t)(y1 * w + x1) * ch + sc] * wx;
-                    const float v = (a * (1.0f - wy) + b * wy) / 255.0f;
-                    out[(size_t)c * out_h * out_w + (size_t)y * out_w + x] = v;
-                    if (v > max_val) max_val = v;
-                }
+        std::vector<uint8_t> planar((size_t)target_c * w * h);
+        for (size_t i = 0; i < (size_t)w * h; ++i) {
+            for (int c = 0; c < target_c; ++c) {
+                const int sc = (ch == 1) ? 0 : std::min(c, ch - 1);
+                planar[(size_t)c * w * h + i] = px[i * (size_t)ch + sc];
+            }
+        }
+        for (int c = 0; c < target_c; ++c) {
+            if (resize) {
+                std::vector<uint8_t> res =
+                    pillow_lanczos_resize_u8(planar.data() + (size_t)c * w * h, w, h, out_w, out_h);
+                std::memcpy(planes.data() + (size_t)c * plane, res.data(), plane);
+            } else {
+                std::memcpy(planes.data() + (size_t)c * plane, planar.data() + (size_t)c * w * h, plane);
             }
         }
     }
 
+    out.assign((size_t)target_c * plane, 0.0f);
+    float max_val = 0.0f;
+    for (size_t i = 0; i < out.size(); ++i) {
+        const float v = planes[i] / 255.0f;
+        out[i] = v;
+        if (v > max_val) max_val = v;
+    }
     for (float & v : out) v = max_val - v;
 }
 
@@ -700,6 +813,7 @@ struct kraken_blla_context {
     int baseline_idx = 2;
     int region_idx = 3;
     std::vector<BllaLayer> layers;
+    std::vector<std::string> layer_names;
 
     std::vector<float> last_heatmap;
     int last_hm_c = 0;
@@ -822,6 +936,7 @@ extern "C" kraken_blla_context * kraken_blla_init(const char * model_path, int n
     ctx->baseline_idx = (int)core_gguf::kv_u32(meta, "blla.baseline_idx", 2);
     ctx->region_idx = (int)core_gguf::kv_u32(meta, "blla.region_idx", 3);
     const auto specs = core_gguf::kv_str_array(meta, "blla.layer_specs");
+    ctx->layer_names = core_gguf::kv_str_array(meta, "blla.layer_names");
     core_gguf::free_metadata(meta);
 
     if (specs.empty() || !core_gguf::load_weights(model_path, ctx->backend, "kraken_blla", ctx->wl) ||
@@ -829,6 +944,9 @@ extern "C" kraken_blla_context * kraken_blla_init(const char * model_path, int n
         fprintf(stderr, "kraken_blla: failed to load model %s: %s\n", model_path, ctx->last_error.c_str());
         kraken_blla_free(ctx);
         return nullptr;
+    }
+    while (ctx->layer_names.size() < ctx->layers.size()) {
+        ctx->layer_names.push_back("layer" + std::to_string(ctx->layer_names.size()));
     }
     return ctx;
 }
@@ -838,6 +956,53 @@ extern "C" void kraken_blla_free(kraken_blla_context * ctx) {
     core_gguf::free_weights(ctx->wl);
     if (ctx->backend) ggml_backend_free(ctx->backend);
     delete ctx;
+}
+
+static void blla_layer_forward(kraken_blla_context * ctx, const BllaLayer & layer, std::vector<float> & x, int & cur_c,
+                               int & cur_h, int & cur_w, std::vector<float> & y) {
+    if (layer.kind == LayerKind::Conv) {
+        const int ph = layer.kh / 2;
+        const int pw = layer.kw / 2;
+        const int oh = (cur_h + 2 * ph - layer.kh) / layer.sh + 1;
+        const int ow = (cur_w + 2 * pw - layer.kw) / layer.sw + 1;
+        y.assign((size_t)layer.out_ch * oh * ow, 0.0f);
+        if (ph == pw && layer.sh == layer.sw) {
+            core_cpu::conv2d_cpu(x.data(), y.data(), layer.w.data(), layer.b.data(), cur_c, layer.out_ch, cur_h, cur_w,
+                                 layer.kh, layer.kw, layer.sh, ph, 1);
+        } else {
+            // General fallback for asymmetric kernels/strides
+            for (int oc = 0; oc < layer.out_ch; ++oc)
+                for (int oy = 0; oy < oh; ++oy)
+                    for (int ox = 0; ox < ow; ++ox) {
+                        float sum = layer.b[(size_t)oc];
+                        for (int ic = 0; ic < cur_c; ++ic)
+                            for (int ky = 0; ky < layer.kh; ++ky)
+                                for (int kx = 0; kx < layer.kw; ++kx) {
+                                    const int iy = oy * layer.sh + ky - ph;
+                                    const int ix = ox * layer.sw + kx - pw;
+                                    if (iy >= 0 && iy < cur_h && ix >= 0 && ix < cur_w) {
+                                        sum += x[(size_t)ic * cur_h * cur_w + (size_t)iy * cur_w + ix] *
+                                               layer.w[((size_t)oc * cur_c + ic) * layer.kh * layer.kw +
+                                                       (size_t)ky * layer.kw + kx];
+                                    }
+                                }
+                        y[(size_t)oc * oh * ow + (size_t)oy * ow + ox] = sum;
+                    }
+        }
+        if (layer.relu) {
+            for (float & v : y) v = std::max(0.0f, v);
+        }
+        x.swap(y);
+        cur_c = layer.out_ch;
+        cur_h = oh;
+        cur_w = ow;
+    } else if (layer.kind == LayerKind::GroupNorm) {
+        apply_group_norm(x, cur_c, cur_h, cur_w, layer.num_groups, layer.w, layer.b);
+    } else {
+        apply_bilstm_2d(layer, x, cur_h, cur_w, ctx->n_threads, y);
+        x.swap(y);
+        cur_c = layer.out_ch;
+    }
 }
 
 extern "C" const char * kraken_blla_segment(kraken_blla_context * ctx, const uint8_t * pixels, int width, int height,
@@ -868,49 +1033,7 @@ extern "C" const char * kraken_blla_segment(kraken_blla_context * ctx, const uin
 
     std::vector<float> y;
     for (const auto & layer : ctx->layers) {
-        if (layer.kind == LayerKind::Conv) {
-            const int ph = layer.kh / 2;
-            const int pw = layer.kw / 2;
-            const int oh = (cur_h + 2 * ph - layer.kh) / layer.sh + 1;
-            const int ow = (cur_w + 2 * pw - layer.kw) / layer.sw + 1;
-            y.assign((size_t)layer.out_ch * oh * ow, 0.0f);
-            if (ph == pw && layer.sh == layer.sw) {
-                core_cpu::conv2d_cpu(x.data(), y.data(), layer.w.data(), layer.b.data(), cur_c, layer.out_ch, cur_h,
-                                     cur_w, layer.kh, layer.kw, layer.sh, ph, 1);
-            } else {
-                // General fallback for asymmetric kernels/strides
-                for (int oc = 0; oc < layer.out_ch; ++oc)
-                    for (int oy = 0; oy < oh; ++oy)
-                        for (int ox = 0; ox < ow; ++ox) {
-                            float sum = layer.b[(size_t)oc];
-                            for (int ic = 0; ic < cur_c; ++ic)
-                                for (int ky = 0; ky < layer.kh; ++ky)
-                                    for (int kx = 0; kx < layer.kw; ++kx) {
-                                        const int iy = oy * layer.sh + ky - ph;
-                                        const int ix = ox * layer.sw + kx - pw;
-                                        if (iy >= 0 && iy < cur_h && ix >= 0 && ix < cur_w) {
-                                            sum += x[(size_t)ic * cur_h * cur_w + (size_t)iy * cur_w + ix] *
-                                                   layer.w[((size_t)oc * cur_c + ic) * layer.kh * layer.kw +
-                                                           (size_t)ky * layer.kw + kx];
-                                        }
-                                    }
-                            y[(size_t)oc * oh * ow + (size_t)oy * ow + ox] = sum;
-                        }
-            }
-            if (layer.relu) {
-                for (float & v : y) v = std::max(0.0f, v);
-            }
-            x.swap(y);
-            cur_c = layer.out_ch;
-            cur_h = oh;
-            cur_w = ow;
-        } else if (layer.kind == LayerKind::GroupNorm) {
-            apply_group_norm(x, cur_c, cur_h, cur_w, layer.num_groups, layer.w, layer.b);
-        } else {
-            apply_bilstm_2d(layer, x, cur_h, cur_w, ctx->n_threads, y);
-            x.swap(y);
-            cur_c = layer.out_ch;
-        }
+        blla_layer_forward(ctx, layer, x, cur_c, cur_h, cur_w, y);
     }
 
     // Apply sigmoid to produce [C, cur_h, cur_w] probability heatmaps.
@@ -929,6 +1052,133 @@ extern "C" const char * kraken_blla_segment(kraken_blla_context * ctx, const uin
     ctx->last_json = vectorize_to_json(ctx->last_heatmap.data(), cur_c, cur_h, cur_w, width, height, ctx->start_sep_idx,
                                        ctx->end_sep_idx, ctx->baseline_idx, ctx->region_idx, bl_t, rg_t);
     return ctx->last_json.c_str();
+}
+
+// Stage-by-stage parity harness against a reference archive written by
+// tools/dump_kraken_blla_reference.py (real kraken 7 TorchVGSL intermediates).
+// Compares the preprocessed RGB canvas, every VGSL layer output (conv/GN/LSTM,
+// final logits) with the 0.999 per-row cosine gate, and the class-map argmax.
+extern "C" int kraken_blla_diff(kraken_blla_context * ctx, const char * ref_path, const uint8_t * pixels, int width,
+                                int height, int channels) {
+    if (!ctx || !ref_path || !pixels || width <= 0 || height <= 0 || (channels != 1 && channels != 3 && channels != 4))
+        return 1;
+    if (ctx->layers.empty()) return 1;
+
+    crispembed_diff::Ref ref;
+    if (!ref.load(ref_path)) return 1;
+
+    int failures = 0;
+    // Row-cosine gate with the same dead-ReLU allowance as the Muharaf diff:
+    // rows where both sides are below kDegenerateRowNorm carry no direction
+    // (F16 weights can leave a ReLU output at ~0 on one side and exactly 0 on
+    // the other) and are checked by absolute error instead.
+    constexpr double kDegenerateRowNorm = 2e-3;
+    constexpr float kDegenerateRowAbs = 2e-3f;
+    auto check = [&](const std::string & name, const float * data, size_t n, int row_dim = -1) {
+        if (!ref.has(name)) {
+            fprintf(stderr, "kraken-blla-diff: reference is missing '%s'\n", name.c_str());
+            failures++;
+            return;
+        }
+        auto rv = ref.get_f32(name);
+        if (rv.second != n) {
+            fprintf(stderr, "kraken-blla-diff: %s size mismatch mine=%zu ref=%zu\n", name.c_str(), n, rv.second);
+            failures++;
+            return;
+        }
+        auto report = ref.compare(name, data, n, row_dim);
+        bool pass = report.is_pass(0.999f);
+        float cos_min = report.cos_min;
+        if (!pass) {
+            auto shape = ref.shape(name);
+            const size_t D = shape.empty() ? 1 : (size_t)shape.front();
+            const size_t rows = D ? n / D : 0;
+            if (rv.first && D > 1 && rows > 0) {
+                bool degenerate_only = true;
+                float worst = 1.0f;
+                for (size_t row = 0; row < rows; row++) {
+                    const float * a = data + row * D;
+                    const float * b = rv.first + row * D;
+                    double dot = 0, na = 0, nb = 0;
+                    float row_abs = 0.0f;
+                    for (size_t j = 0; j < D; j++) {
+                        dot += (double)a[j] * b[j];
+                        na += (double)a[j] * a[j];
+                        nb += (double)b[j] * b[j];
+                        row_abs = std::max(row_abs, std::fabs(a[j] - b[j]));
+                    }
+                    const double rn = std::sqrt(nb), mn = std::sqrt(na);
+                    if (std::max(rn, mn) <= kDegenerateRowNorm) {
+                        if (row_abs <= kDegenerateRowAbs) continue;
+                        degenerate_only = false;
+                        break;
+                    }
+                    const float cos = (float)(dot / (rn * mn));
+                    if (cos < worst) worst = cos;
+                    if (cos < 0.999f) {
+                        degenerate_only = false;
+                        break;
+                    }
+                }
+                if (degenerate_only && worst >= 0.999f) {
+                    pass = true;
+                    cos_min = worst;
+                }
+            }
+        }
+        printf("%-20s cos_min=%.7f cos_global=%.7f max_abs=%.3e rms=%.3e mine=%.4g ref=%.4g %s\n", name.c_str(),
+               cos_min, report.cos_global, report.max_abs, report.rms, report.mine_norm, report.ref_norm,
+               pass ? "PASS" : "FAIL");
+        if (!pass) failures++;
+    };
+
+    int target_h = ctx->input_height;
+    if (const char * h_env = std::getenv("CRISPEMBED_BLLA_MAX_HEIGHT")) {
+        const int hv = std::atoi(h_env);
+        if (hv > 0) target_h = hv;
+    }
+
+    core_cpu::conv2d_prefs_scope conv_prefs(/*mk=*/true, ctx->n_threads);
+
+    std::vector<float> x;
+    int cur_h = 0, cur_w = 0;
+    preprocess_blla(pixels, width, height, channels, target_h, ctx->input_channels, x, cur_h, cur_w);
+    int cur_c = ctx->input_channels;
+    check("input_canvas", x.data(), x.size());
+
+    std::vector<float> y;
+    for (size_t i = 0; i < ctx->layers.size(); ++i) {
+        blla_layer_forward(ctx, ctx->layers[i], x, cur_c, cur_h, cur_w, y);
+        const std::string name = i < ctx->layer_names.size() ? ctx->layer_names[i] : ("layer" + std::to_string(i));
+        check(name, x.data(), x.size());
+    }
+
+    // Class-map argmax identity on the final pre-sigmoid logits [C, H, W].
+    if (!ctx->layers.empty()) {
+        const std::string last_name = ctx->layer_names.size() >= ctx->layers.size() && !ctx->layer_names.empty()
+                                          ? ctx->layer_names[ctx->layers.size() - 1]
+                                          : ("layer" + std::to_string(ctx->layers.size() - 1));
+        auto ref_logits = ref.get_f32(last_name);
+        if (ref_logits.first && ref_logits.second == x.size() && cur_c > 0) {
+            const size_t plane = (size_t)cur_h * cur_w;
+            size_t mismatches = 0;
+            for (size_t pos = 0; pos < plane; ++pos) {
+                int ma = 0, mb = 0;
+                for (int k = 1; k < cur_c; ++k) {
+                    if (x[(size_t)k * plane + pos] > x[(size_t)ma * plane + pos]) ma = k;
+                    if (ref_logits.first[(size_t)k * plane + pos] > ref_logits.first[(size_t)mb * plane + pos]) mb = k;
+                }
+                if (ma != mb) ++mismatches;
+            }
+            const bool pass = mismatches == 0;
+            printf("class_argmax         mismatches=%zu/%zu %s\n", mismatches, plane, pass ? "PASS" : "FAIL");
+            if (!pass) failures++;
+        } else {
+            fprintf(stderr, "kraken-blla-diff: missing/size-mismatched logits reference '%s'\n", last_name.c_str());
+            failures++;
+        }
+    }
+    return failures;
 }
 
 extern "C" const float * kraken_blla_heatmap(const kraken_blla_context * ctx, int * out_c, int * out_h, int * out_w) {
