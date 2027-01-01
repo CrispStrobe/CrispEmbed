@@ -47,7 +47,8 @@
         "stage_parity_f16": "tests/results/trocr-medieval/20270101/stage-parity-base-f16.txt",
         "quant_sweep": "tests/results/trocr-medieval/20270101/quant-sweep-base.json",
         "cer_panel": "tests/results/trocr-medieval/20270101/cer-panel-base-f16.json"
-      }
+      },
+      "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/453"
     },
     "trocr-medieval-print": {
       "profile": "trocr-medieval-print (medieval-data/trocr-medieval-print, MIT, TrOCR-base VisionEncoderDecoderModel, 333,921,792 params)",
@@ -96,7 +97,8 @@
         "stage_parity_f16": "tests/results/trocr-medieval/20270101/stage-parity-print-f16.txt",
         "quant_sweep": "tests/results/trocr-medieval/20270101/quant-sweep-print.json",
         "cer_panel": "tests/results/trocr-medieval/20270101/cer-panel-print-f16.json"
-      }
+      },
+      "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/453"
     },
     "trocr-medieval-textualis": {
       "profile": "trocr-medieval-textualis (medieval-data/trocr-medieval-textualis, MIT, TrOCR-base VisionEncoderDecoderModel, 333,921,792 params)",
@@ -145,7 +147,8 @@
         "stage_parity_f16": "tests/results/trocr-medieval/20270101/stage-parity-textualis-f16.txt",
         "quant_sweep": "tests/results/trocr-medieval/20270101/quant-sweep-textualis.json",
         "cer_panel": "tests/results/trocr-medieval/20270101/cer-panel-textualis-f16.json"
-      }
+      },
+      "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/453"
     }
   },
   "profile": "medieval-data/trocr-medieval-{base,print,textualis} (MIT, TrOCR-base fine-tunes)"

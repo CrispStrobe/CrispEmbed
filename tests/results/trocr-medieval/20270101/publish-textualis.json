@@ -45,5 +45,6 @@
     "stage_parity_f16": "tests/results/trocr-medieval/20270101/stage-parity-textualis-f16.txt",
     "quant_sweep": "tests/results/trocr-medieval/20270101/quant-sweep-textualis.json",
     "cer_panel": "tests/results/trocr-medieval/20270101/cer-panel-textualis-f16.json"
-  }
+  },
+  "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/453"
 }

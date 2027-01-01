@@ -554,7 +554,7 @@ sentence ends still use it. The original projects' output is not affected.
 
 ## medieval-data TrOCR medieval-script recognizers — 1 January 2027
 
-- Landed in [PR pending](https://github.com/CrispStrobe/CrispEmbed/pulls)
+- Landed in [#453](https://github.com/CrispStrobe/CrispEmbed/pull/453)
   (branch `feat/htr11-trocr-medieval-20261231`).
 - Ported `medieval-data/trocr-medieval-{base,print,textualis}` (MIT on the HF
   cards; base `microsoft/trocr-base-handwritten` MIT; fine-tune chain base ->
