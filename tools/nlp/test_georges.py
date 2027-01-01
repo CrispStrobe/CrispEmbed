@@ -18,11 +18,31 @@ from georges import (
     supported_frame,
 )
 from georges_align import compare, compatible
-from georges_eval import cases
+from georges_eval import cases, compare as compare_authored
 from georges_review import queue
 
 
 class GeorgesTest(unittest.TestCase):
+    def test_authored_frames_preserve_clause_boundaries(self):
+        row = dict(id="x.tl1", lemma="saluto", pos="VERB", group="other")
+        with TemporaryDirectory() as d:
+            path = Path(d) / "sample.tsv"
+            path.write_text("saluto\tVERB\t1\tsalutat\tMe salutat, forte.\n")
+            data = list(cases(path, [row]))
+        with (
+            patch("georges_eval.rank", return_value=([row], 1, True)),
+            patch("georges_eval.supported_frame", return_value=False) as frame,
+        ):
+            results = compare_authored([row], None, data, [None])
+        frame.assert_called_once_with(
+            [row],
+            [0],
+            row,
+            ("me", "salutat", "forte"),
+            original=("Me ", "salutat", ", forte."),
+        )
+        self.assertEqual(results["forms"]["total"]["abstained"], 1)
+
     def test_paradigms_follow_articles_not_surface_spelling(self):
         with TemporaryDirectory() as d:
             data = Path(d) / "data.jsonl"

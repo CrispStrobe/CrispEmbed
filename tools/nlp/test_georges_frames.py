@@ -80,3 +80,13 @@ class ObjectEvidenceTests(unittest.TestCase):
         self.assertFalse(self.allowed("te. Forte"))
         self.rows[1]["ctx"] = ("forte", "salutat", "te")
         self.assertTrue(self.allowed("te"))
+
+    def test_unseen_pronoun_needs_contrast_across_senses(self):
+        self.rows[1]["ctx"] = ("forte", "salutant", "te")
+        self.assertTrue(self.allowed("me"))
+        self.examples("c", ["nos"])
+        self.assertFalse(self.allowed("me"))
+        self.assertTrue(self.allowed("me forte"))
+        self.assertTrue(self.allowed("te"))
+        self.rows[-1]["reviewed"] = False
+        self.assertTrue(self.allowed("me"))

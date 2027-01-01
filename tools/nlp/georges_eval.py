@@ -25,8 +25,8 @@ def cases(path, rows):
         before, after = text.split(word)
         if before[-1:].isalpha() or after[:1].isalpha():
             raise ValueError("Partial word")
-        ctx = clean((before, word, after))
-        group = normalize(" ".join(ctx))
+        ctx = (before, word, after)
+        group = normalize(" ".join(clean(ctx)))
         if group in corpus:
             raise ValueError(f"Overlapping case: {text}")
         corpus.add(group)
@@ -56,7 +56,10 @@ def compare(rows, vectors, data, queries):
             if (
                 gap >= MIN_GAP
                 and consistent
-                and (not use_forms or supported_frame(rows, pool, ordered[0], ctx))
+                and (
+                    not use_forms
+                    or supported_frame(rows, pool, ordered[0], clean(ctx), original=ctx)
+                )
             ):
                 counts["suggested"] += 1
                 counts["correct"] += correct
@@ -86,12 +89,12 @@ if __name__ == "__main__":
         held = list(cases(Path(__file__).with_name(name), rows))
         if args.objects:
             data.extend(cases(Path(__file__).with_name("georges_validation.tsv"), rows))
-        if {normalize(" ".join(t[2])) for t in held} & {
-            normalize(" ".join(t[2])) for t in data
+        if {normalize(" ".join(clean(t[2]))) for t in held} & {
+            normalize(" ".join(clean(t[2]))) for t in data
         }:
             raise ValueError("Repeated development context")
         data = held
     if args.second_sample:
         data = list(cases(Path(__file__).with_name("georges_second.tsv"), rows))
-    queries = encode(args.root, [item[2] for item in data])
+    queries = encode(args.root, [clean(item[2]) for item in data])
     print(json.dumps(compare(rows, vectors, data, queries), indent=2))

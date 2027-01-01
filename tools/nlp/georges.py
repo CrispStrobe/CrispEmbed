@@ -369,7 +369,13 @@ def pronoun_conflict(rows, ids, winner, ctx):
             and bool(query - metadata["personal_acc"].keys())
         )
     # A pronoun shared by several senses is weak evidence on its own.
-    if sum(bool(query & rivals) for rivals in support.values()) < 2:
+    # Unattested person/number is no stronger than a shared form when
+    # several rival senses also take personal pronouns.
+    pronouns = metadata["personal_acc"].keys()
+    evidence = query
+    if query & pronouns and own & pronouns and not query & own:
+        evidence = query | pronouns
+    if sum(bool(evidence & rivals) for rivals in support.values()) < 2:
         return False
     # Fixed-form expressions have independent evidence in the verb itself.
     if all(normalize(c[1]) == normalize(ctx[1]) for c in examples):

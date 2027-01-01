@@ -206,3 +206,9 @@ The [29-verse development set](georges_affection.tsv) uses single occurrences of
 | 187 dictionary citation holdouts | 45 / 6 | 43 / 6 |
 
 The original Clementine, verb challenge and earlier authored suites kept the same suggestion counts. On PROIEL 76881 and John 21.15–16 the helper now abstains. Two short held-out dictionary phrases lost correct suggestions because their shared pronouns offered little independent evidence. The new checks do not add a translation for those cases.
+
+### Unseen personal pronouns
+
+The authored evaluator now preserves clause punctuation for grammatical checks while using the same normalized BERT input as the live helper. If a proposed sense has examples with personal pronouns but lacks the observed object, check whether at least two competing senses also take personal pronouns. In that case require the same independent evidence as for a shared pronoun. The model and index remain unchanged.
+
+On reinspection of the 20 authored examples, *Cur me amas, mi frater?* exposed a mistaken suggestion of gratitude. After this change the helper abstains there, leaving five correct suggestions and fifteen abstentions. This set now informs development and cannot measure unseen performance independently. The 35 contrasts, 21 validation sentences and four passage suites retained their suggestion counts. The 187 dictionary holdouts still produced 43 correct suggestions and six errors. The evidence does not justify restoring the readings of *ergo amo te* and *merito te amo* by relaxing the shared pronoun check.
