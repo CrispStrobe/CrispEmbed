@@ -249,9 +249,9 @@ Kraken, and seconds are wall time for 40 CLI invocations.
 
 ## Open gates
 
-- No hosted CI consumer test of the auto-download path yet (local registry
-  pin checks and an anonymous Hub readback only), no WASM/browser build and no
-  online auto-download smoke recorded in this pass.
+- Hosted OCR consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers
+  `pylaia-home-alcar-q8_0`; the F16 aliases (`pylaia-home-alcar`,
+  `pylaia-home-alcar-f16`) and a WASM/browser build remain open.
 - The optional upstream 6-gram character language model (`language_model.arpa.gz`,
   19.66 MB ARPA) and PyLaia's lexicon-based beam/LM decoder are not ported;
   only greedy CTC is measured here (upstream 8.35% vs 7.85% with LM over 6,932

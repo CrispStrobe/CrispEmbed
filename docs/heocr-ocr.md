@@ -424,15 +424,17 @@ in `examples/cli/model_hashes.h`.
 
 Mobile open gates: same CER-panel limits as v1.4 (no public held-out TEST
 split, 3 writers, 50 text_doubtful), no comparison against the published
-dynamic-int8 ONNX pipeline or Tesseract/`heocr`, no hosted CI auto-download
-consumer test or WASM build, and the 48 px CRNN siblings (`print`, `modern`,
-`pointed`, `literature`, `fullypointed`, `table`) are still a separate
-converter/runtime family.
+dynamic-int8 ONNX pipeline or Tesseract/`heocr`, the hosted OCR consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers
+`heocr-handwriting-mobile-q8_0` but not the F16 aliases, and there is no WASM
+decode run; the 48 px CRNN siblings (`print`, `modern`, `pointed`,
+`literature`, `fullypointed`, `table`) are now ported on engine 32
+(`docs/heocr-crnn.md`).
 
 ## Open gates
 
-- No hosted CI consumer test of the auto-download path yet (local registry pin
-  checks only), no WASM/browser build and no online auto-download smoke.
+- Hosted OCR consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers
+  `heocr-handwriting-v1.4-q8_0`; the F16 aliases (`heocr-handwriting-v1.4`,
+  `-f16`) and a WASM/browser decode run remain open.
 - Published `cstr/heocr-handwriting-v1.4-GGUF` revision
   `b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9` (F16 65,493,472 B, Q8_0
   41,203,488 B; uploaded private, read back and SHA-256 verified, then public);
