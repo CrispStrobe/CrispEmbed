@@ -86,7 +86,31 @@ build/test-muharaf muharaf-arabic-ocr-f16.gguf line.png --bench
 ## Published GGUFs
 
 Publication receipt: `tests/results/muharaf/20261231/publish.json`.
-<!-- PUBLICATION -->
+`cstr/muharaf-arabic-ocr-GGUF` on Hugging Face, revision
+`6f9554db6a931df8364c0d85fbfa941854638366` (public, MIT with `LICENSE`,
+`UPSTREAM.md` and `manifest.json`). Built from `sdkv2/muharaf-arabic-ocr`
+revision `e75d511257d6a0c0ffdede92308e8e022c79e1c5`
+(`models/ctc_backbone/model.pt`, SHA-256
+`12b0299b40e9d47d66a0d1b06c00631e2e7b33e41154e15aa05f0b21036a66c7`) with the
+converter at commit `4220bd38f`:
+
+```sh
+python3 models/convert-muharaf-to-gguf.py --checkpoint models/ctc_backbone/model.pt \
+  --output muharaf-arabic-ocr-f16.gguf --fp16
+build/crispembed-quantize muharaf-arabic-ocr-f16.gguf muharaf-arabic-ocr-q8_0.gguf q8_0
+```
+
+| File | Recipe | Bytes | SHA-256 |
+|---|---|---:|---|
+| `muharaf-arabic-ocr-f16.gguf` | converter `--fp16` (conv + head F32, 1-D F32, matrices F16) | 10,528,448 | `ee5e1530c63ae26ea16665ec8dd9d8cafadf283b9cd6a62760d6f41125defb9d` |
+| `muharaf-arabic-ocr-q8_0.gguf` | plain `crispembed-quantize ... q8_0` from F16 | 7,393,120 | `805edab190ae452ffc87663ee3244bc3ecf4b04982393d5b5493a08e74a57c15` |
+
+Re-running the quantize command on the published F16 with a CPU Release build
+reproduces the Q8_0 file byte-for-byte (SHA-256 verified). The files were
+uploaded private, read back and hash-checked, then made public; the F32
+conversion and reference archives are not published. Q8_0 was chosen over
+Q6_K/4-bit because it kept all 11 stress lines and the 100-line panel CER
+identical to F16. Receipt: `tests/results/muharaf/20261231/publish.json`.
 
 ## Evidence (31 December 2026, local CPU)
 
