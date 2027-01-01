@@ -1,3 +1,15 @@
+## Arabic literal component selection
+
+The permissively calibrated splitter consensus raises raw literal span and
+POS F1 from 92.80% to 94.62% on PADT and from 74.27% to 75.40% on PUD.
+It adds 16 supplied POS decisions on PADT and loses four on PUD. It also
+raises span and tag F1 on screened WikiNews from 49.40% to 50.78% and on
+NoorGhateh from 57.36% to 60.13%, using the published reference splits.
+Holding the stronger archived written POS constant, the selected clitic
+traces raise literal span and tag F1 from 92.54% to 94.37% on PADT and
+from 74.14% to 75.26% on PUD.
+[Literal component results](docs/validation/nlp/arabic-literal-selection/README.md)
+
 ## Arabic entity catalogs and clitic transfer
 
 The entity catalogs add 16 correct PUD candidates over the archived

@@ -1,0 +1,497 @@
+{
+  "pins": {
+    "replay": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "native": "b9e49fe56e2c7c73481323052eebbb4243a32963a6897a838b528f71f45d6bf9",
+    "scorer": "9273bfabc3f9716e6190117787a5c453e366314901460dfe79c266a8364cff2f",
+    "earlier": "75debbbccb83e80cff91f002a8589d55e1277df91aaaa24f01c4c4b6a67282a0",
+    "model_sha256": {
+      "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+      "ordinary": "a0ad4af0aa99f45846ca1add7db2a6a7858c419d03ce603e386704945229cac8",
+      "affix": "7dbd23c1309f39fd032c06bd3411902b3ac9d6baf6e7aa709bbb062f21dcf36e"
+    },
+    "release_margin": 0.0
+  },
+  "trials": [
+    {
+      "arm": "ordinary",
+      "mode": "add",
+      "same_pos": false,
+      "votes": 1
+    },
+    {
+      "arm": "ordinary",
+      "mode": "add",
+      "same_pos": false,
+      "votes": 2
+    },
+    {
+      "arm": "ordinary",
+      "mode": "add",
+      "same_pos": true,
+      "votes": 1
+    },
+    {
+      "arm": "ordinary",
+      "mode": "add",
+      "same_pos": true,
+      "votes": 2
+    },
+    {
+      "arm": "ordinary",
+      "mode": "remove",
+      "same_pos": false,
+      "votes": 1
+    },
+    {
+      "arm": "ordinary",
+      "mode": "remove",
+      "same_pos": false,
+      "votes": 2
+    },
+    {
+      "arm": "ordinary",
+      "mode": "remove",
+      "same_pos": true,
+      "votes": 1
+    },
+    {
+      "arm": "ordinary",
+      "mode": "remove",
+      "same_pos": true,
+      "votes": 2
+    },
+    {
+      "arm": "ordinary",
+      "mode": "any",
+      "same_pos": false,
+      "votes": 1
+    },
+    {
+      "arm": "ordinary",
+      "mode": "any",
+      "same_pos": false,
+      "votes": 2
+    },
+    {
+      "arm": "ordinary",
+      "mode": "any",
+      "same_pos": true,
+      "votes": 1
+    },
+    {
+      "arm": "ordinary",
+      "mode": "any",
+      "same_pos": true,
+      "votes": 2
+    },
+    {
+      "arm": "affix",
+      "mode": "add",
+      "same_pos": false,
+      "votes": 1
+    },
+    {
+      "arm": "affix",
+      "mode": "add",
+      "same_pos": false,
+      "votes": 2
+    },
+    {
+      "arm": "affix",
+      "mode": "add",
+      "same_pos": true,
+      "votes": 1
+    },
+    {
+      "arm": "affix",
+      "mode": "add",
+      "same_pos": true,
+      "votes": 2
+    },
+    {
+      "arm": "affix",
+      "mode": "remove",
+      "same_pos": false,
+      "votes": 1
+    },
+    {
+      "arm": "affix",
+      "mode": "remove",
+      "same_pos": false,
+      "votes": 2
+    },
+    {
+      "arm": "affix",
+      "mode": "remove",
+      "same_pos": true,
+      "votes": 1
+    },
+    {
+      "arm": "affix",
+      "mode": "remove",
+      "same_pos": true,
+      "votes": 2
+    },
+    {
+      "arm": "affix",
+      "mode": "any",
+      "same_pos": false,
+      "votes": 1
+    },
+    {
+      "arm": "affix",
+      "mode": "any",
+      "same_pos": false,
+      "votes": 2
+    },
+    {
+      "arm": "affix",
+      "mode": "any",
+      "same_pos": true,
+      "votes": 1
+    },
+    {
+      "arm": "affix",
+      "mode": "any",
+      "same_pos": true,
+      "votes": 2
+    }
+  ],
+  "calibration": {
+    "hindawi-hallberg-38039429": {
+      "base": {
+        "pos_gold": 8980,
+        "pos_correct": 8150,
+        "boundary_gold": 8695,
+        "boundary_correct": 8448
+      },
+      "deltas": [
+        {
+          "pos_correct": -1,
+          "boundary_correct": 32
+        },
+        {
+          "pos_correct": 5,
+          "boundary_correct": 37
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 28
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 29
+        },
+        {
+          "pos_correct": -2,
+          "boundary_correct": 7
+        },
+        {
+          "pos_correct": 3,
+          "boundary_correct": 17
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 0
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 8
+        },
+        {
+          "pos_correct": -3,
+          "boundary_correct": 39
+        },
+        {
+          "pos_correct": 8,
+          "boundary_correct": 54
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 28
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 37
+        },
+        {
+          "pos_correct": -10,
+          "boundary_correct": 34
+        },
+        {
+          "pos_correct": 4,
+          "boundary_correct": 37
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 37
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 30
+        },
+        {
+          "pos_correct": -6,
+          "boundary_correct": 5
+        },
+        {
+          "pos_correct": 5,
+          "boundary_correct": 17
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 3
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 8
+        },
+        {
+          "pos_correct": -15,
+          "boundary_correct": 39
+        },
+        {
+          "pos_correct": 9,
+          "boundary_correct": 54
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 40
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 38
+        }
+      ],
+      "overlap": {
+        "excluded": 1,
+        "sentence": 0,
+        "phrase": 1
+      }
+    },
+    "hindawi-hallberg-97086179": {
+      "base": {
+        "pos_gold": 8965,
+        "pos_correct": 7789,
+        "boundary_gold": 8400,
+        "boundary_correct": 8080
+      },
+      "deltas": [
+        {
+          "pos_correct": 18,
+          "boundary_correct": 60
+        },
+        {
+          "pos_correct": 25,
+          "boundary_correct": 54
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 28
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 27
+        },
+        {
+          "pos_correct": -11,
+          "boundary_correct": -46
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": -18
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": -31
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": -13
+        },
+        {
+          "pos_correct": 6,
+          "boundary_correct": 13
+        },
+        {
+          "pos_correct": 24,
+          "boundary_correct": 35
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": -3
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 14
+        },
+        {
+          "pos_correct": 28,
+          "boundary_correct": 59
+        },
+        {
+          "pos_correct": 29,
+          "boundary_correct": 54
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 35
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 25
+        },
+        {
+          "pos_correct": -7,
+          "boundary_correct": -31
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": -18
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": -22
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": -13
+        },
+        {
+          "pos_correct": 19,
+          "boundary_correct": 28
+        },
+        {
+          "pos_correct": 28,
+          "boundary_correct": 35
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 14
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 12
+        }
+      ],
+      "overlap": {
+        "excluded": 1,
+        "sentence": 0,
+        "phrase": 1
+      }
+    },
+    "modern-replay": {
+      "base": {
+        "pos_gold": 8997,
+        "pos_correct": 8661,
+        "boundary_gold": 8660,
+        "boundary_correct": 8426
+      },
+      "deltas": [
+        {
+          "pos_correct": 23,
+          "boundary_correct": 147
+        },
+        {
+          "pos_correct": 23,
+          "boundary_correct": 148
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 117
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 118
+        },
+        {
+          "pos_correct": 18,
+          "boundary_correct": 45
+        },
+        {
+          "pos_correct": 14,
+          "boundary_correct": 38
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 30
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 28
+        },
+        {
+          "pos_correct": 41,
+          "boundary_correct": 195
+        },
+        {
+          "pos_correct": 37,
+          "boundary_correct": 189
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 150
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 149
+        },
+        {
+          "pos_correct": 19,
+          "boundary_correct": 144
+        },
+        {
+          "pos_correct": 23,
+          "boundary_correct": 148
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 116
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 116
+        },
+        {
+          "pos_correct": 14,
+          "boundary_correct": 37
+        },
+        {
+          "pos_correct": 16,
+          "boundary_correct": 38
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 27
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 27
+        },
+        {
+          "pos_correct": 33,
+          "boundary_correct": 184
+        },
+        {
+          "pos_correct": 39,
+          "boundary_correct": 189
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 146
+        },
+        {
+          "pos_correct": 0,
+          "boundary_correct": 146
+        }
+      ],
+      "overlap": {}
+    }
+  },
+  "gate": {
+    "arm": "affix",
+    "mode": "any",
+    "same_pos": false,
+    "votes": 2
+  }
+}

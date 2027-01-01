@@ -17,6 +17,17 @@ The optional OCR-D integration and PDF replay need additional dependencies.
 C++17 syntax checks covered the dispatcher, orchestrator, CLI, server,
 BLLA, Nuqta and both Eynollah engines. No fresh model inference was run.
 
+## Arabic literal clitic selection and annotation conventions
+
+A rule calibrated on permitted replay improves exact span and tag F1
+on PADT, PUD, QCRI WikiNews and NoorGhateh. The released margin is already
+zero. An audit of inapplicable high-scoring rules finds two recoveries and
+two losses on calibration. An article-attached reference projection
+explains much of the apparent undersegmentation in WikiNews and NoorGhateh.
+The paired composition improves literal clitics on both treebanks with
+the stronger archived written POS predictions in both arms.
+[Model comparisons and reproduction](docs/validation/nlp/arabic-literal-selection/README.md)
+
 ## Arabic name catalogs and independent clitic benchmarks
 
 Fitted Arabic name candidates from a CC BY 4.0 gazetteer and a CC0 entity

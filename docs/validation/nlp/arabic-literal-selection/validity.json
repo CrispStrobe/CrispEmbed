@@ -1,0 +1,48 @@
+{
+  "splitter": "3e3a249ce9323651d58654207eeb34bac1016a3ef7a0d1e4cd0293b5095690f1",
+  "checkpoint_margin": 0.0,
+  "model": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+  "panels": {
+    "hindawi-hallberg-38039429": {
+      "overlap": {
+        "excluded": 1,
+        "sentence": 0,
+        "phrase": 1
+      },
+      "counts": {
+        "surfaces": 8984,
+        "identity_winner": 6858,
+        "incompatible_winner": 6,
+        "valid_literal_alternative": 5,
+        "labelled_alternative": 5,
+        "recovered_literal": 1,
+        "lost_identity": 2
+      }
+    },
+    "hindawi-hallberg-97086179": {
+      "overlap": {
+        "excluded": 1,
+        "sentence": 0,
+        "phrase": 1
+      },
+      "counts": {
+        "surfaces": 8974,
+        "identity_winner": 7043,
+        "incompatible_winner": 8,
+        "valid_literal_alternative": 4,
+        "labelled_alternative": 1,
+        "recovered_literal": 1,
+        "lost_identity": 0
+      }
+    },
+    "modern-replay": {
+      "overlap": {},
+      "counts": {
+        "surfaces": 8998,
+        "identity_winner": 7710,
+        "incompatible_winner": 20,
+        "valid_literal_alternative": 1
+      }
+    }
+  }
+}

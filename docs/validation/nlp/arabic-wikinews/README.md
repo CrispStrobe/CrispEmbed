@@ -13,6 +13,8 @@ The scorer reconstructs unpointed text directly from the POS reference. It start
 
 The scorer retains 16,480 of the 18,300 words before overlap screening. After screening, it retains 15,913 words and 23,576 reference components in 651 windows. The reference has 6,809 split words on the screened sample. Each model produces 2,528 split words in total. The contextual model loses 45 correct component tags with the same boundary counts. These numbers measure the projected written-clitic contract under this reference tagset. [Paired counts and checksums](scores.json)
 
+The [paired reference comparison](../arabic-literal-selection/README.md#held-out-results) also scores the same texts with the annotated definite article attached to its nominal. Use the reference projection that matches the tokenizer convention being evaluated.
+
 ## Reproduce
 
 Use the [native Arabic evaluator](../arabic-catalog-pos/README.md#reproduce), the pinned POS replay and the [released Q8](../../../../examples/wasm-nlp/models.json). The script retrieves the published Tafsir contextual encoder when needed and verifies both GGUF digests and the pinned WikiNews reference.
