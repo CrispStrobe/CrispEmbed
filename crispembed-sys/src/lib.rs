@@ -384,8 +384,10 @@ pub const CRISPEMBED_OCR_ENGINE_MUHARAF: c_int = 31;
 
 /// HeOCR 48 px CRNN Hebrew print line readers (needs `CRISPEMBED_HEOCR_CRNN_OCR=1`).
 pub const CRISPEMBED_OCR_ENGINE_HEOCR_CRNN: c_int = 32;
+/// Eynollah historical print. Requires explicit text line and recognition models.
+pub const CRISPEMBED_OCR_ENGINE_EYNOLLAH: c_int = 33;
 /// One past the highest assigned selector.
-pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 33;
+pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 34;
 
 /// One fully-specified OCR pipeline stage (full per-stage builder). Field order
 /// must match `crispembed_ocr_stage` in crispembed.h exactly.
@@ -1186,6 +1188,13 @@ extern "C" {
 
     pub fn crispembed_ocr_pipeline_markdown(ctx: *mut c_void, out_len: *mut c_int)
         -> *const c_char;
+
+    /// PAGE XML of the last run. Owned by ctx; copy before another call.
+    pub fn crispembed_ocr_pipeline_page_xml(
+        ctx: *mut c_void,
+        image_name: *const c_char,
+        out_len: *mut c_int,
+    ) -> *const c_char;
 
     /// Additive JSON review snapshot. Owned by ctx; copy before another call.
     pub fn crispembed_ocr_pipeline_review_json(

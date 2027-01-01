@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "publications": {
+    "08b": {
+      "source": "SalahALHaismawi/Nuqta-Arabic-OCR-0.8B",
+      "revision": "727e469a9f6b203221a9c148e624b5101e6ee532",
+      "artifacts": {
+        "nuqta-08b-tokenizer.json": {
+          "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+          "bytes": 19989325
+        },
+        "nuqta-08b-q4_k-mixed.gguf": {
+          "sha256": "fa70fe530f71f07cfe681adf7f4ac5d610d48b69ec3f420be90cd3bb2969e784",
+          "bytes": 731330592
+        },
+        "nuqta-08b-q4_k-mixed-out8.gguf": {
+          "sha256": "c193047a7072b3b070775cc5db5a88c001fbe696f0857783df1f8a8dfde4da0d",
+          "bytes": 732379168
+        }
+      },
+      "repo": "cstr/nuqta-arabic-ocr-08b-crispembed-gguf"
+    },
+    "4b": {
+      "source": "SalahALHaismawi/Nuqta-Arabic-OCR-4B",
+      "revision": "ab8df11965a6b564247cca4dea6f51e7e8546e79",
+      "artifacts": {
+        "nuqta-4b-tokenizer.json": {
+          "sha256": "6f32ce20dc35f57a7f9ad1eac03525bd7d30f9df8cea6507e958279cc3657706",
+          "bytes": 19989492
+        },
+        "nuqta-4b-q4_k-position-f16.gguf": {
+          "sha256": "c3f3a418a42958ab78f1770bbf0ce6d74ef641d68e6dc3764c4e7e34e7196683",
+          "bytes": 3192471616
+        },
+        "nuqta-4b-q4_k-mixed.gguf": {
+          "sha256": "88014f2d62778766546b6ad2692b9b41a617c39d4b68f4627ce70d278fd5fd8c",
+          "bytes": 3403907136
+        }
+      },
+      "repo": "cstr/nuqta-arabic-ocr-4b-crispembed-gguf"
+    }
+  },
+  "explicit_path_smoke": [
+    {
+      "path": "nuqta-08b-q4_k-mixed-out8.gguf",
+      "code": 0,
+      "stdout": "أبجدية عربية\n",
+      "seconds": 20.142631539999968
+    },
+    {
+      "path": "nuqta-08b-q4_k-mixed.gguf",
+      "code": 0,
+      "stdout": "أبجدية عربية\n",
+      "seconds": 21.084398601999965
+    },
+    {
+      "path": "nuqta-4b-q4_k-mixed.gguf",
+      "code": 0,
+      "stdout": "أبجدية عربية\n",
+      "seconds": 133.01257517700003
+    },
+    {
+      "path": "nuqta-4b-q4_k-position-f16.gguf",
+      "code": 0,
+      "stdout": "أبجدية عربية\n",
+      "seconds": 125.80258759799995
+    }
+  ],
+  "registry_cli": {
+    "nuqta-08b-q4k-experimental-download": {
+      "seconds": 40.00773191899998,
+      "exit": 0,
+      "text": "أبجدية عربية"
+    },
+    "nuqta-08b-q4k-out8-experimental-download": {
+      "seconds": 36.56550684299998,
+      "exit": 0,
+      "text": "أبجدية عربية"
+    },
+    "nuqta-4b-q4k-experimental-download": {
+      "seconds": 196.8583106770002,
+      "exit": 0,
+      "text": "أبجدية عربية"
+    },
+    "nuqta-4b-q4k-mix-experimental-download": {
+      "seconds": 202.766019013,
+      "exit": 0,
+      "text": "أبجدية عربية"
+    },
+    "nuqta-08b-q4k-experimental-offline": {
+      "seconds": 25.717469805000064,
+      "exit": 0,
+      "text": "أبجدية عربية"
+    },
+    "nuqta-4b-q4k-experimental-offline": {
+      "seconds": 136.166002253,
+      "exit": 0,
+      "text": "أبجدية عربية"
+    },
+    "disabled": {
+      "seconds": 0.007184758999983387,
+      "exit": 1,
+      "text": ""
+    },
+    "missing-tokenizer": {
+      "seconds": 0.02219541499994193,
+      "exit": 1,
+      "text": ""
+    },
+    "wrong-tokenizer": {
+      "seconds": 0.026377812999953676,
+      "exit": 1,
+      "text": ""
+    }
+  },
+  "registry_log_sha256": {
+    "nuqta-08b-q4k-out8-experimental-download.log": "2ba823557cff155d3510e9ff9bbf0df334b18d8941b8f962840afdcb1bb68294",
+    "list.log": "5c4a1138967969a36c018c46c2541be86e54a6eaa09fc9954ec099200bd49519",
+    "smoke.log": "82c0424967af220b790a04b9db3bd0d106bf7a1e6021ef06c67322ca9bd485ff",
+    "nuqta-4b-q4k-mix-experimental-download.log": "b3512f8f4c6e0728c5b0dc0fae6137ca5997ac2084916bcbd9c2e478b86c2f89",
+    "nuqta-4b-q4k-experimental-download.log": "53adc09cce54b44c8eb73d73269cb975350bbb901155372f6f13b3fecd34bf58",
+    "build.log": "b839fc935b8a2f6201f929580b07fe7bf6036b290b9e9a0728f4642d2e1090df",
+    "nuqta-4b-q4k-experimental-offline.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nuqta-08b-q4k-experimental-offline.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "missing-tokenizer.log": "5d131f4b941ffc1e181b5b0aae5928c56a8115cce6bff6bdf5b8fe4f8d6b31a8",
+    "wrong-tokenizer.log": "2006c1a2ce0d44e5a6387c4b910a076093437f935c9f7d5fae52f8b89e1d447d",
+    "setup.log": "e2b85c16f434a5749fc6521f1eb7fa8f0581502e44b4c7c110db22afa48f08f5",
+    "nuqta-08b-q4k-experimental-download.log": "f920446e42b23b706b462c0fe108f4bc8c68cee5ecfded7a7b20faabefef91b1",
+    "disabled.log": "892aa5f6a30dfbb2463f883b990b46b79e645c6238eca38b2b32ebb6889486a0"
+  }
+}

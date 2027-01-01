@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-28",
+ "models": "https://zenodo.org/records/21381102 (CC BY 4.0)",
+ "gguf_f16_sha256": {
+  "textline": "44a2916c0af2c1555f6e64642e841a6ac250202d72caeeaac0be87e162d5900c",
+  "regions": "663b51bb01c58402ecb03ba945af95f23972b450594536bab0c5c103a708483f",
+  "ocr": "acfa76f40f65c0fc23366f15ff43007b81eac7cd9b306878df35edd2c9ef8e44"
+ },
+ "text": [
+  {
+   "page": "Drey 1819 p. 35",
+   "lines": 29,
+   "characters": 1585,
+   "errors": {
+    "native_whole_page": 14,
+    "native_reference_crops": 12,
+    "deu_latf_reference_crops": 106,
+    "deu_latf_whole_page": 127
+   }
+  },
+  {
+   "page": "Drey 1819 p. 97",
+   "lines": 23,
+   "characters": 1287,
+   "errors": {
+    "native_whole_page": 17,
+    "native_reference_crops": 21,
+    "deu_latf_reference_crops": 139,
+    "deu_latf_whole_page": 177
+   }
+  },
+  {
+   "page": "Drey 1819 p. 158",
+   "lines": 25,
+   "characters": 1357,
+   "errors": {
+    "native_whole_page": 2,
+    "native_reference_crops": 4,
+    "deu_latf_reference_crops": 58,
+    "deu_latf_whole_page": 80
+   }
+  },
+  {
+   "page": "Drey 1819 p. 223",
+   "lines": 15,
+   "characters": 791,
+   "errors": {
+    "native_whole_page": 3,
+    "native_reference_crops": 2,
+    "deu_latf_reference_crops": 52,
+    "deu_latf_whole_page": 60
+   }
+  },
+  {
+   "page": "Goettingen primer 1782, first page",
+   "lines": 18,
+   "characters": 420,
+   "errors": {
+    "native_whole_page": 54,
+    "native_reference_crops": 39,
+    "deu_latf_reference_crops": 140,
+    "deu_latf_whole_page": 96
+   }
+  },
+  {
+   "page": "Goettingen primer 1782, second page",
+   "lines": 27,
+   "characters": 1045,
+   "errors": {
+    "native_whole_page": 0,
+    "native_reference_crops": 5,
+    "deu_latf_reference_crops": 130,
+    "deu_latf_whole_page": 90
+   }
+  }
+ ],
+ "reading_order": [
+  {
+   "page": "petrarca 1506",
+   "pairs_in_order": 24,
+   "pairs": 24
+  },
+  {
+   "page": "luther 1520",
+   "pairs_in_order": 25,
+   "pairs": 25
+  },
+  {
+   "page": "witzstat 1540",
+   "pairs_in_order": 22,
+   "pairs": 22
+  },
+  {
+   "page": "wecker 1598",
+   "pairs_in_order": 34,
+   "pairs": 34
+  },
+  {
+   "page": "reinkingk 1653",
+   "pairs_in_order": 48,
+   "pairs": 50
+  },
+  {
+   "page": "hohberg 1682",
+   "pairs_in_order": 101,
+   "pairs": 101
+  },
+  {
+   "page": "benner 1748",
+   "pairs_in_order": 31,
+   "pairs": 31
+  },
+  {
+   "page": "kant 1784",
+   "pairs_in_order": 30,
+   "pairs": 30
+  },
+  {
+   "page": "AustrianNewspapers advertisement page",
+   "pairs_in_order": 37,
+   "pairs": 37
+  },
+  {
+   "page": "AustrianNewspapers page",
+   "pairs_in_order": 326,
+   "pairs": 333
+  }
+ ]
+}

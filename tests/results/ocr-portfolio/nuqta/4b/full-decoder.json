@@ -1,0 +1,2051 @@
+{
+  "source_revision": "fc8aea831e4280bbe6bd34418ad7d4bcd321e516",
+  "main_sha256": "486c438b0f9c5d27d16e4a26cef91d158f22a2b7047a54d33eb068a7f2c0f38c",
+  "results": {
+    "printed": {
+      "capture": {
+        "source": "SalahALHaismawi/Nuqta-Arabic-OCR-4B",
+        "revision": "fc8aea831e4280bbe6bd34418ad7d4bcd321e516",
+        "upstream": "9274f2a9b2aa95cb99bb1e7b4d4cc0de90a277c6",
+        "source_hashes": {
+          "config.json": "6d8620721770f1d278df98de6c944977f281cabe1d06b9d398da848b980038f2",
+          "generation_config.json": "62f6ad912b18879a5436ba962d02a83d574bc8d7c32e61918e05a029e2315086",
+          "model.safetensors.index.json": "56e0e421b4fd4bd4e992f4447ccace08ad077cf91f26411cfb62febab1d8424c",
+          "processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+          "tokenizer.json": "6f32ce20dc35f57a7f9ad1eac03525bd7d30f9df8cea6507e958279cc3657706",
+          "tokenizer_config.json": "09564f0b57b433b55d536630be3044b4183dbe04d0cbc7b1e9b1154db3671b0b",
+          "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+          "model.safetensors": "486c438b0f9c5d27d16e4a26cef91d158f22a2b7047a54d33eb068a7f2c0f38c",
+          "mtp.safetensors": "e5fc485d419f2c554169c1fc441f57a1a45a50673bdb4e41d3dd0261b21abe7c"
+        },
+        "upstream_hashes": {
+          "preprocess.py": "83136c8f5191367474db3e0a1ef1da30d16b9d8089c940e8fc481453d62733cb",
+          "backends.py": "1f2969e6f412243b41e33c3933a650460a1d09ac34c8bac6ce309fe4d16245e9"
+        },
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "torchvision": "0.26.0+cpu",
+          "transformers": "5.5.4",
+          "tokenizers": "0.22.2",
+          "numpy": "2.1.3",
+          "pillow": "13.0.0",
+          "gguf": "0.19.0",
+          "accelerate": "1.13.0"
+        },
+        "threads": 4,
+        "max_new_tokens": 64,
+        "stops": [
+          248044,
+          248046
+        ],
+        "enable_thinking": false,
+        "rendered_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Transcribe the Arabic text in this image exactly as written. Include only the diacritics (tashkeel) that are visible in the image.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "image_sha256": "8ff2bc281693c5fda35298e962be2c525cd564aff206e546c15585f7f4da0789",
+        "rgb_sha256": "21b76e3ab8f3fdabe6bfbf029e6cfc8dc17b5d0166095acd4b789c55c20407da",
+        "size": [
+          119,
+          29
+        ],
+        "prompt_tokens": 114,
+        "grid": [
+          [
+            1,
+            8,
+            34
+          ]
+        ],
+        "npz_stages": 2723,
+        "cached_vs_full_prefix_max_abs": 1.6689300537109375e-05,
+        "bf16": {
+          "ids": [
+            67321,
+            20704,
+            150386,
+            70943,
+            203974,
+            248046
+          ],
+          "text": "أبجدية عربية"
+        },
+        "f32": {
+          "ids": [
+            67321,
+            20704,
+            150386,
+            70943,
+            203974,
+            248046
+          ],
+          "text": "أبجدية عربية"
+        },
+        "artifacts": {
+          "bf16.npz": "86581656b77bd1388f75d4a18e35e5afad05a00c89e47261ee1d10f721e518ba",
+          "official-delta.gguf": "1125d03a8c4b670943d7df7514ef6a287fc09c91fe6111c5ea459589cb0e624e",
+          "prepared.png": "b132a9516f83949f1a31058f24ce6292b84d5e0f44cf099f97888e4934e01a3b",
+          "reference.json": "f4280eaa0be75a61def1a14c55484202add2677769e2c4e85e3af67a9ef9f55f",
+          "reference.npz": "dc64ac0697edba6e77e35ac7bb697abb24401afe9382b0fb052b85651af3b491"
+        }
+      },
+      "runs": {
+        "f32": {
+          "storage": {
+            "F32": 745
+          },
+          "size": 19016990720,
+          "inventory_sha256": "6cdf8245f7b7b03d844ea58b0eddd0b0ac116b1db23456413ccff541b0f5942d",
+          "weight_sha256": "0834797bc76600b2239dfbae71649c72a581b6fb5907d7fe8126334be7954ecc",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "أبجدية عربية",
+            "exact": true,
+            "nfc_characters": 12,
+            "edits": 0,
+            "digits_equal": null,
+            "combining_marks_equal": null,
+            "numbers": [],
+            "numbers_equal": true,
+            "numbers_by_line_equal": true,
+            "output_lines": 1,
+            "exact_lines": 1
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 114,
+              "decoded": "أبجدية عربية"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": 0.999999464,
+              "global_cos": 1.0,
+              "max_abs": 1.37090683e-06,
+              "mean_abs": 3.59241725e-09,
+              "rms": 1.08947615e-08,
+              "native_norm": 3.39257622,
+              "ref_norm": 3.3925755,
+              "name": "cached.cache.14.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 1286,
+              "strict": true
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "rms": 0.0,
+              "native_norm": 34.9428101,
+              "ref_norm": 34.9428101,
+              "name": "input.image_grid_thw",
+              "elements": 3,
+              "max_abs_row": 0,
+              "strict": true
+            },
+            "log_sha256": "fe884e932adf35574aa9d236a39f098f609fb9c825033845486fc17f5f59dd20",
+            "comparisons": 314,
+            "strict_failures": 13,
+            "calibrated_failures": 0,
+            "first_failure": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00238800049,
+              "mean_abs": 5.40318297e-07,
+              "rms": 5.37909909e-06,
+              "native_norm": 450.285797,
+              "ref_norm": 450.286163,
+              "name": "prefill.vision.layer.11",
+              "elements": 278528,
+              "max_abs_row": 26,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0473632812,
+              "mean_abs": 1.75618134e-05,
+              "rms": 0.0002147958,
+              "native_norm": 18553.6621,
+              "ref_norm": 18553.6387,
+              "name": "prefill.vision.layer.23",
+              "elements": 278528,
+              "max_abs_row": 54,
+              "strict": false
+            },
+            "steps": 6,
+            "worst_score": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.83393669e-05,
+              "mean_abs": 5.73118859e-06,
+              "rms": 7.21585002e-06,
+              "native_norm": 1045.93262,
+              "ref_norm": 1045.93213,
+              "name": "generated.scores.0",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": true
+            },
+            "decision": {
+              "index": 0,
+              "reference": [
+                67321,
+                68216
+              ],
+              "original_margin": 7.41734886,
+              "native": [
+                67321,
+                68216
+              ],
+              "native_margin": 7.41736984
+            },
+            "first_difference": null,
+            "max_score_abs": 6.12735748e-05,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.99,
+            "logit_gate_this_case": true,
+            "seconds": 752.064,
+            "peak_kib": 12204404
+          }
+        },
+        "f16": {
+          "storage": {
+            "F16": 363,
+            "F32": 382
+          },
+          "size": 9511124992,
+          "inventory_sha256": "dee5f93f542b639b14c800898242f88607f5400a680f216c53381ea33ae07935",
+          "weight_sha256": "11e2dab393a59eeb82030463e8cf2f447d453b928158d12ccf22153ec5a47396",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "أبجدية عربية",
+            "exact": true,
+            "nfc_characters": 12,
+            "edits": 0,
+            "digits_equal": null,
+            "combining_marks_equal": null,
+            "numbers": [],
+            "numbers_equal": true,
+            "numbers_by_line_equal": true,
+            "output_lines": 1,
+            "exact_lines": 1
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 114,
+              "decoded": "أبجدية عربية"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": 0.999999642,
+              "global_cos": 1.0,
+              "max_abs": 1.37090683e-06,
+              "mean_abs": 3.57966612e-09,
+              "rms": 1.07310596e-08,
+              "native_norm": 3.39257646,
+              "ref_norm": 3.3925755,
+              "name": "cached.cache.14.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 1286,
+              "strict": true
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "rms": 0.0,
+              "native_norm": 34.9428101,
+              "ref_norm": 34.9428101,
+              "name": "input.image_grid_thw",
+              "elements": 3,
+              "max_abs_row": 0,
+              "strict": true
+            },
+            "log_sha256": "5bc8f2dc41916170cb3afe8bd5f805d06a0b181ac5e00f96028b773cae13c8f9",
+            "comparisons": 314,
+            "strict_failures": 5,
+            "calibrated_failures": 0,
+            "first_failure": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.00201416016,
+              "mean_abs": 1.73600768e-06,
+              "rms": 7.30871625e-06,
+              "native_norm": 619.807007,
+              "ref_norm": 619.807495,
+              "name": "prefill.vision.layer.19",
+              "elements": 278528,
+              "max_abs_row": 26,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.128662109,
+              "mean_abs": 2.08049823e-05,
+              "rms": 0.000351914787,
+              "native_norm": 18553.6699,
+              "ref_norm": 18553.6387,
+              "name": "prefill.vision.layer.23",
+              "elements": 278528,
+              "max_abs_row": 10,
+              "strict": false
+            },
+            "steps": 6,
+            "worst_score": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 4.02927399e-05,
+              "mean_abs": 7.85372686e-06,
+              "rms": 9.58317105e-06,
+              "native_norm": 1045.93311,
+              "ref_norm": 1045.93213,
+              "name": "generated.scores.0",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": true
+            },
+            "decision": {
+              "index": 0,
+              "reference": [
+                67321,
+                68216
+              ],
+              "original_margin": 7.41734886,
+              "native": [
+                67321,
+                68216
+              ],
+              "native_margin": 7.41737366
+            },
+            "first_difference": null,
+            "max_score_abs": 6.74724579e-05,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.98,
+            "logit_gate_this_case": true,
+            "seconds": 306.554,
+            "peak_kib": 13870936
+          }
+        },
+        "q8_0": {
+          "storage": {
+            "Q8_0": 360,
+            "F32": 382,
+            "F16": 3
+          },
+          "size": 5082284096,
+          "inventory_sha256": "ee8e6a47cba2ae8fbd15cf9125801e376660b5507501543ce9a889a9f6ceb1f4",
+          "weight_sha256": "0fa20b4768d7bdc0ca4b18768c506d524b19d65546f588ce708108d4a7e3253c",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "أبجدية عربية",
+            "exact": true,
+            "nfc_characters": 12,
+            "edits": 0,
+            "digits_equal": null,
+            "combining_marks_equal": null,
+            "numbers": [],
+            "numbers_equal": true,
+            "numbers_by_line_equal": true,
+            "output_lines": 1,
+            "exact_lines": 1
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 114,
+              "decoded": "أبجدية عربية"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": -0.999926567,
+              "global_cos": 0.999959469,
+              "max_abs": 0.0122917891,
+              "mean_abs": 3.22817141e-05,
+              "rms": 0.000118213364,
+              "native_norm": 9.47482777,
+              "ref_norm": 9.46741486,
+              "name": "cached.cache.8.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 2731,
+              "strict": false
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 0.936436653,
+              "global_cos": 0.997296333,
+              "max_abs": 5.96696091,
+              "mean_abs": 0.121330313,
+              "rms": 0.234086841,
+              "native_norm": 1719.88574,
+              "ref_norm": 1719.53333,
+              "name": "prefill.decoder.norm",
+              "elements": 291840,
+              "max_abs_row": 18,
+              "strict": false
+            },
+            "log_sha256": "d9fe61c2f005fdd05a291a0fb870ae6c27e7182a9565fad0bc78423d79ee87f8",
+            "comparisons": 314,
+            "strict_failures": 299,
+            "calibrated_failures": 299,
+            "first_failure": {
+              "min_cos": 0.999949932,
+              "global_cos": 0.999977887,
+              "max_abs": 0.021283865,
+              "mean_abs": 0.000596016995,
+              "rms": 0.00105945347,
+              "native_norm": 84.0642166,
+              "ref_norm": 84.064476,
+              "name": "prefill.vision.position",
+              "elements": 278528,
+              "max_abs_row": 269,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 0.999887288,
+              "global_cos": 0.999028265,
+              "max_abs": 676.657227,
+              "mean_abs": 0.107799351,
+              "rms": 1.60215735,
+              "native_norm": 18320.5371,
+              "ref_norm": 18553.6387,
+              "name": "prefill.vision.layer.23",
+              "elements": 278528,
+              "max_abs_row": 10,
+              "strict": false
+            },
+            "steps": 6,
+            "worst_score": {
+              "min_cos": 0.999624908,
+              "global_cos": 0.999624908,
+              "max_abs": 0.29032135,
+              "mean_abs": 0.0454727001,
+              "rms": 0.0574962422,
+              "native_norm": 1046.14258,
+              "ref_norm": 1045.93213,
+              "name": "generated.scores.0",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": false
+            },
+            "decision": {
+              "index": 0,
+              "reference": [
+                67321,
+                68216
+              ],
+              "original_margin": 7.41734886,
+              "native": [
+                67321,
+                68216
+              ],
+              "native_margin": 7.51486397
+            },
+            "first_difference": null,
+            "max_score_abs": 0.294956684,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.97,
+            "logit_gate_this_case": true,
+            "seconds": 247.051,
+            "peak_kib": 8434416
+          }
+        },
+        "q4_k": {
+          "storage": {
+            "Q8_0": 98,
+            "F32": 382,
+            "Q4_K": 262,
+            "F16": 3
+          },
+          "size": 3190259776,
+          "inventory_sha256": "87ee7f9cca688961a7d9b150084cdfd9e075794054df81bf4627fb61b9f01809",
+          "weight_sha256": "0840fbd411eb2f3534dbedfc090a39a8fe38337bbf16646ab5ea18503a32afc5",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "أبجدية عربية",
+            "exact": true,
+            "nfc_characters": 12,
+            "edits": 0,
+            "digits_equal": null,
+            "combining_marks_equal": null,
+            "numbers": [],
+            "numbers_equal": true,
+            "numbers_by_line_equal": true,
+            "output_lines": 1,
+            "exact_lines": 1
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 114,
+              "decoded": "أبجدية عربية"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": -0.999975502,
+              "global_cos": 0.998644233,
+              "max_abs": 0.191802502,
+              "mean_abs": 0.000195975706,
+              "rms": 0.00218994962,
+              "native_norm": 30.0017757,
+              "ref_norm": 30.2357521,
+              "name": "prefill.cache.0.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 718,
+              "strict": false
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 0.348982155,
+              "global_cos": 0.937552631,
+              "max_abs": 25.2030144,
+              "mean_abs": 0.308101743,
+              "rms": 0.445737749,
+              "native_norm": 428.9104,
+              "ref_norm": 432.697388,
+              "name": "prefill.cache.33.values",
+              "elements": 116736,
+              "max_abs_row": 211,
+              "strict": false
+            },
+            "log_sha256": "cf6b7a8e67733caea55efa38f8b66baf6b0008e077b952c524a8b62780e92f0c",
+            "comparisons": 314,
+            "strict_failures": 299,
+            "calibrated_failures": 299,
+            "first_failure": {
+              "min_cos": 0.999949932,
+              "global_cos": 0.999977887,
+              "max_abs": 0.021283865,
+              "mean_abs": 0.000596016995,
+              "rms": 0.00105945347,
+              "native_norm": 84.0642166,
+              "ref_norm": 84.064476,
+              "name": "prefill.vision.position",
+              "elements": 278528,
+              "max_abs_row": 269,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 0.999887288,
+              "global_cos": 0.999028265,
+              "max_abs": 676.657227,
+              "mean_abs": 0.107799351,
+              "rms": 1.60215735,
+              "native_norm": 18320.5371,
+              "ref_norm": 18553.6387,
+              "name": "prefill.vision.layer.23",
+              "elements": 278528,
+              "max_abs_row": 10,
+              "strict": false
+            },
+            "steps": 6,
+            "worst_score": {
+              "min_cos": 0.95422107,
+              "global_cos": 0.95422107,
+              "max_abs": 3.54620814,
+              "mean_abs": 0.506681919,
+              "rms": 0.639332831,
+              "native_norm": 1059.86792,
+              "ref_norm": 1043.05518,
+              "name": "generated.scores.3",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": false
+            },
+            "decision": {
+              "index": 3,
+              "reference": [
+                70943,
+                13978
+              ],
+              "original_margin": 13.8186607,
+              "native": [
+                70943,
+                13978
+              ],
+              "native_margin": 13.0436373
+            },
+            "first_difference": null,
+            "max_score_abs": 3.54620814,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.94,
+            "logit_gate_this_case": true,
+            "seconds": 261.064,
+            "peak_kib": 6566468
+          }
+        },
+        "mixed": {
+          "storage": {
+            "Q8_0": 138,
+            "F32": 382,
+            "Q4_K": 221,
+            "F16": 4
+          },
+          "size": 3403907136,
+          "inventory_sha256": "bcceef6485c17e5234e9f09ced2c0152ffa5eb11ce3cc8c8cb52bb8c9ebe4aad",
+          "weight_sha256": "88014f2d62778766546b6ad2692b9b41a617c39d4b68f4627ce70d278fd5fd8c",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "أبجدية عربية",
+            "exact": true,
+            "nfc_characters": 12,
+            "edits": 0,
+            "digits_equal": null,
+            "combining_marks_equal": null,
+            "numbers": [],
+            "numbers_equal": true,
+            "numbers_by_line_equal": true,
+            "output_lines": 1,
+            "exact_lines": 1
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 114,
+              "decoded": "أبجدية عربية"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": -0.999569058,
+              "global_cos": 0.995863497,
+              "max_abs": 0.225853682,
+              "mean_abs": 0.000324822817,
+              "rms": 0.00123456202,
+              "native_norm": 9.18516159,
+              "ref_norm": 9.46741486,
+              "name": "cached.cache.8.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 2591,
+              "strict": false
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 0.782029629,
+              "global_cos": 0.95201689,
+              "max_abs": 17.572155,
+              "mean_abs": 0.73772645,
+              "rms": 0.986532331,
+              "native_norm": 1721.21204,
+              "ref_norm": 1719.53333,
+              "name": "prefill.decoder.norm",
+              "elements": 291840,
+              "max_abs_row": 17,
+              "strict": false
+            },
+            "log_sha256": "8d537a547d72bed9d049b05208b76d653a7acd7565f0bf5d8433e3b739412af8",
+            "comparisons": 314,
+            "strict_failures": 299,
+            "calibrated_failures": 299,
+            "first_failure": {
+              "min_cos": 0.999949932,
+              "global_cos": 0.999977887,
+              "max_abs": 0.021283865,
+              "mean_abs": 0.000596016995,
+              "rms": 0.00105945347,
+              "native_norm": 84.0642166,
+              "ref_norm": 84.064476,
+              "name": "prefill.vision.position",
+              "elements": 278528,
+              "max_abs_row": 269,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 0.999887288,
+              "global_cos": 0.999028265,
+              "max_abs": 676.657227,
+              "mean_abs": 0.107799351,
+              "rms": 1.60215735,
+              "native_norm": 18320.5371,
+              "ref_norm": 18553.6387,
+              "name": "prefill.vision.layer.23",
+              "elements": 278528,
+              "max_abs_row": 10,
+              "strict": false
+            },
+            "steps": 6,
+            "worst_score": {
+              "min_cos": 0.959124029,
+              "global_cos": 0.959124029,
+              "max_abs": 3.4681375,
+              "mean_abs": 0.477428287,
+              "rms": 0.602213204,
+              "native_norm": 1054.55359,
+              "ref_norm": 1043.05518,
+              "name": "generated.scores.3",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": false
+            },
+            "decision": {
+              "index": 3,
+              "reference": [
+                70943,
+                13978
+              ],
+              "original_margin": 13.8186607,
+              "native": [
+                70943,
+                13978
+              ],
+              "native_margin": 13.1072855
+            },
+            "first_difference": null,
+            "max_score_abs": 3.4681375,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.94,
+            "logit_gate_this_case": true,
+            "seconds": 237.391,
+            "peak_kib": 6875480
+          }
+        }
+      },
+      "source": {
+        "f32": {
+          "text": "أبجدية عربية",
+          "exact": true,
+          "nfc_characters": 12,
+          "edits": 0,
+          "digits_equal": null,
+          "combining_marks_equal": null,
+          "numbers": [],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 1,
+          "exact_lines": 1
+        },
+        "bf16": {
+          "text": "أبجدية عربية",
+          "exact": true,
+          "nfc_characters": 12,
+          "edits": 0,
+          "digits_equal": null,
+          "combining_marks_equal": null,
+          "numbers": [],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 1,
+          "exact_lines": 1
+        }
+      }
+    },
+    "invoice": {
+      "capture": {
+        "source": "SalahALHaismawi/Nuqta-Arabic-OCR-4B",
+        "revision": "fc8aea831e4280bbe6bd34418ad7d4bcd321e516",
+        "upstream": "9274f2a9b2aa95cb99bb1e7b4d4cc0de90a277c6",
+        "source_hashes": {
+          "config.json": "6d8620721770f1d278df98de6c944977f281cabe1d06b9d398da848b980038f2",
+          "generation_config.json": "62f6ad912b18879a5436ba962d02a83d574bc8d7c32e61918e05a029e2315086",
+          "model.safetensors.index.json": "56e0e421b4fd4bd4e992f4447ccace08ad077cf91f26411cfb62febab1d8424c",
+          "processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+          "tokenizer.json": "6f32ce20dc35f57a7f9ad1eac03525bd7d30f9df8cea6507e958279cc3657706",
+          "tokenizer_config.json": "09564f0b57b433b55d536630be3044b4183dbe04d0cbc7b1e9b1154db3671b0b",
+          "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+          "model.safetensors": "486c438b0f9c5d27d16e4a26cef91d158f22a2b7047a54d33eb068a7f2c0f38c",
+          "mtp.safetensors": "e5fc485d419f2c554169c1fc441f57a1a45a50673bdb4e41d3dd0261b21abe7c"
+        },
+        "upstream_hashes": {
+          "preprocess.py": "83136c8f5191367474db3e0a1ef1da30d16b9d8089c940e8fc481453d62733cb",
+          "backends.py": "1f2969e6f412243b41e33c3933a650460a1d09ac34c8bac6ce309fe4d16245e9"
+        },
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "torchvision": "0.26.0+cpu",
+          "transformers": "5.5.4",
+          "tokenizers": "0.22.2",
+          "numpy": "2.1.3",
+          "pillow": "13.0.0",
+          "gguf": "0.19.0",
+          "accelerate": "1.13.0"
+        },
+        "threads": 4,
+        "max_new_tokens": 64,
+        "stops": [
+          248044,
+          248046
+        ],
+        "enable_thinking": false,
+        "rendered_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Transcribe the Arabic text in this image exactly as written. Include only the diacritics (tashkeel) that are visible in the image.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "image_sha256": "f5d8dd4bcc0dadd12f2eed2849789ff8a105ecacf054518ecea0386049a0d6c0",
+        "rgb_sha256": "f23b2153423d87237640622de4961070f3b0838898b1f25df73865305920b72e",
+        "size": [
+          883,
+          92
+        ],
+        "prompt_tokens": 130,
+        "grid": [
+          [
+            1,
+            6,
+            56
+          ]
+        ],
+        "npz_stages": 2769,
+        "cached_vs_full_prefix_max_abs": 1.633167266845703e-05,
+        "bf16": {
+          "ids": [
+            182565,
+            149312,
+            171319,
+            220,
+            149,
+            98,
+            149,
+            100,
+            149,
+            101,
+            149,
+            102,
+            196393,
+            220,
+            149,
+            94,
+            149,
+            97,
+            183389,
+            220,
+            149,
+            95,
+            149,
+            254,
+            149,
+            95,
+            149,
+            98,
+            248046
+          ],
+          "text": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥"
+        },
+        "f32": {
+          "ids": [
+            182565,
+            149312,
+            171319,
+            220,
+            149,
+            98,
+            149,
+            100,
+            149,
+            101,
+            149,
+            102,
+            196393,
+            220,
+            149,
+            94,
+            149,
+            97,
+            183389,
+            220,
+            149,
+            95,
+            149,
+            254,
+            149,
+            95,
+            149,
+            98,
+            248046
+          ],
+          "text": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥"
+        },
+        "artifacts": {
+          "bf16.npz": "54c32c7ead6eb16de9bfd458ef18dfc82201e2ec2142936c28ba62f55044c04b",
+          "official-delta.gguf": "dd1d5db42e8b5c5d4dc6d226fd276c8ec7e89c5e368a98a7b4d0ea5b24ff14a5",
+          "prepared.png": "4063a8040218c9f445c9948c81711a152cf28bace67fe8c044d8960bd0415985",
+          "reference.json": "81facf99603a65961800194e033792eebd1b8be71bab7268b02ab82069b291e3",
+          "reference.npz": "2c26060187d14fa0d262d816702bf9096f71b4a53499f51be5e26bbd7f28aa08"
+        }
+      },
+      "runs": {
+        "f16": {
+          "storage": {
+            "F16": 363,
+            "F32": 382
+          },
+          "size": 9511124992,
+          "inventory_sha256": "58ec94fc5e71e5853d7937980f1c2a0d212feededf24e731f2413eafa3ba26e1",
+          "weight_sha256": "11e2dab393a59eeb82030463e8cf2f447d453b928158d12ccf22153ec5a47396",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥",
+            "exact": true,
+            "nfc_characters": 35,
+            "edits": 0,
+            "digits_equal": true,
+            "combining_marks_equal": null,
+            "numbers": [
+              "٥٧٨٩",
+              "١٤",
+              "٢٠٢٥"
+            ],
+            "numbers_equal": true,
+            "numbers_by_line_equal": true,
+            "output_lines": 1,
+            "exact_lines": 1
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 130,
+              "decoded": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": 0.999994159,
+              "global_cos": 1.0,
+              "max_abs": 2.74181366e-06,
+              "mean_abs": 1.35193785e-08,
+              "rms": 3.19290301e-08,
+              "native_norm": 8.07998371,
+              "ref_norm": 8.0799818,
+              "name": "cached.cache.31.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 2561,
+              "strict": true
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "rms": 0.0,
+              "native_norm": 56.3293877,
+              "ref_norm": 56.3293877,
+              "name": "input.image_grid_thw",
+              "elements": 3,
+              "max_abs_row": 0,
+              "strict": true
+            },
+            "log_sha256": "3bbb6dcaf42c4ef17a9d5646c71a5a245e390e9e25d3a98fc7498cbba53c84ae",
+            "comparisons": 360,
+            "strict_failures": 14,
+            "calibrated_failures": 1,
+            "first_failure": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0020980835,
+              "mean_abs": 3.82769827e-07,
+              "rms": 4.09080803e-06,
+              "native_norm": 362.033417,
+              "ref_norm": 362.033966,
+              "name": "prefill.vision.layer.10",
+              "elements": 344064,
+              "max_abs_row": 98,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.052734375,
+              "mean_abs": 1.09764114e-05,
+              "rms": 0.000142254139,
+              "native_norm": 21165.5254,
+              "ref_norm": 21165.5273,
+              "name": "prefill.vision.layer.23",
+              "elements": 344064,
+              "max_abs_row": 266,
+              "strict": false
+            },
+            "steps": 29,
+            "worst_score": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 3.52859497e-05,
+              "mean_abs": 8.25962798e-06,
+              "rms": 9.58524288e-06,
+              "native_norm": 1110.91345,
+              "ref_norm": 1110.91553,
+              "name": "generated.scores.0",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": true
+            },
+            "decision": {
+              "index": 0,
+              "reference": [
+                182565,
+                228008
+              ],
+              "original_margin": 8.14460373,
+              "native": [
+                182565,
+                228008
+              ],
+              "native_margin": 8.14459801
+            },
+            "first_difference": null,
+            "max_score_abs": 5.40018082e-05,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.98,
+            "logit_gate_this_case": true,
+            "seconds": 1013.052,
+            "peak_kib": 14301960
+          }
+        },
+        "q4_k": {
+          "storage": {
+            "Q8_0": 98,
+            "F32": 382,
+            "Q4_K": 262,
+            "F16": 3
+          },
+          "size": 3190259776,
+          "inventory_sha256": "96cbed22fb1aba6ec6343be61d412e5bb7791f9a812614989e6907c20f842532",
+          "weight_sha256": "0840fbd411eb2f3534dbedfc090a39a8fe38337bbf16646ab5ea18503a32afc5",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥",
+            "exact": true,
+            "nfc_characters": 35,
+            "edits": 0,
+            "digits_equal": true,
+            "combining_marks_equal": null,
+            "numbers": [
+              "٥٧٨٩",
+              "١٤",
+              "٢٠٢٥"
+            ],
+            "numbers_equal": true,
+            "numbers_by_line_equal": true,
+            "output_lines": 1,
+            "exact_lines": 1
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 130,
+              "decoded": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": -0.999975502,
+              "global_cos": 0.998527408,
+              "max_abs": 0.244273886,
+              "mean_abs": 0.000202284849,
+              "rms": 0.00231616432,
+              "native_norm": 30.4035835,
+              "ref_norm": 30.6623688,
+              "name": "prefill.cache.0.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 2447,
+              "strict": false
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 0.86161989,
+              "global_cos": 0.956500888,
+              "max_abs": 10.3797369,
+              "mean_abs": 0.723204732,
+              "rms": 0.939212441,
+              "native_norm": 1837.53687,
+              "ref_norm": 1836.38098,
+              "name": "prefill.decoder.norm",
+              "elements": 332800,
+              "max_abs_row": 115,
+              "strict": false
+            },
+            "log_sha256": "2f424c8198d3af707181456614703ce29abad7aa5400914061c135e81d57d28b",
+            "comparisons": 360,
+            "strict_failures": 322,
+            "calibrated_failures": 322,
+            "first_failure": {
+              "min_cos": 0.999948621,
+              "global_cos": 0.999974787,
+              "max_abs": 0.00913095474,
+              "mean_abs": 0.000554748112,
+              "rms": 0.000874607766,
+              "native_norm": 72.2831726,
+              "ref_norm": 72.2815704,
+              "name": "prefill.vision.position",
+              "elements": 344064,
+              "max_abs_row": 224,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 0.998234987,
+              "global_cos": 0.99980247,
+              "max_abs": 154.463501,
+              "mean_abs": 0.0742490664,
+              "rms": 0.717613876,
+              "native_norm": 21175.3633,
+              "ref_norm": 21165.5273,
+              "name": "prefill.vision.layer.23",
+              "elements": 344064,
+              "max_abs_row": 230,
+              "strict": false
+            },
+            "steps": 29,
+            "worst_score": {
+              "min_cos": 0.958111942,
+              "global_cos": 0.958111942,
+              "max_abs": 3.10270405,
+              "mean_abs": 0.519979298,
+              "rms": 0.639341891,
+              "native_norm": 1047.72913,
+              "ref_norm": 1110.91553,
+              "name": "generated.scores.0",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": false
+            },
+            "decision": {
+              "index": 0,
+              "reference": [
+                182565,
+                228008
+              ],
+              "original_margin": 8.14460373,
+              "native": [
+                182565,
+                228008
+              ],
+              "native_margin": 8.53704643
+            },
+            "first_difference": null,
+            "max_score_abs": 3.76004505,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.94,
+            "logit_gate_this_case": true,
+            "seconds": 658.655,
+            "peak_kib": 7019236
+          }
+        },
+        "mixed": {
+          "storage": {
+            "Q8_0": 138,
+            "F32": 382,
+            "Q4_K": 221,
+            "F16": 4
+          },
+          "size": 3403907136,
+          "inventory_sha256": "62233319c8462a3ac831e8e50ac9f3a6eb88501bd72d310f343289b8ecc6abf3",
+          "weight_sha256": "88014f2d62778766546b6ad2692b9b41a617c39d4b68f4627ce70d278fd5fd8c",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥",
+            "exact": true,
+            "nfc_characters": 35,
+            "edits": 0,
+            "digits_equal": true,
+            "combining_marks_equal": null,
+            "numbers": [
+              "٥٧٨٩",
+              "١٤",
+              "٢٠٢٥"
+            ],
+            "numbers_equal": true,
+            "numbers_by_line_equal": true,
+            "output_lines": 1,
+            "exact_lines": 1
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 130,
+              "decoded": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": -0.999619961,
+              "global_cos": 0.995875418,
+              "max_abs": 0.10332799,
+              "mean_abs": 0.000320017396,
+              "rms": 0.00113175332,
+              "native_norm": 9.03115749,
+              "ref_norm": 9.00432682,
+              "name": "cached.cache.8.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 2591,
+              "strict": false
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 0.875477493,
+              "global_cos": 0.964165807,
+              "max_abs": 7.85568047,
+              "mean_abs": 0.654598653,
+              "rms": 0.852325141,
+              "native_norm": 1836.97424,
+              "ref_norm": 1836.38098,
+              "name": "prefill.decoder.norm",
+              "elements": 332800,
+              "max_abs_row": 88,
+              "strict": false
+            },
+            "log_sha256": "9d9fb5c7eade01e2927622b2e7c75c09bfaa0320206c02e811a317609b94570a",
+            "comparisons": 360,
+            "strict_failures": 322,
+            "calibrated_failures": 322,
+            "first_failure": {
+              "min_cos": 0.999948621,
+              "global_cos": 0.999974787,
+              "max_abs": 0.00913095474,
+              "mean_abs": 0.000554748112,
+              "rms": 0.000874607766,
+              "native_norm": 72.2831726,
+              "ref_norm": 72.2815704,
+              "name": "prefill.vision.position",
+              "elements": 344064,
+              "max_abs_row": 224,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 0.998234987,
+              "global_cos": 0.99980247,
+              "max_abs": 154.463501,
+              "mean_abs": 0.0742490664,
+              "rms": 0.717613876,
+              "native_norm": 21175.3633,
+              "ref_norm": 21165.5273,
+              "name": "prefill.vision.layer.23",
+              "elements": 344064,
+              "max_abs_row": 230,
+              "strict": false
+            },
+            "steps": 29,
+            "worst_score": {
+              "min_cos": 0.962513804,
+              "global_cos": 0.962513804,
+              "max_abs": 2.52027798,
+              "mean_abs": 0.473205596,
+              "rms": 0.572195649,
+              "native_norm": 1049.2561,
+              "ref_norm": 1027.50037,
+              "name": "generated.scores.1",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": false
+            },
+            "decision": {
+              "index": 1,
+              "reference": [
+                149312,
+                164068
+              ],
+              "original_margin": 10.9120979,
+              "native": [
+                149312,
+                164068
+              ],
+              "native_margin": 9.18284607
+            },
+            "first_difference": null,
+            "max_score_abs": 3.07456017,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.94,
+            "logit_gate_this_case": true,
+            "seconds": 654.938,
+            "peak_kib": 7287404
+          }
+        },
+        "position": {
+          "storage": {
+            "Q8_0": 97,
+            "F32": 382,
+            "Q4_K": 262,
+            "F16": 4
+          },
+          "size": 3192471616,
+          "inventory_sha256": "d52770006a6e3b37b7aeb7ff98edff1bb98e499575e992e9e88e09f15998d83b",
+          "weight_sha256": "c3f3a418a42958ab78f1770bbf0ce6d74ef641d68e6dc3764c4e7e34e7196683",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥",
+            "exact": true,
+            "nfc_characters": 35,
+            "edits": 0,
+            "digits_equal": true,
+            "combining_marks_equal": null,
+            "numbers": [
+              "٥٧٨٩",
+              "١٤",
+              "٢٠٢٥"
+            ],
+            "numbers_equal": true,
+            "numbers_by_line_equal": true,
+            "output_lines": 1,
+            "exact_lines": 1
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 130,
+              "decoded": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": -0.999975502,
+              "global_cos": 0.998526335,
+              "max_abs": 0.244277775,
+              "mean_abs": 0.000202276511,
+              "rms": 0.00231724838,
+              "native_norm": 30.4020824,
+              "ref_norm": 30.6623688,
+              "name": "prefill.cache.0.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 2447,
+              "strict": false
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 0.861284733,
+              "global_cos": 0.956544399,
+              "max_abs": 10.3756971,
+              "mean_abs": 0.722856283,
+              "rms": 0.938736677,
+              "native_norm": 1837.51416,
+              "ref_norm": 1836.38098,
+              "name": "prefill.decoder.norm",
+              "elements": 332800,
+              "max_abs_row": 115,
+              "strict": false
+            },
+            "log_sha256": "5e359ea3ac5d50b2d73107fec97803b5caf5cdb24c0bb32c98cfb2757039f7af",
+            "comparisons": 360,
+            "strict_failures": 320,
+            "calibrated_failures": 320,
+            "first_failure": {
+              "min_cos": 0.999985456,
+              "global_cos": 0.999994755,
+              "max_abs": 0.026591301,
+              "mean_abs": 0.00154339534,
+              "rms": 0.00228031911,
+              "native_norm": 413.194519,
+              "ref_norm": 413.278809,
+              "name": "prefill.vision.layer.0",
+              "elements": 344064,
+              "max_abs_row": 324,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 0.999721467,
+              "global_cos": 0.999881387,
+              "max_abs": 103.324707,
+              "mean_abs": 0.0635797307,
+              "rms": 0.556581557,
+              "native_norm": 21144.5215,
+              "ref_norm": 21165.5273,
+              "name": "prefill.vision.layer.23",
+              "elements": 344064,
+              "max_abs_row": 25,
+              "strict": false
+            },
+            "steps": 29,
+            "worst_score": {
+              "min_cos": 0.958528101,
+              "global_cos": 0.958528101,
+              "max_abs": 3.09002924,
+              "mean_abs": 0.517127216,
+              "rms": 0.636219263,
+              "native_norm": 1048.33081,
+              "ref_norm": 1110.91553,
+              "name": "generated.scores.0",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": false
+            },
+            "decision": {
+              "index": 0,
+              "reference": [
+                182565,
+                228008
+              ],
+              "original_margin": 8.14460373,
+              "native": [
+                182565,
+                228008
+              ],
+              "native_margin": 8.54102135
+            },
+            "first_difference": null,
+            "max_score_abs": 3.76300669,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.94,
+            "logit_gate_this_case": true,
+            "seconds": 679.389,
+            "peak_kib": 7020832
+          }
+        }
+      },
+      "source": {
+        "f32": {
+          "text": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥",
+          "exact": true,
+          "nfc_characters": 35,
+          "edits": 0,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٥٧٨٩",
+            "١٤",
+            "٢٠٢٥"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 1,
+          "exact_lines": 1
+        },
+        "bf16": {
+          "text": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥",
+          "exact": true,
+          "nfc_characters": 35,
+          "edits": 0,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٥٧٨٩",
+            "١٤",
+            "٢٠٢٥"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 1,
+          "exact_lines": 1
+        }
+      }
+    },
+    "room": {
+      "capture": {
+        "source": "SalahALHaismawi/Nuqta-Arabic-OCR-4B",
+        "revision": "fc8aea831e4280bbe6bd34418ad7d4bcd321e516",
+        "upstream": "9274f2a9b2aa95cb99bb1e7b4d4cc0de90a277c6",
+        "source_hashes": {
+          "config.json": "6d8620721770f1d278df98de6c944977f281cabe1d06b9d398da848b980038f2",
+          "generation_config.json": "62f6ad912b18879a5436ba962d02a83d574bc8d7c32e61918e05a029e2315086",
+          "model.safetensors.index.json": "56e0e421b4fd4bd4e992f4447ccace08ad077cf91f26411cfb62febab1d8424c",
+          "processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+          "tokenizer.json": "6f32ce20dc35f57a7f9ad1eac03525bd7d30f9df8cea6507e958279cc3657706",
+          "tokenizer_config.json": "09564f0b57b433b55d536630be3044b4183dbe04d0cbc7b1e9b1154db3671b0b",
+          "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+          "model.safetensors": "486c438b0f9c5d27d16e4a26cef91d158f22a2b7047a54d33eb068a7f2c0f38c",
+          "mtp.safetensors": "e5fc485d419f2c554169c1fc441f57a1a45a50673bdb4e41d3dd0261b21abe7c"
+        },
+        "upstream_hashes": {
+          "preprocess.py": "83136c8f5191367474db3e0a1ef1da30d16b9d8089c940e8fc481453d62733cb",
+          "backends.py": "1f2969e6f412243b41e33c3933a650460a1d09ac34c8bac6ce309fe4d16245e9"
+        },
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "torchvision": "0.26.0+cpu",
+          "transformers": "5.5.4",
+          "tokenizers": "0.22.2",
+          "numpy": "2.1.3",
+          "pillow": "13.0.0",
+          "gguf": "0.19.0",
+          "accelerate": "1.13.0"
+        },
+        "threads": 4,
+        "max_new_tokens": 64,
+        "stops": [
+          248044,
+          248046
+        ],
+        "enable_thinking": false,
+        "rendered_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Transcribe the Arabic text in this image exactly as written. Include only the diacritics (tashkeel) that are visible in the image.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "image_sha256": "49acaed15d644e24a7a21255b083033a7c25a98de1b7c2d062b1150ad0f8eb78",
+        "rgb_sha256": "ee5ba56bfd236591d2b527c7c4cf368a400cb18aeecffa05829aede1371b8a56",
+        "size": [
+          212,
+          219
+        ],
+        "prompt_tokens": 118,
+        "grid": [
+          [
+            1,
+            18,
+            16
+          ]
+        ],
+        "npz_stages": 2745,
+        "cached_vs_full_prefix_max_abs": 1.9550323486328125e-05,
+        "bf16": {
+          "ids": [
+            151554,
+            153673,
+            210627,
+            182537,
+            220,
+            149,
+            96,
+            149,
+            254,
+            149,
+            100,
+            148740,
+            153554,
+            220,
+            149,
+            96,
+            248046
+          ],
+          "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣"
+        },
+        "f32": {
+          "ids": [
+            151554,
+            153673,
+            210627,
+            182537,
+            220,
+            149,
+            96,
+            149,
+            254,
+            149,
+            100,
+            148740,
+            153554,
+            220,
+            149,
+            96,
+            248046
+          ],
+          "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣"
+        },
+        "artifacts": {
+          "bf16.npz": "43b899e93fd143456c8c9933e7ce5193523350f30bcc9f55f597c41b6a6f34f8",
+          "official-delta.gguf": "4cb7b91ce07cbbde97bc4fc7ada9788d5aacba2740cee82a22cc497114852401",
+          "prepared.png": "49acaed15d644e24a7a21255b083033a7c25a98de1b7c2d062b1150ad0f8eb78",
+          "reference.json": "a656ed3ab1c0fa5da69d6c80365787c5eca1118e6c3ddd093c9e8215fa42e9bd",
+          "reference.npz": "f17e7f64a23b340b9a38c978cc554be1a6419906ea862308b2a7bb09fb813154"
+        }
+      },
+      "runs": {
+        "f16": {
+          "storage": {
+            "F16": 363,
+            "F32": 382
+          },
+          "size": 9511124992,
+          "inventory_sha256": "58ec94fc5e71e5853d7937980f1c2a0d212feededf24e731f2413eafa3ba26e1",
+          "weight_sha256": "11e2dab393a59eeb82030463e8cf2f447d453b928158d12ccf22153ec5a47396",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+            "exact": false,
+            "nfc_characters": 27,
+            "edits": 2,
+            "digits_equal": true,
+            "combining_marks_equal": null,
+            "numbers": [
+              "٣٠٧",
+              "٣"
+            ],
+            "numbers_equal": true,
+            "numbers_by_line_equal": false,
+            "output_lines": 1,
+            "exact_lines": 0
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 118,
+              "decoded": "بطاقة حجز غرفة ٣٠٧ الطابق ٣"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": 0.999999225,
+              "global_cos": 1.0,
+              "max_abs": 1.07288361e-06,
+              "mean_abs": 2.11537299e-09,
+              "rms": 9.02413522e-09,
+              "native_norm": 2.86242127,
+              "ref_norm": 2.86241937,
+              "name": "cached.cache.2.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 718,
+              "strict": true
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "rms": 0.0,
+              "native_norm": 24.103941,
+              "ref_norm": 24.103941,
+              "name": "input.image_grid_thw",
+              "elements": 3,
+              "max_abs_row": 0,
+              "strict": true
+            },
+            "log_sha256": "228573c61cd38df1ce282e010d1e90c7ed2bf728afee6c2cc9dc0c279677a86a",
+            "comparisons": 336,
+            "strict_failures": 1,
+            "calibrated_failures": 1,
+            "first_failure": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0402832031,
+              "mean_abs": 1.42884492e-05,
+              "rms": 0.000157633054,
+              "native_norm": 29991.6543,
+              "ref_norm": 29991.6504,
+              "name": "prefill.vision.layer.23",
+              "elements": 294912,
+              "max_abs_row": 191,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 0.0402832031,
+              "mean_abs": 1.42884492e-05,
+              "rms": 0.000157633054,
+              "native_norm": 29991.6543,
+              "ref_norm": 29991.6504,
+              "name": "prefill.vision.layer.23",
+              "elements": 294912,
+              "max_abs_row": 191,
+              "strict": false
+            },
+            "steps": 17,
+            "worst_score": {
+              "min_cos": 1.0,
+              "global_cos": 1.0,
+              "max_abs": 2.93254852e-05,
+              "mean_abs": 5.77223636e-06,
+              "rms": 7.00526152e-06,
+              "native_norm": 1058.2157,
+              "ref_norm": 1058.2168,
+              "name": "generated.scores.0",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": true
+            },
+            "decision": {
+              "index": 0,
+              "reference": [
+                151554,
+                151045
+              ],
+              "original_margin": 8.95058441,
+              "native": [
+                151554,
+                151045
+              ],
+              "native_margin": 8.95057487
+            },
+            "first_difference": null,
+            "max_score_abs": 5.05447388e-05,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.98,
+            "logit_gate_this_case": true,
+            "seconds": 620.808,
+            "peak_kib": 13998524
+          }
+        },
+        "q4_k": {
+          "storage": {
+            "Q8_0": 98,
+            "F32": 382,
+            "Q4_K": 262,
+            "F16": 3
+          },
+          "size": 3190259776,
+          "inventory_sha256": "96cbed22fb1aba6ec6343be61d412e5bb7791f9a812614989e6907c20f842532",
+          "weight_sha256": "0840fbd411eb2f3534dbedfc090a39a8fe38337bbf16646ab5ea18503a32afc5",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+            "exact": false,
+            "nfc_characters": 27,
+            "edits": 2,
+            "digits_equal": true,
+            "combining_marks_equal": null,
+            "numbers": [
+              "٣٠٧",
+              "٣"
+            ],
+            "numbers_equal": true,
+            "numbers_by_line_equal": false,
+            "output_lines": 1,
+            "exact_lines": 0
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 118,
+              "decoded": "بطاقة حجز غرفة ٣٠٧ الطابق ٣"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": -0.999975502,
+              "global_cos": 0.998583019,
+              "max_abs": 0.20813188,
+              "mean_abs": 0.000200348339,
+              "rms": 0.00226182933,
+              "native_norm": 30.3322372,
+              "ref_norm": 30.5662384,
+              "name": "prefill.cache.0.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 2447,
+              "strict": false
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 0.78638047,
+              "global_cos": 0.951568663,
+              "max_abs": 10.7576447,
+              "mean_abs": 0.751577377,
+              "rms": 0.993100643,
+              "native_norm": 1753.87549,
+              "ref_norm": 1753.69189,
+              "name": "prefill.decoder.norm",
+              "elements": 302080,
+              "max_abs_row": 28,
+              "strict": false
+            },
+            "log_sha256": "16683ac9836d85ccdc68e4c97aca688b755a0cf1ac035bab335284beb137826f",
+            "comparisons": 336,
+            "strict_failures": 310,
+            "calibrated_failures": 310,
+            "first_failure": {
+              "min_cos": 0.99995178,
+              "global_cos": 0.999975443,
+              "max_abs": 0.0186857283,
+              "mean_abs": 0.000582234294,
+              "rms": 0.00101225532,
+              "native_norm": 78.427803,
+              "ref_norm": 78.4219742,
+              "name": "prefill.vision.position",
+              "elements": 294912,
+              "max_abs_row": 255,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 0.999456048,
+              "global_cos": 0.999871016,
+              "max_abs": 195.120605,
+              "mean_abs": 0.0939188972,
+              "rms": 0.889336944,
+              "native_norm": 30022.6934,
+              "ref_norm": 29991.6504,
+              "name": "prefill.vision.layer.23",
+              "elements": 294912,
+              "max_abs_row": 271,
+              "strict": false
+            },
+            "steps": 17,
+            "worst_score": {
+              "min_cos": 0.949304104,
+              "global_cos": 0.949304104,
+              "max_abs": 3.58561707,
+              "mean_abs": 0.63586396,
+              "rms": 0.772107303,
+              "native_norm": 1080.23486,
+              "ref_norm": 1206.3584,
+              "name": "generated.scores.11",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": false
+            },
+            "decision": {
+              "index": 11,
+              "reference": [
+                148740,
+                148469
+              ],
+              "original_margin": 10.788208,
+              "native": [
+                148740,
+                148469
+              ],
+              "native_margin": 10.4518309
+            },
+            "first_difference": null,
+            "max_score_abs": 3.69823647,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.94,
+            "logit_gate_this_case": true,
+            "seconds": 441.236,
+            "peak_kib": 6688800
+          }
+        },
+        "mixed": {
+          "storage": {
+            "Q8_0": 138,
+            "F32": 382,
+            "Q4_K": 221,
+            "F16": 4
+          },
+          "size": 3403907136,
+          "inventory_sha256": "62233319c8462a3ac831e8e50ac9f3a6eb88501bd72d310f343289b8ecc6abf3",
+          "weight_sha256": "88014f2d62778766546b6ad2692b9b41a617c39d4b68f4627ce70d278fd5fd8c",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+            "exact": false,
+            "nfc_characters": 27,
+            "edits": 2,
+            "digits_equal": true,
+            "combining_marks_equal": null,
+            "numbers": [
+              "٣٠٧",
+              "٣"
+            ],
+            "numbers_equal": true,
+            "numbers_by_line_equal": false,
+            "output_lines": 1,
+            "exact_lines": 0
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 118,
+              "decoded": "بطاقة حجز غرفة ٣٠٧ الطابق ٣"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": -0.999783635,
+              "global_cos": 0.982467532,
+              "max_abs": 0.0710387081,
+              "mean_abs": 0.000149308267,
+              "rms": 0.000739426992,
+              "native_norm": 2.85549426,
+              "ref_norm": 2.86241937,
+              "name": "cached.cache.2.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 455,
+              "strict": false
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 0.638529122,
+              "global_cos": 0.959039271,
+              "max_abs": 19.1129684,
+              "mean_abs": 0.682066739,
+              "rms": 0.913120449,
+              "native_norm": 1753.17969,
+              "ref_norm": 1753.69189,
+              "name": "prefill.decoder.norm",
+              "elements": 302080,
+              "max_abs_row": 28,
+              "strict": false
+            },
+            "log_sha256": "1356f6076a0fd3b8c7598d15ee4ea4fb658027b4e37ed2b5aa6a9af13eee0cd8",
+            "comparisons": 336,
+            "strict_failures": 310,
+            "calibrated_failures": 310,
+            "first_failure": {
+              "min_cos": 0.99995178,
+              "global_cos": 0.999975443,
+              "max_abs": 0.0186857283,
+              "mean_abs": 0.000582234294,
+              "rms": 0.00101225532,
+              "native_norm": 78.427803,
+              "ref_norm": 78.4219742,
+              "name": "prefill.vision.position",
+              "elements": 294912,
+              "max_abs_row": 255,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 0.999456048,
+              "global_cos": 0.999871016,
+              "max_abs": 195.120605,
+              "mean_abs": 0.0939188972,
+              "rms": 0.889336944,
+              "native_norm": 30022.6934,
+              "ref_norm": 29991.6504,
+              "name": "prefill.vision.layer.23",
+              "elements": 294912,
+              "max_abs_row": 271,
+              "strict": false
+            },
+            "steps": 17,
+            "worst_score": {
+              "min_cos": 0.959078968,
+              "global_cos": 0.959078968,
+              "max_abs": 4.38977814,
+              "mean_abs": 0.53968066,
+              "rms": 0.681575537,
+              "native_norm": 1170.78186,
+              "ref_norm": 1196.81738,
+              "name": "generated.scores.3",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": false
+            },
+            "decision": {
+              "index": 3,
+              "reference": [
+                182537,
+                220
+              ],
+              "original_margin": 6.20702744,
+              "native": [
+                182537,
+                220
+              ],
+              "native_margin": 6.55057144
+            },
+            "first_difference": null,
+            "max_score_abs": 4.38977814,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.94,
+            "logit_gate_this_case": true,
+            "seconds": 416.897,
+            "peak_kib": 6983816
+          }
+        },
+        "position": {
+          "storage": {
+            "Q8_0": 97,
+            "F32": 382,
+            "Q4_K": 262,
+            "F16": 4
+          },
+          "size": 3192471616,
+          "inventory_sha256": "d52770006a6e3b37b7aeb7ff98edff1bb98e499575e992e9e88e09f15998d83b",
+          "weight_sha256": "c3f3a418a42958ab78f1770bbf0ce6d74ef641d68e6dc3764c4e7e34e7196683",
+          "probe_sha256": "5de4c0f7452d21b21492530ec8eeadd3f18f772192f196898b29e2c1e2808b92",
+          "text": {
+            "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+            "exact": false,
+            "nfc_characters": 27,
+            "edits": 2,
+            "digits_equal": true,
+            "combining_marks_equal": null,
+            "numbers": [
+              "٣٠٧",
+              "٣"
+            ],
+            "numbers_equal": true,
+            "numbers_by_line_equal": false,
+            "output_lines": 1,
+            "exact_lines": 0
+          },
+          "diff": {
+            "native": {
+              "prompt_tokens": 118,
+              "decoded": "بطاقة حجز غرفة ٣٠٧ الطابق ٣"
+            },
+            "lowest_intermediate_row": {
+              "min_cos": -0.999975502,
+              "global_cos": 0.998583794,
+              "max_abs": 0.209665835,
+              "mean_abs": 0.000200240756,
+              "rms": 0.00226203562,
+              "native_norm": 30.3273869,
+              "ref_norm": 30.5662384,
+              "name": "prefill.cache.0.recurrent_states",
+              "elements": 524288,
+              "max_abs_row": 2447,
+              "strict": false
+            },
+            "lowest_intermediate_global": {
+              "min_cos": 0.793196857,
+              "global_cos": 0.95149523,
+              "max_abs": 10.541028,
+              "mean_abs": 0.7519871,
+              "rms": 0.993852377,
+              "native_norm": 1753.87158,
+              "ref_norm": 1753.69189,
+              "name": "prefill.decoder.norm",
+              "elements": 302080,
+              "max_abs_row": 28,
+              "strict": false
+            },
+            "log_sha256": "bf45416ad7e45574e15774c2e497fd3b87e733778ef05bf878871a57692d650f",
+            "comparisons": 336,
+            "strict_failures": 308,
+            "calibrated_failures": 308,
+            "first_failure": {
+              "min_cos": 0.999987364,
+              "global_cos": 0.999995649,
+              "max_abs": 0.0290167332,
+              "mean_abs": 0.00138925016,
+              "rms": 0.00201206701,
+              "native_norm": 369.615356,
+              "ref_norm": 369.656891,
+              "name": "prefill.vision.layer.0",
+              "elements": 294912,
+              "max_abs_row": 80,
+              "strict": false
+            },
+            "largest_error": {
+              "min_cos": 0.999545693,
+              "global_cos": 0.999925911,
+              "max_abs": 133.917969,
+              "mean_abs": 0.0797667056,
+              "rms": 0.673339188,
+              "native_norm": 29968.6973,
+              "ref_norm": 29991.6504,
+              "name": "prefill.vision.layer.23",
+              "elements": 294912,
+              "max_abs_row": 191,
+              "strict": false
+            },
+            "steps": 17,
+            "worst_score": {
+              "min_cos": 0.94960165,
+              "global_cos": 0.94960165,
+              "max_abs": 3.57243729,
+              "mean_abs": 0.633880496,
+              "rms": 0.769915938,
+              "native_norm": 1080.72388,
+              "ref_norm": 1206.3584,
+              "name": "generated.scores.11",
+              "elements": 248320,
+              "max_abs_row": 0,
+              "strict": false
+            },
+            "decision": {
+              "index": 11,
+              "reference": [
+                148740,
+                148469
+              ],
+              "original_margin": 10.788208,
+              "native": [
+                148740,
+                148469
+              ],
+              "native_margin": 10.4516964
+            },
+            "first_difference": null,
+            "max_score_abs": 3.70336962,
+            "greedy_ids_equal": true,
+            "different_ids": null,
+            "stop": 248046,
+            "threshold": 0.94,
+            "logit_gate_this_case": true,
+            "seconds": 421.952,
+            "peak_kib": 6693252
+          }
+        }
+      },
+      "source": {
+        "f32": {
+          "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+          "exact": false,
+          "nfc_characters": 27,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٣٠٧",
+            "٣"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "bf16": {
+          "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+          "exact": false,
+          "nfc_characters": 27,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٣٠٧",
+            "٣"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        }
+      }
+    }
+  },
+  "missing": []
+}

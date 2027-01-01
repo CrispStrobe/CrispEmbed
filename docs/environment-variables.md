@@ -645,7 +645,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-615 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+624 `CRISPEMBED_*` variables and 228 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -793,6 +793,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_GPU_PREF_CPU_LEGACY` | value | unset | value | tuning / config | `src/core/gpu_backend_pref.h` |  |
 | `CRISPEMBED_IMAGE_FORMAT` | value | unset | string | tuning / config | `src/core/image_out.h` |  |
 | `CRISPEMBED_INIT_BENCH` | on | off | bool | debug | `src/core/init_bench.h` | Shared value-parsed semantics (set and not "0" => on); see core/env_gate.h. |
+| `CRISPEMBED_KRAKEN_LINE_IMAGE` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` |  |
 | `CRISPEMBED_KV_ON_CPU` | on | off | bool | default-off experimental / opt-in | `src/core/kv_cache_opts.h` |  |
 | `CRISPEMBED_KV_QUANT` | value | unset | value | tuning / config | `src/core/kv_cache_opts.h` |  |
 | `CRISPEMBED_MARK_GENERATED` | value | unset | string | tuning / config | `src/core/provenance.h` |  |
@@ -897,6 +898,25 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_ESRGAN_BENCH` | on | off | bool | debug | `src/esrgan_sr.cpp` |  |
 | `CRISPEMBED_ESRGAN_GPU` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/esrgan_sr.cpp` |  |
 | `CRISPEMBED_ESRGAN_TILE` | value | unset | int | tuning / config | `src/esrgan_sr.cpp` |  |
+
+### eynollah_common
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_EYNOLLAH_WINOGRAD` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/eynollah_common.h` |  |
+
+### eynollah_ocr
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_EYNOLLAH_OCR` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/eynollah_ocr.cpp` |  |
+
+### eynollah_seg
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_EYNOLLAH_COLUMNS` | value | unset | int | tuning / config | `src/eynollah_seg.cpp` |  |
+| `CRISPEMBED_EYNOLLAH_SEG` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/eynollah_seg.cpp` |  |
 
 ### face_align
 
@@ -1064,8 +1084,8 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_JOSEV_BACKBONE` | on | off | bool | default-off experimental / opt-in | `src/josev2b_backbone.cpp`, `src/josev2b_composed.cpp`, `src/qwen35_decoder.cpp` |  |
 | `CRISPEMBED_JOSEV_QUANT` | on | off | bool | default-off experimental / opt-in | `src/josev2b_backbone.cpp`, `src/josev2b_composed.cpp`, `src/josev2b_text_frontend.cpp` |  |
-| `CRISPEMBED_QWEN35_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/josev2b_backbone.cpp` +26 | else |
-| `CRISPEMBED_QWEN35_QUANT` | on | off | bool | default-off experimental / opt-in | `src/josev2b_backbone.cpp`, `src/lighton4b_bf16_dequant_weights.h`, `src/lighton4b_native_context.h` +3 |  |
+| `CRISPEMBED_QWEN35_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/josev2b_backbone.cpp` +27 | else |
+| `CRISPEMBED_QWEN35_QUANT` | on | off | bool | default-off experimental / opt-in | `src/josev2b_backbone.cpp`, `src/lighton4b_bf16_dequant_weights.h`, `src/lighton4b_native_context.h` +4 |  |
 
 ### josev2b_composed
 
@@ -1091,6 +1111,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_BLLA_KRAKEN_ORDER` | on | off | bool | default-off experimental / opt-in | `src/kraken_blla.cpp` | The column order above stays the default for left-to-right pages. |
 | `CRISPEMBED_BLLA_MAX_HEIGHT` | value | unset | int | tuning / config | `src/kraken_blla.cpp` |  |
 | `CRISPEMBED_KRAKEN_BLLA` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/kraken_blla.cpp` |  |
 
@@ -1149,7 +1170,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_LIGHTON4B_BF16_QUANT_WEIGHTS` | on | off | bool | default-off experimental / opt-in | `src/lighton4b_bf16_dequant_weights.h`, `src/lighton4b_physical_f16_attention.h`, `src/lighton4b_physical_rope.h` +1 | else |
 | `CRISPEMBED_LIGHTON4B_NATIVE_CONTEXT` | on | off | bool | default-off experimental / opt-in | `src/lighton4b_bf16_dequant_weights.h`, `src/lighton4b_native_context.h`, `src/lighton4b_physical_native_ops.h` +1 |  |
-| `CRISPEMBED_LIGHTON4B_QUANT` | on | off | bool | default-off experimental / opt-in | `src/lighton4b_bf16_dequant_weights.h`, `src/lighton4b_model_owner.h`, `src/lighton4b_native_context.h` +3 | Converter stores all norms/biases in F32 in both F16 recipes. Frozen Q8/Q4 candidates protect every vision tensor as F32. |
+| `CRISPEMBED_LIGHTON4B_QUANT` | on | off | bool | default-off experimental / opt-in | `src/lighton4b_bf16_dequant_weights.h`, `src/lighton4b_model_owner.h`, `src/lighton4b_native_context.h` +4 | Converter stores all norms/biases in F32 in both F16 recipes. Frozen Q8/Q4 candidates protect every vision tensor as F32. |
 
 ### lighton4b_bf16_linear
 
@@ -1163,7 +1184,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_LIGHTON4B_DECODER_COMPOSE` | on | off | bool | default-off experimental / opt-in | `src/lighton4b_decoder_compose.h` |  |
 | `CRISPEMBED_LIGHTON4B_LINEAR_BLOCK` | on | off | bool | default-off experimental / opt-in | `src/lighton4b_decoder_compose.h`, `src/lighton4b_linear_block.h` |  |
-| `CRISPEMBED_QWEN35_GDN_GROUPED_HEADS` | on | off | bool | default-off experimental / opt-in | `src/lighton4b_decoder_compose.h`, `src/lighton4b_linear_block.h`, `src/qwen35_delta.cpp` +1 |  |
+| `CRISPEMBED_QWEN35_GDN_GROUPED_HEADS` | on | off | bool | default-off experimental / opt-in | `src/lighton4b_decoder_compose.h`, `src/lighton4b_linear_block.h`, `src/nuqta_ocr_native.cpp` +2 |  |
 
 ### lighton4b_gdn_out_q6_recipe
 
@@ -1671,12 +1692,14 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_PPOCRV6_BATCH_GRAPH` | on/value | off | string | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ppocrv6_ocr.cpp` | An explicit accept-override of 0 (diagnostic runs demanding the scalar reference) also disables the fused lane. |
 | `CRISPEMBED_PPOCRV6_BATCH_GRAPH_CPU_ONLY` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_BATCH_MAX` | value | unset | int | tuning / config | `src/ppocrv6_ocr.cpp` |  |
+| `CRISPEMBED_PPOCRV6_FAST_CPU` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_BENCH` | on | off | bool | debug | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_DEBUG` | on | off | bool | debug | `src/ppocrv6_ocr.cpp` | recognizer pools [H,W] with a 3x2 kernel and 3x2 stride. Swap the arguments here so graph pooling matches the CPU sequence contract. |
 | `CRISPEMBED_PPOCRV6_GRAPH_DEQUANT` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_F16` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_STOP` | value | unset | string | tuning / config | `src/ppocrv6_ocr.cpp` | graph after the backbone so [ppocrv6-graph-bench] attributes compute to backbone vs neck/decoder/head. CRISPEMBED_PPOCRV6_GRAPH_STOP=backbone. |
 | `CRISPEMBED_PPOCRV6_KRAKEN` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ppocrv6_ocr.cpp` |  |
+| `CRISPEMBED_PPOCRV6_KRAKEN_LANCZOS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_KRAKEN_PAD_X` | value | unset | int | tuning / config | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_NO_BATCH_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_NO_GRAPH` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ppocrv6_ocr.cpp` |  |
@@ -1907,6 +1930,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_TESSERACT_RECODE_BEAM_WIDTH` | value | unset | int | tuning / config | `src/tesseract_lstm.cpp` |  |
 | `CRISPEMBED_TESSERACT_RECODE_COMPOSE` | value | unset | value | tuning / config | `src/tesseract_lstm.cpp` | opt-in, preserved for Latin A/Bs). The old presence test treated ...COMPOSE=0 as ON — value-parse instead. |
 | `CRISPEMBED_TESSERACT_REUSE_SCRATCH` | on | off | bool | default-off experimental / opt-in | `src/tesseract_lstm.cpp` |  |
+| `CRISPEMBED_TESSERACT_RTL_ORDER` | on | off | bool | default-off experimental / opt-in | `src/tesseract_lstm.cpp` |  |
 
 ### tesseract_pageseg
 
@@ -2156,6 +2180,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `PIX2STRUCT_DUMP_ENC` | value | unset | value | debug | `src/pix2struct.cpp` | Parity tracing: dump the encoder output cache ([n_enc, hidden]) |
 | `PIX2STRUCT_DUMP_PATCHES` | value | unset | value | debug | `src/pix2struct.cpp` | Parity tracing: dump the packed patch tensor ([max_patches, 2+patch_flat]) |
 | `PIX2STRUCT_RAW_IDS` | on | off | bool | default-off experimental / opt-in | `src/pix2struct.cpp` |  |
+| `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` | value | unset | path | tuning / config | `examples/wasm-nlp/smoke.py` |  |
 | `POSFORMER_DUMP` | value | unset | value | debug | `src/posformer_ocr.cpp` | Dump encoder output if requested |
 | `POSFORMER_SCALAR_ENCODER` | on | off | bool | default-off experimental / opt-in | `src/posformer_ocr.cpp` |  |
 | `PPFNL_OCR_FORCE_CPU` | value | unset | int | tuning / config | `src/ppformulanet_l_ocr.cpp` | Prefer GPU backend when available |

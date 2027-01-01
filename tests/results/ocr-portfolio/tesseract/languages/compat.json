@@ -1,0 +1,18 @@
+[
+  {
+    "text": "Dzień dobry",
+    "truth": "Dzień dobry"
+  },
+  {
+    "text": "Łódź 2026",
+    "truth": "Łódź 2026"
+  },
+  {
+    "text": "Zażółć gęślą jaźń",
+    "truth": "Zażółć gęślą jaźń"
+  },
+  {
+    "text": "Numer faktury 123",
+    "truth": "Numer faktury 123"
+  }
+]

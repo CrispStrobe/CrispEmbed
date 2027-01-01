@@ -36,6 +36,15 @@ include non-alias weights and per-page scores. Only complete panels
 receive a mean. See the [runtime switches](#internvl25-2b-q8) before
 comparing the two InternVL files.
 
+### Experimental Arabic transcription
+
+[Nuqta 0.8B and 4B](../tests/results/ocr-portfolio/nuqta/experimental-downloads.md)
+have four pinned CPU downloads for explicit, bounded OCR. All four read
+the printed Arabic reference correctly. The [two-column form](../tests/results/ocr-portfolio/nuqta/4b/delivery-page/README.md)
+shows why exact token agreement alone cannot establish page quality.
+The original model flattened the eight lines, and the F16 native replay
+matched those decisions. Check layout and numbers against the input.
+
 ### Current defaults and historical results
 
 The 96-alias inventory and default scores below record the audit baseline.
@@ -459,6 +468,31 @@ indexing switch reduced vision cosine to 0.509773 and changed token 7.
 support keeping the current indexing default.
 
 ## Line recognition and forms
+
+The [additional language checks](../tests/results/ocr-portfolio/tesseract/languages/README.md)
+cover four synthetic lines each in Polish, Hebrew and Persian. The Polish F16
+and F32 packages are available by name. Opt-in ordering recovered 2/4 Hebrew and
+4/4 Persian lines at each precision. Neither reader got any of its
+seven [new synthetic lines](../tests/results/ocr-portfolio/tesseract/languages/README.md#native-confidence-and-unseen-lines)
+exactly right. Character scores stayed aligned. Both models remain
+unpublished. These lines are separate from the panel below.
+
+On [14 different strings at three sizes](../tests/results/ocr-portfolio/tesseract/languages/README.md#independent-text-size-check),
+reducing the side margins from 16 to 4 pixels improved exact readings
+from 6/42 to 24/42 at both precisions. All 18 renderings with punctuation
+or Latin letters still failed. Official Tesseract read 34/42 exactly.
+The subsequent [numeric separator replay](../tests/results/ocr-portfolio/tesseract/languages/README.md#numeric-separator-replay)
+raised 24/42 to 29/42 on those same narrow crops. The opt-in decoder
+preserves a single dot, colon or slash inside one number. One price
+still read `172.50` instead of `12.50`. Production cropping and
+automatic routing are unchanged.
+
+The opt-in decoder now reorders [digit-free Hebrew prose](../tests/results/ocr-portfolio/tesseract/languages/README.md#historical-hebrew-scans)
+with sentence punctuation and repeated internal spaces. On 49 lines
+from a second book, the first rule recovered 29 lines exactly. Extending
+the punctuation list after review recovered 30, compared with 38 for
+official Tesseract. Two lines left in visual order accounted for 102 of
+120 character errors. F16 and F32 agreed on all 65 real scans.
 
 The [12-language comparison](../tests/results/ocr-portfolio/lines.json)
 used one rendered line per language and a fresh conversion from

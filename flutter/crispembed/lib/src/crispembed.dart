@@ -4215,6 +4215,9 @@ const int crispOcrEngineMuharaf = 31;
 /// HeOCR 48 px CRNN Hebrew print line readers (CRISPEMBED_HEOCR_CRNN_OCR=1, DBNet + line GGUF).
 const int crispOcrEngineHeocrCrnn = 32;
 
+/// Eynollah historical print, explicit line and recognition models.
+const int crispOcrEngineEynollah = 33;
+
 /// Stage selection for the native explicit builder (cleanup disabled).
 class CrispOcrStageSpec {
   final int engine, sourceType, maxTokens, minChars;

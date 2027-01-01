@@ -1,0 +1,54 @@
+{
+  "tesseract-pol-missing": {
+    "exit": 1,
+    "text": ""
+  },
+  "tesseract-pol-download": {
+    "exit": 0,
+    "text": "Dzień dobry"
+  },
+  "tesseract-pol-offline0": {
+    "exit": 0,
+    "text": "Dzień dobry"
+  },
+  "tesseract-pol-offline1": {
+    "exit": 0,
+    "text": "Łódź 2026"
+  },
+  "tesseract-pol-offline2": {
+    "exit": 0,
+    "text": "Zażółć gęślą jaźń"
+  },
+  "tesseract-pol-offline3": {
+    "exit": 0,
+    "text": "Numer faktury 123"
+  },
+  "tesseract-pol-f32-missing": {
+    "exit": 1,
+    "text": ""
+  },
+  "tesseract-pol-f32-download": {
+    "exit": 0,
+    "text": "Dzień dobry"
+  },
+  "tesseract-pol-f32-offline0": {
+    "exit": 0,
+    "text": "Dzień dobry"
+  },
+  "tesseract-pol-f32-offline1": {
+    "exit": 0,
+    "text": "Łódź 2026"
+  },
+  "tesseract-pol-f32-offline2": {
+    "exit": 0,
+    "text": "Zażółć gęślą jaźń"
+  },
+  "tesseract-pol-f32-offline3": {
+    "exit": 0,
+    "text": "Numer faktury 123"
+  },
+  "tesseract-pol-mismatch": {
+    "exit": 1,
+    "text": ""
+  }
+}

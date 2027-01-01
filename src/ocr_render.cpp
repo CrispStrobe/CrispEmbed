@@ -180,6 +180,13 @@ static std::string xml_escape(const char * s) {
     return out;
 }
 
+namespace page_xml { // see page_xml.h
+std::string escape(const char * text);
+std::string escape(const char * text) {
+    return xml_escape(text);
+}
+} // namespace page_xml
+
 static double bounded_confidence(float value) {
     return std::isfinite(value) ? std::max(0.0, std::min(1.0, double(value))) : 0.0;
 }

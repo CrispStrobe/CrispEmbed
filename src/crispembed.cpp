@@ -5186,6 +5186,9 @@ extern "C" int crispembed_colbert_score_batch(const float * query_vecs, int n_qu
 #include "granite_vision_ocr.h"
 #include "lightonocr.h"
 #include "qwen35_ocr.h"
+#ifndef __EMSCRIPTEN__
+#include "nuqta_ocr_native.h"
+#endif
 #include "qwen35_xiaomi0.h"
 #include "minicpm_ocr.h"
 #include "deepseek_ocr2.h"
@@ -5244,6 +5247,7 @@ enum ocr_model_type {
     OCR_MODEL_PPOCRV6,
     OCR_MODEL_LFM2_VL,
     OCR_MODEL_QWEN35_OCR,
+    OCR_MODEL_NUQTA,
     OCR_MODEL_MINICPM_OCR,
     OCR_MODEL_OXR,
     OCR_MODEL_WARAQA,
@@ -5289,6 +5293,7 @@ static ocr_model_type detect_arch(const char * path, bool & unqualified_4b) {
     if (arch == "tesseract_lstm") return OCR_MODEL_TESSERACT_LSTM;
     if (arch == "granite_vision") return OCR_MODEL_GRANITE_VISION;
     if (arch == "qwen35_ocr") return OCR_MODEL_QWEN35_OCR;
+    if (arch == "nuqta_ocr_probe") return OCR_MODEL_NUQTA;
     // Experimental, default-off (CRISPEMBED_MINICPM_OCR, see minicpm_ocr.h).
     if (arch == "minicpm_ocr") return OCR_MODEL_MINICPM_OCR;
     if (arch == "lightonocr") return OCR_MODEL_LIGHTONOCR;
@@ -5375,6 +5380,13 @@ extern "C" void * crispembed_ocr_model_init(const char * path, int n_threads) {
         break;
     case OCR_MODEL_QWEN35_OCR:
         inner = qwen35_ocr_init(path, n_threads);
+        break;
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        inner = nuqta_ocr_native_init(path, n_threads);
+#else
+        fprintf(stderr, "Nuqta native OCR is unavailable in the WASM build\n");
+#endif
         break;
     case OCR_MODEL_MINICPM_OCR:
         inner = minicpm_ocr_init(path, n_threads);
@@ -5482,6 +5494,11 @@ extern "C" void crispembed_ocr_model_free(void * ctx) {
     case OCR_MODEL_QWEN35_OCR:
         qwen35_ocr_free((qwen35_ocr_context *)u->ctx);
         break;
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        nuqta_ocr_native_free((nuqta_ocr_native_context *)u->ctx);
+#endif
+        break;
     case OCR_MODEL_MINICPM_OCR:
         minicpm_ocr_free((minicpm_ocr_context *)u->ctx);
         break;
@@ -5538,6 +5555,9 @@ extern "C" const char * crispembed_ocr_model_last_error(const void * ctx) {
     if (!ctx) return "";
     const auto * u = (const ocr_model *)ctx;
     if (u->type == OCR_MODEL_QWEN35_OCR) return qwen35_ocr_last_error((const qwen35_ocr_context *)u->ctx);
+#ifndef __EMSCRIPTEN__
+    if (u->type == OCR_MODEL_NUQTA) return nuqta_ocr_native_last_error((const nuqta_ocr_native_context *)u->ctx);
+#endif
     return "";
 }
 
@@ -5591,6 +5611,12 @@ extern "C" const char * crispembed_ocr_model_recognize(void * ctx, const uint8_t
                                         u->prompt.empty() ? nullptr : u->prompt.c_str(), ol);
     case OCR_MODEL_MINICPM_OCR:
         return minicpm_ocr_recognize_raw((minicpm_ocr_context *)u->ctx, px, w, h, ch, ol);
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        return nuqta_ocr_native_recognize_raw((nuqta_ocr_native_context *)u->ctx, px, w, h, ch, ol);
+#else
+        return nullptr;
+#endif
     case OCR_MODEL_LIGHTONOCR:
         return lightonocr_recognize_raw((lightonocr_context *)u->ctx, px, w, h, ch, ol);
     case OCR_MODEL_DEEPSEEK_OCR2:
@@ -5685,6 +5711,12 @@ extern "C" const char * crispembed_ocr_model_recognize_gray(void * ctx, const fl
         }
         return qwen35_ocr_recognize_raw(c, gray.data(), w, h, 1, u->prompt.empty() ? nullptr : u->prompt.c_str(), ol);
     }
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        return nuqta_ocr_native_recognize_gray((nuqta_ocr_native_context *)u->ctx, px, w, h, ol);
+#else
+        return nullptr;
+#endif
     case OCR_MODEL_MINICPM_OCR: {
         auto * c = (minicpm_ocr_context *)u->ctx;
         if (!px || w < 1 || h < 1 || w > 16384 || h > 16384 || int64_t(w) * h > 16777216)
@@ -5818,6 +5850,10 @@ extern "C" const float * crispembed_ocr_model_confidences(const void * ctx, int 
         return granite_vision_confidences((const granite_vision_context *)u->ctx, n_tokens);
     case OCR_MODEL_QWEN35_OCR:
         return qwen35_ocr_confidences((const qwen35_ocr_context *)u->ctx, n_tokens);
+#ifndef __EMSCRIPTEN__
+    case OCR_MODEL_NUQTA:
+        return nuqta_ocr_native_confidences((const nuqta_ocr_native_context *)u->ctx, n_tokens);
+#endif
     case OCR_MODEL_MINICPM_OCR:
         return minicpm_ocr_confidences((const minicpm_ocr_context *)u->ctx, n_tokens);
     case OCR_MODEL_LIGHTONOCR:
@@ -5877,6 +5913,11 @@ extern "C" void crispembed_ocr_model_set_max_tokens(void * ctx, int max_tokens) 
     case OCR_MODEL_MINICPM_OCR:
         minicpm_ocr_set_max_tokens((minicpm_ocr_context *)u->ctx, max_tokens > 0 ? max_tokens : 1024);
         break;
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        nuqta_ocr_native_set_max_tokens((nuqta_ocr_native_context *)u->ctx, max_tokens);
+#endif
+        break;
     case OCR_MODEL_LIGHTONOCR:
         lightonocr_set_max_tokens((lightonocr_context *)u->ctx, max_tokens);
         break;
@@ -5925,6 +5966,12 @@ extern "C" int crispembed_ocr_model_get_max_tokens(const void * ctx) {
         return qwen35_ocr_get_max_tokens((const qwen35_ocr_context *)u->ctx);
     case OCR_MODEL_MINICPM_OCR:
         return minicpm_ocr_get_max_tokens((const minicpm_ocr_context *)u->ctx);
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        return nuqta_ocr_native_get_max_tokens((const nuqta_ocr_native_context *)u->ctx);
+#else
+        return 0;
+#endif
     case OCR_MODEL_LIGHTONOCR:
         return lightonocr_get_max_tokens((const lightonocr_context *)u->ctx);
     case OCR_MODEL_SMOLDOCLING:
@@ -6022,6 +6069,8 @@ extern "C" int crispembed_ocr_model_set_prompt(void * ctx, const char * prompt) 
     case OCR_MODEL_MINICPM_OCR:
         // Task prompt ("Text Recognition:", "Table Recognition:", ...); reset = default.
         return minicpm_ocr_set_prompt((minicpm_ocr_context *)u->ctx, reset ? nullptr : prompt);
+    case OCR_MODEL_NUQTA:
+        return reset ? 1 : 0;
     default:
         // Formula/line recognizers have no text prompt, and the remaining
         // document VLMs (GOT, GLM-OCR, LightOnOCR, DeepSeek-OCR2, SmolDocling,
@@ -6221,6 +6270,7 @@ extern "C" void crispembed_free(crispembed_context * ctx) {
 #include "ocr_pipeline.h"
 #include "ocr_pipeline_pool.h"
 #include "ocr_orchestrator.h"
+#include "page_xml.h"
 #include "ocr_review.h"
 #include <limits>
 #include "layout_detect.h"
@@ -6369,6 +6419,7 @@ struct ocr_pipeline_orch_wrapper {
     std::string full_text;
     std::string markdown;
     std::string review_json;
+    std::string page_xml;
     bool has_run = false;
     bool punctuation_configured = false;
     void * punct = nullptr; // optional post-OCR punctuation/spacing restorer
@@ -6583,6 +6634,20 @@ extern "C" const char * crispembed_ocr_pipeline_markdown(void * ctx, int * out_l
     return w->markdown.empty() ? nullptr : w->markdown.c_str();
 }
 
+extern "C" const char * crispembed_ocr_pipeline_page_xml(void * ctx, const char * image_name, int * out_len) {
+    if (out_len) *out_len = 0;
+    auto * w = (ocr_pipeline_orch_wrapper *)ctx;
+    if (!w || !w->has_run) return nullptr;
+    try {
+        w->page_xml = page_xml::render(w->last, image_name ? image_name : "");
+    } catch (...) {
+        w->page_xml.clear(); // must not cross the C ABI
+    }
+    if (w->page_xml.empty() || w->page_xml.size() > (size_t)std::numeric_limits<int>::max()) return nullptr;
+    if (out_len) *out_len = (int)w->page_xml.size();
+    return w->page_xml.c_str();
+}
+
 extern "C" const char * crispembed_ocr_pipeline_review_json(void * ctx, int * out_len) {
     if (out_len) *out_len = 0;
     if (!ctx) return nullptr;
@@ -6675,6 +6740,8 @@ static ocr_orchestrator::engine map_engine(int e) {
         return E::muharaf;
     case 32:
         return E::heocr_crnn;
+    case 33:
+        return E::eynollah;
     default:
         return E::dbnet_trocr;
     }
@@ -7062,6 +7129,10 @@ extern "C" const char * crispembed_blla_segment(crispembed_blla_context * ctx, c
     return kraken_blla_segment(ctx->inner, pixels, width, height, channels, baseline_threshold, region_threshold);
 }
 
+extern "C" void crispembed_blla_set_right_to_left(crispembed_blla_context * ctx, int right_to_left) {
+    if (ctx) kraken_blla_set_right_to_left(ctx->inner, right_to_left);
+}
+
 extern "C" const float * crispembed_blla_heatmap(const crispembed_blla_context * ctx, int * out_c, int * out_h,
                                                  int * out_w) {
     if (!ctx || !ctx->inner) {
@@ -7076,6 +7147,41 @@ extern "C" const float * crispembed_blla_heatmap(const crispembed_blla_context *
 extern "C" const char * crispembed_blla_last_error(const crispembed_blla_context * ctx) {
     if (!ctx || !ctx->inner) return "null context";
     return kraken_blla_last_error(ctx->inner);
+}
+
+#include "kraken_line_image.h"
+
+extern "C" uint8_t * crispembed_line_image(const uint8_t * pixels, int width, int height, int channels,
+                                           const float * baseline_xy, int n_baseline, const float * boundary_xy,
+                                           int n_boundary, int * out_width, int * out_height) {
+    if (out_width) *out_width = 0;
+    if (out_height) *out_height = 0;
+    if (!baseline_xy || !boundary_xy || n_baseline < 2 || n_boundary < 3) return nullptr;
+    if (core_env::explicitly_off("CRISPEMBED_KRAKEN_LINE_IMAGE")) return nullptr;
+    auto points = [](const float * xy, int n) {
+        std::vector<kraken_line_image::point> out((size_t)n);
+        auto coord = [](float v) { return std::isfinite(v) ? (int)std::clamp(v, -1.0e6f, 1.0e6f) : 0; };
+        for (int i = 0; i < n; ++i) out[(size_t)i] = { coord(xy[2 * i]), coord(xy[2 * i + 1]) };
+        return out;
+    };
+    try {
+        int w = 0, h = 0;
+        const auto line = kraken_line_image::extract(pixels, width, height, channels, points(baseline_xy, n_baseline),
+                                                     points(boundary_xy, n_boundary), &w, &h);
+        if (line.empty()) return nullptr;
+        auto * out = (uint8_t *)std::malloc(line.size());
+        if (!out) return nullptr;
+        std::memcpy(out, line.data(), line.size());
+        if (out_width) *out_width = w;
+        if (out_height) *out_height = h;
+        return out;
+    } catch (const std::bad_alloc &) {
+        return nullptr;
+    }
+}
+
+extern "C" void crispembed_line_image_free(uint8_t * pixels) {
+    std::free(pixels);
 }
 
 // ---------------------------------------------------------------------------

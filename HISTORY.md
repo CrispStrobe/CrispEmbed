@@ -1,3 +1,22 @@
+## OCR integration — 1 January 2027
+
+Combined [Nuqta and Polish Tesseract](https://github.com/CrispStrobe/CrispEmbed/pull/389),
+[Hebrew and Persian line order](https://github.com/CrispStrobe/CrispEmbed/pull/401)
+and [Eynollah, Kraken and PAGE XML](https://github.com/CrispStrobe/CrispEmbed/pull/391)
+on ggml `1954f130d`. Engine 28 remains Waraqa. Eynollah uses selector 33
+with two explicit models. Nuqta uses unified stage 14. The RTL switch
+remains off by default. No model or consumer release was published here.
+
+At `2276fccdf` the [hosted build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/53164327588)
+includes model-free checks for PAGE XML, Kraken crops and RTL ordering.
+The [first build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/53164000675)
+exposed a missing dependency rule for the selector check and was superseded.
+The 85 workflow-selection checks passed after updating all path filters.
+Focused Python checks passed 130 cases across OCR and selector wiring.
+The optional OCR-D integration and PDF replay need additional dependencies.
+C++17 syntax checks covered the dispatcher, orchestrator, CLI, server,
+BLLA, Nuqta and both Eynollah engines. No fresh model inference was run.
+
 ## Arabic literal component POS and joint training
 
 Arabic v3 JSON now supplies POS labels for literal clitic splits through
@@ -28,6 +47,34 @@ F16 POS matrices recover all but one F32 decision across 28,012
 development labels. With the fixed splitter chooser, F16 adds two
 correct PADT tags and one PUD tag over Q8. Its PADT score is 94.94%.
 [Precision sweep and held-out comparisons](docs/validation/nlp/arabic-pos-precision/README.md)
+
+## Hebrew and Persian Tesseract line order
+
+The [frozen visual transcripts](tests/results/ocr-portfolio/tesseract/languages/README.md#separate-direction-from-character-mistakes)
+recover four Persian and two Hebrew lines out of four per language in a
+Python replay at both precisions. Two Hebrew lines retain spurious
+punctuation. The [native replay](tests/results/ocr-portfolio/tesseract/languages/README.md#native-replay-results)
+reproduced both counts with unchanged Polish output and all 648 numerical
+stage comparisons passing. The raw F16 Hebrew colon mismatch remains. The [native confidence check](tests/results/ocr-portfolio/tesseract/languages/README.md#native-confidence-and-unseen-lines)
+preserved 493 scores. Neither model recovered any of seven new lines
+per language at either precision. Both remain unpublished.
+
+On [14 different strings at three sizes](tests/results/ocr-portfolio/tesseract/languages/README.md#independent-text-size-check),
+reducing the side margins from 16 to 4 pixels improved exact readings
+from 6/42 to 24/42 at both precisions. All 18 renderings with punctuation
+or Latin letters still failed. Official Tesseract read 34/42 exactly.
+The subsequent [numeric separator replay](tests/results/ocr-portfolio/tesseract/languages/README.md#numeric-separator-replay)
+raised 24/42 to 29/42 on those same narrow crops. The opt-in decoder
+preserves a single dot, colon or slash inside one number. One price
+still read `172.50` instead of `12.50`. Production cropping and
+automatic routing are unchanged.
+
+The opt-in decoder now reorders [digit-free Hebrew prose](tests/results/ocr-portfolio/tesseract/languages/README.md#historical-hebrew-scans)
+with sentence punctuation and repeated internal spaces. On 49 lines
+from a second book, the first rule recovered 29 lines exactly. Extending
+the punctuation list after review recovered 30, compared with 38 for
+official Tesseract. Two lines left in visual order accounted for 102 of
+120 character errors. F16 and F32 agreed on all 65 real scans.
 
 ## Contextual Arabic POS reranking
 
@@ -146,6 +193,13 @@ The 31-book fit adds 37,829 morphology labels. Across 12,037 pointed words from 
 
 The optional 31-book Hebrew model with a STEPBible name dictionary reaches 93.69% pointed POS agreement on five held-out books and 95.58% on overlap-screened Judges and Malachi. It keeps all POS tensors byte-identical to the Q8 release. [Benchmark and data credits](docs/validation/nlp/hebrew-names/README.md)
 
+## Polish Tesseract line recognition
+
+[Polish, Hebrew and Persian line checks](tests/results/ocr-portfolio/tesseract/languages/README.md)
+qualified Polish F16 and F32 on four synthetic lines. Use `tesseract-pol`
+or `tesseract-pol-f32`. Hebrew and Persian returned visual order.
+The attempted Q8 and Q4 exports retained F32 matrices and were withheld.
+
 ## Cantillation in Biblical Hebrew
 
 The [31-book Hebrew comparison](docs/validation/nlp/hebrew-library/README.md#cantillated-text) gains 21 correct tags on Jonah and 220 on Esther by ignoring cantillation in the POS input. The native check reproduces the pointed control at all 5,028 original word spans across three books.
@@ -224,6 +278,302 @@ Six archived high-precision GGUFs reproduce byte for byte. Composing their F16 a
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
 
+## Unified Nuqta stage and confidence checks — 29 December 2026
+
+The [native regression](tests/test_nuqta_ocr_native.py) checks for six
+probabilities through EOS on the printed Arabic line, including recovery
+after an invalid cap and a failed first stage. Previously a successful
+Nuqta read returned zero confidence through the model API and the
+orchestrator substituted 1.0. The unified stage now checks its model
+path and resets previous overrides when returning to defaults. The
+[registry test](tests/test_nuqta_ocr_registry.py) compares both files for
+each alias against the publication record. [Both primary models](tests/results/ocr-portfolio/nuqta/native-review.json)
+passed the shared-library replay. The 0.8B CLI reported distinct errors
+for a cap above 256 and a decode truncated before EOS.
+
+## Experimental native Nuqta packages and aliases — 28 December 2026
+
+The [native download receipt](tests/results/ocr-portfolio/nuqta/experimental-downloads.md)
+records four published Q4_K variants across Nuqta 0.8B and 4B.
+CrispEmbed's unified CPU OCR route installs the exact tokenizer for each
+size. All four aliases downloaded their pinned files and reproduced the
+printed Arabic reference. Both primary aliases replayed offline. The
+same CLI rejected a disabled runtime and missing or wrong tokenizers.
+
+## Nuqta 4B two-column page holdout — 28 December 2026
+
+The [independent printed form](tests/results/ocr-portfolio/nuqta/4b/delivery-page/README.md)
+returned identical text in the published 0.8B and 4B readers at both
+resolutions. All five label–number pairs survived in row-first order.
+Line formatting was lost. The 4B published reader took 1127 seconds
+on the full-resolution form versus 306 seconds for 0.8B on the same
+one-thread worker. On the bounded whole page, precise normalization
+reduced calibrated F16 failures from 70 to 16. Both settings matched
+all 38 original token decisions. The new holdout leaves the native
+parity and compact recipe gates open.
+
+## Nuqta 4B vision layer 23 isolation — 28 December 2026
+
+The [matched-input replay](tests/results/ocr-portfolio/nuqta/4b/vision23.md)
+covered eight operators and reproduced the ordinary last-block output
+bit for bit. F32 storage and precise attention on their own left both
+calibrated failures. Precise normalization on the same F16 weights
+cleared both. The full PNG-to-text reruns matched all 46 original
+decisions through EOS with zero calibrated failures in 696 comparisons.
+Both strict failures remained at layer 23. The room-card line breaks
+were still lost and final score errors increased slightly on both crops.
+
+## Nuqta 4B invoice and room decoder replay — 28 December 2026
+
+The [eight additional native runs](tests/results/ocr-portfolio/nuqta/4b/full-decoder.md#invoice-and-room-card-results)
+matched all original decisions. F16 had one calibrated vision layer
+23 failure per image. The single-matrix position override added
+2,211,840 bytes and cleared two quantized failures per image.
+Tensor readback found 744 unchanged payloads. The mixed attention
+and QKV recipe improved score cosine more. The invoice stayed exact
+and the room-card transcript retained the original line-break losses.
+
+## Arabic runtime panel — 28 December 2026
+
+The fixed Arabic panel covers two historical scan excerpts, a receipt
+and a table. Each engine also read the separate left and right
+columns. The aggregate counts the four non-overlapping inputs. The released Nuqta pairs preserved the ordered numeric fields
+on both forms and flattened the line breaks. The 4B worker took
+364.5 seconds and the 0.8B worker 91.5 for the four non-overlapping
+cases. The PP-OCRv6 detector with CrispEmbed Tesseract gave eight
+lines on the combined columns and 164 edits in 198 characters.
+PaddleOCR-VL had 745 edits on the combined columns and 143 with
+annotated column separation. Waraqa preserved the receipt's fields
+and lines and returned empty text on the prose excerpt. The
+CrispSorter measurements retain per-case text, timings, image hashes
+and failed reads.
+
+## Nuqta 0.8B purchase order attention replay — 28 December 2026
+
+The [paired F32 replay](tests/results/ocr-portfolio/nuqta/08b/pages.md#purchase-order-attention-replay)
+reproduced the six calibrated purchase-order failures. The existing
+precise-attention switch cleared them and kept the receipt within
+calibrated limits. Both receipt final norms crossed the strict limit.
+The combined interpolation, norm and attention switches kept the
+six order failures. All twelve runs matched the original IDs.
+Independent CPU and page checks remain open.
+
+## Nuqta 4B full native printed-line replay — 28 December 2026
+
+NUQ-08 at `422ce750c` ran the
+[full decoder](tests/results/ocr-portfolio/nuqta/4b/full-decoder.md)
+on the printed line. The isolated head uses vocabulary row views
+to fit the existing projection limit. Five native variants reproduced
+all six decisions through EOS. F32 and F16 passed calibrated checks.
+The three quantized builds each had 299 calibrated failures.
+The additional attention and QKV precision improved the Q4_K minimum
+score cosine by 0.004903 and added 213,647,360 bytes. The transcript
+stayed the same. Original BF16 and F32 captures agree on the invoice
+and on a room card that lost both line breaks.
+
+## Nuqta 0.8B PDF controls and separate line reads — 27 December 2026
+
+NUQ-08 froze [four small PDFium pages](tests/results/ocr-portfolio/nuqta/08b/pages.md)
+at `49efd2824`. All 12 full native runs at `e18e8504d` matched the source
+through EOS. The 1 MiB Q8 output override reduced negative layer 1 rows
+from 2,260 to 1,158 but lowered minimum score cosine and corrected no text.
+Six calibrated F32 failures remained on the purchase order. All whole-page
+readers preserved the numbers and lost all eight line breaks. An explicit
+instruction had no effect. In follow-up tests at `7639aac27`, both the
+original BF16 model and standalone mixed reader recovered all 12 lines
+when reading strips separately. Native wall time rose 42%. Keep this
+limited to diagnostics pending independent layout tests.
+
+## Nuqta 0.8B prefill and layer 0 output projection — 27 December 2026
+
+NUQ-08 at `e30f94bbe` compared [30 prefill traces](tests/results/ocr-portfolio/nuqta/08b/prefill.md).
+Raising the layer 0 linear attention output matrix to Q8_0 added 1 MiB
+and lowered layer 1 prefill state RMS by 36–38% on the three crops.
+In the full probe at `e18e8504d`, layer 1 negative rows fell from 1,120
+to 520 with Q8_0 layer 1 QKV. Keeping Q4_K there saved 3 MiB and gave
+the best minimum score across the panel. Both output projection trials
+lowered the invoice minimum. Higher precision for the small A and B
+projections improved isolated measurements with little effect on full
+state RMS. All twelve full runs matched the original IDs, including
+the marked-line error. No precision recipe or release change.
+
+## Nuqta 0.8B layer 1 interventions and vision propagation — 27 December 2026
+
+NUQ-08 at `4716762b2` replayed [eight input and cache combinations](tests/results/ocr-portfolio/nuqta/08b/cross.md)
+at 51 continuation steps per variant. Replacing only the incoming recurrent
+state with the original roughly halved RMS error. Replacing only convolution
+history reduced negative rows by 44–46% overall. All 522 F32 cross checks
+passed and all 1,566 mixed checks failed strict limits. All 12 complete
+decodes matched prior native histories and original IDs. Four ordinary
+calibrated failures remained on these three F32 crops.
+
+The [vision replay](tests/results/ocr-portfolio/nuqta/08b/propagation.md)
+at `d985d021f` carried the native block 0 outputs through original
+generation. Cascade normalization and precise attention both lowered
+block 11 peak error on two crops and raised it on the invoice. Merger
+peak error rose on all three crops, and all nine generations kept the
+original IDs. Defaults and registration remain unchanged.
+
+## Nuqta 4B original and 0.8B operator comparisons — 27 December 2026
+
+NUQ-08 at `c5da8d9bb` checked the [4B printed line](tests/results/ocr-portfolio/nuqta/4b/printed.md).
+Both original precisions read it exactly. All 24 native grouped recurrent
+layers passed with original and native prefill caches on original projection
+outputs. The test stops before end-to-end native generation.
+
+The [0.8B operator trials](tests/results/ocr-portfolio/nuqta/08b/operators.md)
+at `2272e14c0` found lower vision block 0 error with precise attention on
+all three inputs. Q8 and F16 for layer 1 recurrent QKV removed negative
+rows in isolation. Across 51 continuation steps the full graph retained
+1,120 and 1,122 such rows, down from 1,353. Both reduced the minimum
+score cosine on two crops. All nine runs preserved the original text
+including a substitution. No precision default or registration changed.
+
+## Nuqta 0.8B recurrent histories and patch arithmetic — 27 December 2026
+
+NUQ-08 at `047070f22` compares [three cache layers through EOS](tests/results/ocr-portfolio/nuqta/08b/history.md).
+The F16 matrix reduced layer 0 negative rows from 1,084 to 28 over 139
+continuation steps. All 15 runs matched the original IDs. Both originals
+and every native variant missed one letter and a line break. Six calibrated
+F32 vision failures remained. All mixed histories missed strict F32 limits.
+The [patch control](tests/results/ocr-portfolio/nuqta/08b/patch.md)
+at `e833341be` found smaller native errors against float64 than in the
+original on two crops. Higher precision alone left the peak difference
+with the original unchanged. No release or precision default changed.
+
+## Nuqta 0.8B original CPU replay and recurrent precision — 27 December 2026
+
+NUQ-08 at `6c43e601c` and `e5d498175` adds [vision boundary replay and
+CPU comparisons](tests/results/ocr-portfolio/nuqta/08b/isolation.md).
+Replaying native layer 10 through the original last block reproduced
+nearly the full peak error on both problem crops. Calibration varied
+between CPU captures. The two combined vision switches improved one
+crop and worsened another. Preserving the first recurrent QKV matrix
+at F16 cost 8.625 MiB and cut negative rows from 47 to 2 across four
+first-step snapshots. The minimum score cosine improved on three crops
+and fell on the invoice. All 14 runs preserved text. No defaults changed.
+
+## Nuqta 0.8B native PNG and tokenizer controls — 27 December 2026
+
+NUQ-08 at `1996b3aaa` adds [file-to-text controls](tests/results/ocr-portfolio/nuqta/08b/panel.md)
+with a pinned native tokenizer. All 20 comparisons matched the original
+through EOS. Four independent reads matched the diagnostic. Both paths
+confused ث and ت on one crop. Q8 attention raised the minimum score
+cosine across three additional crops from 0.964323 to 0.970044 for
+28 MiB more. Some recurrent cache rows had negative cosine. F32 vision
+exceeded calibration on two crops. Cascade normalization resolved one
+and left three failures on the other. The probe remains isolated.
+
+## Nuqta 0.8B original capture and portable CPU comparison — 27 December 2026
+
+NUQ-08 at `4baec1eb2` adds [offline replay commands and an invoice
+control](tests/results/ocr-portfolio/nuqta/08b/invoice.md). Original BF16
+and F32 and all ten native runs produced the same 29 IDs through EOS.
+The F32 and F16 native controls passed the existing calibrated comparisons
+with four strict failures each in vision block 11. Q4_K's worst score
+cosine rose from 0.967956 to 0.979664 when 32 full-attention projections
+were stored at Q8_0. The recurrent QKV trial fell to 0.962945. No
+precision or application default changed. The probe consumes prepared RGB
+and original prompt IDs. Native tokenization, page quality and the 4B
+original remain open.
+
+## Nuqta split GGUF native worker — 27 December 2026
+
+NUQ-08 at `5436b0d44` adds a separate C++17 reader linked to the
+[llama.cpp b13729](https://github.com/ggml-org/llama.cpp/releases/tag/b13729)
+CPU libraries. It uses mtmd for vision and llama.cpp for the causal
+decoder. No shared ggml loader, registry, build target or release pin
+changed. The [small](tests/results/ocr-portfolio/nuqta/08b/native-cpu.json)
+and [large](tests/results/ocr-portfolio/nuqta/4b/native-cpu.json) receipts
+record the exact Q4_K_M and F16 pairs and two synthetic controls. Both
+sizes matched the pinned llama-server reference after trimming surrounding
+whitespace. Both preserved the invoice, lost the sample's line breaks and
+substituted one letter. A full-size Misraj page exceeded the 600-second
+reference timeout for 4B. See the [page measurements](tests/results/ocr-portfolio/nuqta/document-cpu.json)
+for completed outputs and failures. The same upstream backend drives both
+reference and worker. Original BF16 parity, CUDA and release readiness are
+unverified.
+
+Use verified b13729 headers and shared libraries. Run the following in a
+trusted installation with Python 3.11+ for the optional downloader and
+Pillow for the reference. The raw RGB file must contain exactly three
+bytes per pixel from the prepared image. The low-level C++ CLI checks
+structure. The caller must verify digests first. The desktop adapter
+verifies the model pair on every invocation.
+
+```sh
+python3 tests/test_nuqta_ocr_reference.py
+sh tools/nuqta_ocr_build.sh "$LLAMA_SOURCE" "$BIN"
+python3 tools/nuqta_ocr_fetch.py 4b "$MODELS"
+python3 tools/nuqta_ocr_reference.py page.png --variant 4b --models "$MODELS" --server "$BIN/llama-server"
+"$BIN/nuqta-ocr" 4b "$MODELS/nuqta-ocr-4b-Q4_K_M.gguf" \
+  "$MODELS/nuqta-ocr-4b-mmproj-f16.gguf" page.rgb "$WIDTH" "$HEIGHT" cpu
+```
+
+Use `08b` and filenames containing `0.8b` for the smaller pair. Pass the
+decoder and projector by name. An early test used a locale-dependent glob
+that reversed their order and failed the decoder check. With explicit
+arguments both profile tests and their malformed metadata controls passed.
+The native input uses an 8192-token context, greedy sampling, one image,
+no thinking and a hard stop after 4096 generated tokens. Missing EOS,
+invalid UTF-8 at the adapter and empty results fail closed.
+
+The eight fixed training-split pages at 2.4 MP returned 8/8
+complete 0.8B outputs with 2932 character edits. The 4B worker
+timed out on 8/8 pages on the shared CPU under the 600-second
+desktop limit. See the receipt for reference hashes, input geometry and
+the smaller diagnostic. These figures are specific to this workload.
+
+On the two shortest references, set `profile.PIXELS = 400000` in the
+reference process before calling `recognize` on the original PIL image.
+The compact row 25 matched the pinned server for both sizes. On row 150
+both default server transcripts differed from native on identical pixels.
+An instrumented 0.8B replay and verbose server token log agreed on the
+first 125 decoded IDs. The next ID was 17 in the worker and 21 on the
+server. The worker's top-two gap was 0.0090694. The resulting transcripts
+differed by 12 edits and disagreed on numeric fields. The server split the
+last four prompt tokens to checkpoint at token 450 of 454. Repeating the
+server comparison with `--ctx-checkpoints 0` matched the native transcript
+for both sizes. The diagnostic switch `--no-checkpoints` at `b30947f9c`
+selects that replay. Keep the default server control. Do not treat either
+setting as ground truth or assume parity with the original networks.
+
+## Nuqta 0.8B split GGUF reference — 27 December 2026
+
+NUQ-08 at `c032996306`. The [smoke receipt](tests/results/ocr-portfolio/nuqta/08b/gguf-smoke.json)
+records the [model and projector](https://huggingface.co/SalahALHaismawi/Nuqta-Arabic-OCR-0.8B-GGUF/tree/65f1372ac46f891145b453606af0659fd87e5913),
+source and input hashes. The native profile validates metadata, the non-periodic
+attention map and principal tensor shapes. The 27th block is NextN. Exclude it
+from the 26 decoder layers. Swapping the pair, changing the projector width,
+or replacing the layer map with a periodic, truncated or scalar value failed
+as expected. C++17 used the pinned ggml headers and llama.cpp b13729's
+libggml-base for this standalone check.
+
+The [reference runner](tools/nuqta_ocr_reference.py) uses the upstream model
+through a local llama-server socket. Nine sizing cases matched
+[upstream preprocessing](https://github.com/SalahAlHaismawi/nuqta-ocr/blob/9274f2a9b2aa95cb99bb1e7b4d4cc0de90a277c6/src/nuqta/preprocess.py).
+The image token minimum is explicitly 1 to avoid forcing small crops to the
+projector's 1,048,576 pixel minimum. The initial mtmd CLI control returned
+invalid UTF-8 despite exit 0. Its context and image limits differed. Keep
+that negative result until a matched replay isolates the cause.
+
+The CrispSorter synthetic Arabic probe preserved all numeric fields with
+llama-server. One line matched exactly. The three-line example, rendered by
+both PDFium and Poppler, lost its line breaks and had one substitution after
+whitespace folding. These are reference results only. Native decoding,
+original BF16 parity, general accuracy and release readiness remain unverified.
+
+Run the standalone checks from the repository root using a trusted local
+pair, Pillow, Python 3.11+ and the b13729 Linux release.
+
+```sh
+python3 tests/test_nuqta_ocr_reference.py
+python3 tools/nuqta_ocr_reference.py page.png --models "$MODELS" --server "$LLAMA/llama-server"
+c++ -std=c++17 -Iggml/include -Isrc tests/test_nuqta_ocr_profile.cpp \
+  -L"$LLAMA" -Wl,-rpath,"$LLAMA" -lggml-base -o check-nuqta
+./check-nuqta "$MODELS/nuqta-ocr-0.8b-Q4_K_M.gguf" "$MODELS/nuqta-ocr-0.8b-mmproj-f16.gguf"
+```
+
 ## Optional Biblical Hebrew POS — 28 December 2026
 
 The [biblical continuation](docs/validation/nlp/hebrew-biblical/README.md) raises pointed Jonah stem-tag agreement from 32.01% to 64.38% and reaches 64.20% on a second seed. HTB improves by 0.71 and 0.66 points. The existing Hebrew Q8 stays the default after an inconclusive Knesset comparison.
@@ -239,6 +589,46 @@ The [matched continuations](docs/validation/nlp/arabic-split-distillation/README
 ## Weighted Ancient Greek POS — 28 December 2026
 
 Trained a weighted Ancient Greek POS model on the existing permitted Greek corpus. Perseus improved from 87.50% to 88.66%, and overlap-screened PROIEL fell by 0.02 points in the first run. The second seed lost 0.52 points on Perseus against its own control. See the [Greek loss comparison](docs/validation/nlp/greek-loss/README.md).
+
+## Fine-tuned Kraken models — 28 December 2026
+
+A model trained with Kraken on 245 corrected newspaper lines reads another column with
+1.30 % character errors instead of 4.67 %. All of the gain is the transcription's rules,
+such as `ſ`; without them it is slightly worse than before. It [gives the same text](tests/results/htr/kraken-fine-tuning/README.md)
+on all 116 lines in Kraken and in CrispEmbed. The [guide](docs/kraken-fine-tuning.md) has
+the commands. To get there, lines are now scaled exactly as Kraken does it, with Pillow's
+Lanczos filter; before, 6 to 16 of 116 lines differed. `CRISPEMBED_PPOCRV6_KRAKEN_LANCZOS=0`
+brings the bilinear scaling back. Reading a line takes 0.70 instead of 2.26 s on one thread
+and 0.31 instead of 1.89 s on four; Kraken needs 0.51 and 0.17 s.
+
+## Old printed books with Eynollah's models — 28 December 2026
+
+The text line and line OCR models of Eynollah, the segmentation and reading program of
+the OCR-D project, now [run in ggml](docs/eynollah.md) as `--ocr-engine eynollah`. On
+four pages of 1819 the character error rate is 0.72 %, against 8.84 % for Tesseract's
+`deu_latf` ([measurements](tests/results/htr/eynollah/README.md)). Line detection finds
+the same 733 of 763 lines as the original. Winograd convolutions made both models two to
+three and a half times faster, which puts the text line model level with ONNX Runtime on four threads.
+
+`--output-format page` writes PAGE XML with line outlines, regions and reading order.
+Columns are read one after the other: 678 of 687 neighbouring line pairs are in order.
+With baselines in place, Kraken loads the lines too, and an
+[OCR-D processor](tools/ocrd/README.md) runs the engine inside OCR-D workflows.
+
+## Kraken line images and right-to-left order — 28 December 2026
+
+`crispembed_line_image` cuts a text line out of a page as Kraken 7.3 does: black
+outside the outline, baseline straightened. It gives the same bytes on 1,769 lines
+of 12 manuscript pages and on 410 generated ones. Before the port the original
+geometry was [compared with ours](tests/results/htr/kraken-lines/README.md) using one
+recogniser. True outlines beat boxes by 4.9 CER points [2.0, 8.6]. Kraken's detected
+outlines did not beat boxes measurably, so its ridge filter, path tracing and
+seam outlines were not ported.
+
+`crispembed_blla_set_right_to_left` orders columns for Arabic, Hebrew and Persian
+pages with Kraken's rule. On a Persian page with notes in the margin the share of
+line pairs in the right order rises from 41.9 to 92.6 %. Left-to-right output is
+unchanged.
 
 ## Arabic entity decisions in native and browser analysis — 27 December 2026
 

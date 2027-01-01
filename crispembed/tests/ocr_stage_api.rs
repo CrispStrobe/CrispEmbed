@@ -74,14 +74,15 @@ fn engine_selectors_cover_every_native_id() {
         OCR_ENGINE_LECTOR,
         OCR_ENGINE_WARAQA,
         OCR_ENGINE_HEOCR,
+        OCR_ENGINE_PYLAIA,
         OCR_ENGINE_MUHARAF,
+        OCR_ENGINE_HEOCR_CRNN,
+        OCR_ENGINE_EYNOLLAH,
     ];
-    let expected = [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
-        29, 31,
-    ];
-    assert_eq!(ids, expected);
-    assert_eq!(OCR_ENGINE_COUNT, 32);
+    for (expected, id) in ids.iter().enumerate() {
+        assert_eq!(*id, expected as i32);
+    }
+    assert_eq!(OCR_ENGINE_COUNT as usize, ids.len());
 }
 
 #[test]

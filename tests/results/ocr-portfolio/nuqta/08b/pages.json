@@ -1,0 +1,2454 @@
+{
+  "truth_sha256": "003f14e00bdee0965c4d9f082859773a206fc1031f5ce506089d149f0e0b06bb",
+  "binaries": {
+    "slips": {
+      "build/test-nuqta-ocr-diff": "bf53a11d70339715aee1b82b56cff9b5c847c129766caaeb14e856e56b56c12e",
+      "build/crispembed-quantize": "3ec5bae3d6de76dcf6814d520660b304e24c4394a7ab03b7177d14938186ba2f"
+    },
+    "cards": {
+      "build/test-nuqta-ocr-diff": "94b58aebba9ba4b4b21a7cb570defa2266065cb0d431339e7263605ee4ef972f",
+      "build/crispembed-quantize": "a93a96b4dd0502e85d6f5bff06371e5ef335ad4276bc211a4ff1d69e2fd55bc1"
+    },
+    "control": {
+      "build/test-nuqta-ocr-diff": "b82483a48735e07a4eb105b2d6a545d45978753fdc0e483e7caeafcd3f6d7492",
+      "build/crispembed-quantize": "4d6e3211452ebad987d512ba73e2ab5cb69e3d3977086264fc57685458666a4d"
+    }
+  },
+  "totals": {
+    "source_bf16": {
+      "exact": 0,
+      "nfc_characters": 143,
+      "edits": 8,
+      "exact_lines": 0,
+      "numbers_equal": 4,
+      "numbers_by_line_equal": 0,
+      "cer": 0.055944055944055944
+    },
+    "source_f32": {
+      "exact": 0,
+      "nfc_characters": 143,
+      "edits": 8,
+      "exact_lines": 0,
+      "numbers_equal": 4,
+      "numbers_by_line_equal": 0,
+      "cer": 0.055944055944055944
+    },
+    "f32": {
+      "exact": 0,
+      "nfc_characters": 143,
+      "edits": 8,
+      "exact_lines": 0,
+      "numbers_equal": 4,
+      "numbers_by_line_equal": 0,
+      "cer": 0.055944055944055944,
+      "comparisons": 1112,
+      "strict_failures": 20,
+      "calibrated_failures": 6,
+      "greedy_ids_equal": 4,
+      "layer1_negative": 0,
+      "layer1_rows": 172032,
+      "min_score_cos": 1.0,
+      "peak_kib": 8373128
+    },
+    "first": {
+      "exact": 0,
+      "nfc_characters": 143,
+      "edits": 8,
+      "exact_lines": 0,
+      "numbers_equal": 4,
+      "numbers_by_line_equal": 0,
+      "cer": 0.055944055944055944,
+      "comparisons": 1112,
+      "strict_failures": 988,
+      "calibrated_failures": 988,
+      "greedy_ids_equal": 4,
+      "layer1_negative": 2260,
+      "layer1_rows": 172032,
+      "min_score_cos": 0.970545352,
+      "peak_kib": 3585452
+    },
+    "only": {
+      "exact": 0,
+      "nfc_characters": 143,
+      "edits": 8,
+      "exact_lines": 0,
+      "numbers_equal": 4,
+      "numbers_by_line_equal": 0,
+      "cer": 0.055944055944055944,
+      "comparisons": 1112,
+      "strict_failures": 988,
+      "calibrated_failures": 988,
+      "greedy_ids_equal": 4,
+      "layer1_negative": 1158,
+      "layer1_rows": 172032,
+      "min_score_cos": 0.969592273,
+      "peak_kib": 3586524
+    },
+    "explicit": {
+      "exact": 0,
+      "nfc_characters": 143,
+      "edits": 8,
+      "exact_lines": 0,
+      "numbers_equal": 4,
+      "numbers_by_line_equal": 0,
+      "cer": 0.055944055944055944
+    },
+    "strips": {
+      "exact": 4,
+      "nfc_characters": 143,
+      "edits": 0,
+      "exact_lines": 12,
+      "numbers_equal": 4,
+      "numbers_by_line_equal": 4,
+      "cer": 0.0
+    },
+    "first_strips": {
+      "exact": 4,
+      "nfc_characters": 143,
+      "edits": 0,
+      "exact_lines": 12,
+      "numbers_equal": 4,
+      "numbers_by_line_equal": 4,
+      "cer": 0.0
+    }
+  },
+  "cases": {
+    "dues": {
+      "hashes": {
+        "capture.json": "6b6da443aef91bbde41e84369377ad8c068c76e3f6a74287fd7a8cc8696b966d",
+        "reference.json": "3cd2df020fe51da29ccb62f9a5e50e362e8026fc41c10ede8da6f3898f9e4e7c",
+        "taps.json": "0acdd005e0376f3fbc9cfc32cf0a5b6149683fdb606e3ea584f32c6bb8ac4d4c",
+        "cross.json": "aca5a245b257c00073f25cce7ef28be09b35b6260f20ff292e3fe0f6bb00d622",
+        "history.json": "32727ef25e3f8699bb465216f85080baa2036e3a605bc6dfe7e5c29e99687ec6"
+      },
+      "grid": [
+        [
+          1,
+          14,
+          20
+        ]
+      ],
+      "prompt_tokens": 116,
+      "projection": {
+        "equal_prefix": 42,
+        "stage": "prefill.decoder.layer.0",
+        "first_rms": 0.00550822355,
+        "only_rms": 0.00401775353
+      },
+      "stages": 2165,
+      "reference": "9f597f30c05c136d6fdef48723ce49eabdc0e596f6fe1430bd615bdfb4cbcd76",
+      "runs": {
+        "source_bf16": {
+          "ids": [
+            88792,
+            14139,
+            155902,
+            171319,
+            220,
+            149,
+            101,
+            149,
+            99,
+            149,
+            96,
+            51686,
+            153830,
+            220,
+            149,
+            95,
+            149,
+            100,
+            169697,
+            149,
+            98,
+            149,
+            254,
+            183684,
+            159085,
+            148354,
+            160068,
+            248046
+          ],
+          "text": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد",
+          "exact": false,
+          "nfc_characters": 41,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٨٦٣",
+            "٢٧٫٥٠"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "source_f32": {
+          "ids": [
+            88792,
+            14139,
+            155902,
+            171319,
+            220,
+            149,
+            101,
+            149,
+            99,
+            149,
+            96,
+            51686,
+            153830,
+            220,
+            149,
+            95,
+            149,
+            100,
+            169697,
+            149,
+            98,
+            149,
+            254,
+            183684,
+            159085,
+            148354,
+            160068,
+            248046
+          ],
+          "text": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد",
+          "exact": false,
+          "nfc_characters": 41,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٨٦٣",
+            "٢٧٫٥٠"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "f32": {
+          "text": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد",
+          "exact": false,
+          "nfc_characters": 41,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٨٦٣",
+            "٢٧٫٥٠"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            88792,
+            14139,
+            155902,
+            171319,
+            220,
+            149,
+            101,
+            149,
+            99,
+            149,
+            96,
+            51686,
+            153830,
+            220,
+            149,
+            95,
+            149,
+            100,
+            169697,
+            149,
+            98,
+            149,
+            254,
+            183684,
+            159085,
+            148354,
+            160068,
+            248046
+          ],
+          "report_sha256": "fb72eefcbef780fae79e5a085ad2fe1efd7cbad4653ed5fb841e9d3f29bce9a0",
+          "layer1_negative": 0,
+          "layer1_rows": 55296,
+          "layer1_rms": 1.5184303111511702e-08,
+          "comparisons": 290,
+          "log_sha256": "fe3f283f7af784b28f832aa7f20c3b2d7c8f941adffcbec5bae9771b6139acb2",
+          "first_failure": {
+            "min_cos": 1.0,
+            "global_cos": 1.0,
+            "max_abs": 0.00489807129,
+            "mean_abs": 1.04160172e-05,
+            "rms": 2.8774768e-05,
+            "native_norm": 13179.9326,
+            "ref_norm": 13179.9326,
+            "name": "prefill.vision.probe.11.up",
+            "elements": 860160,
+            "max_abs_row": 258,
+            "strict": false
+          },
+          "strict_failures": 4,
+          "calibrated_failures": 0,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": 1.0,
+            "global_cos": 1.0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "rms": 0.0,
+            "native_norm": 24.4335842,
+            "ref_norm": 24.4335842,
+            "name": "input.image_grid_thw",
+            "elements": 3,
+            "max_abs_row": 0,
+            "strict": true
+          },
+          "worst_score": {
+            "min_cos": 1.0,
+            "global_cos": 1.0,
+            "max_abs": 3.12328339e-05,
+            "mean_abs": 5.21416723e-06,
+            "rms": 6.52582503e-06,
+            "native_norm": 1340.81116,
+            "ref_norm": 1340.81067,
+            "name": "generated.scores.0",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": true
+          },
+          "max_score_abs": 5.57899475e-05,
+          "logit_gate_this_case": true,
+          "seconds": 95.096,
+          "peak_kib": 8342312
+        },
+        "first": {
+          "text": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد",
+          "exact": false,
+          "nfc_characters": 41,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٨٦٣",
+            "٢٧٫٥٠"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            88792,
+            14139,
+            155902,
+            171319,
+            220,
+            149,
+            101,
+            149,
+            99,
+            149,
+            96,
+            51686,
+            153830,
+            220,
+            149,
+            95,
+            149,
+            100,
+            169697,
+            149,
+            98,
+            149,
+            254,
+            183684,
+            159085,
+            148354,
+            160068,
+            248046
+          ],
+          "report_sha256": "7a53368ae42b893e256ddfef3feab9eb4b76eddb2b0b39e2da46e9ccb7d94fef",
+          "layer1_negative": 726,
+          "layer1_rows": 55296,
+          "layer1_rms": 0.0015873037812836283,
+          "comparisons": 290,
+          "log_sha256": "fa6fe5875daa1424ee627e47a3ac34ab3853e16cecda279e6737ea95579585dc",
+          "first_failure": {
+            "min_cos": 0.999952197,
+            "global_cos": 0.999977767,
+            "max_abs": 0.0164794922,
+            "mean_abs": 0.000639681064,
+            "rms": 0.000939289632,
+            "native_norm": 65.3524246,
+            "ref_norm": 65.3502502,
+            "name": "prefill.vision.position",
+            "elements": 215040,
+            "max_abs_row": 77,
+            "strict": false
+          },
+          "strict_failures": 253,
+          "calibrated_failures": 253,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": -0.998887897,
+            "global_cos": 0.992411673,
+            "max_abs": 0.207427949,
+            "mean_abs": 0.000747963728,
+            "rms": 0.00216644141,
+            "native_norm": 8.97651482,
+            "ref_norm": 9.01839828,
+            "name": "prefill.cache.23.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 1330,
+            "strict": false
+          },
+          "worst_score": {
+            "min_cos": 0.971166849,
+            "global_cos": 0.971166849,
+            "max_abs": 3.25515747,
+            "mean_abs": 0.450719357,
+            "rms": 0.570193708,
+            "native_norm": 1171.46594,
+            "ref_norm": 1190.01001,
+            "name": "generated.scores.5",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": false
+          },
+          "max_score_abs": 3.25515747,
+          "logit_gate_this_case": true,
+          "seconds": 109.014,
+          "peak_kib": 3548472
+        },
+        "only": {
+          "text": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد",
+          "exact": false,
+          "nfc_characters": 41,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٨٦٣",
+            "٢٧٫٥٠"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            88792,
+            14139,
+            155902,
+            171319,
+            220,
+            149,
+            101,
+            149,
+            99,
+            149,
+            96,
+            51686,
+            153830,
+            220,
+            149,
+            95,
+            149,
+            100,
+            169697,
+            149,
+            98,
+            149,
+            254,
+            183684,
+            159085,
+            148354,
+            160068,
+            248046
+          ],
+          "report_sha256": "8ddda097078bdc5a3ea8eec03b705c892e88b63729d37046a37f9728d12207c9",
+          "layer1_negative": 422,
+          "layer1_rows": 55296,
+          "layer1_rms": 0.0011342566544138297,
+          "comparisons": 290,
+          "log_sha256": "8d492409b76db00285d7eb3eb8eae5a584451b6f33b44b3064549df0999e7840",
+          "first_failure": {
+            "min_cos": 0.999952197,
+            "global_cos": 0.999977767,
+            "max_abs": 0.0164794922,
+            "mean_abs": 0.000639681064,
+            "rms": 0.000939289632,
+            "native_norm": 65.3524246,
+            "ref_norm": 65.3502502,
+            "name": "prefill.vision.position",
+            "elements": 215040,
+            "max_abs_row": 77,
+            "strict": false
+          },
+          "strict_failures": 253,
+          "calibrated_failures": 253,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": -0.998934209,
+            "global_cos": 0.992757082,
+            "max_abs": 0.203433335,
+            "mean_abs": 0.000729532563,
+            "rms": 0.00211702869,
+            "native_norm": 8.98449612,
+            "ref_norm": 9.01839828,
+            "name": "prefill.cache.23.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 1330,
+            "strict": false
+          },
+          "worst_score": {
+            "min_cos": 0.975459158,
+            "global_cos": 0.975459158,
+            "max_abs": 2.95210838,
+            "mean_abs": 0.41615361,
+            "rms": 0.526000738,
+            "native_norm": 1167.98401,
+            "ref_norm": 1190.01001,
+            "name": "generated.scores.5",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": false
+          },
+          "max_score_abs": 3.02304411,
+          "logit_gate_this_case": true,
+          "seconds": 106.955,
+          "peak_kib": 3549368
+        },
+        "explicit": {
+          "text": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد",
+          "exact": false,
+          "nfc_characters": 41,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٨٦٣",
+            "٢٧٫٥٠"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "seconds": 56.426,
+          "ids": [
+            88792,
+            14139,
+            155902,
+            171319,
+            220,
+            149,
+            101,
+            149,
+            99,
+            149,
+            96,
+            51686,
+            153830,
+            220,
+            149,
+            95,
+            149,
+            100,
+            169697,
+            149,
+            98,
+            149,
+            254,
+            183684,
+            159085,
+            148354,
+            160068,
+            248046
+          ],
+          "prompt_tokens": 124
+        },
+        "strips": {
+          "text": "إيصال رقم ٨٦٣\nالمبلغ ٢٧٫٥٠ ريال\nتم السداد",
+          "exact": true,
+          "nfc_characters": 41,
+          "edits": 0,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٨٦٣",
+            "٢٧٫٥٠"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 3,
+          "exact_lines": 3,
+          "seconds": 79.334,
+          "intervals": [
+            [
+              0,
+              85
+            ],
+            [
+              85,
+              145
+            ],
+            [
+              145,
+              225
+            ]
+          ],
+          "lines": [
+            {
+              "text": "إيصال رقم ٨٦٣",
+              "seconds": 30.345,
+              "size": [
+                328,
+                85
+              ],
+              "rgb_sha256": "f09d0e0dde1edce920dfbc1319c8998cd4bfb06cc0103e54fe9df37d7c0f1ab1",
+              "prompt_tokens": 126,
+              "ids": [
+                88792,
+                14139,
+                155902,
+                171319,
+                220,
+                149,
+                101,
+                149,
+                99,
+                149,
+                96,
+                248046
+              ]
+            },
+            {
+              "text": "المبلغ ٢٧٫٥٠ ريال",
+              "seconds": 33.306,
+              "size": [
+                328,
+                60
+              ],
+              "rgb_sha256": "c37bca11f7490bc87ba7807492e6ff1185fc81ed3c64c8225f96fb8ddcbf81fd",
+              "prompt_tokens": 122,
+              "ids": [
+                149650,
+                153830,
+                220,
+                149,
+                95,
+                149,
+                100,
+                169697,
+                149,
+                98,
+                149,
+                254,
+                183684,
+                248046
+              ]
+            },
+            {
+              "text": "تم السداد",
+              "seconds": 15.683,
+              "size": [
+                328,
+                80
+              ],
+              "rgb_sha256": "28d29deba67d8df4a69aec21abae97d2d6f2f603e690ddf89fe349fe146c2fb4",
+              "prompt_tokens": 114,
+              "ids": [
+                148434,
+                148354,
+                160068,
+                248046
+              ]
+            }
+          ],
+          "control_seconds": 57.587,
+          "report_sha256": "8e992baf628ba0a1cb9ee01a2ed8243a5c0fb71751e95c2fbc5efbd4d36833f2"
+        },
+        "first_strips": {
+          "text": "إيصال رقم ٨٦٣\nالمبلغ ٢٧٫٥٠ ريال\nتم السداد",
+          "exact": true,
+          "nfc_characters": 41,
+          "edits": 0,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٨٦٣",
+            "٢٧٫٥٠"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 3,
+          "exact_lines": 3,
+          "page_seconds": 73.577,
+          "seconds": 100.555,
+          "probe": "85ed3c784cb920ae6923c632b01b76802bac8f27f3dd96ae2f07a9c56ed38c35",
+          "report_sha256": "3346253dcd598c79ac3ec904e13ec4973f721cc178bec77dbbce026a8adb1649",
+          "lines": [
+            {
+              "interval": [
+                0,
+                85
+              ],
+              "rgb_sha256": "f09d0e0dde1edce920dfbc1319c8998cd4bfb06cc0103e54fe9df37d7c0f1ab1",
+              "text": "إيصال رقم ٨٦٣",
+              "seconds": 39.978,
+              "prompt_tokens": 126,
+              "generated": 12,
+              "stop": 248046
+            },
+            {
+              "interval": [
+                85,
+                145
+              ],
+              "rgb_sha256": "c37bca11f7490bc87ba7807492e6ff1185fc81ed3c64c8225f96fb8ddcbf81fd",
+              "text": "المبلغ ٢٧٫٥٠ ريال",
+              "seconds": 41.022,
+              "prompt_tokens": 122,
+              "generated": 14,
+              "stop": 248046
+            },
+            {
+              "interval": [
+                145,
+                225
+              ],
+              "rgb_sha256": "28d29deba67d8df4a69aec21abae97d2d6f2f603e690ddf89fe349fe146c2fb4",
+              "text": "تم السداد",
+              "seconds": 19.555,
+              "prompt_tokens": 114,
+              "generated": 4,
+              "stop": 248046
+            }
+          ]
+        }
+      }
+    },
+    "order": {
+      "hashes": {
+        "capture.json": "d25e6dfdde256043e2083aa8274b429045904e02ac5e75d1301e02db9cdedf2a",
+        "reference.json": "eeb8fce67241ecdda4f5c80272b2fc3a2ade4aa772b39149131c155b8225acfa",
+        "taps.json": "955b5c9095135bfe76a4b84e80e2ec30c723c38ec85d0d6c3635cee02b82fa1c",
+        "cross.json": "dfbf7f313fbfdc40d454ecaa477be5d7476b625e13e75f0a257eeeaa124ab79b",
+        "history.json": "0691968e84efbbe5196916b315be3e00dbe0ac9990cd597ba48a11bc1b687a78"
+      },
+      "grid": [
+        [
+          1,
+          14,
+          22
+        ]
+      ],
+      "prompt_tokens": 123,
+      "projection": {
+        "equal_prefix": 42,
+        "stage": "prefill.decoder.layer.0",
+        "first_rms": 0.00537708309,
+        "only_rms": 0.00381687609
+      },
+      "stages": 2149,
+      "reference": "8272d7534c0abb6b4e65e04177d8495988431d1d878cc1e3d7522443307575a0",
+      "runs": {
+        "source_bf16": {
+          "ids": [
+            152671,
+            188943,
+            220,
+            16,
+            15,
+            19,
+            23,
+            148543,
+            151732,
+            220,
+            16,
+            17,
+            192228,
+            220,
+            16,
+            24,
+            13,
+            24,
+            15,
+            248046
+          ],
+          "text": "طلب شراء 1048 الكمية 12 السعر 19.90",
+          "exact": false,
+          "nfc_characters": 35,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "1048",
+            "12",
+            "19.90"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "source_f32": {
+          "ids": [
+            152671,
+            188943,
+            220,
+            16,
+            15,
+            19,
+            23,
+            148543,
+            151732,
+            220,
+            16,
+            17,
+            192228,
+            220,
+            16,
+            24,
+            13,
+            24,
+            15,
+            248046
+          ],
+          "text": "طلب شراء 1048 الكمية 12 السعر 19.90",
+          "exact": false,
+          "nfc_characters": 35,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "1048",
+            "12",
+            "19.90"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "f32": {
+          "text": "طلب شراء 1048 الكمية 12 السعر 19.90",
+          "exact": false,
+          "nfc_characters": 35,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "1048",
+            "12",
+            "19.90"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            152671,
+            188943,
+            220,
+            16,
+            15,
+            19,
+            23,
+            148543,
+            151732,
+            220,
+            16,
+            17,
+            192228,
+            220,
+            16,
+            24,
+            13,
+            24,
+            15,
+            248046
+          ],
+          "report_sha256": "12832d451749e528590d23a23bc4f2d768fdb8f383b95a3c7265a0b911ca8313",
+          "layer1_negative": 0,
+          "layer1_rows": 38912,
+          "layer1_rms": 2.5020887719787912e-08,
+          "comparisons": 274,
+          "log_sha256": "250ce314232469b15b3c0829f73bcb69bcfccadd9f4ca6679cbae139782cffa5",
+          "first_failure": {
+            "min_cos": 1.0,
+            "global_cos": 1.0,
+            "max_abs": 0.00230407715,
+            "mean_abs": 2.80365202e-05,
+            "rms": 5.6902074e-05,
+            "native_norm": 6202.35938,
+            "ref_norm": 6202.35938,
+            "name": "prefill.vision.probe.11.norm2",
+            "elements": 236544,
+            "max_abs_row": 137,
+            "strict": false
+          },
+          "strict_failures": 7,
+          "calibrated_failures": 6,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": 0.999999583,
+            "global_cos": 1.0,
+            "max_abs": 4.41074371e-06,
+            "mean_abs": 1.74993051e-08,
+            "rms": 6.10435364e-08,
+            "native_norm": 9.23407555,
+            "ref_norm": 9.23407745,
+            "name": "cached.cache.23.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 1350,
+            "strict": true
+          },
+          "worst_score": {
+            "min_cos": 1.0,
+            "global_cos": 1.0,
+            "max_abs": 3.86238098e-05,
+            "mean_abs": 5.81189124e-06,
+            "rms": 7.29342446e-06,
+            "native_norm": 1519.96228,
+            "ref_norm": 1519.96313,
+            "name": "generated.scores.0",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": true
+          },
+          "max_score_abs": 4.62532043e-05,
+          "logit_gate_this_case": true,
+          "seconds": 78.883,
+          "peak_kib": 8373128
+        },
+        "first": {
+          "text": "طلب شراء 1048 الكمية 12 السعر 19.90",
+          "exact": false,
+          "nfc_characters": 35,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "1048",
+            "12",
+            "19.90"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            152671,
+            188943,
+            220,
+            16,
+            15,
+            19,
+            23,
+            148543,
+            151732,
+            220,
+            16,
+            17,
+            192228,
+            220,
+            16,
+            24,
+            13,
+            24,
+            15,
+            248046
+          ],
+          "report_sha256": "e9cfaa7aa488eca5029ab291a70f91a4f762f71229452a5c70fe56bec9807f6e",
+          "layer1_negative": 590,
+          "layer1_rows": 38912,
+          "layer1_rms": 0.0015964348095790191,
+          "comparisons": 274,
+          "log_sha256": "95bea60b821e5dfc93165f8b46ca4e8734dc927860b6ffb5ef68657c0d271f5b",
+          "first_failure": {
+            "min_cos": 0.999952197,
+            "global_cos": 0.999977887,
+            "max_abs": 0.0164794922,
+            "mean_abs": 0.000638101483,
+            "rms": 0.00093671598,
+            "native_norm": 68.4659348,
+            "ref_norm": 68.4634781,
+            "name": "prefill.vision.position",
+            "elements": 236544,
+            "max_abs_row": 85,
+            "strict": false
+          },
+          "strict_failures": 245,
+          "calibrated_failures": 245,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": -0.998975754,
+            "global_cos": 0.99303335,
+            "max_abs": 0.190916181,
+            "mean_abs": 0.000714178546,
+            "rms": 0.00213773409,
+            "native_norm": 9.28826714,
+            "ref_norm": 9.23407745,
+            "name": "cached.cache.23.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 249,
+            "strict": false
+          },
+          "worst_score": {
+            "min_cos": 0.982481122,
+            "global_cos": 0.982481122,
+            "max_abs": 1.80976605,
+            "mean_abs": 0.307326704,
+            "rms": 0.387761027,
+            "native_norm": 1028.80847,
+            "ref_norm": 1034.78992,
+            "name": "generated.scores.3",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": false
+          },
+          "max_score_abs": 2.74753881,
+          "logit_gate_this_case": true,
+          "seconds": 84.581,
+          "peak_kib": 3585452
+        },
+        "only": {
+          "text": "طلب شراء 1048 الكمية 12 السعر 19.90",
+          "exact": false,
+          "nfc_characters": 35,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "1048",
+            "12",
+            "19.90"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            152671,
+            188943,
+            220,
+            16,
+            15,
+            19,
+            23,
+            148543,
+            151732,
+            220,
+            16,
+            17,
+            192228,
+            220,
+            16,
+            24,
+            13,
+            24,
+            15,
+            248046
+          ],
+          "report_sha256": "81f4c19273b3355098fe7c3c7188149bcded150f7199ea9439453281f73eee01",
+          "layer1_negative": 287,
+          "layer1_rows": 38912,
+          "layer1_rms": 0.0010635568506936978,
+          "comparisons": 274,
+          "log_sha256": "de24fe79370ef296ca7c05ae31039f0a6206ddad6d470a69bcc1803133677dbc",
+          "first_failure": {
+            "min_cos": 0.999952197,
+            "global_cos": 0.999977887,
+            "max_abs": 0.0164794922,
+            "mean_abs": 0.000638101483,
+            "rms": 0.00093671598,
+            "native_norm": 68.4659348,
+            "ref_norm": 68.4634781,
+            "name": "prefill.vision.position",
+            "elements": 236544,
+            "max_abs_row": 85,
+            "strict": false
+          },
+          "strict_failures": 245,
+          "calibrated_failures": 245,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": -0.999056697,
+            "global_cos": 0.993282378,
+            "max_abs": 0.173931479,
+            "mean_abs": 0.000694336079,
+            "rms": 0.00209665182,
+            "native_norm": 9.27511215,
+            "ref_norm": 9.23407745,
+            "name": "cached.cache.23.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 249,
+            "strict": false
+          },
+          "worst_score": {
+            "min_cos": 0.983581841,
+            "global_cos": 0.983581841,
+            "max_abs": 1.94973087,
+            "mean_abs": 0.296850741,
+            "rms": 0.37543726,
+            "native_norm": 1029.17407,
+            "ref_norm": 1034.78992,
+            "name": "generated.scores.3",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": false
+          },
+          "max_score_abs": 2.4993403,
+          "logit_gate_this_case": true,
+          "seconds": 85.136,
+          "peak_kib": 3586524
+        },
+        "explicit": {
+          "text": "طلب شراء 1048 الكمية 12 السعر 19.90",
+          "exact": false,
+          "nfc_characters": 35,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "1048",
+            "12",
+            "19.90"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "seconds": 44.21,
+          "ids": [
+            152671,
+            188943,
+            220,
+            16,
+            15,
+            19,
+            23,
+            148543,
+            151732,
+            220,
+            16,
+            17,
+            192228,
+            220,
+            16,
+            24,
+            13,
+            24,
+            15,
+            248046
+          ],
+          "prompt_tokens": 131
+        },
+        "strips": {
+          "text": "طلب شراء 1048\nالكمية 12\nالسعر 19.90",
+          "exact": true,
+          "nfc_characters": 35,
+          "edits": 0,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "1048",
+            "12",
+            "19.90"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 3,
+          "exact_lines": 3,
+          "seconds": 69.528,
+          "intervals": [
+            [
+              0,
+              81
+            ],
+            [
+              81,
+              136
+            ],
+            [
+              136,
+              214
+            ]
+          ],
+          "lines": [
+            {
+              "text": "طلب شراء 1048",
+              "seconds": 22.697,
+              "size": [
+                348,
+                81
+              ],
+              "rgb_sha256": "4b2e7fedf6e8e4125f3a4dbb61a0e308f4b9abf61b573dcca639988cca6a8f54",
+              "prompt_tokens": 114,
+              "ids": [
+                152671,
+                188943,
+                220,
+                16,
+                15,
+                19,
+                23,
+                248046
+              ]
+            },
+            {
+              "text": "الكمية 12",
+              "seconds": 22.77,
+              "size": [
+                348,
+                55
+              ],
+              "rgb_sha256": "d8925c28fe298e68d6811a1965db4179cea57c709db1ad268268d4c9a8baea6a",
+              "prompt_tokens": 130,
+              "ids": [
+                30350,
+                149828,
+                70943,
+                220,
+                16,
+                17,
+                248046
+              ]
+            },
+            {
+              "text": "السعر 19.90",
+              "seconds": 24.061,
+              "size": [
+                348,
+                78
+              ],
+              "rgb_sha256": "42d60d2b59bcb787390ae3577e9f18b021d42590e1d09ad18c2b2a309fece3a2",
+              "prompt_tokens": 114,
+              "ids": [
+                193474,
+                150667,
+                220,
+                16,
+                24,
+                13,
+                24,
+                15,
+                248046
+              ]
+            }
+          ],
+          "control_seconds": 43.621,
+          "report_sha256": "34c6af1440848615b25b9cbe95905de291d5db5521cec6216c111d1738381408"
+        },
+        "first_strips": {
+          "text": "طلب شراء 1048\nالكمية 12\nالسعر 19.90",
+          "exact": true,
+          "nfc_characters": 35,
+          "edits": 0,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "1048",
+            "12",
+            "19.90"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 3,
+          "exact_lines": 3,
+          "page_seconds": 66.287,
+          "seconds": 89.648,
+          "probe": "85ed3c784cb920ae6923c632b01b76802bac8f27f3dd96ae2f07a9c56ed38c35",
+          "report_sha256": "3dadaac969a00cde2ace7e42add76d0376dbbea740795d5ecc18bf3cb64ee306",
+          "lines": [
+            {
+              "interval": [
+                0,
+                81
+              ],
+              "rgb_sha256": "4b2e7fedf6e8e4125f3a4dbb61a0e308f4b9abf61b573dcca639988cca6a8f54",
+              "text": "طلب شراء 1048",
+              "seconds": 29.952,
+              "prompt_tokens": 114,
+              "generated": 8,
+              "stop": 248046
+            },
+            {
+              "interval": [
+                81,
+                136
+              ],
+              "rgb_sha256": "d8925c28fe298e68d6811a1965db4179cea57c709db1ad268268d4c9a8baea6a",
+              "text": "الكمية 12",
+              "seconds": 29.203,
+              "prompt_tokens": 130,
+              "generated": 7,
+              "stop": 248046
+            },
+            {
+              "interval": [
+                136,
+                214
+              ],
+              "rgb_sha256": "42d60d2b59bcb787390ae3577e9f18b021d42590e1d09ad18c2b2a309fece3a2",
+              "text": "السعر 19.90",
+              "seconds": 30.493,
+              "prompt_tokens": 114,
+              "generated": 9,
+              "stop": 248046
+            }
+          ]
+        }
+      }
+    },
+    "room": {
+      "hashes": {
+        "capture.json": "ff3221c02928cd7d2865494b37309f826fbb5a46f34a9f1fa785ee8204301dd7",
+        "reference.json": "6d8c97f9e1ae7357bd6aa4a64aa5491fe8d589faccc9ae526d71ca7786f6767d",
+        "taps.json": "8c9913360c5db9b5159f12a674378886ce4d279667775d971e50bca1119cf0d5",
+        "cross.json": "155a0c4d0633f0b0c8a0aa35c0bca24258f16bf5f3771631ef710dfd5e8ec0f9",
+        "history.json": "bf678c3ceba636d1589265ffc44b8c8dac7f10273a9985e30cb730143aa9d6fa"
+      },
+      "grid": [
+        [
+          1,
+          18,
+          16
+        ]
+      ],
+      "prompt_tokens": 118,
+      "projection": {
+        "equal_prefix": 42,
+        "stage": "prefill.decoder.layer.0",
+        "first_rms": 0.00553160068,
+        "only_rms": 0.00404711068
+      },
+      "stages": 2143,
+      "reference": "59290b80df79da6a4dedc51e14b07eda4d4a69aed52e6c82bea4d7facb20592f",
+      "runs": {
+        "source_bf16": {
+          "ids": [
+            151554,
+            153673,
+            210627,
+            182537,
+            220,
+            149,
+            96,
+            149,
+            254,
+            149,
+            100,
+            148740,
+            153554,
+            220,
+            149,
+            96,
+            248046
+          ],
+          "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+          "exact": false,
+          "nfc_characters": 27,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٣٠٧",
+            "٣"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "source_f32": {
+          "ids": [
+            151554,
+            153673,
+            210627,
+            182537,
+            220,
+            149,
+            96,
+            149,
+            254,
+            149,
+            100,
+            148740,
+            153554,
+            220,
+            149,
+            96,
+            248046
+          ],
+          "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+          "exact": false,
+          "nfc_characters": 27,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٣٠٧",
+            "٣"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "f32": {
+          "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+          "exact": false,
+          "nfc_characters": 27,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٣٠٧",
+            "٣"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            151554,
+            153673,
+            210627,
+            182537,
+            220,
+            149,
+            96,
+            149,
+            254,
+            149,
+            100,
+            148740,
+            153554,
+            220,
+            149,
+            96,
+            248046
+          ],
+          "report_sha256": "95adb54451f62e1b7b69ab6537f6303c07c0828ba663b4958fe898f6b930e6d9",
+          "layer1_negative": 0,
+          "layer1_rows": 32768,
+          "layer1_rms": 1.6884181212773792e-08,
+          "comparisons": 268,
+          "log_sha256": "83579deef12dc71b3ce9e015e0427488989e11fb643519a6a4bded8030ef6225",
+          "first_failure": {
+            "min_cos": 1.0,
+            "global_cos": 1.0,
+            "max_abs": 0.00428581238,
+            "mean_abs": 2.89806085e-05,
+            "rms": 6.57479832e-05,
+            "native_norm": 6056.56885,
+            "ref_norm": 6056.56885,
+            "name": "prefill.vision.probe.11.norm2",
+            "elements": 221184,
+            "max_abs_row": 226,
+            "strict": false
+          },
+          "strict_failures": 5,
+          "calibrated_failures": 0,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": 0.99999994,
+            "global_cos": 1.0,
+            "max_abs": 1.94879249e-06,
+            "mean_abs": 3.72269238e-09,
+            "rms": 1.57808273e-08,
+            "native_norm": 4.35739279,
+            "ref_norm": 4.35739374,
+            "name": "cached.cache.14.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 642,
+            "strict": true
+          },
+          "worst_score": {
+            "min_cos": 1.0,
+            "global_cos": 1.0,
+            "max_abs": 2.65836716e-05,
+            "mean_abs": 4.12830286e-06,
+            "rms": 5.19387049e-06,
+            "native_norm": 1372.01038,
+            "ref_norm": 1372.01123,
+            "name": "generated.scores.0",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": true
+          },
+          "max_score_abs": 5.36441803e-05,
+          "logit_gate_this_case": true,
+          "seconds": 91.618,
+          "peak_kib": 8305400
+        },
+        "first": {
+          "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+          "exact": false,
+          "nfc_characters": 27,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٣٠٧",
+            "٣"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            151554,
+            153673,
+            210627,
+            182537,
+            220,
+            149,
+            96,
+            149,
+            254,
+            149,
+            100,
+            148740,
+            153554,
+            220,
+            149,
+            96,
+            248046
+          ],
+          "report_sha256": "2fc22e3714f996ced99567fa5cfab3d15453bd1e19213325eadb35f8c7fdb46a",
+          "layer1_negative": 461,
+          "layer1_rows": 32768,
+          "layer1_rms": 0.0015496993860326896,
+          "comparisons": 268,
+          "log_sha256": "cc339cbfded12896048d94837156c98bb46141cc2b166bd37c69f99b02d32ff8",
+          "first_failure": {
+            "min_cos": 0.999949157,
+            "global_cos": 0.999977887,
+            "max_abs": 0.0130148456,
+            "mean_abs": 0.000640865706,
+            "rms": 0.000938776881,
+            "native_norm": 66.4179611,
+            "ref_norm": 66.4158478,
+            "name": "prefill.vision.position",
+            "elements": 221184,
+            "max_abs_row": 63,
+            "strict": false
+          },
+          "strict_failures": 242,
+          "calibrated_failures": 242,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": -0.999545455,
+            "global_cos": 0.984923065,
+            "max_abs": 0.0910594463,
+            "mean_abs": 0.000221535156,
+            "rms": 0.0012502739,
+            "native_norm": 3.67617774,
+            "ref_norm": 3.54764795,
+            "name": "cached.cache.1.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 1557,
+            "strict": false
+          },
+          "worst_score": {
+            "min_cos": 0.970545352,
+            "global_cos": 0.970545352,
+            "max_abs": 4.31222248,
+            "mean_abs": 0.586855352,
+            "rms": 0.737818539,
+            "native_norm": 1520.30017,
+            "ref_norm": 1507.56689,
+            "name": "generated.scores.16",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": false
+          },
+          "max_score_abs": 4.31222248,
+          "logit_gate_this_case": true,
+          "seconds": 81.011,
+          "peak_kib": 3511872
+        },
+        "only": {
+          "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+          "exact": false,
+          "nfc_characters": 27,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٣٠٧",
+            "٣"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            151554,
+            153673,
+            210627,
+            182537,
+            220,
+            149,
+            96,
+            149,
+            254,
+            149,
+            100,
+            148740,
+            153554,
+            220,
+            149,
+            96,
+            248046
+          ],
+          "report_sha256": "bb1522dcb5358156d3c0ab9817a73063347648a87ffd89a2d4b47dcc834d7a62",
+          "layer1_negative": 236,
+          "layer1_rows": 32768,
+          "layer1_rms": 0.0011312510395218088,
+          "comparisons": 268,
+          "log_sha256": "0120791d0a23538718e3934a50335012c5fc2cd273b7017cc26e52631dba681b",
+          "first_failure": {
+            "min_cos": 0.999949157,
+            "global_cos": 0.999977887,
+            "max_abs": 0.0130148456,
+            "mean_abs": 0.000640865706,
+            "rms": 0.000938776881,
+            "native_norm": 66.4179611,
+            "ref_norm": 66.4158478,
+            "name": "prefill.vision.position",
+            "elements": 221184,
+            "max_abs_row": 63,
+            "strict": false
+          },
+          "strict_failures": 242,
+          "calibrated_failures": 242,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": -0.998586297,
+            "global_cos": 0.992765129,
+            "max_abs": 0.0729992688,
+            "mean_abs": 0.000156257302,
+            "rms": 0.000905426685,
+            "native_norm": 3.70487356,
+            "ref_norm": 3.54764795,
+            "name": "cached.cache.1.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 1645,
+            "strict": false
+          },
+          "worst_score": {
+            "min_cos": 0.976469636,
+            "global_cos": 0.976469636,
+            "max_abs": 3.87261033,
+            "mean_abs": 0.523968875,
+            "rms": 0.659111679,
+            "native_norm": 1518.76135,
+            "ref_norm": 1507.56689,
+            "name": "generated.scores.16",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": false
+          },
+          "max_score_abs": 3.87261033,
+          "logit_gate_this_case": true,
+          "seconds": 80.734,
+          "peak_kib": 3512864
+        },
+        "explicit": {
+          "text": "بطاقة حجز غرفة ٣٠٧ الطابق ٣",
+          "exact": false,
+          "nfc_characters": 27,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٣٠٧",
+            "٣"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "seconds": 39.226,
+          "ids": [
+            151554,
+            153673,
+            210627,
+            182537,
+            220,
+            149,
+            96,
+            149,
+            254,
+            149,
+            100,
+            148740,
+            153554,
+            220,
+            149,
+            96,
+            248046
+          ],
+          "prompt_tokens": 126
+        },
+        "strips": {
+          "text": "بطاقة حجز\nغرفة ٣٠٧\nالطابق ٣",
+          "exact": true,
+          "nfc_characters": 27,
+          "edits": 0,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٣٠٧",
+            "٣"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 3,
+          "exact_lines": 3,
+          "seconds": 65.336,
+          "intervals": [
+            [
+              0,
+              85
+            ],
+            [
+              85,
+              142
+            ],
+            [
+              142,
+              219
+            ]
+          ],
+          "lines": [
+            {
+              "text": "بطاقة حجز",
+              "seconds": 16.72,
+              "size": [
+                212,
+                85
+              ],
+              "rgb_sha256": "81376c0c6655f454b462dbf94bf7544a9bae13a267e408ee539f1b83c553049f",
+              "prompt_tokens": 124,
+              "ids": [
+                151554,
+                153673,
+                210627,
+                248046
+              ]
+            },
+            {
+              "text": "غرفة ٣٠٧",
+              "seconds": 27.214,
+              "size": [
+                212,
+                57
+              ],
+              "rgb_sha256": "d09c3892fc4cef2eb1ad77d681982210d57fbe1cf8f09da50b270e539f944011",
+              "prompt_tokens": 126,
+              "ids": [
+                78958,
+                151124,
+                220,
+                149,
+                96,
+                149,
+                254,
+                149,
+                100,
+                248046
+              ]
+            },
+            {
+              "text": "الطابق ٣",
+              "seconds": 21.402,
+              "size": [
+                212,
+                77
+              ],
+              "rgb_sha256": "6acad0465ac92803d3317b5a658a4b7abb2cb0131f219f0e8beb514712ef130c",
+              "prompt_tokens": 116,
+              "ids": [
+                30350,
+                42190,
+                153554,
+                220,
+                149,
+                96,
+                248046
+              ]
+            }
+          ],
+          "control_seconds": 38.324,
+          "report_sha256": "d678b9a67114e80764684a532cf85db429e4a50dee4697a154be873b68bfb80e"
+        },
+        "first_strips": {
+          "text": "بطاقة حجز\nغرفة ٣٠٧\nالطابق ٣",
+          "exact": true,
+          "nfc_characters": 27,
+          "edits": 0,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "٣٠٧",
+            "٣"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 3,
+          "exact_lines": 3,
+          "page_seconds": 48.185,
+          "seconds": 83.245,
+          "probe": "cc1379581d074fe775cc18b0e5b88c81b452a67280eae55b0d31e35a37fd092b",
+          "report_sha256": "0d8182beba67ac1091fb9d768179f34962a6faae380f6756877b1d3bb6b3ab77",
+          "lines": [
+            {
+              "interval": [
+                0,
+                85
+              ],
+              "rgb_sha256": "81376c0c6655f454b462dbf94bf7544a9bae13a267e408ee539f1b83c553049f",
+              "text": "بطاقة حجز",
+              "seconds": 20.692,
+              "prompt_tokens": 124,
+              "generated": 4,
+              "stop": 248046
+            },
+            {
+              "interval": [
+                85,
+                142
+              ],
+              "rgb_sha256": "d09c3892fc4cef2eb1ad77d681982210d57fbe1cf8f09da50b270e539f944011",
+              "text": "غرفة ٣٠٧",
+              "seconds": 34.41,
+              "prompt_tokens": 126,
+              "generated": 10,
+              "stop": 248046
+            },
+            {
+              "interval": [
+                142,
+                219
+              ],
+              "rgb_sha256": "6acad0465ac92803d3317b5a658a4b7abb2cb0131f219f0e8beb514712ef130c",
+              "text": "الطابق ٣",
+              "seconds": 28.143,
+              "prompt_tokens": 116,
+              "generated": 7,
+              "stop": 248046
+            }
+          ]
+        }
+      }
+    },
+    "visit": {
+      "hashes": {
+        "capture.json": "d70fbed64b5aff6f36fb19a85a52ba656edeb5ed52b6f366d515e50f48d49754",
+        "reference.json": "4d950e7e43ad6a950c289662ebdbe95acfdc03a335b7cde8847daa030caac245",
+        "taps.json": "c869891dd71d7194c17b5cd7d80b1c0e906cfcf9fb8f81e827491a94080ada57",
+        "cross.json": "70dc8398297cf0472cd8462acc0c13aafbf2f5b3083a0351c69c844d5ae527bb",
+        "history.json": "05ece5336603ba19ae7e75b3fb6f3aca5d40df390913beb59c8732d1e4b0da0d"
+      },
+      "grid": [
+        [
+          1,
+          14,
+          20
+        ]
+      ],
+      "prompt_tokens": 116,
+      "projection": {
+        "equal_prefix": 42,
+        "stage": "prefill.decoder.layer.0",
+        "first_rms": 0.00530771539,
+        "only_rms": 0.00368876383
+      },
+      "stages": 2155,
+      "reference": "becd7911a26520f37279174df503b8f48e90d7648db1a3505d291b272da3f261",
+      "runs": {
+        "source_bf16": {
+          "ids": [
+            151000,
+            148483,
+            237148,
+            159257,
+            220,
+            17,
+            15,
+            17,
+            21,
+            14,
+            15,
+            19,
+            14,
+            16,
+            17,
+            177710,
+            220,
+            15,
+            24,
+            25,
+            18,
+            20,
+            248046
+          ],
+          "text": "موعد الزيارة يوم 2026/04/12 الساعة 09:35",
+          "exact": false,
+          "nfc_characters": 40,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "2026/04/12",
+            "09:35"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "source_f32": {
+          "ids": [
+            151000,
+            148483,
+            237148,
+            159257,
+            220,
+            17,
+            15,
+            17,
+            21,
+            14,
+            15,
+            19,
+            14,
+            16,
+            17,
+            177710,
+            220,
+            15,
+            24,
+            25,
+            18,
+            20,
+            248046
+          ],
+          "text": "موعد الزيارة يوم 2026/04/12 الساعة 09:35",
+          "exact": false,
+          "nfc_characters": 40,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "2026/04/12",
+            "09:35"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0
+        },
+        "f32": {
+          "text": "موعد الزيارة يوم 2026/04/12 الساعة 09:35",
+          "exact": false,
+          "nfc_characters": 40,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "2026/04/12",
+            "09:35"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            151000,
+            148483,
+            237148,
+            159257,
+            220,
+            17,
+            15,
+            17,
+            21,
+            14,
+            15,
+            19,
+            14,
+            16,
+            17,
+            177710,
+            220,
+            15,
+            24,
+            25,
+            18,
+            20,
+            248046
+          ],
+          "report_sha256": "51f2be62bfeb197bcd3de4bb2d23a8bad3e2f29bc7ca340d24c631fd17e11ef7",
+          "layer1_negative": 0,
+          "layer1_rows": 45056,
+          "layer1_rms": 1.8100495357448885e-08,
+          "comparisons": 280,
+          "log_sha256": "6f752b2afe31574b0056f4b08a5f520855676f3c4b14967b1e2a7c1c0ee9ae53",
+          "first_failure": {
+            "min_cos": 1.0,
+            "global_cos": 1.0,
+            "max_abs": 0.00273895264,
+            "mean_abs": 1.06677035e-05,
+            "rms": 2.61524619e-05,
+            "native_norm": 13351.1025,
+            "ref_norm": 13351.1006,
+            "name": "prefill.vision.probe.11.up",
+            "elements": 860160,
+            "max_abs_row": 273,
+            "strict": false
+          },
+          "strict_failures": 4,
+          "calibrated_failures": 0,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": 0.99999994,
+            "global_cos": 1.0,
+            "max_abs": 4.76837158e-06,
+            "mean_abs": 1.00183577e-08,
+            "rms": 4.51855442e-08,
+            "native_norm": 30.4016857,
+            "ref_norm": 30.4016895,
+            "name": "cached.cache.4.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 674,
+            "strict": true
+          },
+          "worst_score": {
+            "min_cos": 1.0,
+            "global_cos": 1.0,
+            "max_abs": 2.0980835e-05,
+            "mean_abs": 3.672101e-06,
+            "rms": 4.59505463e-06,
+            "native_norm": 1296.55798,
+            "ref_norm": 1296.55786,
+            "name": "generated.scores.0",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": true
+          },
+          "max_score_abs": 3.43322754e-05,
+          "logit_gate_this_case": true,
+          "seconds": 84.052,
+          "peak_kib": 8315984
+        },
+        "first": {
+          "text": "موعد الزيارة يوم 2026/04/12 الساعة 09:35",
+          "exact": false,
+          "nfc_characters": 40,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "2026/04/12",
+            "09:35"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            151000,
+            148483,
+            237148,
+            159257,
+            220,
+            17,
+            15,
+            17,
+            21,
+            14,
+            15,
+            19,
+            14,
+            16,
+            17,
+            177710,
+            220,
+            15,
+            24,
+            25,
+            18,
+            20,
+            248046
+          ],
+          "report_sha256": "58cba493ab541c3a970fb980cf4b3b27637cba8f89b5f4b8ac89284137ce665b",
+          "layer1_negative": 483,
+          "layer1_rows": 45056,
+          "layer1_rms": 0.0016740380144538414,
+          "comparisons": 280,
+          "log_sha256": "81d6165bbdbd1786548d76045a2d31f5c663329f59ddd89a1fccc2f7bd77ed1c",
+          "first_failure": {
+            "min_cos": 0.999952197,
+            "global_cos": 0.999977767,
+            "max_abs": 0.0164794922,
+            "mean_abs": 0.000639681064,
+            "rms": 0.000939289632,
+            "native_norm": 65.3524246,
+            "ref_norm": 65.3502502,
+            "name": "prefill.vision.position",
+            "elements": 215040,
+            "max_abs_row": 77,
+            "strict": false
+          },
+          "strict_failures": 248,
+          "calibrated_failures": 248,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": -0.998806775,
+            "global_cos": 0.98520261,
+            "max_abs": 0.100336313,
+            "mean_abs": 0.000194118547,
+            "rms": 0.00113020209,
+            "native_norm": 3.28562045,
+            "ref_norm": 3.1038444,
+            "name": "prefill.cache.1.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 1655,
+            "strict": false
+          },
+          "worst_score": {
+            "min_cos": 0.97104001,
+            "global_cos": 0.97104001,
+            "max_abs": 2.4610033,
+            "mean_abs": 0.523721695,
+            "rms": 0.6240201,
+            "native_norm": 1286.19263,
+            "ref_norm": 1296.55786,
+            "name": "generated.scores.0",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": false
+          },
+          "max_score_abs": 2.46759272,
+          "logit_gate_this_case": true,
+          "seconds": 94.362,
+          "peak_kib": 3522504
+        },
+        "only": {
+          "text": "موعد الزيارة يوم 2026/04/12 الساعة 09:35",
+          "exact": false,
+          "nfc_characters": 40,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "2026/04/12",
+            "09:35"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "ids": [
+            151000,
+            148483,
+            237148,
+            159257,
+            220,
+            17,
+            15,
+            17,
+            21,
+            14,
+            15,
+            19,
+            14,
+            16,
+            17,
+            177710,
+            220,
+            15,
+            24,
+            25,
+            18,
+            20,
+            248046
+          ],
+          "report_sha256": "8b69b3ac1d24e7616a9aa3589fe86e7446117574e03c8095b9cefd9ef4ae6a7b",
+          "layer1_negative": 213,
+          "layer1_rows": 45056,
+          "layer1_rms": 0.00112645352392115,
+          "comparisons": 280,
+          "log_sha256": "48e3343f60db9a22a77241f8145b21d05205b41b6aeb0b7bd44532f54672432a",
+          "first_failure": {
+            "min_cos": 0.999952197,
+            "global_cos": 0.999977767,
+            "max_abs": 0.0164794922,
+            "mean_abs": 0.000639681064,
+            "rms": 0.000939289632,
+            "native_norm": 65.3524246,
+            "ref_norm": 65.3502502,
+            "name": "prefill.vision.position",
+            "elements": 215040,
+            "max_abs_row": 77,
+            "strict": false
+          },
+          "strict_failures": 248,
+          "calibrated_failures": 248,
+          "first_difference": null,
+          "greedy_ids_equal": true,
+          "lowest_intermediate_row": {
+            "min_cos": -0.999493539,
+            "global_cos": 0.992384136,
+            "max_abs": 0.0762576461,
+            "mean_abs": 0.00014836539,
+            "rms": 0.00089028012,
+            "native_norm": 3.61824703,
+            "ref_norm": 3.49516392,
+            "name": "cached.cache.1.recurrent_states",
+            "elements": 262144,
+            "max_abs_row": 902,
+            "strict": false
+          },
+          "worst_score": {
+            "min_cos": 0.969592273,
+            "global_cos": 0.969592273,
+            "max_abs": 2.58811188,
+            "mean_abs": 0.538014114,
+            "rms": 0.639350116,
+            "native_norm": 1285.85815,
+            "ref_norm": 1296.55786,
+            "name": "generated.scores.0",
+            "elements": 248320,
+            "max_abs_row": 0,
+            "strict": false
+          },
+          "max_score_abs": 2.58811188,
+          "logit_gate_this_case": true,
+          "seconds": 95.457,
+          "peak_kib": 3523400
+        },
+        "explicit": {
+          "text": "موعد الزيارة يوم 2026/04/12 الساعة 09:35",
+          "exact": false,
+          "nfc_characters": 40,
+          "edits": 2,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "2026/04/12",
+            "09:35"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": false,
+          "output_lines": 1,
+          "exact_lines": 0,
+          "seconds": 48.758,
+          "ids": [
+            151000,
+            148483,
+            237148,
+            159257,
+            220,
+            17,
+            15,
+            17,
+            21,
+            14,
+            15,
+            19,
+            14,
+            16,
+            17,
+            177710,
+            220,
+            15,
+            24,
+            25,
+            18,
+            20,
+            248046
+          ],
+          "prompt_tokens": 124
+        },
+        "strips": {
+          "text": "موعد الزيارة\nيوم 2026/04/12\nالساعة 09:35",
+          "exact": true,
+          "nfc_characters": 40,
+          "edits": 0,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "2026/04/12",
+            "09:35"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 3,
+          "exact_lines": 3,
+          "seconds": 72.839,
+          "intervals": [
+            [
+              0,
+              81
+            ],
+            [
+              81,
+              139
+            ],
+            [
+              139,
+              214
+            ]
+          ],
+          "lines": [
+            {
+              "text": "موعد الزيارة",
+              "seconds": 16.968,
+              "size": [
+                306,
+                81
+              ],
+              "rgb_sha256": "dabcaf6f8e8fee6f4851c17dbd648b0901a276e3fb3e21d0bda226f42dea9d86",
+              "prompt_tokens": 126,
+              "ids": [
+                151000,
+                148483,
+                237148,
+                248046
+              ]
+            },
+            {
+              "text": "يوم 2026/04/12",
+              "seconds": 31.761,
+              "size": [
+                306,
+                58
+              ],
+              "rgb_sha256": "c9a7d5bcab360e2ea6c1f1a3073cb8bdea383798a80d7a695c9eee2e6d9264ef",
+              "prompt_tokens": 122,
+              "ids": [
+                206179,
+                220,
+                17,
+                15,
+                17,
+                21,
+                14,
+                15,
+                19,
+                14,
+                16,
+                17,
+                248046
+              ]
+            },
+            {
+              "text": "الساعة 09:35",
+              "seconds": 24.11,
+              "size": [
+                306,
+                75
+              ],
+              "rgb_sha256": "7b375dfb9fbe356f057ab85e433d4468e36e2cbc6af4ea3abf67d6d32bcb98d7",
+              "prompt_tokens": 114,
+              "ids": [
+                193474,
+                150841,
+                220,
+                15,
+                24,
+                25,
+                18,
+                20,
+                248046
+              ]
+            }
+          ],
+          "control_seconds": 48.257,
+          "report_sha256": "b53e1d3a746b6e17eeae13eebe20b7e18a8edf00e08301bcc0a590fda0c72e0f"
+        },
+        "first_strips": {
+          "text": "موعد الزيارة\nيوم 2026/04/12\nالساعة 09:35",
+          "exact": true,
+          "nfc_characters": 40,
+          "edits": 0,
+          "digits_equal": true,
+          "combining_marks_equal": null,
+          "numbers": [
+            "2026/04/12",
+            "09:35"
+          ],
+          "numbers_equal": true,
+          "numbers_by_line_equal": true,
+          "output_lines": 3,
+          "exact_lines": 3,
+          "page_seconds": 69.412,
+          "seconds": 91.756,
+          "probe": "cc1379581d074fe775cc18b0e5b88c81b452a67280eae55b0d31e35a37fd092b",
+          "report_sha256": "897d82d10e73b9648418d592f0e452876c66a42b65de0dde140b089170531e37",
+          "lines": [
+            {
+              "interval": [
+                0,
+                81
+              ],
+              "rgb_sha256": "dabcaf6f8e8fee6f4851c17dbd648b0901a276e3fb3e21d0bda226f42dea9d86",
+              "text": "موعد الزيارة",
+              "seconds": 21.809,
+              "prompt_tokens": 126,
+              "generated": 4,
+              "stop": 248046
+            },
+            {
+              "interval": [
+                81,
+                139
+              ],
+              "rgb_sha256": "c9a7d5bcab360e2ea6c1f1a3073cb8bdea383798a80d7a695c9eee2e6d9264ef",
+              "text": "يوم 2026/04/12",
+              "seconds": 39.715,
+              "prompt_tokens": 122,
+              "generated": 13,
+              "stop": 248046
+            },
+            {
+              "interval": [
+                139,
+                214
+              ],
+              "rgb_sha256": "7b375dfb9fbe356f057ab85e433d4468e36e2cbc6af4ea3abf67d6d32bcb98d7",
+              "text": "الساعة 09:35",
+              "seconds": 30.232,
+              "prompt_tokens": 114,
+              "generated": 9,
+              "stop": 248046
+            }
+          ]
+        }
+      }
+    }
+  }
+}

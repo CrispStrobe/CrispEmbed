@@ -1,0 +1,48 @@
+{
+  "analysis": "0.2.1",
+  "words": "e958a5bbc17327884dacfcfe8ec5df789a30eaa4",
+  "classical": {
+    "sentences": 939,
+    "eligible": 9122,
+    "aligned": 9122,
+    "lexical": 8852,
+    "spellingOnly": 7,
+    "spellingCorrect": 2,
+    "unique": 6283,
+    "firstCorrect": 7924,
+    "candidateCorrect": 8431
+  },
+  "biblical": {
+    "sentences": 733,
+    "eligible": 6922,
+    "aligned": 6922,
+    "lexical": 6821,
+    "spellingOnly": 1,
+    "spellingCorrect": 1,
+    "unique": 5115,
+    "firstCorrect": 6501,
+    "candidateCorrect": 6696
+  },
+  "medieval": {
+    "sentences": 884,
+    "eligible": 20713,
+    "aligned": 20713,
+    "lexical": 17519,
+    "spellingOnly": 754,
+    "spellingCorrect": 751,
+    "unique": 13311,
+    "firstCorrect": 15578,
+    "candidateCorrect": 16241
+  },
+  "scholastic": {
+    "sentences": 2101,
+    "eligible": 25579,
+    "aligned": 25502,
+    "lexical": 25068,
+    "spellingOnly": 1,
+    "spellingCorrect": 1,
+    "unique": 16739,
+    "firstCorrect": 21437,
+    "candidateCorrect": 23812
+  }
+}

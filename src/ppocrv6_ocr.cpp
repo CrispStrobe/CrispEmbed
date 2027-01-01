@@ -4,11 +4,14 @@
 #include "ggml-alloc.h"
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
+#include "core/conv1x1_gemm.h"
 #include "core/cpu_ops.h"
 #include "core/gguf_loader.h"
 #include "core/gpu_backend_pref.h"
 #include "crispembed_diff.h"
 #include "core/env_gate.h"
+#include "core/gelu_erf.h"
+#include "core/pil_lanczos_u8.h"
 #include "core/ctc_probability.h"
 
 #include <algorithm>
@@ -19,10 +22,12 @@
 #include <memory>
 #include <numeric>
 #include <string>
+#include <thread>
 #include <unordered_map>
 #include <vector>
 
 using core_cpu::conv2d_cpu;
+using core_cpu::conv2d_depthwise_cpu;
 using core_cpu::gelu;
 using core_cpu::hardswish_inplace;
 using core_cpu::linear_cpu;
@@ -145,6 +150,21 @@ static pp_conv conv(const core_gguf::tensor_map & m, const std::string & n, int 
     return c;
 }
 
+// CRISPEMBED_PPOCRV6_FAST_CPU=0 brings back the slower loops for 1x1, 2x2 and depthwise convolutions and exact GELU.
+static bool fast_cpu() {
+    static const bool fast = !core_env::explicitly_off("CRISPEMBED_PPOCRV6_FAST_CPU");
+    return fast;
+}
+
+// Splits 0..n into even parts for the threads of this engine; work is one unit's number of operations.
+template <class F> static void split(int n, double work, F && f) {
+    const int nt = n * work < 5e5 ? 1 : std::min(n, std::max(1, core_cpu::conv2d_engine_prefs().threads));
+    std::vector<std::thread> pool;
+    for (int i = 1; i < nt; ++i) pool.emplace_back(f, (int)((int64_t)n * i / nt), (int)((int64_t)n * (i + 1) / nt));
+    f(0, n / nt);
+    for (auto & t : pool) t.join();
+}
+
 static bool apply_conv(const pp_conv & c, const std::vector<float> & in, int h, int w, std::vector<float> & out,
                        int & oh, int & ow) {
     if (!c.w) {
@@ -162,7 +182,23 @@ static bool apply_conv(const pp_conv & c, const std::vector<float> & in, int h, 
     // borders (one branch is valid, the other restores the spatial size).
     // Keep this small path explicit; it also avoids backend-specific
     // even-kernel padding behavior in the generic CPU helper.
-    if (c.kh == 2 && c.kw == 2) {
+    const bool fast = fast_cpu();
+    const bool even = c.pad_h == c.pad_w && c.stride_h == c.stride_w;
+    if (fast && even && c.groups > 1 && c.groups == c.in_ch && c.groups == c.out_ch) {
+        split(c.in_ch, (double)oh * ow * c.kh * c.kw, [&](int a, int z) {
+            conv2d_depthwise_cpu(in.data() + (size_t)a * h * w, out.data() + (size_t)a * oh * ow,
+                                 ww.data() + (size_t)a * c.kh * c.kw, bb.empty() ? nullptr : bb.data() + a, z - a, h, w,
+                                 c.kh, c.kw, c.stride_h, c.pad_h);
+        });
+        return true;
+    }
+    if (fast && core_cpu::CONV1X1_GEMM && even && c.groups == 1 && c.kh == 1 && c.kw == 1 && c.stride_h == 1 &&
+        c.pad_h == 0) {
+        core_cpu::conv1x1_gemm(in.data(), out.data(), ww.data(), bb.empty() ? nullptr : bb.data(), c.in_ch, c.out_ch,
+                               (size_t)h * w, core_cpu::conv2d_engine_prefs().threads);
+        return true;
+    }
+    if (c.kh == 2 && c.kw == 2 && !(fast && even)) {
         const int ci = c.in_ch / c.groups, co = c.out_ch / c.groups;
         for (int g = 0; g < c.groups; ++g)
             for (int oc = 0; oc < co; ++oc)
@@ -223,6 +259,11 @@ static bool apply_conv(const pp_conv & c, const std::vector<float> & in, int h, 
 static void activate(std::vector<float> & x, bool hs, bool exact_gelu = false) {
     if (hs)
         hardswish_inplace(x.data(), (int)x.size());
+    else if (exact_gelu && fast_cpu())
+        split((int)(x.size() / 64 + 1), 64 * 10, [&](int a, int z) {
+            const size_t from = (size_t)a * 64, to = std::min(x.size(), (size_t)z * 64);
+            core_cpu::gelu_erf_inplace(x.data() + from, to - from);
+        });
     else if (exact_gelu)
         for (float & v : x) v = 0.5f * v * (1.0f + std::erff(v * 0.7071067811865475244f));
     else
@@ -1424,6 +1465,12 @@ static int resize_normalize_kraken(const ppocrv6_ocr_context * ctx, const uint8_
     const int rw = std::max(1, (int)((int64_t)w * H / std::max(1, h)));
     const int seq_len = rw + 2 * pad_x;
     const int W = std::max(8, seq_len + std::max(0, ctx->right_context));
+    // Kraken scales with Pillow's Lanczos filter. Bilinear, the former way, reads some lines otherwise.
+    std::vector<uint8_t> scaled;
+    if ((w != rw || h != H) && !core_env::explicitly_off("CRISPEMBED_PPOCRV6_KRAKEN_LANCZOS")) {
+        scaled = core_pil::pil_resize_lanczos_u8(px, w, h, ch, rw, H);
+        px = scaled.data(), w = rw, h = H;
+    }
     std::vector<float> resized((size_t)3 * H * rw, 0.0f);
     float max_val = pad_x > 0 ? 1.0f : 0.0f;
     if (w == rw && h == H) {

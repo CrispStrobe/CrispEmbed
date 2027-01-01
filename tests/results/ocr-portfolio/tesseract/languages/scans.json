@@ -1,0 +1,2934 @@
+{
+  "revision": "2254e2d6071d90e5e95d97ad3a57e2104e13b76b",
+  "manifest_sha256": "d289d5e17e6660d44d112c5f9ab038213352881949a905f405472aabf29352b7",
+  "rows": [
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p250-l24",
+      "sha256": "fa74699c57e755bb86b1d59509bdd1708fe4e51bed4f46f2cb5f88adc491ce3a",
+      "truth": "אנשים עוטרים גדוד קטן, ויצאו אל החצר, ויראו כי שבו עשרים הפרשים מדרכם.",
+      "label_sha256": "dabafeea449840c18facec467e677b6dba5c2b8c81c0048658c782f160550a65",
+      "numpy": ".םכרדמ םישרפה םירשע ובש יכ ואריו ,רצחה לא ואציו ,ןטק דודג םירטוע םישנא",
+      "official": "אנשים עוטרים גדוד קטן, ויצאו אל החצר, ויראו כי שבו עשרים הפרשים מדרכם.",
+      "official_edits": 0,
+      "native": {
+        "f32": {
+          "raw": ".םכרדמ םישרפה םירשע ובש יכ ואריו ,רצחה לא ואציו ,ןטק דודג םירטוע םישנא",
+          "enabled": ".םכרדמ םישרפה םירשע ובש יכ ואריו ,רצחה לא ואציו ,ןטק דודג םירטוע םישנא",
+          "diagnostic": "אנשים עוטרים גדוד קטן, ויצאו אל החצר, ויראו כי שבו עשרים הפרשים מדרכם.",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999982,
+              "global": 0.999982,
+              "max_abs": 0.13,
+              "mean_abs": 0.000462,
+              "mine_norm": 195.648,
+              "ref_norm": 195.631
+            },
+            "after_convolve": {
+              "cos_min": 0.999981,
+              "global": 0.999981,
+              "max_abs": 0.13,
+              "mean_abs": 0.000462,
+              "mine_norm": 583.339,
+              "ref_norm": 583.289
+            },
+            "after_conv_fc": {
+              "cos_min": 0.999978,
+              "global": 0.999978,
+              "max_abs": 0.114,
+              "mean_abs": 0.000364,
+              "mine_norm": 377.864,
+              "ref_norm": 377.887
+            },
+            "after_maxpool": {
+              "cos_min": 0.999953,
+              "global": 0.999953,
+              "max_abs": 0.0969,
+              "mean_abs": 0.000517,
+              "mine_norm": 111.637,
+              "ref_norm": 111.635
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.0168,
+              "mean_abs": 0.000306,
+              "mine_norm": 28.7504,
+              "ref_norm": 28.7444
+            },
+            "after_lstm_1": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.0144,
+              "mean_abs": 0.000217,
+              "mine_norm": 23.2399,
+              "ref_norm": 23.2523
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.0119,
+              "mean_abs": 0.000298,
+              "mine_norm": 30.1211,
+              "ref_norm": 30.1188
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999985,
+              "global": 0.999985,
+              "max_abs": 0.0372,
+              "mean_abs": 0.000255,
+              "mine_norm": 43.8584,
+              "ref_norm": 43.8549
+            },
+            "logits": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.0183,
+              "mean_abs": 3.67e-05,
+              "mine_norm": 19.0383,
+              "ref_norm": 19.037
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 58,
+            "enabled": 58,
+            "diagnostic": 0
+          }
+        },
+        "f16": {
+          "raw": ".םכרדמ םישרפה םירשע ובש יכ ואריו ,רצחה לא ואציו ,ןטק דודג םירטוע םישנא",
+          "enabled": ".םכרדמ םישרפה םירשע ובש יכ ואריו ,רצחה לא ואציו ,ןטק דודג םירטוע םישנא",
+          "diagnostic": "אנשים עוטרים גדוד קטן, ויצאו אל החצר, ויראו כי שבו עשרים הפרשים מדרכם.",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999982,
+              "global": 0.999982,
+              "max_abs": 0.13,
+              "mean_abs": 0.000462,
+              "mine_norm": 195.648,
+              "ref_norm": 195.631
+            },
+            "after_convolve": {
+              "cos_min": 0.999981,
+              "global": 0.999981,
+              "max_abs": 0.13,
+              "mean_abs": 0.000462,
+              "mine_norm": 583.339,
+              "ref_norm": 583.289
+            },
+            "after_conv_fc": {
+              "cos_min": 0.999978,
+              "global": 0.999978,
+              "max_abs": 0.114,
+              "mean_abs": 0.000485,
+              "mine_norm": 377.903,
+              "ref_norm": 377.887
+            },
+            "after_maxpool": {
+              "cos_min": 0.999953,
+              "global": 0.999953,
+              "max_abs": 0.0971,
+              "mean_abs": 0.000644,
+              "mine_norm": 111.65,
+              "ref_norm": 111.635
+            },
+            "after_lstm_0": {
+              "cos_min": 0.99999,
+              "global": 0.99999,
+              "max_abs": 0.0169,
+              "mean_abs": 0.000342,
+              "mine_norm": 28.7527,
+              "ref_norm": 28.7444
+            },
+            "after_lstm_1": {
+              "cos_min": 0.99999,
+              "global": 0.99999,
+              "max_abs": 0.0144,
+              "mean_abs": 0.000223,
+              "mine_norm": 23.2391,
+              "ref_norm": 23.2523
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.0117,
+              "mean_abs": 0.000307,
+              "mine_norm": 30.1231,
+              "ref_norm": 30.1188
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999985,
+              "global": 0.999985,
+              "max_abs": 0.0417,
+              "mean_abs": 0.000255,
+              "mine_norm": 43.8591,
+              "ref_norm": 43.8549
+            },
+            "logits": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.0203,
+              "mean_abs": 3.55e-05,
+              "mine_norm": 19.0382,
+              "ref_norm": 19.037
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 58,
+            "enabled": 58,
+            "diagnostic": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p253-l21",
+      "sha256": "8364b12f7251a8e67345385793dd9c55da73a92a05353a60bc81710b04f83cec",
+      "truth": "ותבן במראה ותרא פצעים אנושים על גופות האנשים ורשמי שוטים",
+      "label_sha256": "4095ba1d6e082483345380e5b3ebca600a97af1010b38b977a80d6795acf8102",
+      "numpy": "םיטוש  ימשרו םישנאה תופונ קע םישונא םיעצפ ארתו הארמב ןבתו",
+      "official": "ותבן במראה ותרא פצעים אנושים על גנופות האנשים ורשמי ‏ שוטים",
+      "official_edits": 3,
+      "native": {
+        "f32": {
+          "raw": "םיטוש  ימשרו םישנאה תופונ קע םישונא םיעצפ ארתו הארמב ןבתו",
+          "enabled": "םיטוש  ימשרו םישנאה תופונ קע םישונא םיעצפ ארתו הארמב ןבתו",
+          "diagnostic": "ותבן במראה ותרא פצעים אנושים עק נופות האנשים ורשמי  שוטים",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999992,
+              "global": 0.999992,
+              "max_abs": 0.124,
+              "mean_abs": 0.00021,
+              "mine_norm": 188.079,
+              "ref_norm": 188.093
+            },
+            "after_convolve": {
+              "cos_min": 0.999992,
+              "global": 0.999992,
+              "max_abs": 0.124,
+              "mean_abs": 0.00021,
+              "mine_norm": 560.63,
+              "ref_norm": 560.67
+            },
+            "after_conv_fc": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.109,
+              "mean_abs": 0.000162,
+              "mine_norm": 352.139,
+              "ref_norm": 352.163
+            },
+            "after_maxpool": {
+              "cos_min": 0.999981,
+              "global": 0.999981,
+              "max_abs": 0.109,
+              "mean_abs": 0.000225,
+              "mine_norm": 105.25,
+              "ref_norm": 105.265
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.023,
+              "mean_abs": 0.000149,
+              "mine_norm": 27.0526,
+              "ref_norm": 27.051
+            },
+            "after_lstm_1": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.0112,
+              "mean_abs": 0.000123,
+              "mine_norm": 21.2651,
+              "ref_norm": 21.2601
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999996,
+              "global": 0.999996,
+              "max_abs": 0.0078,
+              "mean_abs": 0.000171,
+              "mine_norm": 27.3656,
+              "ref_norm": 27.3638
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999994,
+              "global": 0.999994,
+              "max_abs": 0.0156,
+              "mean_abs": 0.000166,
+              "mine_norm": 40.6821,
+              "ref_norm": 40.6768
+            },
+            "logits": {
+              "cos_min": 0.999997,
+              "global": 0.999997,
+              "max_abs": 0.00883,
+              "mean_abs": 2.33e-05,
+              "mine_norm": 17.7772,
+              "ref_norm": 17.7754
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 47,
+            "enabled": 47,
+            "diagnostic": 3
+          }
+        },
+        "f16": {
+          "raw": "םיטוש  ימשרו םישנאה תופונ קע םישונא םיעצפ ארתו הארמב ןבתו",
+          "enabled": "םיטוש  ימשרו םישנאה תופונ קע םישונא םיעצפ ארתו הארמב ןבתו",
+          "diagnostic": "ותבן במראה ותרא פצעים אנושים עק נופות האנשים ורשמי  שוטים",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999992,
+              "global": 0.999992,
+              "max_abs": 0.124,
+              "mean_abs": 0.00021,
+              "mine_norm": 188.079,
+              "ref_norm": 188.093
+            },
+            "after_convolve": {
+              "cos_min": 0.999992,
+              "global": 0.999992,
+              "max_abs": 0.124,
+              "mean_abs": 0.00021,
+              "mine_norm": 560.63,
+              "ref_norm": 560.67
+            },
+            "after_conv_fc": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.109,
+              "mean_abs": 0.000288,
+              "mine_norm": 352.178,
+              "ref_norm": 352.163
+            },
+            "after_maxpool": {
+              "cos_min": 0.999981,
+              "global": 0.999981,
+              "max_abs": 0.109,
+              "mean_abs": 0.000357,
+              "mine_norm": 105.263,
+              "ref_norm": 105.265
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.023,
+              "mean_abs": 0.000197,
+              "mine_norm": 27.0547,
+              "ref_norm": 27.051
+            },
+            "after_lstm_1": {
+              "cos_min": 0.999994,
+              "global": 0.999994,
+              "max_abs": 0.0111,
+              "mean_abs": 0.000132,
+              "mine_norm": 21.2641,
+              "ref_norm": 21.2601
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999996,
+              "global": 0.999996,
+              "max_abs": 0.00803,
+              "mean_abs": 0.000177,
+              "mine_norm": 27.3661,
+              "ref_norm": 27.3638
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999993,
+              "global": 0.999993,
+              "max_abs": 0.015,
+              "mean_abs": 0.000177,
+              "mine_norm": 40.6849,
+              "ref_norm": 40.6768
+            },
+            "logits": {
+              "cos_min": 0.999996,
+              "global": 0.999996,
+              "max_abs": 0.0103,
+              "mean_abs": 2.56e-05,
+              "mine_norm": 17.7776,
+              "ref_norm": 17.7754
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 47,
+            "enabled": 47,
+            "diagnostic": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p253-l22",
+      "sha256": "fe1bb531381ae3934c0f02fb5436b82dbfcf676e063ea2e30cabb679fa2d52cd",
+      "truth": "מצוירים על בשרם בדם שחור וקופא.",
+      "label_sha256": "d126fc3135fe105b9131b9eab72ffc565008a4a94327942513b3bd58936833bf",
+      "numpy": ".אפוקו רוחש םדב םרשב לע םיריוצבכ",
+      "official": "מצוירים על בשרם בדם שחור וקופא.",
+      "official_edits": 0,
+      "native": {
+        "f32": {
+          "raw": ".אפוקו רוחש םדב םרשב לע םיריוצבכ",
+          "enabled": ".אפוקו רוחש םדב םרשב לע םיריוצבכ",
+          "diagnostic": "כבצוירים על בשרם בדם שחור וקופא.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 141.937,
+              "ref_norm": 141.937
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4.1e-10,
+              "mine_norm": 423.236,
+              "ref_norm": 423.236
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.91e-06,
+              "mean_abs": 6.67e-07,
+              "mine_norm": 272.147,
+              "ref_norm": 272.148
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.91e-06,
+              "mean_abs": 6.19e-07,
+              "mine_norm": 79.9217,
+              "ref_norm": 79.9218
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.06e-05,
+              "mean_abs": 4.88e-07,
+              "mine_norm": 20.3922,
+              "ref_norm": 20.3922
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.74e-06,
+              "mean_abs": 2.41e-07,
+              "mine_norm": 16.6448,
+              "ref_norm": 16.6448
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.24e-05,
+              "mean_abs": 3.74e-07,
+              "mine_norm": 22.4235,
+              "ref_norm": 22.4236
+            },
+            "after_lstm_3": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000101,
+              "mean_abs": 5.48e-07,
+              "mine_norm": 31.3963,
+              "ref_norm": 31.3964
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.38e-05,
+              "mean_abs": 7.9e-08,
+              "mine_norm": 13.6219,
+              "ref_norm": 13.6219
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 26,
+            "enabled": 26,
+            "diagnostic": 2
+          }
+        },
+        "f16": {
+          "raw": ".אפוקו רוחש םדב םרשב לע םיריוצבכ",
+          "enabled": ".אפוקו רוחש םדב םרשב לע םיריוצבכ",
+          "diagnostic": "כבצוירים על בשרם בדם שחור וקופא.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 141.937,
+              "ref_norm": 141.937
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4.1e-10,
+              "mine_norm": 423.236,
+              "ref_norm": 423.236
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00161,
+              "mean_abs": 0.000126,
+              "mine_norm": 272.173,
+              "ref_norm": 272.148
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00149,
+              "mean_abs": 0.000133,
+              "mine_norm": 79.9302,
+              "ref_norm": 79.9218
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000644,
+              "mean_abs": 6.32e-05,
+              "mine_norm": 20.3938,
+              "ref_norm": 20.3922
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000562,
+              "mean_abs": 3.17e-05,
+              "mine_norm": 16.6442,
+              "ref_norm": 16.6448
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00161,
+              "mean_abs": 4.74e-05,
+              "mine_norm": 22.4239,
+              "ref_norm": 22.4236
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.0101,
+              "mean_abs": 6.69e-05,
+              "mine_norm": 31.3997,
+              "ref_norm": 31.3964
+            },
+            "logits": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00606,
+              "mean_abs": 1.16e-05,
+              "mine_norm": 13.6222,
+              "ref_norm": 13.6219
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 26,
+            "enabled": 26,
+            "diagnostic": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p255-l06",
+      "sha256": "6bf6f62397bdde13e7219de07421011bb32a9ef430ed47b5f4b44724791c5f59",
+      "truth": "וגם שם ראו כמאה איש עובדים עבודת פרך ונוגשים עומדים עליהם, ולא",
+      "label_sha256": "9e478e35bbedf53846210b1d58fda70c40efbc10ea017c8e5d15284a29e6ab17",
+      "numpy": "אלו ,םהילע םידמוע םישגונו ךרפ תדובע םידבוע שיא האמכ ואר םש םגו",
+      "official": "וגם שם ראו כמאה איש עובדים עבודת פרך ונוגשים עומדים עליהם, ולא",
+      "official_edits": 0,
+      "native": {
+        "f32": {
+          "raw": "אלו ,םהילע םידמוע םישגונו ךרפ תדובע םידבוע שיא האמכ ואר םש םגו",
+          "enabled": "אלו ,םהילע םידמוע םישגונו ךרפ תדובע םידבוע שיא האמכ ואר םש םגו",
+          "diagnostic": "וגם שם ראו כמאה איש עובדים עבודת פרך ונוגשים עומדים עליהם, ולא",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999968,
+              "global": 0.999968,
+              "max_abs": 0.153,
+              "mean_abs": 0.000636,
+              "mine_norm": 182.782,
+              "ref_norm": 182.781
+            },
+            "after_convolve": {
+              "cos_min": 0.999968,
+              "global": 0.999968,
+              "max_abs": 0.153,
+              "mean_abs": 0.000636,
+              "mine_norm": 544.906,
+              "ref_norm": 544.902
+            },
+            "after_conv_fc": {
+              "cos_min": 0.999969,
+              "global": 0.999969,
+              "max_abs": 0.0997,
+              "mean_abs": 0.000452,
+              "mine_norm": 346.728,
+              "ref_norm": 346.691
+            },
+            "after_maxpool": {
+              "cos_min": 0.999944,
+              "global": 0.999944,
+              "max_abs": 0.0969,
+              "mean_abs": 0.000611,
+              "mine_norm": 103.945,
+              "ref_norm": 103.955
+            },
+            "after_lstm_0": {
+              "cos_min": 0.99999,
+              "global": 0.99999,
+              "max_abs": 0.0195,
+              "mean_abs": 0.000338,
+              "mine_norm": 26.5584,
+              "ref_norm": 26.5631
+            },
+            "after_lstm_1": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.0104,
+              "mean_abs": 0.000221,
+              "mine_norm": 20.8992,
+              "ref_norm": 20.8861
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.0111,
+              "mean_abs": 0.000284,
+              "mine_norm": 25.838,
+              "ref_norm": 25.836
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999978,
+              "global": 0.999978,
+              "max_abs": 0.0545,
+              "mean_abs": 0.000301,
+              "mine_norm": 39.6779,
+              "ref_norm": 39.6801
+            },
+            "logits": {
+              "cos_min": 0.999977,
+              "global": 0.999977,
+              "max_abs": 0.0555,
+              "mean_abs": 5.19e-05,
+              "mine_norm": 17.1266,
+              "ref_norm": 17.1295
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 46,
+            "enabled": 46,
+            "diagnostic": 0
+          }
+        },
+        "f16": {
+          "raw": "אלו ,םהילע םידמוע םישגונו ךרפ תדובע םידבוע שיא האמכ ואר םש םגו",
+          "enabled": "אלו ,םהילע םידמוע םישגונו ךרפ תדובע םידבוע שיא האמכ ואר םש םגו",
+          "diagnostic": "וגם שם ראו כמאה איש עובדים עבודת פרך ונוגשים עומדים עליהם, ולא",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999968,
+              "global": 0.999968,
+              "max_abs": 0.153,
+              "mean_abs": 0.000636,
+              "mine_norm": 182.782,
+              "ref_norm": 182.781
+            },
+            "after_convolve": {
+              "cos_min": 0.999968,
+              "global": 0.999968,
+              "max_abs": 0.153,
+              "mean_abs": 0.000636,
+              "mine_norm": 544.906,
+              "ref_norm": 544.902
+            },
+            "after_conv_fc": {
+              "cos_min": 0.999969,
+              "global": 0.999969,
+              "max_abs": 0.0999,
+              "mean_abs": 0.000575,
+              "mine_norm": 346.764,
+              "ref_norm": 346.691
+            },
+            "after_maxpool": {
+              "cos_min": 0.999944,
+              "global": 0.999944,
+              "max_abs": 0.0965,
+              "mean_abs": 0.000738,
+              "mine_norm": 103.956,
+              "ref_norm": 103.955
+            },
+            "after_lstm_0": {
+              "cos_min": 0.99999,
+              "global": 0.99999,
+              "max_abs": 0.0192,
+              "mean_abs": 0.000366,
+              "mine_norm": 26.5605,
+              "ref_norm": 26.5631
+            },
+            "after_lstm_1": {
+              "cos_min": 0.99999,
+              "global": 0.99999,
+              "max_abs": 0.0102,
+              "mean_abs": 0.000224,
+              "mine_norm": 20.8993,
+              "ref_norm": 20.8861
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.0113,
+              "mean_abs": 0.000287,
+              "mine_norm": 25.839,
+              "ref_norm": 25.836
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999972,
+              "global": 0.999972,
+              "max_abs": 0.0634,
+              "mean_abs": 0.00033,
+              "mine_norm": 39.6797,
+              "ref_norm": 39.6801
+            },
+            "logits": {
+              "cos_min": 0.999972,
+              "global": 0.999972,
+              "max_abs": 0.0579,
+              "mean_abs": 5.92e-05,
+              "mine_norm": 17.1267,
+              "ref_norm": 17.1295
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 46,
+            "enabled": 46,
+            "diagnostic": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p256-l20",
+      "sha256": "badc88918f1edc2dbaefb254a1346e3d151dad279ce2b0f4fd68ade31d7f1a3a",
+      "truth": "מפיצי אור צהרים ועל פני כל הקרואים שמחה.",
+      "label_sha256": "b02d3b646285795fc7b28f348f8a3966535065b21799ed8c7e0706fa1cfe97e6",
+      "numpy": ".החמש םיאורקה לב ינפ לעו םירהצ רוא יציפמ",
+      "official": "מפיצי אור צהרים ועל פני כל הקרואים שמחה.",
+      "official_edits": 0,
+      "native": {
+        "f32": {
+          "raw": ".החמש םיאורקה לב ינפ לעו םירהצ רוא יציפמ",
+          "enabled": ".החמש םיאורקה לב ינפ לעו םירהצ רוא יציפמ",
+          "diagnostic": "מפיצי אור צהרים ועל פני בל הקרואים שמחה.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.38e-07,
+              "mean_abs": 9.75e-08,
+              "mine_norm": 172.92,
+              "ref_norm": 172.919
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.38e-07,
+              "mean_abs": 9.56e-08,
+              "mine_norm": 515.563,
+              "ref_norm": 515.563
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2e-06,
+              "mean_abs": 6.54e-07,
+              "mine_norm": 322.738,
+              "ref_norm": 322.738
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.79e-06,
+              "mean_abs": 6.02e-07,
+              "mine_norm": 95.132,
+              "ref_norm": 95.1321
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.25e-05,
+              "mean_abs": 5.17e-07,
+              "mine_norm": 23.9827,
+              "ref_norm": 23.9827
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.47e-06,
+              "mean_abs": 2.65e-07,
+              "mine_norm": 19.6575,
+              "ref_norm": 19.6576
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.14e-05,
+              "mean_abs": 3.86e-07,
+              "mine_norm": 26.8465,
+              "ref_norm": 26.8466
+            },
+            "after_lstm_3": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000136,
+              "mean_abs": 5.41e-07,
+              "mine_norm": 36.897,
+              "ref_norm": 36.8971
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 3.43e-05,
+              "mean_abs": 6.21e-08,
+              "mine_norm": 16.0006,
+              "ref_norm": 16.0006
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 30,
+            "enabled": 30,
+            "diagnostic": 1
+          }
+        },
+        "f16": {
+          "raw": ".החמש םיאורקה לב ינפ לעו םירהצ רוא יציפמ",
+          "enabled": ".החמש םיאורקה לב ינפ לעו םירהצ רוא יציפמ",
+          "diagnostic": "מפיצי אור צהרים ועל פני בל הקרואים שמחה.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.38e-07,
+              "mean_abs": 9.75e-08,
+              "mine_norm": 172.92,
+              "ref_norm": 172.919
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.38e-07,
+              "mean_abs": 9.56e-08,
+              "mine_norm": 515.563,
+              "ref_norm": 515.563
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00171,
+              "mean_abs": 0.000128,
+              "mine_norm": 322.768,
+              "ref_norm": 322.738
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00158,
+              "mean_abs": 0.000135,
+              "mine_norm": 95.142,
+              "ref_norm": 95.1321
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000658,
+              "mean_abs": 6.49e-05,
+              "mine_norm": 23.9845,
+              "ref_norm": 23.9827
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000785,
+              "mean_abs": 3.38e-05,
+              "mine_norm": 19.6568,
+              "ref_norm": 19.6576
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0014,
+              "mean_abs": 5.04e-05,
+              "mine_norm": 26.8471,
+              "ref_norm": 26.8466
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999992,
+              "global": 0.999992,
+              "max_abs": 0.0496,
+              "mean_abs": 0.000164,
+              "mine_norm": 36.8878,
+              "ref_norm": 36.8971
+            },
+            "logits": {
+              "cos_min": 0.999994,
+              "global": 0.999994,
+              "max_abs": 0.0131,
+              "mean_abs": 3.06e-05,
+              "mine_norm": 16.0005,
+              "ref_norm": 16.0006
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 30,
+            "enabled": 30,
+            "diagnostic": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p256-l22",
+      "sha256": "25a48a9de6e56e8dbab1303a45ff090d52dca4fe3debf4dab660e36e66bc1a7d",
+      "truth": "מתלחשים, אלה מדברים בקול רם ואלה יושבים על ספסלי משי וכוננים מבטם",
+      "label_sha256": "44bd6254d73509a414f430edb9f825174815acef044f70842b1aa9e617aa3bfe",
+      "numpy": "םטבמ םיננוכו ישמ ילספס לע םיבשוי הלאו םר לוקב םירבדמ הלא ,םישחלתמ",
+      "official": "מתלחשים, אלה מדברים בקול רם ואלה יושבים על ספסלי משי וכוננים מבמם",
+      "official_edits": 1,
+      "native": {
+        "f32": {
+          "raw": "םטבמ םיננוכו ישמ ילספס לע םיבשוי הלאו םר לוקב םירבדמ הלא ,םישחלתמ",
+          "enabled": "םטבמ םיננוכו ישמ ילספס לע םיבשוי הלאו םר לוקב םירבדמ הלא ,םישחלתמ",
+          "diagnostic": "מתלחשים, אלה מדברים בקול רם ואלה יושבים על ספסלי משי וכוננים מבטם",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999997,
+              "global": 0.999997,
+              "max_abs": 0.105,
+              "mean_abs": 6.66e-05,
+              "mine_norm": 177.16,
+              "ref_norm": 177.162
+            },
+            "after_convolve": {
+              "cos_min": 0.999997,
+              "global": 0.999997,
+              "max_abs": 0.105,
+              "mean_abs": 6.66e-05,
+              "mine_norm": 528.194,
+              "ref_norm": 528.199
+            },
+            "after_conv_fc": {
+              "cos_min": 0.999994,
+              "global": 0.999994,
+              "max_abs": 0.238,
+              "mean_abs": 5.45e-05,
+              "mine_norm": 335.236,
+              "ref_norm": 335.246
+            },
+            "after_maxpool": {
+              "cos_min": 0.999989,
+              "global": 0.999989,
+              "max_abs": 0.238,
+              "mean_abs": 6.17e-05,
+              "mine_norm": 101.213,
+              "ref_norm": 101.215
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.0193,
+              "mean_abs": 3.03e-05,
+              "mine_norm": 26.1157,
+              "ref_norm": 26.1163
+            },
+            "after_lstm_1": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.0124,
+              "mean_abs": 3.42e-05,
+              "mine_norm": 19.9935,
+              "ref_norm": 19.9959
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00981,
+              "mean_abs": 5e-05,
+              "mine_norm": 24.0325,
+              "ref_norm": 24.0319
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.0123,
+              "mean_abs": 4.19e-05,
+              "mine_norm": 37.0125,
+              "ref_norm": 37.0128
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0066,
+              "mean_abs": 5.07e-06,
+              "mine_norm": 16.8204,
+              "ref_norm": 16.8203
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 56,
+            "enabled": 56,
+            "diagnostic": 0
+          }
+        },
+        "f16": {
+          "raw": "םטבמ םיננוכו ישמ ילספס לע םיבשוי הלאו םר לוקב םירבדמ הלא ,םישחלתמ",
+          "enabled": "םטבמ םיננוכו ישמ ילספס לע םיבשוי הלאו םר לוקב םירבדמ הלא ,םישחלתמ",
+          "diagnostic": "מתלחשים, אלה מדברים בקול רם ואלה יושבים על ספסלי משי וכוננים מבטם",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999997,
+              "global": 0.999997,
+              "max_abs": 0.105,
+              "mean_abs": 6.66e-05,
+              "mine_norm": 177.16,
+              "ref_norm": 177.162
+            },
+            "after_convolve": {
+              "cos_min": 0.999997,
+              "global": 0.999997,
+              "max_abs": 0.105,
+              "mean_abs": 6.66e-05,
+              "mine_norm": 528.194,
+              "ref_norm": 528.199
+            },
+            "after_conv_fc": {
+              "cos_min": 0.999994,
+              "global": 0.999994,
+              "max_abs": 0.238,
+              "mean_abs": 0.000183,
+              "mine_norm": 335.274,
+              "ref_norm": 335.246
+            },
+            "after_maxpool": {
+              "cos_min": 0.999988,
+              "global": 0.999988,
+              "max_abs": 0.238,
+              "mean_abs": 0.000196,
+              "mine_norm": 101.225,
+              "ref_norm": 101.215
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.0193,
+              "mean_abs": 9e-05,
+              "mine_norm": 26.1179,
+              "ref_norm": 26.1163
+            },
+            "after_lstm_1": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.0124,
+              "mean_abs": 5.42e-05,
+              "mine_norm": 19.9934,
+              "ref_norm": 19.9959
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00981,
+              "mean_abs": 7.35e-05,
+              "mine_norm": 24.0341,
+              "ref_norm": 24.0319
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.0111,
+              "mean_abs": 7.75e-05,
+              "mine_norm": 37.0161,
+              "ref_norm": 37.0128
+            },
+            "logits": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00742,
+              "mean_abs": 1.39e-05,
+              "mine_norm": 16.8205,
+              "ref_norm": 16.8203
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 56,
+            "enabled": 56,
+            "diagnostic": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p257-l02",
+      "sha256": "9e2b4b604349113e291f23ccfd64772709c67ba79b1b4b8c8218cb6345a932c2",
+      "truth": "ובלכתו לאטו הביט על כל סביביו, גם הסב פעמים מספר פניו אחורנית",
+      "label_sha256": "8aff8d0c6a89a5d10ba9bcdb6aa489f68aca1844adc96afe4d2508631a112df2",
+      "numpy": "תינרוחא וינפ רפסמ םימעפ בסה םג ,ויביבס לכ ?לע טיבה ומאל ותכלבו",
+      "official": "ובלכתו לאטמו הביט ע? כל סביביו, גם הסב פעמים מספר פניו אחורנית",
+      "official_edits": 2,
+      "native": {
+        "f32": {
+          "raw": "תינרוחא וינפ רפסמ םימעפ בסה םג ,ויביבס לכ ?לע טיבה ומאל ותכלבו",
+          "enabled": "תינרוחא וינפ רפסמ םימעפ בסה םג ,ויביבס לכ ?לע טיבה ומאל ותכלבו",
+          "diagnostic": "תינרוחא וינפ רפסמ םימעפ בסה םג ,ויביבס לכ ?לע טיבה ומאל ותכלבו",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 188.015,
+              "ref_norm": 188.015
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4.02e-10,
+              "mine_norm": 560.555,
+              "ref_norm": 560.555
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.85e-06,
+              "mean_abs": 6.67e-07,
+              "mine_norm": 351.66,
+              "ref_norm": 351.66
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.73e-06,
+              "mean_abs": 6.23e-07,
+              "mine_norm": 105.294,
+              "ref_norm": 105.294
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.1e-05,
+              "mean_abs": 4.5e-07,
+              "mine_norm": 26.2822,
+              "ref_norm": 26.2823
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.33e-06,
+              "mean_abs": 2.32e-07,
+              "mine_norm": 22.4698,
+              "ref_norm": 22.4698
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.46e-05,
+              "mean_abs": 3.49e-07,
+              "mine_norm": 26.1755,
+              "ref_norm": 26.1756
+            },
+            "after_lstm_3": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 8.39e-05,
+              "mean_abs": 5.42e-07,
+              "mine_norm": 38.0763,
+              "ref_norm": 38.0765
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 3.17e-05,
+              "mean_abs": 9.83e-08,
+              "mine_norm": 17.3696,
+              "ref_norm": 17.3696
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 53,
+            "enabled": 53,
+            "diagnostic": 53
+          }
+        },
+        "f16": {
+          "raw": "תינרוחא וינפ רפסמ םימעפ בסה םג ,ויביבס לכ ?לע טיבה ומאל ותכלבו",
+          "enabled": "תינרוחא וינפ רפסמ םימעפ בסה םג ,ויביבס לכ ?לע טיבה ומאל ותכלבו",
+          "diagnostic": "תינרוחא וינפ רפסמ םימעפ בסה םג ,ויביבס לכ ?לע טיבה ומאל ותכלבו",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 188.015,
+              "ref_norm": 188.015
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4.02e-10,
+              "mine_norm": 560.555,
+              "ref_norm": 560.555
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00151,
+              "mean_abs": 0.00013,
+              "mine_norm": 351.696,
+              "ref_norm": 351.66
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00142,
+              "mean_abs": 0.000136,
+              "mine_norm": 105.306,
+              "ref_norm": 105.294
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000742,
+              "mean_abs": 6.1e-05,
+              "mine_norm": 26.2841,
+              "ref_norm": 26.2823
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000569,
+              "mean_abs": 2.91e-05,
+              "mine_norm": 22.4697,
+              "ref_norm": 22.4698
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00114,
+              "mean_abs": 4.1e-05,
+              "mine_norm": 26.1763,
+              "ref_norm": 26.1756
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00673,
+              "mean_abs": 5.28e-05,
+              "mine_norm": 38.0792,
+              "ref_norm": 38.0765
+            },
+            "logits": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00391,
+              "mean_abs": 1.09e-05,
+              "mine_norm": 17.3694,
+              "ref_norm": 17.3696
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 53,
+            "enabled": 53,
+            "diagnostic": 53
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p257-l03",
+      "sha256": "b0e782ec9bd54d399dc816e0b4812568dc16383d9718d0a3ce420318248dfd96",
+      "truth": "ולא ראה כל מאומה אשר יטיל שמץ חשד אל לבו כי ישמרו עקביו.",
+      "label_sha256": "e1acd78cbb5dda759e73733f79772cc582e402aeaaa7d0980ff453a386f712d4",
+      "numpy": ".ויבקע ורמשי יכ ובל לא דשח ץימש ליטי רשא המואמ לכ האר אלו",
+      "official": "ולא ראה כל מאומה אשר יטיל שמיץ חשד אל לבו כי ישמרו עקביו.",
+      "official_edits": 1,
+      "native": {
+        "f32": {
+          "raw": ".ויבקע ורמשי יכ ובל לא דשח ץימש ליטי רשא המואמ לכ האר אלו",
+          "enabled": ".ויבקע ורמשי יכ ובל לא דשח ץימש ליטי רשא המואמ לכ האר אלו",
+          "diagnostic": "ולא ראה כל מאומה אשר יטיל שמיץ חשד אל לבו כי ישמרו עקביו.",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999992,
+              "global": 0.999992,
+              "max_abs": 0.142,
+              "mean_abs": 0.000249,
+              "mine_norm": 175.587,
+              "ref_norm": 175.603
+            },
+            "after_convolve": {
+              "cos_min": 0.999992,
+              "global": 0.999992,
+              "max_abs": 0.142,
+              "mean_abs": 0.000249,
+              "mine_norm": 523.501,
+              "ref_norm": 523.552
+            },
+            "after_conv_fc": {
+              "cos_min": 0.99999,
+              "global": 0.99999,
+              "max_abs": 0.143,
+              "mean_abs": 0.000218,
+              "mine_norm": 332.181,
+              "ref_norm": 332.188
+            },
+            "after_maxpool": {
+              "cos_min": 0.999986,
+              "global": 0.999986,
+              "max_abs": 0.0808,
+              "mean_abs": 0.000259,
+              "mine_norm": 99.8934,
+              "ref_norm": 99.9069
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999996,
+              "global": 0.999996,
+              "max_abs": 0.0136,
+              "mean_abs": 0.000197,
+              "mine_norm": 24.9433,
+              "ref_norm": 24.9429
+            },
+            "after_lstm_1": {
+              "cos_min": 0.999997,
+              "global": 0.999997,
+              "max_abs": 0.00988,
+              "mean_abs": 0.000132,
+              "mine_norm": 20.3406,
+              "ref_norm": 20.3366
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999994,
+              "global": 0.999994,
+              "max_abs": 0.027,
+              "mean_abs": 0.00018,
+              "mine_norm": 24.6095,
+              "ref_norm": 24.6103
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999993,
+              "global": 0.999993,
+              "max_abs": 0.0243,
+              "mean_abs": 0.00014,
+              "mine_norm": 35.518,
+              "ref_norm": 35.5196
+            },
+            "logits": {
+              "cos_min": 0.999996,
+              "global": 0.999996,
+              "max_abs": 0.0157,
+              "mean_abs": 1.93e-05,
+              "mine_norm": 16.2664,
+              "ref_norm": 16.2668
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 45,
+            "enabled": 45,
+            "diagnostic": 1
+          }
+        },
+        "f16": {
+          "raw": ".ויבקע ורמשי יכ ובל לא דשח ץימש ליטי רשא המואמ לכ האר אלו",
+          "enabled": ".ויבקע ורמשי יכ ובל לא דשח ץימש ליטי רשא המואמ לכ האר אלו",
+          "diagnostic": "ולא ראה כל מאומה אשר יטיל שמיץ חשד אל לבו כי ישמרו עקביו.",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999992,
+              "global": 0.999992,
+              "max_abs": 0.142,
+              "mean_abs": 0.000249,
+              "mine_norm": 175.587,
+              "ref_norm": 175.603
+            },
+            "after_convolve": {
+              "cos_min": 0.999992,
+              "global": 0.999992,
+              "max_abs": 0.142,
+              "mean_abs": 0.000249,
+              "mine_norm": 523.501,
+              "ref_norm": 523.552
+            },
+            "after_conv_fc": {
+              "cos_min": 0.99999,
+              "global": 0.99999,
+              "max_abs": 0.143,
+              "mean_abs": 0.000342,
+              "mine_norm": 332.215,
+              "ref_norm": 332.188
+            },
+            "after_maxpool": {
+              "cos_min": 0.999986,
+              "global": 0.999986,
+              "max_abs": 0.081,
+              "mean_abs": 0.000388,
+              "mine_norm": 99.9039,
+              "ref_norm": 99.9069
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999996,
+              "global": 0.999996,
+              "max_abs": 0.0137,
+              "mean_abs": 0.000232,
+              "mine_norm": 24.945,
+              "ref_norm": 24.9429
+            },
+            "after_lstm_1": {
+              "cos_min": 0.999996,
+              "global": 0.999996,
+              "max_abs": 0.00984,
+              "mean_abs": 0.000138,
+              "mine_norm": 20.3408,
+              "ref_norm": 20.3366
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999994,
+              "global": 0.999994,
+              "max_abs": 0.0269,
+              "mean_abs": 0.00019,
+              "mine_norm": 24.6102,
+              "ref_norm": 24.6103
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999991,
+              "global": 0.999991,
+              "max_abs": 0.0271,
+              "mean_abs": 0.00017,
+              "mine_norm": 35.5213,
+              "ref_norm": 35.5196
+            },
+            "logits": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.0152,
+              "mean_abs": 2.84e-05,
+              "mine_norm": 16.2665,
+              "ref_norm": 16.2668
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 45,
+            "enabled": 45,
+            "diagnostic": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p257-l21",
+      "sha256": "515f99482cbc4e76111404e5fc991bffb19d31598e13cb33fedce5d25732b7d9",
+      "truth": "ובעוד הוא שת עצות בנפשו איך להמלט מרשת זו טמנו לו, ופתאם אחזה",
+      "label_sha256": "5afcc2fcd190fcbff3e564b18f0d1f2e5347b54b4d28bedc928a39b5d483be1b",
+      "numpy": "הזחא םאתפו ,ול ונמט וז תשרמ טלמהל ךיא ושפנב תוצע תש אוה דועבו",
+      "official": "ובעוד הוא שת עצות בנפישו איך להמלט מרשת זו טמנו לו, ופתאם אחזה",
+      "official_edits": 1,
+      "native": {
+        "f32": {
+          "raw": "הזחא םאתפו ,ול ונמט וז תשרמ טלמהל ךיא ושפנב תוצע תש אוה דועבו",
+          "enabled": "הזחא םאתפו ,ול ונמט וז תשרמ טלמהל ךיא ושפנב תוצע תש אוה דועבו",
+          "diagnostic": "ובעוד הוא שת עצות בנפשו איך להמלט מרשת זו טמנו לו, ופתאם אחזה",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999993,
+              "global": 0.999993,
+              "max_abs": 0.147,
+              "mean_abs": 0.000229,
+              "mine_norm": 184.136,
+              "ref_norm": 184.151
+            },
+            "after_convolve": {
+              "cos_min": 0.999993,
+              "global": 0.999993,
+              "max_abs": 0.147,
+              "mean_abs": 0.000229,
+              "mine_norm": 548.876,
+              "ref_norm": 548.921
+            },
+            "after_conv_fc": {
+              "cos_min": 0.99999,
+              "global": 0.99999,
+              "max_abs": 0.13,
+              "mean_abs": 0.000215,
+              "mine_norm": 348.908,
+              "ref_norm": 348.918
+            },
+            "after_maxpool": {
+              "cos_min": 0.999985,
+              "global": 0.999985,
+              "max_abs": 0.0778,
+              "mean_abs": 0.000268,
+              "mine_norm": 104.28,
+              "ref_norm": 104.292
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.0181,
+              "mean_abs": 0.000201,
+              "mine_norm": 26.2506,
+              "ref_norm": 26.2505
+            },
+            "after_lstm_1": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.0183,
+              "mean_abs": 0.000142,
+              "mine_norm": 21.7459,
+              "ref_norm": 21.7411
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999994,
+              "global": 0.999994,
+              "max_abs": 0.0164,
+              "mean_abs": 0.000195,
+              "mine_norm": 26.099,
+              "ref_norm": 26.099
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.0194,
+              "mean_abs": 0.000146,
+              "mine_norm": 38.9881,
+              "ref_norm": 38.9865
+            },
+            "logits": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.00691,
+              "mean_abs": 1.61e-05,
+              "mine_norm": 17.2737,
+              "ref_norm": 17.2741
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 48,
+            "enabled": 48,
+            "diagnostic": 0
+          }
+        },
+        "f16": {
+          "raw": "הזחא םאתפו ,ול ונמט וז תשרמ טלמהל ךיא ושפנב תוצע תש אוה דועבו",
+          "enabled": "הזחא םאתפו ,ול ונמט וז תשרמ טלמהל ךיא ושפנב תוצע תש אוה דועבו",
+          "diagnostic": "ובעוד הוא שת עצות בנפשו איך להמלט מרשת זו טמנו לו, ופתאם אחזה",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999993,
+              "global": 0.999993,
+              "max_abs": 0.147,
+              "mean_abs": 0.000229,
+              "mine_norm": 184.136,
+              "ref_norm": 184.151
+            },
+            "after_convolve": {
+              "cos_min": 0.999993,
+              "global": 0.999993,
+              "max_abs": 0.147,
+              "mean_abs": 0.000229,
+              "mine_norm": 548.876,
+              "ref_norm": 548.921
+            },
+            "after_conv_fc": {
+              "cos_min": 0.99999,
+              "global": 0.99999,
+              "max_abs": 0.13,
+              "mean_abs": 0.000339,
+              "mine_norm": 348.944,
+              "ref_norm": 348.918
+            },
+            "after_maxpool": {
+              "cos_min": 0.999985,
+              "global": 0.999985,
+              "max_abs": 0.0783,
+              "mean_abs": 0.000399,
+              "mine_norm": 104.291,
+              "ref_norm": 104.292
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.0182,
+              "mean_abs": 0.000235,
+              "mine_norm": 26.2523,
+              "ref_norm": 26.2505
+            },
+            "after_lstm_1": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.0185,
+              "mean_abs": 0.000149,
+              "mine_norm": 21.7459,
+              "ref_norm": 21.7411
+            },
+            "after_lstm_2": {
+              "cos_min": 0.999994,
+              "global": 0.999994,
+              "max_abs": 0.0165,
+              "mean_abs": 0.000206,
+              "mine_norm": 26.0997,
+              "ref_norm": 26.099
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999993,
+              "global": 0.999993,
+              "max_abs": 0.0271,
+              "mean_abs": 0.000165,
+              "mine_norm": 38.9899,
+              "ref_norm": 38.9865
+            },
+            "logits": {
+              "cos_min": 0.999997,
+              "global": 0.999997,
+              "max_abs": 0.0107,
+              "mean_abs": 2.1e-05,
+              "mine_norm": 17.2737,
+              "ref_norm": 17.2741
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 48,
+            "enabled": 48,
+            "diagnostic": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p258-l16",
+      "sha256": "a8a5401ccedab5c4b92a585c15c27b110d255240d28c9c7cedb1731ac9997b56",
+      "truth": "המנגנים והשרים הריעו בכלי שיר ובצלצלי שמע, והמלך נשא על כפים",
+      "label_sha256": "16cdd2dc694e752c8da2580554a58f1579a7407e171b4d26500d049cf8b77091",
+      "numpy": "םיפכ ל?ע אשנ ךלמהו ,עמש ילצלצבו ריש ילכב ועירה םירשהו םינגנמה",
+      "official": "המנגנים וחשרים הריעו בכלי שיר ובצלצלי שמע, והמלך נשא על כפים",
+      "official_edits": 1,
+      "native": {
+        "f32": {
+          "raw": "םיפכ ל?ע אשנ ךלמהו ,עמש ילצלצבו ריש ילכב ועירה םירשהו םינגנמה",
+          "enabled": "םיפכ ל?ע אשנ ךלמהו ,עמש ילצלצבו ריש ילכב ועירה םירשהו םינגנמה",
+          "diagnostic": "םיפכ ל?ע אשנ ךלמהו ,עמש ילצלצבו ריש ילכב ועירה םירשהו םינגנמה",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.111,
+              "mean_abs": 1.75e-05,
+              "mine_norm": 180.9,
+              "ref_norm": 180.901
+            },
+            "after_convolve": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.111,
+              "mean_abs": 1.75e-05,
+              "mine_norm": 539.456,
+              "ref_norm": 539.459
+            },
+            "after_conv_fc": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.145,
+              "mean_abs": 1.58e-05,
+              "mine_norm": 342.064,
+              "ref_norm": 342.066
+            },
+            "after_maxpool": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.107,
+              "mean_abs": 1.98e-05,
+              "mine_norm": 102.942,
+              "ref_norm": 102.942
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.0139,
+              "mean_abs": 1.12e-05,
+              "mine_norm": 25.9917,
+              "ref_norm": 25.9918
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00628,
+              "mean_abs": 1.33e-05,
+              "mine_norm": 21.1115,
+              "ref_norm": 21.1107
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00541,
+              "mean_abs": 1.95e-05,
+              "mine_norm": 25.9207,
+              "ref_norm": 25.9208
+            },
+            "after_lstm_3": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0139,
+              "mean_abs": 2.07e-05,
+              "mine_norm": 38.3249,
+              "ref_norm": 38.324
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00277,
+              "mean_abs": 2.67e-06,
+              "mine_norm": 16.9816,
+              "ref_norm": 16.9817
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 51,
+            "enabled": 51,
+            "diagnostic": 51
+          }
+        },
+        "f16": {
+          "raw": "םיפכ ל?ע אשנ ךלמהו ,עמש ילצלצבו ריש ילכב ועירה םירשהו םינגנמה",
+          "enabled": "םיפכ ל?ע אשנ ךלמהו ,עמש ילצלצבו ריש ילכב ועירה םירשהו םינגנמה",
+          "diagnostic": "םיפכ ל?ע אשנ ךלמהו ,עמש ילצלצבו ריש ילכב ועירה םירשהו םינגנמה",
+          "stages": {
+            "input_image": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.111,
+              "mean_abs": 1.75e-05,
+              "mine_norm": 180.9,
+              "ref_norm": 180.901
+            },
+            "after_convolve": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.111,
+              "mean_abs": 1.75e-05,
+              "mine_norm": 539.456,
+              "ref_norm": 539.459
+            },
+            "after_conv_fc": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.146,
+              "mean_abs": 0.000143,
+              "mine_norm": 342.099,
+              "ref_norm": 342.066
+            },
+            "after_maxpool": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.107,
+              "mean_abs": 0.000154,
+              "mine_norm": 102.953,
+              "ref_norm": 102.942
+            },
+            "after_lstm_0": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.0139,
+              "mean_abs": 7.1e-05,
+              "mine_norm": 25.9935,
+              "ref_norm": 25.9918
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00633,
+              "mean_abs": 3.72e-05,
+              "mine_norm": 21.1111,
+              "ref_norm": 21.1107
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00562,
+              "mean_abs": 5.21e-05,
+              "mine_norm": 25.922,
+              "ref_norm": 25.9208
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999993,
+              "global": 0.999993,
+              "max_abs": 0.0284,
+              "mean_abs": 0.000143,
+              "mine_norm": 38.3277,
+              "ref_norm": 38.324
+            },
+            "logits": {
+              "cos_min": 0.999997,
+              "global": 0.999997,
+              "max_abs": 0.00961,
+              "mean_abs": 2.01e-05,
+              "mine_norm": 16.9804,
+              "ref_norm": 16.9817
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 51,
+            "enabled": 51,
+            "diagnostic": 51
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p260-l08",
+      "sha256": "0c27d3f6e71144adf498b7ba53a2e58e8fb0066e3538032b1ec9453294857793",
+      "truth": "כוסו גם הוא, וברגע הזה הוריד את מטפחתו ארצה וישח להרימה.",
+      "label_sha256": "afdb31a157c1090069fab725a3c1eff77db0126e84bd827b8a916d7fabd34142",
+      "numpy": ".המירהל חשיו הצרא ותחפטמ תא דירוה הזה עגרבו ,אוה םג וסוכב",
+      "official": "כוסו גם הוא, וברגע הזה הוריד את מטפחתו ארצה וישח להרימה.",
+      "official_edits": 0,
+      "native": {
+        "f32": {
+          "raw": ".המירהל חשיו הצרא ותחפטמ תא דירוה הזה עגרבו ,אוה םג וסוכב",
+          "enabled": ".המירהל חשיו הצרא ותחפטמ תא דירוה הזה עגרבו ,אוה םג וסוכב",
+          "diagnostic": "בכוסו גם הוא, וברגע הזה הוריד את מטפחתו ארצה וישח להרימה.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 180.044,
+              "ref_norm": 180.044
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4e-10,
+              "mine_norm": 536.61,
+              "ref_norm": 536.61
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.79e-06,
+              "mean_abs": 6.58e-07,
+              "mine_norm": 340.959,
+              "ref_norm": 340.959
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.7e-06,
+              "mean_abs": 6.1e-07,
+              "mine_norm": 100.674,
+              "ref_norm": 100.674
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.07e-05,
+              "mean_abs": 4.94e-07,
+              "mine_norm": 25.7614,
+              "ref_norm": 25.7614
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.44e-06,
+              "mean_abs": 2.56e-07,
+              "mine_norm": 20.413,
+              "ref_norm": 20.4131
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 8.46e-06,
+              "mean_abs": 3.73e-07,
+              "mine_norm": 26.0629,
+              "ref_norm": 26.0629
+            },
+            "after_lstm_3": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 4.73e-05,
+              "mean_abs": 4.27e-07,
+              "mine_norm": 38.7345,
+              "ref_norm": 38.7346
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 3.09e-05,
+              "mean_abs": 5.6e-08,
+              "mine_norm": 16.9413,
+              "ref_norm": 16.9413
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 48,
+            "enabled": 48,
+            "diagnostic": 1
+          }
+        },
+        "f16": {
+          "raw": ".המירהל חשיו הצרא ותחפטמ תא דירוה הזה עגרבו ,אוה םג וסוכב",
+          "enabled": ".המירהל חשיו הצרא ותחפטמ תא דירוה הזה עגרבו ,אוה םג וסוכב",
+          "diagnostic": "בכוסו גם הוא, וברגע הזה הוריד את מטפחתו ארצה וישח להרימה.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 180.044,
+              "ref_norm": 180.044
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4e-10,
+              "mine_norm": 536.61,
+              "ref_norm": 536.61
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00147,
+              "mean_abs": 0.000128,
+              "mine_norm": 340.993,
+              "ref_norm": 340.959
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00143,
+              "mean_abs": 0.000135,
+              "mine_norm": 100.685,
+              "ref_norm": 100.674
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000634,
+              "mean_abs": 6.32e-05,
+              "mine_norm": 25.7633,
+              "ref_norm": 25.7614
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000586,
+              "mean_abs": 3.15e-05,
+              "mine_norm": 20.4124,
+              "ref_norm": 20.4131
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00162,
+              "mean_abs": 4.35e-05,
+              "mine_norm": 26.0635,
+              "ref_norm": 26.0629
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00655,
+              "mean_abs": 6.23e-05,
+              "mine_norm": 38.7354,
+              "ref_norm": 38.7346
+            },
+            "logits": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00423,
+              "mean_abs": 1.38e-05,
+              "mine_norm": 16.9414,
+              "ref_norm": 16.9413
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 48,
+            "enabled": 48,
+            "diagnostic": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p260-l15",
+      "sha256": "7190a98b13be69457e4e3680b8553531de338170b04e20620134702fa933cdad",
+      "truth": "התאמץ וישא מבטו במנוחה.",
+      "label_sha256": "be139112d3a918e6e584b2dd88571f12d57c844c759812f713a8bca717829f9c",
+      "numpy": ".החונמב ומבמ אשיו ץמאתה",
+      "official": "התאמץ וישא מבמו במנוחה.",
+      "official_edits": 1,
+      "native": {
+        "f32": {
+          "raw": ".החונמב ומבמ אשיו ץמאתה",
+          "enabled": ".החונמב ומבמ אשיו ץמאתה",
+          "diagnostic": "התאמץ וישא מבמו במנוחה.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 125.1,
+              "ref_norm": 125.1
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4.14e-10,
+              "mine_norm": 372.694,
+              "ref_norm": 372.694
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.73e-06,
+              "mean_abs": 6.64e-07,
+              "mine_norm": 246.99,
+              "ref_norm": 246.99
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.7e-06,
+              "mean_abs": 6.11e-07,
+              "mine_norm": 71.5539,
+              "ref_norm": 71.554
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 6.53e-06,
+              "mean_abs": 4.87e-07,
+              "mine_norm": 17.8554,
+              "ref_norm": 17.8554
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 6.32e-06,
+              "mean_abs": 2.43e-07,
+              "mine_norm": 14.8876,
+              "ref_norm": 14.8876
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 9.07e-06,
+              "mean_abs": 3.48e-07,
+              "mine_norm": 19.7966,
+              "ref_norm": 19.7967
+            },
+            "after_lstm_3": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 8.84e-05,
+              "mean_abs": 5.51e-07,
+              "mine_norm": 27.3866,
+              "ref_norm": 27.3867
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 3.79e-05,
+              "mean_abs": 1.06e-07,
+              "mine_norm": 12.0461,
+              "ref_norm": 12.0461
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 16,
+            "enabled": 16,
+            "diagnostic": 1
+          }
+        },
+        "f16": {
+          "raw": ".החונמב ומבמ אשיו ץמאתה",
+          "enabled": ".החונמב ומבמ אשיו ץמאתה",
+          "diagnostic": "התאמץ וישא מבמו במנוחה.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 125.1,
+              "ref_norm": 125.1
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4.14e-10,
+              "mine_norm": 372.694,
+              "ref_norm": 372.694
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0015,
+              "mean_abs": 0.000123,
+              "mine_norm": 247.01,
+              "ref_norm": 246.99
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00135,
+              "mean_abs": 0.000129,
+              "mine_norm": 71.5601,
+              "ref_norm": 71.554
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000611,
+              "mean_abs": 6.23e-05,
+              "mine_norm": 17.8567,
+              "ref_norm": 17.8554
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000822,
+              "mean_abs": 3.38e-05,
+              "mine_norm": 14.8871,
+              "ref_norm": 14.8876
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00104,
+              "mean_abs": 4.71e-05,
+              "mine_norm": 19.7969,
+              "ref_norm": 19.7967
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.0094,
+              "mean_abs": 9.67e-05,
+              "mine_norm": 27.3873,
+              "ref_norm": 27.3867
+            },
+            "logits": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.0126,
+              "mean_abs": 2.84e-05,
+              "mine_norm": 12.0476,
+              "ref_norm": 12.0461
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 16,
+            "enabled": 16,
+            "diagnostic": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p261-l21",
+      "sha256": "626ff1178fe85d55d22f34adb3dc161bdb3946aa711f266f57f6b78d5c253e6d",
+      "truth": "הקרואים שערו שער למשמע אזניהם.",
+      "label_sha256": "d54b0e994b9d7a46624fc8301b8f5a6a3b9581be4ea2203a942497f30f57cc1c",
+      "numpy": ".םהינזא עמשמל רעש ורעש םיאורקה",
+      "official": "הקרואים שערו שער למשמע אזניהם.",
+      "official_edits": 0,
+      "native": {
+        "f32": {
+          "raw": ".םהינזא עמשמל רעש ורעש םיאורקה",
+          "enabled": ".םהינזא עמשמל רעש ורעש םיאורקה",
+          "diagnostic": "הקרואים שערו שער למשמע אזניהם.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 140.419,
+              "ref_norm": 140.419
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4.07e-10,
+              "mine_norm": 418.309,
+              "ref_norm": 418.309
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.82e-06,
+              "mean_abs": 6.65e-07,
+              "mine_norm": 279.186,
+              "ref_norm": 279.187
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.76e-06,
+              "mean_abs": 6.06e-07,
+              "mine_norm": 80.6031,
+              "ref_norm": 80.6032
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 7.91e-06,
+              "mean_abs": 5.44e-07,
+              "mine_norm": 20.5528,
+              "ref_norm": 20.5528
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 6.53e-06,
+              "mean_abs": 3.13e-07,
+              "mine_norm": 17.0517,
+              "ref_norm": 17.0517
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.27e-05,
+              "mean_abs": 4.14e-07,
+              "mine_norm": 23.511,
+              "ref_norm": 23.5111
+            },
+            "after_lstm_3": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 6.4e-05,
+              "mean_abs": 3.94e-07,
+              "mine_norm": 32.9311,
+              "ref_norm": 32.9311
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.6e-05,
+              "mean_abs": 3.81e-08,
+              "mine_norm": 13.9624,
+              "ref_norm": 13.9624
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 24,
+            "enabled": 24,
+            "diagnostic": 0
+          }
+        },
+        "f16": {
+          "raw": ".םהינזא עמשמל רעש ורעש םיאורקה",
+          "enabled": ".םהינזא עמשמל רעש ורעש םיאורקה",
+          "diagnostic": "הקרואים שערו שער למשמע אזניהם.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 140.419,
+              "ref_norm": 140.419
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4.07e-10,
+              "mine_norm": 418.309,
+              "ref_norm": 418.309
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00133,
+              "mean_abs": 0.000122,
+              "mine_norm": 279.21,
+              "ref_norm": 279.187
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00133,
+              "mean_abs": 0.000128,
+              "mine_norm": 80.6108,
+              "ref_norm": 80.6032
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000687,
+              "mean_abs": 6.31e-05,
+              "mine_norm": 20.5542,
+              "ref_norm": 20.5528
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000697,
+              "mean_abs": 3.54e-05,
+              "mine_norm": 17.0512,
+              "ref_norm": 17.0517
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00102,
+              "mean_abs": 5.03e-05,
+              "mine_norm": 23.5111,
+              "ref_norm": 23.5111
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00961,
+              "mean_abs": 8.17e-05,
+              "mine_norm": 32.9334,
+              "ref_norm": 32.9311
+            },
+            "logits": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00719,
+              "mean_abs": 1.62e-05,
+              "mine_norm": 13.9626,
+              "ref_norm": 13.9624
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 24,
+            "enabled": 24,
+            "diagnostic": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p262-l02",
+      "sha256": "9ef9e6a03789e8f871640e4ab17bd4abbd62804572922c18cd6812dd44da2852",
+      "truth": "וברגע ההוא הוציא חרבו הקטנה מתחת למדיו ויתקענה בתנועה אחת",
+      "label_sha256": "ebf4f5010756e1ad4d95d2fa4ea3b66d1bd313510d37936d9c31be81d5f99a9c",
+      "numpy": "תחא העונתב הנעקתי וידמכל תחתכ  הנטקה וברח איצוה אוהה עגרבו",
+      "official": "וברגע ההוא הוציא חרבו הסטנה ‏ כתחת לכדיו ויתקענה בתנועה אחת",
+      "official_edits": 5,
+      "native": {
+        "f32": {
+          "raw": "תחא העונתב הנעקתי וידמכל תחתכ  הנטקה וברח איצוה אוהה עגרבו",
+          "enabled": "תחא העונתב הנעקתי וידמכל תחתכ  הנטקה וברח איצוה אוהה עגרבו",
+          "diagnostic": "וברגע ההוא הוציא חרבו הקטנה  כתחת לכמדיו יתקענה בתנועה אחת",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.38e-07,
+              "mean_abs": 1.15e-07,
+              "mine_norm": 209.768,
+              "ref_norm": 209.768
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.38e-07,
+              "mean_abs": 1.13e-07,
+              "mine_norm": 625.747,
+              "ref_norm": 625.747
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.44e-06,
+              "mean_abs": 6.66e-07,
+              "mine_norm": 368.09,
+              "ref_norm": 368.091
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.12e-06,
+              "mean_abs": 6.33e-07,
+              "mine_norm": 111.487,
+              "ref_norm": 111.487
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 6.26e-06,
+              "mean_abs": 4.57e-07,
+              "mine_norm": 28.0394,
+              "ref_norm": 28.0395
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.07e-06,
+              "mean_abs": 2.33e-07,
+              "mine_norm": 22.3291,
+              "ref_norm": 22.3291
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.15e-05,
+              "mean_abs": 3.53e-07,
+              "mine_norm": 28.0267,
+              "ref_norm": 28.0267
+            },
+            "after_lstm_3": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 7.32e-05,
+              "mean_abs": 6.22e-07,
+              "mine_norm": 40.6254,
+              "ref_norm": 40.6256
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.82e-05,
+              "mean_abs": 1.16e-07,
+              "mine_norm": 17.9981,
+              "ref_norm": 17.9981
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 48,
+            "enabled": 48,
+            "diagnostic": 4
+          }
+        },
+        "f16": {
+          "raw": "תחא העונתב הנעקתי וידמכל תחתכ  הנטקה וברח איצוה אוהה עגרבו",
+          "enabled": "תחא העונתב הנעקתי וידמכל תחתכ  הנטקה וברח איצוה אוהה עגרבו",
+          "diagnostic": "וברגע ההוא הוציא חרבו הקטנה  כתחת לכמדיו יתקענה בתנועה אחת",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.38e-07,
+              "mean_abs": 1.15e-07,
+              "mine_norm": 209.768,
+              "ref_norm": 209.768
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.38e-07,
+              "mean_abs": 1.13e-07,
+              "mine_norm": 625.747,
+              "ref_norm": 625.747
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00226,
+              "mean_abs": 0.000132,
+              "mine_norm": 368.129,
+              "ref_norm": 368.091
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00217,
+              "mean_abs": 0.000139,
+              "mine_norm": 111.5,
+              "ref_norm": 111.487
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000722,
+              "mean_abs": 6.39e-05,
+              "mine_norm": 28.0414,
+              "ref_norm": 28.0395
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000621,
+              "mean_abs": 3.1e-05,
+              "mine_norm": 22.3285,
+              "ref_norm": 22.3291
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00154,
+              "mean_abs": 4.37e-05,
+              "mine_norm": 28.0282,
+              "ref_norm": 28.0267
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.0106,
+              "mean_abs": 7.5e-05,
+              "mine_norm": 40.6261,
+              "ref_norm": 40.6256
+            },
+            "logits": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.006,
+              "mean_abs": 1.66e-05,
+              "mine_norm": 17.9988,
+              "ref_norm": 17.9981
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 48,
+            "enabled": 48,
+            "diagnostic": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p262-l05",
+      "sha256": "abb6dd76e3529d96e238d4d73149936ca5b74266f5b875a4c30ef037fb01d486",
+      "truth": "יכלת רגעים מספר להניע יד ורגל או גם להניד עפעף.",
+      "label_sha256": "fdbe3655965bb266027bdcc8ed1e120f6d436532de6a9a1ca40c0ff5879f007b",
+      "numpy": ".ףעפע דינהל םג וא לגרו די עינהל רפסמ םיעגר תקבי",
+      "official": "יכלת רגעים מספר להניע יד ורגל או גם להניד עפעף.",
+      "official_edits": 0,
+      "native": {
+        "f32": {
+          "raw": ".ףעפע דינהל םג וא לגרו די עינהל רפסמ םיעגר תקבי",
+          "enabled": ".ףעפע דינהל םג וא לגרו די עינהל רפסמ םיעגר תקבי",
+          "diagnostic": "יבקת רגעים מספר להניע יד ורגל או גם להניד עפעף.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 190.336,
+              "ref_norm": 190.336
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4e-10,
+              "mine_norm": 567.751,
+              "ref_norm": 567.751
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.94e-06,
+              "mean_abs": 6.49e-07,
+              "mine_norm": 344.07,
+              "ref_norm": 344.07
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.73e-06,
+              "mean_abs": 6.05e-07,
+              "mine_norm": 101.862,
+              "ref_norm": 101.862
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.46e-05,
+              "mean_abs": 5.34e-07,
+              "mine_norm": 25.496,
+              "ref_norm": 25.4961
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.14e-05,
+              "mean_abs": 2.9e-07,
+              "mine_norm": 20.5997,
+              "ref_norm": 20.5998
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.04e-05,
+              "mean_abs": 4.37e-07,
+              "mine_norm": 28.4143,
+              "ref_norm": 28.4144
+            },
+            "after_lstm_3": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00013,
+              "mean_abs": 7.9e-07,
+              "mine_norm": 38.2615,
+              "ref_norm": 38.2616
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 6.6e-05,
+              "mean_abs": 1.18e-07,
+              "mine_norm": 17.0863,
+              "ref_norm": 17.0863
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 40,
+            "enabled": 40,
+            "diagnostic": 2
+          }
+        },
+        "f16": {
+          "raw": ".ףעפע דינהל םג וא לגרו די עינהל רפסמ םיעגר תקבי",
+          "enabled": ".ףעפע דינהל םג וא לגרו די עינהל רפסמ םיעגר תקבי",
+          "diagnostic": "יבקת רגעים מספר להניע יד ורגל או גם להניד עפעף.",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 190.336,
+              "ref_norm": 190.336
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 4e-10,
+              "mine_norm": 567.751,
+              "ref_norm": 567.751
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00208,
+              "mean_abs": 0.00013,
+              "mine_norm": 344.103,
+              "ref_norm": 344.07
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00205,
+              "mean_abs": 0.000137,
+              "mine_norm": 101.873,
+              "ref_norm": 101.862
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000703,
+              "mean_abs": 6.42e-05,
+              "mine_norm": 25.4978,
+              "ref_norm": 25.4961
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000692,
+              "mean_abs": 3.29e-05,
+              "mine_norm": 20.5996,
+              "ref_norm": 20.5998
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00178,
+              "mean_abs": 5.12e-05,
+              "mine_norm": 28.4152,
+              "ref_norm": 28.4144
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999992,
+              "global": 0.999992,
+              "max_abs": 0.0273,
+              "mean_abs": 0.000168,
+              "mine_norm": 38.2598,
+              "ref_norm": 38.2616
+            },
+            "logits": {
+              "cos_min": 0.999995,
+              "global": 0.999995,
+              "max_abs": 0.017,
+              "mean_abs": 2.8e-05,
+              "mine_norm": 17.0858,
+              "ref_norm": 17.0863
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 40,
+            "enabled": 40,
+            "diagnostic": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "ia-dolitzky-milhemethatehiya-1911-p262-l14",
+      "sha256": "894f71ade0e44f2aa2a052b1d8be3bc3cd27d74d3ff8c41513d91e1f2590e7f2",
+      "truth": "המתיונים הארורים אשר ארבו לו בדרך, הפכוהו שנית לאיש מלחמה וחללים",
+      "label_sha256": "59d28f05714e5e990fcf743eab76870578180271992546bb406ee5d73d3e56cb",
+      "numpy": "םיללחו המחלמ שיאל תינש והוכפה ,ךרדב ול וברא רשא םירוראה םינויתמה",
+      "official": "המתיונים הארורים אשר ארבו לו בדרף, הפכוהו שנית לאיש מלחמה וחללים",
+      "official_edits": 1,
+      "native": {
+        "f32": {
+          "raw": "םיללחו המחלמ שיאל תינש והוכפה ,ךרדב ול וברא רשא םירוראה םינויתמה",
+          "enabled": "םיללחו המחלמ שיאל תינש והוכפה ,ךרדב ול וברא רשא םירוראה םינויתמה",
+          "diagnostic": "המתיונים הארורים אשר ארבו לו בדרך, הפכוהו שנית לאיש מלחמה וחללים",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 181.307,
+              "ref_norm": 181.307
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 3.99e-10,
+              "mine_norm": 540.67,
+              "ref_norm": 540.67
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 2.03e-06,
+              "mean_abs": 6.78e-07,
+              "mine_norm": 344.033,
+              "ref_norm": 344.034
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 1.76e-06,
+              "mean_abs": 6.29e-07,
+              "mine_norm": 102.989,
+              "ref_norm": 102.989
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 6.44e-06,
+              "mean_abs": 4.59e-07,
+              "mine_norm": 26.1547,
+              "ref_norm": 26.1548
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.19e-06,
+              "mean_abs": 2.42e-07,
+              "mine_norm": 20.9821,
+              "ref_norm": 20.9821
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 7.81e-06,
+              "mean_abs": 3.62e-07,
+              "mine_norm": 24.6507,
+              "ref_norm": 24.6508
+            },
+            "after_lstm_3": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000121,
+              "mean_abs": 5.22e-07,
+              "mine_norm": 38.1512,
+              "ref_norm": 38.1513
+            },
+            "logits": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 3.71e-05,
+              "mean_abs": 8.19e-08,
+              "mine_norm": 16.8735,
+              "ref_norm": 16.8735
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 54,
+            "enabled": 54,
+            "diagnostic": 0
+          }
+        },
+        "f16": {
+          "raw": "םיללחו המחלמ שיאל תינש והוכפה ,ךרדב ול וברא רשא םירוראה םינויתמה",
+          "enabled": "םיללחו המחלמ שיאל תינש והוכפה ,ךרדב ול וברא רשא םירוראה םינויתמה",
+          "diagnostic": "המתיונים הארורים אשר ארבו לו בדרך, הפכוהו שנית לאיש מלחמה וחללים",
+          "stages": {
+            "input_image": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mine_norm": 181.307,
+              "ref_norm": 181.307
+            },
+            "after_convolve": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 5.96e-08,
+              "mean_abs": 3.99e-10,
+              "mine_norm": 540.67,
+              "ref_norm": 540.67
+            },
+            "after_conv_fc": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00159,
+              "mean_abs": 0.000128,
+              "mine_norm": 344.068,
+              "ref_norm": 344.034
+            },
+            "after_maxpool": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.00151,
+              "mean_abs": 0.000134,
+              "mine_norm": 103.0,
+              "ref_norm": 102.989
+            },
+            "after_lstm_0": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000573,
+              "mean_abs": 6.12e-05,
+              "mine_norm": 26.1563,
+              "ref_norm": 26.1548
+            },
+            "after_lstm_1": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000474,
+              "mean_abs": 2.99e-05,
+              "mine_norm": 20.982,
+              "ref_norm": 20.9821
+            },
+            "after_lstm_2": {
+              "cos_min": 1.0,
+              "global": 1.0,
+              "max_abs": 0.000896,
+              "mean_abs": 4.19e-05,
+              "mine_norm": 24.6516,
+              "ref_norm": 24.6508
+            },
+            "after_lstm_3": {
+              "cos_min": 0.999998,
+              "global": 0.999998,
+              "max_abs": 0.0145,
+              "mean_abs": 7.25e-05,
+              "mine_norm": 38.1529,
+              "ref_norm": 38.1513
+            },
+            "logits": {
+              "cos_min": 0.999999,
+              "global": 0.999999,
+              "max_abs": 0.00389,
+              "mean_abs": 1.74e-05,
+              "mine_norm": 16.8735,
+              "ref_norm": 16.8735
+            }
+          },
+          "raw_exit": 0,
+          "enabled_exit": 0,
+          "edits": {
+            "raw": 54,
+            "enabled": 54,
+            "diagnostic": 0
+          }
+        }
+      }
+    }
+  ]
+}

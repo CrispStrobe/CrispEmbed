@@ -384,6 +384,10 @@ list(APPEND CRISPEMBED_SOURCES src/ocr_region_router.cpp)
 list(APPEND CRISPEMBED_SOURCES src/ocr_orchestrator.cpp)
 list(APPEND CRISPEMBED_SOURCES src/layout_detect.cpp)
 list(APPEND CRISPEMBED_SOURCES src/kraken_blla.cpp)
+list(APPEND CRISPEMBED_SOURCES src/kraken_line_image.cpp)
+list(APPEND CRISPEMBED_SOURCES src/eynollah_ocr.cpp)
+list(APPEND CRISPEMBED_SOURCES src/eynollah_seg.cpp)
+list(APPEND CRISPEMBED_SOURCES src/page_xml.cpp)
 list(APPEND CRISPEMBED_SOURCES src/surya_det.cpp)
 list(APPEND CRISPEMBED_SOURCES src/mixtex_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/qwen2vl_ocr.cpp)
@@ -470,6 +474,9 @@ list(APPEND CRISPEMBED_SOURCES src/got_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lfm2_vl_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lightonocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lighton4b_physical_gdn_source_ops.cpp src/lighton4b_physical_q6_tiled.cpp src/qwen35_delta.cpp src/qwen35_linear.cpp src/qwen35_attention.cpp src/qwen35_decoder.cpp src/qwen35_vision.cpp src/lighton4b_vision_owner.cpp src/qwen35_norm.cpp src/qwen35_profile.cpp src/qwen35_positions.cpp src/qwen35_image.cpp src/lighton4b_pillow_resize.cpp src/lighton4b_physical_f16_vision.cpp src/qwen35_tokenizer.cpp src/qwen35_ocr.cpp)
+if(NOT EMSCRIPTEN)
+    list(APPEND CRISPEMBED_SOURCES src/nuqta_ocr_native.cpp)
+endif()
 # Main native/WASM shared decoder resolves the helper to its closed stub. The
 # supported private ABI definition remains PRIVATE to crispembed-qwen35-delta.
 list(APPEND CRISPEMBED_SOURCES src/lighton4b_physical_f16_attention.cpp)
@@ -908,6 +915,15 @@ add_executable(test-kraken-blla-diff tests/test_kraken_blla_diff.cpp)
 target_include_directories(test-kraken-blla-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-kraken-blla-diff PRIVATE crispembed)
 
+add_executable(test-eynollah-seg tests/test_eynollah_seg.cpp)
+target_link_libraries(test-eynollah-seg PRIVATE crispembed)
+target_include_directories(test-eynollah-seg PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+add_executable(test-eynollah-ocr tests/test_eynollah_ocr.cpp)
+target_link_libraries(test-eynollah-ocr PRIVATE crispembed)
+target_include_directories(test-eynollah-ocr PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+add_executable(test-kraken-line-image tests/test_kraken_line_image.cpp src/kraken_line_image.cpp)
+target_include_directories(test-kraken-line-image PRIVATE src)
+
 add_executable(test-lightonocr tests/test_lightonocr.cpp)
 target_link_libraries(test-lightonocr PRIVATE crispembed)
 
@@ -931,6 +947,13 @@ target_link_libraries(test-gliner-diff PRIVATE crispembed)
 
 add_executable(test-scan-cleanup tests/test_scan_cleanup.cpp)
 target_link_libraries(test-scan-cleanup PRIVATE crispembed)
+add_executable(test-page-xml tests/test_page_xml.cpp)
+target_link_libraries(test-page-xml PRIVATE crispembed)
+add_executable(test-pil-lanczos tests/test_pil_lanczos.cpp)
+target_include_directories(test-pil-lanczos PRIVATE src)
+add_executable(test-fast-cpu-ops tests/test_fast_cpu_ops.cpp)
+target_link_libraries(test-fast-cpu-ops PRIVATE crispembed)
+
 add_executable(test-ocr-orchestrator tests/test_ocr_orchestrator.cpp)
 target_link_libraries(test-ocr-orchestrator PRIVATE crispembed)
 
@@ -1421,6 +1444,13 @@ target_link_libraries(clip-text-dump-ids PRIVATE crispembed)
 add_executable(test-clip-text-diff tests/test_clip_text_diff.cpp)
 target_link_libraries(test-clip-text-diff PRIVATE crispembed)
 
+add_executable(test-tesseract-rtl-order tests/test_tesseract_rtl_order.cpp)
+target_include_directories(test-tesseract-rtl-order PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+add_executable(test-tesseract-rtl-order-scores EXCLUDE_FROM_ALL tests/test_tesseract_rtl_order_scores.cpp)
+target_include_directories(test-tesseract-rtl-order-scores PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-tesseract-rtl-order-scores PRIVATE crispembed)
+
 add_executable(test-tesseract-lstm-diff tests/test_tesseract_lstm_diff.cpp)
 target_include_directories(test-tesseract-lstm-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-tesseract-lstm-diff PRIVATE crispembed)
@@ -1888,6 +1918,8 @@ install(FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.pp-doclayout-v4
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.marker
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.sheenbidi
+    ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.kraken-line-image
+    ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.eynollah
     ${CMAKE_CURRENT_SOURCE_DIR}/licenses/oxr-LICENSE
     ${CMAKE_CURRENT_SOURCE_DIR}/licenses/oxr-NOTICE
     DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/crispembed

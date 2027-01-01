@@ -36,6 +36,8 @@ struct ocr_result {
     bool orientation_corrected = false; // classical 180° line correction applied
     int orientation_angle = 0;          // detected line angle in degrees, when available
     float orientation_confidence = 0.0f;
+    std::vector<float> polygon;  // x,y outline in the same coordinates (empty if unavailable)
+    std::vector<float> baseline; // x,y points the letters stand on (empty if unavailable)
 };
 
 struct context;

@@ -920,7 +920,8 @@ CRISPEMBED_API void crispembed_free(crispembed_context * ctx);
 //          HMER / BTTR / PosFormer (handwritten), MixTex (zh+en LaTeX)
 //   text:  PARSeq (scene text), Qwen2.5-VL, InternVL2.5/2-1B, GLM-OCR,
 //          GOT-OCR, Tesseract-LSTM, Granite-Vision, LightOnOCR, DeepSeek-OCR2,
-//          TeleOCR (opt-in CRISPEMBED_TELEOCR=1; explicit local GGUF)
+//          TeleOCR (opt-in CRISPEMBED_TELEOCR=1; explicit local GGUF),
+//          Nuqta (experimental CPU, sibling tokenizer, fixed prompt, 256 tokens)
 //
 // This is the single-model recognizer. For detection + recognition see the
 // crispembed_ocr_* pipeline, and for source-routing + cleanup + escalation see
@@ -945,7 +946,7 @@ CRISPEMBED_API const float * crispembed_ocr_model_confidences(const void * ctx, 
 
 /// Mean confidence across all tokens from the last recognition.
 CRISPEMBED_API float crispembed_ocr_model_mean_confidence(const void * ctx);
-/// Last Qwen3.5/Ovis recognition error; empty when unavailable or no error.
+/// Last Qwen3.5/Ovis/Nuqta recognition error; empty when unavailable or no error.
 /// Owned by ctx, valid until the next recognition/free.
 CRISPEMBED_API const char * crispembed_ocr_model_last_error(const void * ctx);
 
@@ -1138,6 +1139,13 @@ CRISPEMBED_API const int * crispembed_ocr_pipeline_reading_order(void * ctx, int
 /// Lightweight Markdown export from the most recent pipeline run.
 CRISPEMBED_API const char * crispembed_ocr_pipeline_markdown(void * ctx, int * out_len);
 
+/// PAGE XML (2019-07-15) of the most recent pipeline run: regions, reading order and text
+/// lines with their outlines and baselines where the engine reports them, else boxes. image_name
+/// is written as imageFilename. Returns NULL before a successful run, and when cleanup or
+/// upscaling moved the coordinates off the input image; the eynollah engine reads the page
+/// as scanned. Owned by ctx, valid until the next page_xml/free.
+CRISPEMBED_API const char * crispembed_ocr_pipeline_page_xml(void * ctx, const char * image_name, int * out_len);
+
 /// Versioned JSON snapshot for document review. Contains geometry provenance,
 /// regions, confidence availability/units, reading order, layout, tables,
 /// formulas, language and stage metrics. See docs/ocr-review-snapshot.md.
@@ -1299,11 +1307,31 @@ CRISPEMBED_API const char * crispembed_blla_segment(crispembed_blla_context * ct
                                                     int height, int channels, float baseline_threshold,
                                                     float region_threshold);
 
+/// Order the columns of later segment calls from right to left, for Arabic, Hebrew
+/// and Persian pages. Off by default. Baselines still run left to right in the image.
+CRISPEMBED_API void crispembed_blla_set_right_to_left(crispembed_blla_context * ctx, int right_to_left);
+
 /// Get the raw [out_c, out_h, out_w] float32 sigmoid heatmap from the last segment call.
 CRISPEMBED_API const float * crispembed_blla_heatmap(const crispembed_blla_context * ctx, int * out_c, int * out_h,
                                                      int * out_w);
 
 CRISPEMBED_API const char * crispembed_blla_last_error(const crispembed_blla_context * ctx);
+
+/// Cut one text line out of a page, with everything outside its outline black
+/// and the baseline straightened. Gives the same bytes as Kraken 7.3, whose
+/// baseline recognisers were trained on such images. Use it for outlines that
+/// follow the ink (corrected by hand, or imported from PAGE or ALTO). On the
+/// estimated bands of crispembed_blla_segment a plain crop reads as well.
+/// pixels: grey (channels 1) or RGB (3). baseline_xy and boundary_xy: x,y pairs
+/// in image pixels, fractions are cut off; n_* counts points. The baseline runs
+/// left to right in the image for every script. Needs no context and is safe to
+/// call from several threads. Returns *out_width * *out_height * channels bytes
+/// for crispembed_line_image_free(), or NULL for a baseline under 5 px, fewer
+/// than 3 outline points or with CRISPEMBED_KRAKEN_LINE_IMAGE=0.
+CRISPEMBED_API uint8_t * crispembed_line_image(const uint8_t * pixels, int width, int height, int channels,
+                                               const float * baseline_xy, int n_baseline, const float * boundary_xy,
+                                               int n_boundary, int * out_width, int * out_height);
+CRISPEMBED_API void crispembed_line_image_free(uint8_t * pixels);
 
 // ---------------------------------------------------------------------------
 // Named Entity Recognition — GLiNER zero-shot NER.
@@ -1775,8 +1803,9 @@ CRISPEMBED_API int crispembed_scan_cleanup_process_simple(void * ctx, const uint
 #define CRISPEMBED_OCR_ENGINE_PYLAIA 30
 #define CRISPEMBED_OCR_ENGINE_MUHARAF 31
 #define CRISPEMBED_OCR_ENGINE_HEOCR_CRNN 32
+#define CRISPEMBED_OCR_ENGINE_EYNOLLAH 33
 // One past the highest assigned selector (append-only; grows with new engines).
-#define CRISPEMBED_OCR_ENGINE_COUNT 33
+#define CRISPEMBED_OCR_ENGINE_COUNT 34
 
 /// One pipeline stage: engine + models + cleanup + engine params + accept-gate.
 typedef struct crispembed_ocr_stage {
@@ -1798,7 +1827,9 @@ typedef struct crispembed_ocr_stage {
                           // 27=lector (4B v2 or 2B v1 page, fixed prompt, local model_a)
                           // 28=waraqa (Arabic line CTC) 29=heocr (Hebrew line reader)
                           // 30=pylaia (HOME-Alcar medieval Latin line CRNN-CTC)
+                          // 31=muharaf (Arabic handwriting line CTC)
                           // 32=heocr_crnn (HeOCR 48 px Hebrew print line CRNN, CRISPEMBED_HEOCR_CRNN_OCR)
+                          // 33=eynollah (historical print; text line GGUF + CNN-RNN GGUF)
     const char * model_a; // det / single-model GGUF
     const char * model_b; // rec GGUF (dbnet_trocr / surya)
     const char * model_c; // optional line-orientation GGUF (PP-LCNet 0/180)

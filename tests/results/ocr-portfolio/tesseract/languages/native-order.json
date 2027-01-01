@@ -1,0 +1,3938 @@
+[
+  {
+    "image": "pol-0.png",
+    "precision": "f32",
+    "truth": "Dzień dobry",
+    "default": {
+      "text": "Dzień dobry",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.8242,
+          "ref_norm": 76.8242
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.51e-10,
+          "mine_norm": 228.595,
+          "ref_norm": 228.595
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.67e-06,
+          "mean_abs": 7.44e-07,
+          "mine_norm": 136.982,
+          "ref_norm": 136.982
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.55e-06,
+          "mean_abs": 6.95e-07,
+          "mine_norm": 40.7194,
+          "ref_norm": 40.7194
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.35e-06,
+          "mean_abs": 4.47e-07,
+          "mine_norm": 8.88548,
+          "ref_norm": 8.8855
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.08e-06,
+          "mean_abs": 2.98e-07,
+          "mine_norm": 8.32495,
+          "ref_norm": 8.32498
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.07e-06,
+          "mean_abs": 4.54e-07,
+          "mine_norm": 11.3045,
+          "ref_norm": 11.3045
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 8.06e-05,
+          "mean_abs": 5.28e-07,
+          "mine_norm": 15.3058,
+          "ref_norm": 15.3058
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 2.84e-05,
+          "mean_abs": 1.03e-07,
+          "mine_norm": 7.34195,
+          "ref_norm": 7.34196
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "Dzień dobry",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.8242,
+          "ref_norm": 76.8242
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.51e-10,
+          "mine_norm": 228.595,
+          "ref_norm": 228.595
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.67e-06,
+          "mean_abs": 7.44e-07,
+          "mine_norm": 136.982,
+          "ref_norm": 136.982
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.55e-06,
+          "mean_abs": 6.95e-07,
+          "mine_norm": 40.7194,
+          "ref_norm": 40.7194
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.35e-06,
+          "mean_abs": 4.47e-07,
+          "mine_norm": 8.88548,
+          "ref_norm": 8.8855
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.08e-06,
+          "mean_abs": 2.98e-07,
+          "mine_norm": 8.32495,
+          "ref_norm": 8.32498
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.07e-06,
+          "mean_abs": 4.54e-07,
+          "mine_norm": 11.3045,
+          "ref_norm": 11.3045
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 8.06e-05,
+          "mean_abs": 5.28e-07,
+          "mine_norm": 15.3058,
+          "ref_norm": 15.3058
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 2.84e-05,
+          "mean_abs": 1.03e-07,
+          "mine_norm": 7.34195,
+          "ref_norm": 7.34196
+        }
+      }
+    }
+  },
+  {
+    "image": "pol-0.png",
+    "precision": "f16",
+    "truth": "Dzień dobry",
+    "default": {
+      "text": "Dzień dobry",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.8242,
+          "ref_norm": 76.8242
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.51e-10,
+          "mine_norm": 228.595,
+          "ref_norm": 228.595
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000486,
+          "mean_abs": 0.000106,
+          "mine_norm": 136.984,
+          "ref_norm": 136.982
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000486,
+          "mean_abs": 0.000109,
+          "mine_norm": 40.7205,
+          "ref_norm": 40.7194
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000443,
+          "mean_abs": 5.3e-05,
+          "mine_norm": 8.88547,
+          "ref_norm": 8.8855
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000425,
+          "mean_abs": 2.79e-05,
+          "mine_norm": 8.32493,
+          "ref_norm": 8.32498
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000391,
+          "mean_abs": 3.49e-05,
+          "mine_norm": 11.3047,
+          "ref_norm": 11.3045
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00204,
+          "mean_abs": 1.49e-05,
+          "mine_norm": 15.3056,
+          "ref_norm": 15.3058
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000665,
+          "mean_abs": 1.9e-06,
+          "mine_norm": 7.3416,
+          "ref_norm": 7.34196
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "Dzień dobry",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.8242,
+          "ref_norm": 76.8242
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.51e-10,
+          "mine_norm": 228.595,
+          "ref_norm": 228.595
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000486,
+          "mean_abs": 0.000106,
+          "mine_norm": 136.984,
+          "ref_norm": 136.982
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000486,
+          "mean_abs": 0.000109,
+          "mine_norm": 40.7205,
+          "ref_norm": 40.7194
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000443,
+          "mean_abs": 5.3e-05,
+          "mine_norm": 8.88547,
+          "ref_norm": 8.8855
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000425,
+          "mean_abs": 2.79e-05,
+          "mine_norm": 8.32493,
+          "ref_norm": 8.32498
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000391,
+          "mean_abs": 3.49e-05,
+          "mine_norm": 11.3047,
+          "ref_norm": 11.3045
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00204,
+          "mean_abs": 1.49e-05,
+          "mine_norm": 15.3056,
+          "ref_norm": 15.3058
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000665,
+          "mean_abs": 1.9e-06,
+          "mine_norm": 7.3416,
+          "ref_norm": 7.34196
+        }
+      }
+    }
+  },
+  {
+    "image": "pol-1.png",
+    "precision": "f32",
+    "truth": "Łódź 2026",
+    "default": {
+      "text": "Łódź 2026",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 77.9565,
+          "ref_norm": 77.9565
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.49e-10,
+          "mine_norm": 231.953,
+          "ref_norm": 231.953
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 7.37e-07,
+          "mine_norm": 140.379,
+          "ref_norm": 140.379
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 6.9e-07,
+          "mine_norm": 41.0054,
+          "ref_norm": 41.0055
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 3.81e-06,
+          "mean_abs": 4.43e-07,
+          "mine_norm": 9.07237,
+          "ref_norm": 9.07239
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.78e-06,
+          "mean_abs": 2.94e-07,
+          "mine_norm": 9.13848,
+          "ref_norm": 9.1385
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.77e-06,
+          "mean_abs": 4.06e-07,
+          "mine_norm": 12.7288,
+          "ref_norm": 12.7288
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 2.77e-05,
+          "mean_abs": 2.51e-07,
+          "mine_norm": 16.1681,
+          "ref_norm": 16.1682
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 2.55e-05,
+          "mean_abs": 5.04e-08,
+          "mine_norm": 7.55274,
+          "ref_norm": 7.55274
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "Łódź 2026",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 77.9565,
+          "ref_norm": 77.9565
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.49e-10,
+          "mine_norm": 231.953,
+          "ref_norm": 231.953
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 7.37e-07,
+          "mine_norm": 140.379,
+          "ref_norm": 140.379
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 6.9e-07,
+          "mine_norm": 41.0054,
+          "ref_norm": 41.0055
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 3.81e-06,
+          "mean_abs": 4.43e-07,
+          "mine_norm": 9.07237,
+          "ref_norm": 9.07239
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.78e-06,
+          "mean_abs": 2.94e-07,
+          "mine_norm": 9.13848,
+          "ref_norm": 9.1385
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.77e-06,
+          "mean_abs": 4.06e-07,
+          "mine_norm": 12.7288,
+          "ref_norm": 12.7288
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 2.77e-05,
+          "mean_abs": 2.51e-07,
+          "mine_norm": 16.1681,
+          "ref_norm": 16.1682
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 2.55e-05,
+          "mean_abs": 5.04e-08,
+          "mine_norm": 7.55274,
+          "ref_norm": 7.55274
+        }
+      }
+    }
+  },
+  {
+    "image": "pol-1.png",
+    "precision": "f16",
+    "truth": "Łódź 2026",
+    "default": {
+      "text": "Łódź 2026",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 77.9565,
+          "ref_norm": 77.9565
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.49e-10,
+          "mine_norm": 231.953,
+          "ref_norm": 231.953
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000481,
+          "mean_abs": 0.000105,
+          "mine_norm": 140.381,
+          "ref_norm": 140.379
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000481,
+          "mean_abs": 0.000109,
+          "mine_norm": 41.0065,
+          "ref_norm": 41.0055
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000505,
+          "mean_abs": 5.24e-05,
+          "mine_norm": 9.07271,
+          "ref_norm": 9.07239
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000428,
+          "mean_abs": 2.84e-05,
+          "mine_norm": 9.13853,
+          "ref_norm": 9.1385
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00058,
+          "mean_abs": 3.96e-05,
+          "mine_norm": 12.7292,
+          "ref_norm": 12.7288
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00278,
+          "mean_abs": 2.21e-05,
+          "mine_norm": 16.1681,
+          "ref_norm": 16.1682
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00156,
+          "mean_abs": 3.21e-06,
+          "mine_norm": 7.55283,
+          "ref_norm": 7.55274
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "Łódź 2026",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 77.9565,
+          "ref_norm": 77.9565
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.49e-10,
+          "mine_norm": 231.953,
+          "ref_norm": 231.953
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000481,
+          "mean_abs": 0.000105,
+          "mine_norm": 140.381,
+          "ref_norm": 140.379
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000481,
+          "mean_abs": 0.000109,
+          "mine_norm": 41.0065,
+          "ref_norm": 41.0055
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000505,
+          "mean_abs": 5.24e-05,
+          "mine_norm": 9.07271,
+          "ref_norm": 9.07239
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000428,
+          "mean_abs": 2.84e-05,
+          "mine_norm": 9.13853,
+          "ref_norm": 9.1385
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00058,
+          "mean_abs": 3.96e-05,
+          "mine_norm": 12.7292,
+          "ref_norm": 12.7288
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00278,
+          "mean_abs": 2.21e-05,
+          "mine_norm": 16.1681,
+          "ref_norm": 16.1682
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00156,
+          "mean_abs": 3.21e-06,
+          "mine_norm": 7.55283,
+          "ref_norm": 7.55274
+        }
+      }
+    }
+  },
+  {
+    "image": "pol-2.png",
+    "precision": "f32",
+    "truth": "Zażółć gęślą jaźń",
+    "default": {
+      "text": "Zażółć gęślą jaźń",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 92.598,
+          "ref_norm": 92.598
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.38e-10,
+          "mine_norm": 275.665,
+          "ref_norm": 275.665
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 7.49e-07,
+          "mine_norm": 168.184,
+          "ref_norm": 168.184
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 7.07e-07,
+          "mine_norm": 50.3991,
+          "ref_norm": 50.3992
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.35e-06,
+          "mean_abs": 4.47e-07,
+          "mine_norm": 10.5071,
+          "ref_norm": 10.5072
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.1e-06,
+          "mean_abs": 2.92e-07,
+          "mine_norm": 9.57913,
+          "ref_norm": 9.57916
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 7.57e-06,
+          "mean_abs": 4.24e-07,
+          "mine_norm": 14.5787,
+          "ref_norm": 14.5787
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.35e-05,
+          "mean_abs": 4.91e-07,
+          "mine_norm": 17.6288,
+          "ref_norm": 17.6289
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 8.04e-05,
+          "mean_abs": 9.31e-08,
+          "mine_norm": 8.76724,
+          "ref_norm": 8.76725
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "Zażółć gęślą jaźń",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 92.598,
+          "ref_norm": 92.598
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.38e-10,
+          "mine_norm": 275.665,
+          "ref_norm": 275.665
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 7.49e-07,
+          "mine_norm": 168.184,
+          "ref_norm": 168.184
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 7.07e-07,
+          "mine_norm": 50.3991,
+          "ref_norm": 50.3992
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.35e-06,
+          "mean_abs": 4.47e-07,
+          "mine_norm": 10.5071,
+          "ref_norm": 10.5072
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.1e-06,
+          "mean_abs": 2.92e-07,
+          "mine_norm": 9.57913,
+          "ref_norm": 9.57916
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 7.57e-06,
+          "mean_abs": 4.24e-07,
+          "mine_norm": 14.5787,
+          "ref_norm": 14.5787
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.35e-05,
+          "mean_abs": 4.91e-07,
+          "mine_norm": 17.6288,
+          "ref_norm": 17.6289
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 8.04e-05,
+          "mean_abs": 9.31e-08,
+          "mine_norm": 8.76724,
+          "ref_norm": 8.76725
+        }
+      }
+    }
+  },
+  {
+    "image": "pol-2.png",
+    "precision": "f16",
+    "truth": "Zażółć gęślą jaźń",
+    "default": {
+      "text": "Zażółć gęślą jaźń",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 92.598,
+          "ref_norm": 92.598
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.38e-10,
+          "mine_norm": 275.665,
+          "ref_norm": 275.665
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000499,
+          "mean_abs": 0.000105,
+          "mine_norm": 168.187,
+          "ref_norm": 168.184
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000485,
+          "mean_abs": 0.000107,
+          "mine_norm": 50.4008,
+          "ref_norm": 50.3992
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000512,
+          "mean_abs": 5.09e-05,
+          "mine_norm": 10.5071,
+          "ref_norm": 10.5072
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000323,
+          "mean_abs": 2.71e-05,
+          "mine_norm": 9.57884,
+          "ref_norm": 9.57916
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000458,
+          "mean_abs": 3.5e-05,
+          "mine_norm": 14.579,
+          "ref_norm": 14.5787
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00282,
+          "mean_abs": 2.53e-05,
+          "mine_norm": 17.63,
+          "ref_norm": 17.6289
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00255,
+          "mean_abs": 5.26e-06,
+          "mine_norm": 8.76715,
+          "ref_norm": 8.76725
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "Zażółć gęślą jaźń",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 92.598,
+          "ref_norm": 92.598
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.38e-10,
+          "mine_norm": 275.665,
+          "ref_norm": 275.665
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000499,
+          "mean_abs": 0.000105,
+          "mine_norm": 168.187,
+          "ref_norm": 168.184
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000485,
+          "mean_abs": 0.000107,
+          "mine_norm": 50.4008,
+          "ref_norm": 50.3992
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000512,
+          "mean_abs": 5.09e-05,
+          "mine_norm": 10.5071,
+          "ref_norm": 10.5072
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000323,
+          "mean_abs": 2.71e-05,
+          "mine_norm": 9.57884,
+          "ref_norm": 9.57916
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000458,
+          "mean_abs": 3.5e-05,
+          "mine_norm": 14.579,
+          "ref_norm": 14.5787
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00282,
+          "mean_abs": 2.53e-05,
+          "mine_norm": 17.63,
+          "ref_norm": 17.6289
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00255,
+          "mean_abs": 5.26e-06,
+          "mine_norm": 8.76715,
+          "ref_norm": 8.76725
+        }
+      }
+    }
+  },
+  {
+    "image": "pol-3.png",
+    "precision": "f32",
+    "truth": "Numer faktury 123",
+    "default": {
+      "text": "Numer faktury 123",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999993,
+          "global": 0.999993,
+          "max_abs": 0.0783,
+          "mean_abs": 0.000161,
+          "mine_norm": 98.9032,
+          "ref_norm": 98.8989
+        },
+        "after_convolve": {
+          "cos_min": 0.999993,
+          "global": 0.999993,
+          "max_abs": 0.0783,
+          "mean_abs": 0.000161,
+          "mine_norm": 294.483,
+          "ref_norm": 294.47
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999989,
+          "global": 0.999989,
+          "max_abs": 0.0947,
+          "mean_abs": 0.000123,
+          "mine_norm": 175.432,
+          "ref_norm": 175.427
+        },
+        "after_maxpool": {
+          "cos_min": 0.999972,
+          "global": 0.999972,
+          "max_abs": 0.0947,
+          "mean_abs": 0.00018,
+          "mine_norm": 52.8608,
+          "ref_norm": 52.8555
+        },
+        "after_lstm_0": {
+          "cos_min": 0.99999,
+          "global": 0.99999,
+          "max_abs": 0.0166,
+          "mean_abs": 6.02e-05,
+          "mine_norm": 11.1451,
+          "ref_norm": 11.144
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.00879,
+          "mean_abs": 6.74e-05,
+          "mine_norm": 11.039,
+          "ref_norm": 11.0364
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999997,
+          "global": 0.999997,
+          "max_abs": 0.0133,
+          "mean_abs": 0.000133,
+          "mine_norm": 15.4206,
+          "ref_norm": 15.4236
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999992,
+          "global": 0.999992,
+          "max_abs": 0.03,
+          "mean_abs": 8.39e-05,
+          "mine_norm": 20.1945,
+          "ref_norm": 20.195
+        },
+        "logits": {
+          "cos_min": 0.999991,
+          "global": 0.999991,
+          "max_abs": 0.0122,
+          "mean_abs": 2.23e-05,
+          "mine_norm": 9.34683,
+          "ref_norm": 9.34581
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "Numer faktury 123",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999993,
+          "global": 0.999993,
+          "max_abs": 0.0783,
+          "mean_abs": 0.000161,
+          "mine_norm": 98.9032,
+          "ref_norm": 98.8989
+        },
+        "after_convolve": {
+          "cos_min": 0.999993,
+          "global": 0.999993,
+          "max_abs": 0.0783,
+          "mean_abs": 0.000161,
+          "mine_norm": 294.483,
+          "ref_norm": 294.47
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999989,
+          "global": 0.999989,
+          "max_abs": 0.0947,
+          "mean_abs": 0.000123,
+          "mine_norm": 175.432,
+          "ref_norm": 175.427
+        },
+        "after_maxpool": {
+          "cos_min": 0.999972,
+          "global": 0.999972,
+          "max_abs": 0.0947,
+          "mean_abs": 0.00018,
+          "mine_norm": 52.8608,
+          "ref_norm": 52.8555
+        },
+        "after_lstm_0": {
+          "cos_min": 0.99999,
+          "global": 0.99999,
+          "max_abs": 0.0166,
+          "mean_abs": 6.02e-05,
+          "mine_norm": 11.1451,
+          "ref_norm": 11.144
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.00879,
+          "mean_abs": 6.74e-05,
+          "mine_norm": 11.039,
+          "ref_norm": 11.0364
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999997,
+          "global": 0.999997,
+          "max_abs": 0.0133,
+          "mean_abs": 0.000133,
+          "mine_norm": 15.4206,
+          "ref_norm": 15.4236
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999992,
+          "global": 0.999992,
+          "max_abs": 0.03,
+          "mean_abs": 8.39e-05,
+          "mine_norm": 20.1945,
+          "ref_norm": 20.195
+        },
+        "logits": {
+          "cos_min": 0.999991,
+          "global": 0.999991,
+          "max_abs": 0.0122,
+          "mean_abs": 2.23e-05,
+          "mine_norm": 9.34683,
+          "ref_norm": 9.34581
+        }
+      }
+    }
+  },
+  {
+    "image": "pol-3.png",
+    "precision": "f16",
+    "truth": "Numer faktury 123",
+    "default": {
+      "text": "Numer faktury 123",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999993,
+          "global": 0.999993,
+          "max_abs": 0.0783,
+          "mean_abs": 0.000161,
+          "mine_norm": 98.9032,
+          "ref_norm": 98.8989
+        },
+        "after_convolve": {
+          "cos_min": 0.999993,
+          "global": 0.999993,
+          "max_abs": 0.0783,
+          "mean_abs": 0.000161,
+          "mine_norm": 294.483,
+          "ref_norm": 294.47
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999988,
+          "global": 0.999988,
+          "max_abs": 0.0949,
+          "mean_abs": 0.000229,
+          "mine_norm": 175.435,
+          "ref_norm": 175.427
+        },
+        "after_maxpool": {
+          "cos_min": 0.999972,
+          "global": 0.999972,
+          "max_abs": 0.0949,
+          "mean_abs": 0.000289,
+          "mine_norm": 52.8624,
+          "ref_norm": 52.8555
+        },
+        "after_lstm_0": {
+          "cos_min": 0.99999,
+          "global": 0.99999,
+          "max_abs": 0.0163,
+          "mean_abs": 0.000111,
+          "mine_norm": 11.145,
+          "ref_norm": 11.144
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.00874,
+          "mean_abs": 8.52e-05,
+          "mine_norm": 11.0387,
+          "ref_norm": 11.0364
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999997,
+          "global": 0.999997,
+          "max_abs": 0.0133,
+          "mean_abs": 0.000154,
+          "mine_norm": 15.4203,
+          "ref_norm": 15.4236
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999987,
+          "global": 0.999987,
+          "max_abs": 0.0371,
+          "mean_abs": 0.000106,
+          "mine_norm": 20.1946,
+          "ref_norm": 20.195
+        },
+        "logits": {
+          "cos_min": 0.999986,
+          "global": 0.999986,
+          "max_abs": 0.0152,
+          "mean_abs": 2.89e-05,
+          "mine_norm": 9.34719,
+          "ref_norm": 9.34581
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "Numer faktury 123",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999993,
+          "global": 0.999993,
+          "max_abs": 0.0783,
+          "mean_abs": 0.000161,
+          "mine_norm": 98.9032,
+          "ref_norm": 98.8989
+        },
+        "after_convolve": {
+          "cos_min": 0.999993,
+          "global": 0.999993,
+          "max_abs": 0.0783,
+          "mean_abs": 0.000161,
+          "mine_norm": 294.483,
+          "ref_norm": 294.47
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999988,
+          "global": 0.999988,
+          "max_abs": 0.0949,
+          "mean_abs": 0.000229,
+          "mine_norm": 175.435,
+          "ref_norm": 175.427
+        },
+        "after_maxpool": {
+          "cos_min": 0.999972,
+          "global": 0.999972,
+          "max_abs": 0.0949,
+          "mean_abs": 0.000289,
+          "mine_norm": 52.8624,
+          "ref_norm": 52.8555
+        },
+        "after_lstm_0": {
+          "cos_min": 0.99999,
+          "global": 0.99999,
+          "max_abs": 0.0163,
+          "mean_abs": 0.000111,
+          "mine_norm": 11.145,
+          "ref_norm": 11.144
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.00874,
+          "mean_abs": 8.52e-05,
+          "mine_norm": 11.0387,
+          "ref_norm": 11.0364
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999997,
+          "global": 0.999997,
+          "max_abs": 0.0133,
+          "mean_abs": 0.000154,
+          "mine_norm": 15.4203,
+          "ref_norm": 15.4236
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999987,
+          "global": 0.999987,
+          "max_abs": 0.0371,
+          "mean_abs": 0.000106,
+          "mine_norm": 20.1946,
+          "ref_norm": 20.195
+        },
+        "logits": {
+          "cos_min": 0.999986,
+          "global": 0.999986,
+          "max_abs": 0.0152,
+          "mean_abs": 2.89e-05,
+          "mine_norm": 9.34719,
+          "ref_norm": 9.34581
+        }
+      }
+    }
+  },
+  {
+    "image": "heb-0.png",
+    "precision": "f32",
+    "truth": "שלום עולם",
+    "default": {
+      "text": ".םלוע םולש",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 74.6575,
+          "ref_norm": 74.6575
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.47e-10,
+          "mine_norm": 222.166,
+          "ref_norm": 222.166
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.73e-06,
+          "mean_abs": 6.39e-07,
+          "mine_norm": 139.7,
+          "ref_norm": 139.701
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 5.99e-07,
+          "mine_norm": 41.862,
+          "ref_norm": 41.8621
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.14e-06,
+          "mean_abs": 4.58e-07,
+          "mine_norm": 10.8292,
+          "ref_norm": 10.8292
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.6e-06,
+          "mean_abs": 2.68e-07,
+          "mine_norm": 8.4929,
+          "ref_norm": 8.49292
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.72e-06,
+          "mean_abs": 4.15e-07,
+          "mine_norm": 11.3985,
+          "ref_norm": 11.3986
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.56e-05,
+          "mean_abs": 9.14e-07,
+          "mine_norm": 17.2722,
+          "ref_norm": 17.2723
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.41e-05,
+          "mean_abs": 1.74e-07,
+          "mine_norm": 7.1107,
+          "ref_norm": 7.11071
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": ".םלוע םולש",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 74.6575,
+          "ref_norm": 74.6575
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.47e-10,
+          "mine_norm": 222.166,
+          "ref_norm": 222.166
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.73e-06,
+          "mean_abs": 6.39e-07,
+          "mine_norm": 139.7,
+          "ref_norm": 139.701
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 5.99e-07,
+          "mine_norm": 41.862,
+          "ref_norm": 41.8621
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.14e-06,
+          "mean_abs": 4.58e-07,
+          "mine_norm": 10.8292,
+          "ref_norm": 10.8292
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.6e-06,
+          "mean_abs": 2.68e-07,
+          "mine_norm": 8.4929,
+          "ref_norm": 8.49292
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.72e-06,
+          "mean_abs": 4.15e-07,
+          "mine_norm": 11.3985,
+          "ref_norm": 11.3986
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.56e-05,
+          "mean_abs": 9.14e-07,
+          "mine_norm": 17.2722,
+          "ref_norm": 17.2723
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.41e-05,
+          "mean_abs": 1.74e-07,
+          "mine_norm": 7.1107,
+          "ref_norm": 7.11071
+        }
+      }
+    }
+  },
+  {
+    "image": "heb-0.png",
+    "precision": "f16",
+    "truth": "שלום עולם",
+    "default": {
+      "text": ":.םלוע םולש",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 74.6575,
+          "ref_norm": 74.6575
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.47e-10,
+          "mine_norm": 222.166,
+          "ref_norm": 222.166
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000789,
+          "mean_abs": 0.000129,
+          "mine_norm": 139.717,
+          "ref_norm": 139.701
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000789,
+          "mean_abs": 0.000135,
+          "mine_norm": 41.8674,
+          "ref_norm": 41.8621
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000632,
+          "mean_abs": 6.26e-05,
+          "mine_norm": 10.8296,
+          "ref_norm": 10.8292
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000459,
+          "mean_abs": 2.85e-05,
+          "mine_norm": 8.49292,
+          "ref_norm": 8.49292
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000717,
+          "mean_abs": 3.93e-05,
+          "mine_norm": 11.3997,
+          "ref_norm": 11.3986
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00222,
+          "mean_abs": 3.68e-05,
+          "mine_norm": 17.2742,
+          "ref_norm": 17.2723
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00173,
+          "mean_abs": 5.73e-06,
+          "mine_norm": 7.11074,
+          "ref_norm": 7.11071
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": ":.םלוע םולש",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 74.6575,
+          "ref_norm": 74.6575
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.47e-10,
+          "mine_norm": 222.166,
+          "ref_norm": 222.166
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000789,
+          "mean_abs": 0.000129,
+          "mine_norm": 139.717,
+          "ref_norm": 139.701
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000789,
+          "mean_abs": 0.000135,
+          "mine_norm": 41.8674,
+          "ref_norm": 41.8621
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000632,
+          "mean_abs": 6.26e-05,
+          "mine_norm": 10.8296,
+          "ref_norm": 10.8292
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000459,
+          "mean_abs": 2.85e-05,
+          "mine_norm": 8.49292,
+          "ref_norm": 8.49292
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000717,
+          "mean_abs": 3.93e-05,
+          "mine_norm": 11.3997,
+          "ref_norm": 11.3986
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00222,
+          "mean_abs": 3.68e-05,
+          "mine_norm": 17.2742,
+          "ref_norm": 17.2723
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00173,
+          "mean_abs": 5.73e-06,
+          "mine_norm": 7.11074,
+          "ref_norm": 7.11071
+        }
+      }
+    }
+  },
+  {
+    "image": "heb-1.png",
+    "precision": "f32",
+    "truth": "מספר 123",
+    "default": {
+      "text": "123 רפסמ",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.0373,
+          "ref_norm": 76.0373
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.48e-10,
+          "mine_norm": 226.274,
+          "ref_norm": 226.274
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.64e-06,
+          "mean_abs": 6.33e-07,
+          "mine_norm": 142.605,
+          "ref_norm": 142.605
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 5.9e-07,
+          "mine_norm": 42.3289,
+          "ref_norm": 42.329
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 9.48e-06,
+          "mean_abs": 5.09e-07,
+          "mine_norm": 10.9833,
+          "ref_norm": 10.9833
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.3e-06,
+          "mean_abs": 2.71e-07,
+          "mine_norm": 8.3913,
+          "ref_norm": 8.39132
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 7.36e-06,
+          "mean_abs": 4.21e-07,
+          "mine_norm": 12.4825,
+          "ref_norm": 12.4826
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.44e-05,
+          "mean_abs": 6.08e-07,
+          "mine_norm": 17.1294,
+          "ref_norm": 17.1295
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 3.84e-05,
+          "mean_abs": 9.99e-08,
+          "mine_norm": 7.29303,
+          "ref_norm": 7.29304
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "מספר 123",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.0373,
+          "ref_norm": 76.0373
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.48e-10,
+          "mine_norm": 226.274,
+          "ref_norm": 226.274
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.64e-06,
+          "mean_abs": 6.33e-07,
+          "mine_norm": 142.605,
+          "ref_norm": 142.605
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 5.9e-07,
+          "mine_norm": 42.3289,
+          "ref_norm": 42.329
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 9.48e-06,
+          "mean_abs": 5.09e-07,
+          "mine_norm": 10.9833,
+          "ref_norm": 10.9833
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.3e-06,
+          "mean_abs": 2.71e-07,
+          "mine_norm": 8.3913,
+          "ref_norm": 8.39132
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 7.36e-06,
+          "mean_abs": 4.21e-07,
+          "mine_norm": 12.4825,
+          "ref_norm": 12.4826
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.44e-05,
+          "mean_abs": 6.08e-07,
+          "mine_norm": 17.1294,
+          "ref_norm": 17.1295
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 3.84e-05,
+          "mean_abs": 9.99e-08,
+          "mine_norm": 7.29303,
+          "ref_norm": 7.29304
+        }
+      }
+    }
+  },
+  {
+    "image": "heb-1.png",
+    "precision": "f16",
+    "truth": "מספר 123",
+    "default": {
+      "text": "123 רפסמ",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.0373,
+          "ref_norm": 76.0373
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.48e-10,
+          "mine_norm": 226.274,
+          "ref_norm": 226.274
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000793,
+          "mean_abs": 0.000131,
+          "mine_norm": 142.622,
+          "ref_norm": 142.605
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000791,
+          "mean_abs": 0.000138,
+          "mine_norm": 42.3343,
+          "ref_norm": 42.329
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000611,
+          "mean_abs": 6.22e-05,
+          "mine_norm": 10.984,
+          "ref_norm": 10.9833
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000587,
+          "mean_abs": 3.15e-05,
+          "mine_norm": 8.39144,
+          "ref_norm": 8.39132
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000483,
+          "mean_abs": 3.94e-05,
+          "mine_norm": 12.4833,
+          "ref_norm": 12.4826
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00328,
+          "mean_abs": 5.45e-05,
+          "mine_norm": 17.1293,
+          "ref_norm": 17.1295
+        },
+        "logits": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00356,
+          "mean_abs": 8.95e-06,
+          "mine_norm": 7.29303,
+          "ref_norm": 7.29304
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "מספר 123",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.0373,
+          "ref_norm": 76.0373
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.48e-10,
+          "mine_norm": 226.274,
+          "ref_norm": 226.274
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000793,
+          "mean_abs": 0.000131,
+          "mine_norm": 142.622,
+          "ref_norm": 142.605
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000791,
+          "mean_abs": 0.000138,
+          "mine_norm": 42.3343,
+          "ref_norm": 42.329
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000611,
+          "mean_abs": 6.22e-05,
+          "mine_norm": 10.984,
+          "ref_norm": 10.9833
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000587,
+          "mean_abs": 3.15e-05,
+          "mine_norm": 8.39144,
+          "ref_norm": 8.39132
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000483,
+          "mean_abs": 3.94e-05,
+          "mine_norm": 12.4833,
+          "ref_norm": 12.4826
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00328,
+          "mean_abs": 5.45e-05,
+          "mine_norm": 17.1293,
+          "ref_norm": 17.1295
+        },
+        "logits": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00356,
+          "mean_abs": 8.95e-06,
+          "mine_norm": 7.29303,
+          "ref_norm": 7.29304
+        }
+      }
+    }
+  },
+  {
+    "image": "heb-2.png",
+    "precision": "f32",
+    "truth": "תל אביב",
+    "default": {
+      "text": "ביבא לת",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0783,
+          "mean_abs": 3.33e-05,
+          "mine_norm": 70.1076,
+          "ref_norm": 70.1085
+        },
+        "after_convolve": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0783,
+          "mean_abs": 3.33e-05,
+          "mine_norm": 208.605,
+          "ref_norm": 208.608
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0943,
+          "mean_abs": 3.72e-05,
+          "mine_norm": 129.502,
+          "ref_norm": 129.503
+        },
+        "after_maxpool": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0331,
+          "mean_abs": 4.48e-05,
+          "mine_norm": 39.255,
+          "ref_norm": 39.2551
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00452,
+          "mean_abs": 3.5e-05,
+          "mine_norm": 9.89316,
+          "ref_norm": 9.8938
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00344,
+          "mean_abs": 2.43e-05,
+          "mine_norm": 7.89582,
+          "ref_norm": 7.89588
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00337,
+          "mean_abs": 4.69e-05,
+          "mine_norm": 10.9854,
+          "ref_norm": 10.9856
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00622,
+          "mean_abs": 4.7e-05,
+          "mine_norm": 15.4118,
+          "ref_norm": 15.413
+        },
+        "logits": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00381,
+          "mean_abs": 1.1e-05,
+          "mine_norm": 6.61594,
+          "ref_norm": 6.6164
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "תל אביב",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0783,
+          "mean_abs": 3.33e-05,
+          "mine_norm": 70.1076,
+          "ref_norm": 70.1085
+        },
+        "after_convolve": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0783,
+          "mean_abs": 3.33e-05,
+          "mine_norm": 208.605,
+          "ref_norm": 208.608
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0943,
+          "mean_abs": 3.72e-05,
+          "mine_norm": 129.502,
+          "ref_norm": 129.503
+        },
+        "after_maxpool": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0331,
+          "mean_abs": 4.48e-05,
+          "mine_norm": 39.255,
+          "ref_norm": 39.2551
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00452,
+          "mean_abs": 3.5e-05,
+          "mine_norm": 9.89316,
+          "ref_norm": 9.8938
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00344,
+          "mean_abs": 2.43e-05,
+          "mine_norm": 7.89582,
+          "ref_norm": 7.89588
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00337,
+          "mean_abs": 4.69e-05,
+          "mine_norm": 10.9854,
+          "ref_norm": 10.9856
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00622,
+          "mean_abs": 4.7e-05,
+          "mine_norm": 15.4118,
+          "ref_norm": 15.413
+        },
+        "logits": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00381,
+          "mean_abs": 1.1e-05,
+          "mine_norm": 6.61594,
+          "ref_norm": 6.6164
+        }
+      }
+    }
+  },
+  {
+    "image": "heb-2.png",
+    "precision": "f16",
+    "truth": "תל אביב",
+    "default": {
+      "text": "ביבא לת",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0783,
+          "mean_abs": 3.33e-05,
+          "mine_norm": 70.1076,
+          "ref_norm": 70.1085
+        },
+        "after_convolve": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0783,
+          "mean_abs": 3.33e-05,
+          "mine_norm": 208.605,
+          "ref_norm": 208.608
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0948,
+          "mean_abs": 0.000168,
+          "mine_norm": 129.518,
+          "ref_norm": 129.503
+        },
+        "after_maxpool": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.033,
+          "mean_abs": 0.000182,
+          "mine_norm": 39.26,
+          "ref_norm": 39.2551
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00464,
+          "mean_abs": 9.25e-05,
+          "mine_norm": 9.89381,
+          "ref_norm": 9.8938
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00352,
+          "mean_abs": 4.69e-05,
+          "mine_norm": 7.896,
+          "ref_norm": 7.89588
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00317,
+          "mean_abs": 6.72e-05,
+          "mine_norm": 10.9859,
+          "ref_norm": 10.9856
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00275,
+          "mean_abs": 4.49e-05,
+          "mine_norm": 15.4125,
+          "ref_norm": 15.413
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00181,
+          "mean_abs": 5.81e-06,
+          "mine_norm": 6.61634,
+          "ref_norm": 6.6164
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "תל אביב",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0783,
+          "mean_abs": 3.33e-05,
+          "mine_norm": 70.1076,
+          "ref_norm": 70.1085
+        },
+        "after_convolve": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0783,
+          "mean_abs": 3.33e-05,
+          "mine_norm": 208.605,
+          "ref_norm": 208.608
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0948,
+          "mean_abs": 0.000168,
+          "mine_norm": 129.518,
+          "ref_norm": 129.503
+        },
+        "after_maxpool": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.033,
+          "mean_abs": 0.000182,
+          "mine_norm": 39.26,
+          "ref_norm": 39.2551
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00464,
+          "mean_abs": 9.25e-05,
+          "mine_norm": 9.89381,
+          "ref_norm": 9.8938
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00352,
+          "mean_abs": 4.69e-05,
+          "mine_norm": 7.896,
+          "ref_norm": 7.89588
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00317,
+          "mean_abs": 6.72e-05,
+          "mine_norm": 10.9859,
+          "ref_norm": 10.9856
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00275,
+          "mean_abs": 4.49e-05,
+          "mine_norm": 15.4125,
+          "ref_norm": 15.413
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00181,
+          "mean_abs": 5.81e-06,
+          "mine_norm": 6.61634,
+          "ref_norm": 6.6164
+        }
+      }
+    }
+  },
+  {
+    "image": "heb-3.png",
+    "precision": "f32",
+    "truth": "שנת 2026",
+    "default": {
+      "text": ".2026 תנש",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.8462,
+          "ref_norm": 76.8462
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.48e-10,
+          "mine_norm": 228.703,
+          "ref_norm": 228.703
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.67e-06,
+          "mean_abs": 6.49e-07,
+          "mine_norm": 147.384,
+          "ref_norm": 147.385
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.55e-06,
+          "mean_abs": 6.07e-07,
+          "mine_norm": 44.1102,
+          "ref_norm": 44.1103
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.85e-06,
+          "mean_abs": 5.26e-07,
+          "mine_norm": 11.1815,
+          "ref_norm": 11.1816
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.68e-06,
+          "mean_abs": 2.81e-07,
+          "mine_norm": 9.38173,
+          "ref_norm": 9.38175
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.29e-05,
+          "mean_abs": 4.34e-07,
+          "mine_norm": 12.6562,
+          "ref_norm": 12.6562
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.2e-05,
+          "mean_abs": 9.08e-07,
+          "mine_norm": 17.4599,
+          "ref_norm": 17.4599
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.01e-05,
+          "mean_abs": 1.63e-07,
+          "mine_norm": 7.36364,
+          "ref_norm": 7.36365
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": ".2026 תנש",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.8462,
+          "ref_norm": 76.8462
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.48e-10,
+          "mine_norm": 228.703,
+          "ref_norm": 228.703
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.67e-06,
+          "mean_abs": 6.49e-07,
+          "mine_norm": 147.384,
+          "ref_norm": 147.385
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.55e-06,
+          "mean_abs": 6.07e-07,
+          "mine_norm": 44.1102,
+          "ref_norm": 44.1103
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.85e-06,
+          "mean_abs": 5.26e-07,
+          "mine_norm": 11.1815,
+          "ref_norm": 11.1816
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.68e-06,
+          "mean_abs": 2.81e-07,
+          "mine_norm": 9.38173,
+          "ref_norm": 9.38175
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.29e-05,
+          "mean_abs": 4.34e-07,
+          "mine_norm": 12.6562,
+          "ref_norm": 12.6562
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.2e-05,
+          "mean_abs": 9.08e-07,
+          "mine_norm": 17.4599,
+          "ref_norm": 17.4599
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.01e-05,
+          "mean_abs": 1.63e-07,
+          "mine_norm": 7.36364,
+          "ref_norm": 7.36365
+        }
+      }
+    }
+  },
+  {
+    "image": "heb-3.png",
+    "precision": "f16",
+    "truth": "שנת 2026",
+    "default": {
+      "text": ".2026 תנש",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.8462,
+          "ref_norm": 76.8462
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.48e-10,
+          "mine_norm": 228.703,
+          "ref_norm": 228.703
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000783,
+          "mean_abs": 0.000128,
+          "mine_norm": 147.4,
+          "ref_norm": 147.385
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000782,
+          "mean_abs": 0.000133,
+          "mine_norm": 44.1149,
+          "ref_norm": 44.1103
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00057,
+          "mean_abs": 6.2e-05,
+          "mine_norm": 11.1821,
+          "ref_norm": 11.1816
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000452,
+          "mean_abs": 2.99e-05,
+          "mine_norm": 9.38217,
+          "ref_norm": 9.38175
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000798,
+          "mean_abs": 4.64e-05,
+          "mine_norm": 12.6574,
+          "ref_norm": 12.6562
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00306,
+          "mean_abs": 5.71e-05,
+          "mine_norm": 17.4632,
+          "ref_norm": 17.4599
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00157,
+          "mean_abs": 8.32e-06,
+          "mine_norm": 7.36401,
+          "ref_norm": 7.36365
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": ".2026 תנש",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 76.8462,
+          "ref_norm": 76.8462
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 4.48e-10,
+          "mine_norm": 228.703,
+          "ref_norm": 228.703
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000783,
+          "mean_abs": 0.000128,
+          "mine_norm": 147.4,
+          "ref_norm": 147.385
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000782,
+          "mean_abs": 0.000133,
+          "mine_norm": 44.1149,
+          "ref_norm": 44.1103
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00057,
+          "mean_abs": 6.2e-05,
+          "mine_norm": 11.1821,
+          "ref_norm": 11.1816
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000452,
+          "mean_abs": 2.99e-05,
+          "mine_norm": 9.38217,
+          "ref_norm": 9.38175
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000798,
+          "mean_abs": 4.64e-05,
+          "mine_norm": 12.6574,
+          "ref_norm": 12.6562
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00306,
+          "mean_abs": 5.71e-05,
+          "mine_norm": 17.4632,
+          "ref_norm": 17.4599
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00157,
+          "mean_abs": 8.32e-06,
+          "mine_norm": 7.36401,
+          "ref_norm": 7.36365
+        }
+      }
+    }
+  },
+  {
+    "image": "fas-0.png",
+    "precision": "f32",
+    "truth": "سلام دنیا",
+    "default": {
+      "text": "ایند مالس",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.047,
+          "mean_abs": 5.75e-05,
+          "mine_norm": 82.9682,
+          "ref_norm": 82.9682
+        },
+        "after_convolve": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.047,
+          "mean_abs": 5.75e-05,
+          "mine_norm": 247.283,
+          "ref_norm": 247.283
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0358,
+          "mean_abs": 6.43e-05,
+          "mine_norm": 119.203,
+          "ref_norm": 119.203
+        },
+        "after_maxpool": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0258,
+          "mean_abs": 7.17e-05,
+          "mine_norm": 38.1218,
+          "ref_norm": 38.1218
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00607,
+          "mean_abs": 0.000118,
+          "mine_norm": 10.8503,
+          "ref_norm": 10.8509
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00497,
+          "mean_abs": 0.000109,
+          "mine_norm": 11.1142,
+          "ref_norm": 11.1154
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00378,
+          "mean_abs": 0.000148,
+          "mine_norm": 16.2304,
+          "ref_norm": 16.2332
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00572,
+          "mean_abs": 0.000116,
+          "mine_norm": 21.6856,
+          "ref_norm": 21.6862
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00195,
+          "mean_abs": 7.25e-06,
+          "mine_norm": 6.63123,
+          "ref_norm": 6.63153
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "سلام دنیا",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.047,
+          "mean_abs": 5.75e-05,
+          "mine_norm": 82.9682,
+          "ref_norm": 82.9682
+        },
+        "after_convolve": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.047,
+          "mean_abs": 5.75e-05,
+          "mine_norm": 247.283,
+          "ref_norm": 247.283
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0358,
+          "mean_abs": 6.43e-05,
+          "mine_norm": 119.203,
+          "ref_norm": 119.203
+        },
+        "after_maxpool": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0258,
+          "mean_abs": 7.17e-05,
+          "mine_norm": 38.1218,
+          "ref_norm": 38.1218
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00607,
+          "mean_abs": 0.000118,
+          "mine_norm": 10.8503,
+          "ref_norm": 10.8509
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00497,
+          "mean_abs": 0.000109,
+          "mine_norm": 11.1142,
+          "ref_norm": 11.1154
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00378,
+          "mean_abs": 0.000148,
+          "mine_norm": 16.2304,
+          "ref_norm": 16.2332
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00572,
+          "mean_abs": 0.000116,
+          "mine_norm": 21.6856,
+          "ref_norm": 21.6862
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00195,
+          "mean_abs": 7.25e-06,
+          "mine_norm": 6.63123,
+          "ref_norm": 6.63153
+        }
+      }
+    }
+  },
+  {
+    "image": "fas-0.png",
+    "precision": "f16",
+    "truth": "سلام دنیا",
+    "default": {
+      "text": "ایند مالس",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.047,
+          "mean_abs": 5.75e-05,
+          "mine_norm": 82.9682,
+          "ref_norm": 82.9682
+        },
+        "after_convolve": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.047,
+          "mean_abs": 5.75e-05,
+          "mine_norm": 247.283,
+          "ref_norm": 247.283
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0356,
+          "mean_abs": 0.000171,
+          "mine_norm": 119.21,
+          "ref_norm": 119.203
+        },
+        "after_maxpool": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0261,
+          "mean_abs": 0.000179,
+          "mine_norm": 38.1247,
+          "ref_norm": 38.1218
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00587,
+          "mean_abs": 0.000142,
+          "mine_norm": 10.8503,
+          "ref_norm": 10.8509
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00481,
+          "mean_abs": 0.00012,
+          "mine_norm": 11.1136,
+          "ref_norm": 11.1154
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00401,
+          "mean_abs": 0.000164,
+          "mine_norm": 16.2296,
+          "ref_norm": 16.2332
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00623,
+          "mean_abs": 0.000139,
+          "mine_norm": 21.6841,
+          "ref_norm": 21.6862
+        },
+        "logits": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00266,
+          "mean_abs": 1.09e-05,
+          "mine_norm": 6.63117,
+          "ref_norm": 6.63153
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "سلام دنیا",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.047,
+          "mean_abs": 5.75e-05,
+          "mine_norm": 82.9682,
+          "ref_norm": 82.9682
+        },
+        "after_convolve": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.047,
+          "mean_abs": 5.75e-05,
+          "mine_norm": 247.283,
+          "ref_norm": 247.283
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0356,
+          "mean_abs": 0.000171,
+          "mine_norm": 119.21,
+          "ref_norm": 119.203
+        },
+        "after_maxpool": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.0261,
+          "mean_abs": 0.000179,
+          "mine_norm": 38.1247,
+          "ref_norm": 38.1218
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00587,
+          "mean_abs": 0.000142,
+          "mine_norm": 10.8503,
+          "ref_norm": 10.8509
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00481,
+          "mean_abs": 0.00012,
+          "mine_norm": 11.1136,
+          "ref_norm": 11.1154
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00401,
+          "mean_abs": 0.000164,
+          "mine_norm": 16.2296,
+          "ref_norm": 16.2332
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00623,
+          "mean_abs": 0.000139,
+          "mine_norm": 21.6841,
+          "ref_norm": 21.6862
+        },
+        "logits": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00266,
+          "mean_abs": 1.09e-05,
+          "mine_norm": 6.63117,
+          "ref_norm": 6.63153
+        }
+      }
+    }
+  },
+  {
+    "image": "fas-1.png",
+    "precision": "f32",
+    "truth": "شماره ۱۲۳",
+    "default": {
+      "text": "۱۲۳ هرامش",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.102,
+          "mean_abs": 0.00016,
+          "mine_norm": 91.7756,
+          "ref_norm": 91.7785
+        },
+        "after_convolve": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.102,
+          "mean_abs": 0.00016,
+          "mine_norm": 273.625,
+          "ref_norm": 273.634
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999989,
+          "global": 0.999989,
+          "max_abs": 0.0914,
+          "mean_abs": 0.000159,
+          "mine_norm": 130.744,
+          "ref_norm": 130.747
+        },
+        "after_maxpool": {
+          "cos_min": 0.999986,
+          "global": 0.999986,
+          "max_abs": 0.0619,
+          "mean_abs": 0.000196,
+          "mine_norm": 41.6005,
+          "ref_norm": 41.6059
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999994,
+          "global": 0.999994,
+          "max_abs": 0.0134,
+          "mean_abs": 0.000184,
+          "mine_norm": 11.7353,
+          "ref_norm": 11.735
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999997,
+          "global": 0.999997,
+          "max_abs": 0.00741,
+          "mean_abs": 0.000153,
+          "mine_norm": 11.9127,
+          "ref_norm": 11.9114
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00644,
+          "mean_abs": 0.000211,
+          "mine_norm": 18.638,
+          "ref_norm": 18.6344
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00843,
+          "mean_abs": 0.00018,
+          "mine_norm": 24.5768,
+          "ref_norm": 24.5744
+        },
+        "logits": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00581,
+          "mean_abs": 1.28e-05,
+          "mine_norm": 7.40171,
+          "ref_norm": 7.40302
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "شماره ۱۲۳",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.102,
+          "mean_abs": 0.00016,
+          "mine_norm": 91.7756,
+          "ref_norm": 91.7785
+        },
+        "after_convolve": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.102,
+          "mean_abs": 0.00016,
+          "mine_norm": 273.625,
+          "ref_norm": 273.634
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999989,
+          "global": 0.999989,
+          "max_abs": 0.0914,
+          "mean_abs": 0.000159,
+          "mine_norm": 130.744,
+          "ref_norm": 130.747
+        },
+        "after_maxpool": {
+          "cos_min": 0.999986,
+          "global": 0.999986,
+          "max_abs": 0.0619,
+          "mean_abs": 0.000196,
+          "mine_norm": 41.6005,
+          "ref_norm": 41.6059
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999994,
+          "global": 0.999994,
+          "max_abs": 0.0134,
+          "mean_abs": 0.000184,
+          "mine_norm": 11.7353,
+          "ref_norm": 11.735
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999997,
+          "global": 0.999997,
+          "max_abs": 0.00741,
+          "mean_abs": 0.000153,
+          "mine_norm": 11.9127,
+          "ref_norm": 11.9114
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00644,
+          "mean_abs": 0.000211,
+          "mine_norm": 18.638,
+          "ref_norm": 18.6344
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00843,
+          "mean_abs": 0.00018,
+          "mine_norm": 24.5768,
+          "ref_norm": 24.5744
+        },
+        "logits": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00581,
+          "mean_abs": 1.28e-05,
+          "mine_norm": 7.40171,
+          "ref_norm": 7.40302
+        }
+      }
+    }
+  },
+  {
+    "image": "fas-1.png",
+    "precision": "f16",
+    "truth": "شماره ۱۲۳",
+    "default": {
+      "text": "۱۲۳ هرامش",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.102,
+          "mean_abs": 0.00016,
+          "mine_norm": 91.7756,
+          "ref_norm": 91.7785
+        },
+        "after_convolve": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.102,
+          "mean_abs": 0.00016,
+          "mine_norm": 273.625,
+          "ref_norm": 273.634
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999989,
+          "global": 0.999989,
+          "max_abs": 0.0915,
+          "mean_abs": 0.000265,
+          "mine_norm": 130.753,
+          "ref_norm": 130.747
+        },
+        "after_maxpool": {
+          "cos_min": 0.999985,
+          "global": 0.999985,
+          "max_abs": 0.0618,
+          "mean_abs": 0.000303,
+          "mine_norm": 41.6038,
+          "ref_norm": 41.6059
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999994,
+          "global": 0.999994,
+          "max_abs": 0.0133,
+          "mean_abs": 0.000213,
+          "mine_norm": 11.7353,
+          "ref_norm": 11.735
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999997,
+          "global": 0.999997,
+          "max_abs": 0.00739,
+          "mean_abs": 0.00017,
+          "mine_norm": 11.9121,
+          "ref_norm": 11.9114
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00659,
+          "mean_abs": 0.000224,
+          "mine_norm": 18.6367,
+          "ref_norm": 18.6344
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00836,
+          "mean_abs": 0.000194,
+          "mine_norm": 24.5759,
+          "ref_norm": 24.5744
+        },
+        "logits": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00695,
+          "mean_abs": 1.37e-05,
+          "mine_norm": 7.40145,
+          "ref_norm": 7.40302
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "شماره ۱۲۳",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.102,
+          "mean_abs": 0.00016,
+          "mine_norm": 91.7756,
+          "ref_norm": 91.7785
+        },
+        "after_convolve": {
+          "cos_min": 0.999996,
+          "global": 0.999996,
+          "max_abs": 0.102,
+          "mean_abs": 0.00016,
+          "mine_norm": 273.625,
+          "ref_norm": 273.634
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999989,
+          "global": 0.999989,
+          "max_abs": 0.0915,
+          "mean_abs": 0.000265,
+          "mine_norm": 130.753,
+          "ref_norm": 130.747
+        },
+        "after_maxpool": {
+          "cos_min": 0.999985,
+          "global": 0.999985,
+          "max_abs": 0.0618,
+          "mean_abs": 0.000303,
+          "mine_norm": 41.6038,
+          "ref_norm": 41.6059
+        },
+        "after_lstm_0": {
+          "cos_min": 0.999994,
+          "global": 0.999994,
+          "max_abs": 0.0133,
+          "mean_abs": 0.000213,
+          "mine_norm": 11.7353,
+          "ref_norm": 11.735
+        },
+        "after_lstm_1": {
+          "cos_min": 0.999997,
+          "global": 0.999997,
+          "max_abs": 0.00739,
+          "mean_abs": 0.00017,
+          "mine_norm": 11.9121,
+          "ref_norm": 11.9114
+        },
+        "after_lstm_2": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00659,
+          "mean_abs": 0.000224,
+          "mine_norm": 18.6367,
+          "ref_norm": 18.6344
+        },
+        "after_lstm_3": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00836,
+          "mean_abs": 0.000194,
+          "mine_norm": 24.5759,
+          "ref_norm": 24.5744
+        },
+        "logits": {
+          "cos_min": 0.999998,
+          "global": 0.999998,
+          "max_abs": 0.00695,
+          "mean_abs": 1.37e-05,
+          "mine_norm": 7.40145,
+          "ref_norm": 7.40302
+        }
+      }
+    }
+  },
+  {
+    "image": "fas-2.png",
+    "precision": "f32",
+    "truth": "شهر تهران",
+    "default": {
+      "text": "نارهت رهش",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0392,
+          "mean_abs": 1.23e-05,
+          "mine_norm": 91.5355,
+          "ref_norm": 91.5362
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0392,
+          "mean_abs": 1.23e-05,
+          "mine_norm": 272.913,
+          "ref_norm": 272.915
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.044,
+          "mean_abs": 1.25e-05,
+          "mine_norm": 133.373,
+          "ref_norm": 133.376
+        },
+        "after_maxpool": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0331,
+          "mean_abs": 1.59e-05,
+          "mine_norm": 42.6226,
+          "ref_norm": 42.6242
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0024,
+          "mean_abs": 1.57e-05,
+          "mine_norm": 11.5702,
+          "ref_norm": 11.5702
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00271,
+          "mean_abs": 1.63e-05,
+          "mine_norm": 12.3878,
+          "ref_norm": 12.3876
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00239,
+          "mean_abs": 3.01e-05,
+          "mine_norm": 18.3699,
+          "ref_norm": 18.3697
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00364,
+          "mean_abs": 5.13e-05,
+          "mine_norm": 24.6897,
+          "ref_norm": 24.6896
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00278,
+          "mean_abs": 6.69e-06,
+          "mine_norm": 7.35932,
+          "ref_norm": 7.3593
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "شهر تهران",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0392,
+          "mean_abs": 1.23e-05,
+          "mine_norm": 91.5355,
+          "ref_norm": 91.5362
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0392,
+          "mean_abs": 1.23e-05,
+          "mine_norm": 272.913,
+          "ref_norm": 272.915
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.044,
+          "mean_abs": 1.25e-05,
+          "mine_norm": 133.373,
+          "ref_norm": 133.376
+        },
+        "after_maxpool": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0331,
+          "mean_abs": 1.59e-05,
+          "mine_norm": 42.6226,
+          "ref_norm": 42.6242
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0024,
+          "mean_abs": 1.57e-05,
+          "mine_norm": 11.5702,
+          "ref_norm": 11.5702
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00271,
+          "mean_abs": 1.63e-05,
+          "mine_norm": 12.3878,
+          "ref_norm": 12.3876
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00239,
+          "mean_abs": 3.01e-05,
+          "mine_norm": 18.3699,
+          "ref_norm": 18.3697
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00364,
+          "mean_abs": 5.13e-05,
+          "mine_norm": 24.6897,
+          "ref_norm": 24.6896
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00278,
+          "mean_abs": 6.69e-06,
+          "mine_norm": 7.35932,
+          "ref_norm": 7.3593
+        }
+      }
+    }
+  },
+  {
+    "image": "fas-2.png",
+    "precision": "f16",
+    "truth": "شهر تهران",
+    "default": {
+      "text": "نارهت رهش",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0392,
+          "mean_abs": 1.23e-05,
+          "mine_norm": 91.5355,
+          "ref_norm": 91.5362
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0392,
+          "mean_abs": 1.23e-05,
+          "mine_norm": 272.913,
+          "ref_norm": 272.915
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.044,
+          "mean_abs": 0.000121,
+          "mine_norm": 133.382,
+          "ref_norm": 133.376
+        },
+        "after_maxpool": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0328,
+          "mean_abs": 0.000126,
+          "mine_norm": 42.6257,
+          "ref_norm": 42.6242
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00242,
+          "mean_abs": 6.01e-05,
+          "mine_norm": 11.5705,
+          "ref_norm": 11.5702
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00278,
+          "mean_abs": 4.67e-05,
+          "mine_norm": 12.3873,
+          "ref_norm": 12.3876
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00233,
+          "mean_abs": 6.74e-05,
+          "mine_norm": 18.3687,
+          "ref_norm": 18.3697
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00355,
+          "mean_abs": 8.7e-05,
+          "mine_norm": 24.6886,
+          "ref_norm": 24.6896
+        },
+        "logits": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00295,
+          "mean_abs": 8.4e-06,
+          "mine_norm": 7.35966,
+          "ref_norm": 7.3593
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "شهر تهران",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0392,
+          "mean_abs": 1.23e-05,
+          "mine_norm": 91.5355,
+          "ref_norm": 91.5362
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0392,
+          "mean_abs": 1.23e-05,
+          "mine_norm": 272.913,
+          "ref_norm": 272.915
+        },
+        "after_conv_fc": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.044,
+          "mean_abs": 0.000121,
+          "mine_norm": 133.382,
+          "ref_norm": 133.376
+        },
+        "after_maxpool": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.0328,
+          "mean_abs": 0.000126,
+          "mine_norm": 42.6257,
+          "ref_norm": 42.6242
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00242,
+          "mean_abs": 6.01e-05,
+          "mine_norm": 11.5705,
+          "ref_norm": 11.5702
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00278,
+          "mean_abs": 4.67e-05,
+          "mine_norm": 12.3873,
+          "ref_norm": 12.3876
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00233,
+          "mean_abs": 6.74e-05,
+          "mine_norm": 18.3687,
+          "ref_norm": 18.3697
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00355,
+          "mean_abs": 8.7e-05,
+          "mine_norm": 24.6886,
+          "ref_norm": 24.6896
+        },
+        "logits": {
+          "cos_min": 0.999999,
+          "global": 0.999999,
+          "max_abs": 0.00295,
+          "mean_abs": 8.4e-06,
+          "mine_norm": 7.35966,
+          "ref_norm": 7.3593
+        }
+      }
+    }
+  },
+  {
+    "image": "fas-3.png",
+    "precision": "f32",
+    "truth": "سال 2026",
+    "default": {
+      "text": "2026 لاس",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 96.2896,
+          "ref_norm": 96.2896
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 3.7e-10,
+          "mine_norm": 287.111,
+          "ref_norm": 287.111
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 5.68e-07,
+          "mine_norm": 144.451,
+          "ref_norm": 144.451
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 5.4e-07,
+          "mine_norm": 45.2452,
+          "ref_norm": 45.2453
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.77e-06,
+          "mean_abs": 6.38e-07,
+          "mine_norm": 12.8098,
+          "ref_norm": 12.8099
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 7.72e-06,
+          "mean_abs": 5.51e-07,
+          "mine_norm": 13.9783,
+          "ref_norm": 13.9783
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.25e-05,
+          "mean_abs": 7.27e-07,
+          "mine_norm": 21.0263,
+          "ref_norm": 21.0264
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.21e-05,
+          "mean_abs": 8.01e-07,
+          "mine_norm": 26.017,
+          "ref_norm": 26.017
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 2.26e-05,
+          "mean_abs": 4.57e-08,
+          "mine_norm": 8.01975,
+          "ref_norm": 8.01975
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "سال 2026",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 96.2896,
+          "ref_norm": 96.2896
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 3.7e-10,
+          "mine_norm": 287.111,
+          "ref_norm": 287.111
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 5.68e-07,
+          "mine_norm": 144.451,
+          "ref_norm": 144.451
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.61e-06,
+          "mean_abs": 5.4e-07,
+          "mine_norm": 45.2452,
+          "ref_norm": 45.2453
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 6.77e-06,
+          "mean_abs": 6.38e-07,
+          "mine_norm": 12.8098,
+          "ref_norm": 12.8099
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 7.72e-06,
+          "mean_abs": 5.51e-07,
+          "mine_norm": 13.9783,
+          "ref_norm": 13.9783
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 1.25e-05,
+          "mean_abs": 7.27e-07,
+          "mine_norm": 21.0263,
+          "ref_norm": 21.0264
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 4.21e-05,
+          "mean_abs": 8.01e-07,
+          "mine_norm": 26.017,
+          "ref_norm": 26.017
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 2.26e-05,
+          "mean_abs": 4.57e-08,
+          "mine_norm": 8.01975,
+          "ref_norm": 8.01975
+        }
+      }
+    }
+  },
+  {
+    "image": "fas-3.png",
+    "precision": "f16",
+    "truth": "سال 2026",
+    "default": {
+      "text": "2026 لاس",
+      "matches_visual_reference": true,
+      "exit_code": 0,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 96.2896,
+          "ref_norm": 96.2896
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 3.7e-10,
+          "mine_norm": 287.111,
+          "ref_norm": 287.111
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000481,
+          "mean_abs": 0.000108,
+          "mine_norm": 144.459,
+          "ref_norm": 144.451
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000479,
+          "mean_abs": 0.00011,
+          "mine_norm": 45.2486,
+          "ref_norm": 45.2453
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00062,
+          "mean_abs": 5.23e-05,
+          "mine_norm": 12.8101,
+          "ref_norm": 12.8099
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000463,
+          "mean_abs": 4.05e-05,
+          "mine_norm": 13.9781,
+          "ref_norm": 13.9783
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000652,
+          "mean_abs": 5.11e-05,
+          "mine_norm": 21.0261,
+          "ref_norm": 21.0264
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00188,
+          "mean_abs": 5.63e-05,
+          "mine_norm": 26.0172,
+          "ref_norm": 26.017
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0016,
+          "mean_abs": 3.17e-06,
+          "mine_norm": 8.01982,
+          "ref_norm": 8.01975
+        }
+      }
+    },
+    "explicit_off_equal": true,
+    "enabled": {
+      "text": "سال 2026",
+      "matches_visual_reference": false,
+      "exit_code": 1,
+      "stages": {
+        "input_image": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "mine_norm": 96.2896,
+          "ref_norm": 96.2896
+        },
+        "after_convolve": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 5.96e-08,
+          "mean_abs": 3.7e-10,
+          "mine_norm": 287.111,
+          "ref_norm": 287.111
+        },
+        "after_conv_fc": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000481,
+          "mean_abs": 0.000108,
+          "mine_norm": 144.459,
+          "ref_norm": 144.451
+        },
+        "after_maxpool": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000479,
+          "mean_abs": 0.00011,
+          "mine_norm": 45.2486,
+          "ref_norm": 45.2453
+        },
+        "after_lstm_0": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00062,
+          "mean_abs": 5.23e-05,
+          "mine_norm": 12.8101,
+          "ref_norm": 12.8099
+        },
+        "after_lstm_1": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000463,
+          "mean_abs": 4.05e-05,
+          "mine_norm": 13.9781,
+          "ref_norm": 13.9783
+        },
+        "after_lstm_2": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.000652,
+          "mean_abs": 5.11e-05,
+          "mine_norm": 21.0261,
+          "ref_norm": 21.0264
+        },
+        "after_lstm_3": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.00188,
+          "mean_abs": 5.63e-05,
+          "mine_norm": 26.0172,
+          "ref_norm": 26.017
+        },
+        "logits": {
+          "cos_min": 1.0,
+          "global": 1.0,
+          "max_abs": 0.0016,
+          "mean_abs": 3.17e-06,
+          "mine_norm": 8.01982,
+          "ref_norm": 8.01975
+        }
+      }
+    }
+  }
+]

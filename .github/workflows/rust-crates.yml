@@ -43,6 +43,7 @@ on:
       - 'tests/*marker*.py'
       - 'tests/test_ultrabert_*.py'
       - 'tests/test_ci_selection.py'
+      - 'tests/test_cli_engine_names.py'
       - 'tests/test_diacritizer_clients.py'
       - 'tests/test_doc_split.py'
       - 'tests/test_flutter_pod_resources.py'

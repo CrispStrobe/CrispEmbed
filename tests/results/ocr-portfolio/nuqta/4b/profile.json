@@ -1,0 +1,51 @@
+{
+  "model": "SalahALHaismawi/Nuqta-Arabic-OCR-4B",
+  "revision": "fc8aea831e4280bbe6bd34418ad7d4bcd321e516",
+  "files": {
+    "config.json": "6d8620721770f1d278df98de6c944977f281cabe1d06b9d398da848b980038f2",
+    "generation_config.json": "62f6ad912b18879a5436ba962d02a83d574bc8d7c32e61918e05a029e2315086",
+    "model.safetensors.index.json": "56e0e421b4fd4bd4e992f4447ccace08ad077cf91f26411cfb62febab1d8424c",
+    "processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+    "tokenizer.json": "6f32ce20dc35f57a7f9ad1eac03525bd7d30f9df8cea6507e958279cc3657706",
+    "tokenizer_config.json": "09564f0b57b433b55d536630be3044b4183dbe04d0cbc7b1e9b1154db3671b0b",
+    "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+  },
+  "payloads_verified": true,
+  "weights": {
+    "model.safetensors": {
+      "size": 9508562096,
+      "expected_sha256": "486c438b0f9c5d27d16e4a26cef91d158f22a2b7047a54d33eb068a7f2c0f38c",
+      "header_bytes": 92336,
+      "header_sha256": "4a7950aefd99aa075d4a5c73b9ebaa785710ab11008ca5fc3c0d05d5214cfd7c",
+      "tensors": 745
+    },
+    "mtp.safetensors": {
+      "size": 241200736,
+      "expected_sha256": "e5fc485d419f2c554169c1fc441f57a1a45a50673bdb4e41d3dd0261b21abe7c",
+      "header_bytes": 1632,
+      "header_sha256": "44fbaa957b36cc996e20061151f857a798840f3f31e8e05162fd51e44036fc80",
+      "tensors": 15
+    }
+  },
+  "torch": "2.11.0+cpu",
+  "transformers": "5.5.4",
+  "recurrent_mask": "1110111011101110011101110111011100",
+  "full_attention_layers": [
+    3,
+    7,
+    11,
+    15,
+    16,
+    20,
+    24,
+    28,
+    32,
+    33
+  ],
+  "vision_depth": 24,
+  "hidden_size": 2560,
+  "linear_key_heads": 16,
+  "linear_value_heads": 32,
+  "main_parameters": 4754234880,
+  "rendered_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Transcribe the Arabic text in this image exactly as written. Include only the diacritics (tashkeel) that are visible in the image.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+}

@@ -1,0 +1,130 @@
+{
+  "printed": {
+    "image_sha256": "8ff2bc281693c5fda35298e962be2c525cd564aff206e546c15585f7f4da0789",
+    "log_sha256": "a12166381a2eb616f486ef77f099f6c8261da4787ac2ebb21b2dc5266824faac",
+    "manifest_sha256": "de9e723ce526deaceca17668dd1bd2f81c272b59588c92d28b076a60ef012353",
+    "native_sha256": "4700b10c471631083b2fcfd33f441dd72d0973e483c9b9911ce48bd6d848394e",
+    "numpy": "1.26.4",
+    "native_vs_original": {
+      "max_abs": 6.67572021484375e-06,
+      "mean_abs": 9.638312838041141e-08,
+      "rms": 2.30524479583181e-07,
+      "row": 193,
+      "channel": 306,
+      "value": -4.314858436584473,
+      "control": -4.314851760864258
+    },
+    "original_vs_f64": {
+      "max_abs": 6.858928646380491e-06,
+      "mean_abs": 9.208572806574621e-08,
+      "rms": 2.2690427313018345e-07,
+      "row": 193,
+      "channel": 306,
+      "value": -4.314851760864258,
+      "control": -4.314858619792904
+    },
+    "native_vs_f64": {
+      "max_abs": 6.062623256752886e-07,
+      "mean_abs": 2.1806166966198618e-08,
+      "rms": 4.041370807078889e-08,
+      "row": 162,
+      "channel": 195,
+      "value": -0.3947904109954834,
+      "control": -0.3947898047331577
+    },
+    "rounded_vs_original": {
+      "max_abs": 6.67572021484375e-06,
+      "mean_abs": 9.162689034518362e-08,
+      "rms": 2.266303966736809e-07,
+      "row": 193,
+      "channel": 306,
+      "value": -4.314858436584473,
+      "control": -4.314851760864258
+    },
+    "split_vs_original": {
+      "max_abs": 6.67572021484375e-06,
+      "mean_abs": 9.16442676778719e-08,
+      "rms": 2.26592425097218e-07,
+      "row": 193,
+      "channel": 306,
+      "value": -4.314858436584473,
+      "control": -4.314851760864258
+    },
+    "split_vs_rounded": {
+      "max_abs": 4.76837158203125e-07,
+      "mean_abs": 2.8729955321089876e-09,
+      "rms": 1.2616215897255183e-08,
+      "row": 143,
+      "channel": 306,
+      "value": -5.05012321472168,
+      "control": -5.0501227378845215
+    },
+    "elements": 208896,
+    "original_matches_rounded": 97916,
+    "native_matches_rounded": 124921
+  },
+  "marks": {
+    "image_sha256": "49bbc0a1bdc4db5143828d3d10b7cfa75e1678d5ed67ae8f55cacd3b15ba324e",
+    "log_sha256": "83bbd857ec30af7e86b17c08eff41b6fd79634d78632e353b8093ecbc9568fd0",
+    "manifest_sha256": "86c0baf300a42df5111a05275356fa368754afae8d0aa92d2d9f4c80b1243d5d",
+    "native_sha256": "7b98e0f05445588741a3d3fd30d86c1727fc32412aa014f110b4ce0837b59976",
+    "numpy": "1.26.4",
+    "native_vs_original": {
+      "max_abs": 6.4373016357421875e-06,
+      "mean_abs": 6.124439789299258e-08,
+      "rms": 1.7394073339847574e-07,
+      "row": 106,
+      "channel": 446,
+      "value": 3.5455381870269775,
+      "control": 3.545531749725342
+    },
+    "original_vs_f64": {
+      "max_abs": 6.446916688496174e-06,
+      "mean_abs": 5.8476068164057274e-08,
+      "rms": 1.7094561100439368e-07,
+      "row": 106,
+      "channel": 446,
+      "value": 3.545531749725342,
+      "control": 3.5455381966420303
+    },
+    "native_vs_f64": {
+      "max_abs": 5.114125087857246e-07,
+      "mean_abs": 1.5450807108367435e-08,
+      "rms": 3.354680020284768e-08,
+      "row": 127,
+      "channel": 175,
+      "value": 0.35881853103637695,
+      "control": 0.35881801962386817
+    },
+    "rounded_vs_original": {
+      "max_abs": 6.4373016357421875e-06,
+      "mean_abs": 5.798239226115166e-08,
+      "rms": 1.7081243288553106e-07,
+      "row": 106,
+      "channel": 446,
+      "value": 3.5455381870269775,
+      "control": 3.545531749725342
+    },
+    "split_vs_original": {
+      "max_abs": 6.4373016357421875e-06,
+      "mean_abs": 5.796052084470901e-08,
+      "rms": 1.7088853186640243e-07,
+      "row": 106,
+      "channel": 446,
+      "value": 3.5455381870269775,
+      "control": 3.545531749725342
+    },
+    "split_vs_rounded": {
+      "max_abs": 4.76837158203125e-07,
+      "mean_abs": 2.2062181656731305e-09,
+      "rms": 1.1502724600820339e-08,
+      "row": 141,
+      "channel": 36,
+      "value": -4.540461540222168,
+      "control": -4.54046106338501
+    },
+    "elements": 208896,
+    "original_matches_rounded": 130312,
+    "native_matches_rounded": 151443
+  }
+}

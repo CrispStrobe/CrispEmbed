@@ -40,6 +40,8 @@
 #include "muharaf_ocr.h"
 #include "heocr_crnn_ocr.h"
 #include "ocr_detect.h"
+#include "eynollah_ocr.h"
+#include "eynollah_seg.h"
 #include "ppocrv6_det.h"
 #include "ppocrv6_ocr.h"
 #include "pplcnet_orientation.h"
@@ -80,6 +82,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <memory>
 #include <numeric>
 #include <thread>
 #include <future>
@@ -344,6 +347,9 @@ struct context {
     ppocrv6_ocr_context * pprec = nullptr;          // PP-OCRv6 recognizer
     pplcnet_orientation::context * ppori = nullptr; // optional PP-LCNet line orientation
     std::string ppdet_path, pprec_path, ppori_path;
+    eynollah_seg_context * eyseg = nullptr; // Eynollah text line outlines
+    eynollah_ocr_context * eyocr = nullptr; // Eynollah CNN-RNN line recognizer
+    std::string eyseg_path, eyocr_path;
     easyocr_pipeline::context * easy = nullptr; // DBNet detection + EasyOCR CRNN recognition
     layout_detect::context * layout = nullptr;  // optional document layout
     table_parse_context * table = nullptr;
@@ -375,10 +381,13 @@ struct context {
     std::string ovis3_model_path;
     minicpm_ocr_context * minicpm = nullptr; // experimental MiniCPM-OCR-1.0
     std::string minicpm_model_path;
-    lightonocr_context * locr = nullptr;         // LightOnOCR (Pixtral ViT + Qwen3)
-    lfm2_vl_ocr_context * lfm2vl = nullptr;      // LFM2.5-VL (SigLIP2 NaFlex multi-tile)
-    unlimited_ocr_context * uocr = nullptr;      // Unlimited-OCR (SAM + CLIP + MoE)
-    void * unified = nullptr;                    // metadata-dispatched OCR model
+    lightonocr_context * locr = nullptr;    // LightOnOCR (Pixtral ViT + Qwen3)
+    lfm2_vl_ocr_context * lfm2vl = nullptr; // LFM2.5-VL (SigLIP2 NaFlex multi-tile)
+    unlimited_ocr_context * uocr = nullptr; // Unlimited-OCR (SAM + CLIP + MoE)
+    void * unified = nullptr;               // metadata-dispatched OCR model
+    std::string unified_path;
+    bool unified_custom_prompt = false;
+    int unified_cap = 0;
     ocr_detect::context * tess_det = nullptr;    // DBNet detection for the tesseract engine
     ppocrv6_det::context * tess_ppdet = nullptr; // PP-OCRv6 detection for the tesseract engine (CJK line boxes)
     tesseract_lstm_context * tess = nullptr;     // Tesseract-LSTM line recognizer
@@ -963,6 +972,65 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             for (size_t i = 0; i < model_widths.size(); ++i) fprintf(stderr, "%s%d", i ? "," : "", model_widths[i]);
             fprintf(stderr, "\n");
         }
+        return results;
+    }
+    case engine::eynollah: {
+        if (st.model_a.empty() || st.model_b.empty()) {
+            ctx->stage_error = "Eynollah OCR requires a text line model and a recognizer";
+            return {};
+        }
+        int w = pw, h = ph;
+        std::unique_ptr<unsigned char, void (*)(void *)> owned(nullptr, stbi_image_free);
+        if (!px) {
+            int channels = 0;
+            owned.reset(stbi_load(path, &w, &h, &channels, 3));
+            px = owned.get();
+        }
+        if (!px) {
+            ctx->stage_error = "Eynollah OCR could not decode the OCR page";
+            return {};
+        }
+        if (!ctx->eyseg || ctx->eyseg_path != st.model_a) {
+            eynollah_seg_free(ctx->eyseg);
+            ctx->eyseg = eynollah_seg_init(st.model_a.c_str(), ctx->n_threads);
+            ctx->eyseg_path = st.model_a;
+        }
+        if (!ctx->eyocr || ctx->eyocr_path != st.model_b) {
+            eynollah_ocr_free(ctx->eyocr);
+            ctx->eyocr = eynollah_ocr_init(st.model_b.c_str(), ctx->n_threads);
+            ctx->eyocr_path = st.model_b;
+        }
+        if (!ctx->eyseg || !ctx->eyocr) {
+            ctx->stage_error =
+                std::string("Eynollah ") + (ctx->eyseg ? "recognizer" : "text line model") + " could not be loaded";
+            return {};
+        }
+        int n = 0;
+        const eynollah_seg_line * lines = eynollah_seg_find_lines(ctx->eyseg, px, w, h, 3, 0, &n);
+        if (n < 0 || !eynollah_ocr_set_page(ctx->eyocr, px, w, h, 3)) {
+            ctx->stage_error = std::string("Eynollah OCR failed: ") +
+                               (n < 0 ? eynollah_seg_last_error(ctx->eyseg) : eynollah_ocr_last_error(ctx->eyocr));
+            return {};
+        }
+        std::vector<ocr_pipeline::ocr_result> results;
+        for (int i = 0; i < n; ++i) {
+            const eynollah_seg_line & l = lines[i];
+            ocr_pipeline::ocr_result r;
+            const char * text = eynollah_ocr_line(ctx->eyocr, l.boundary, l.n_points, &r.rec_confidence);
+            if (!text) {
+                ctx->stage_error = std::string("Eynollah OCR failed: ") + eynollah_ocr_last_error(ctx->eyocr);
+                return {};
+            }
+            if (!*text) continue;
+            r.text = text;
+            r.confidence = r.rec_confidence;
+            r.box = { l.x0, l.y0, l.x1 - l.x0, l.y1 - l.y0, l.score };
+            r.polygon.assign(l.boundary, l.boundary + 2 * (size_t)l.n_points);
+            float base[4];
+            if (eynollah_ocr_baseline(ctx->eyocr, base)) r.baseline.assign(base, base + 4);
+            results.push_back(std::move(r));
+        }
+        ctx->stage_outcome = recognition_outcome::success;
         return results;
     }
     case engine::got: {
@@ -2396,12 +2464,21 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         return out;
     }
     case engine::unified: {
+        // A chain can use different GGUFs or restore engine defaults between
+        // stages. Not every backend supports resetting a prior override.
+        if (ctx->unified &&
+            (ctx->unified_path != st.model_a || (ctx->unified_cap > 0 && st.params.vlm_max_tokens <= 0) ||
+             (ctx->unified_custom_prompt && st.params.vlm_prompt.empty()))) {
+            crispembed_ocr_model_free(ctx->unified);
+            ctx->unified = nullptr;
+        }
         if (!ctx->unified) {
             if (st.model_a.empty()) {
                 ctx->stage_error = "unified OCR stage missing model_a";
                 fprintf(stderr, "ocr_orchestrator: unified OCR stage missing model_a\n");
                 return {};
             }
+            ctx->unified_path = st.model_a;
             ctx->unified = crispembed_ocr_model_init(st.model_a.c_str(), ctx->n_threads);
             if (!ctx->unified) {
                 ctx->stage_error = "unified OCR model initialization failed";
@@ -2411,8 +2488,14 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         }
         // The unified dispatcher hides which model it loaded, so both knobs go
         // through its own setters (no-ops on engines without the concept).
-        if (st.params.vlm_max_tokens > 0) crispembed_ocr_model_set_max_tokens(ctx->unified, st.params.vlm_max_tokens);
-        if (!st.params.vlm_prompt.empty()) crispembed_ocr_model_set_prompt(ctx->unified, st.params.vlm_prompt.c_str());
+        ctx->unified_cap = st.params.vlm_max_tokens;
+        ctx->unified_custom_prompt = !st.params.vlm_prompt.empty();
+        if (ctx->unified_cap > 0) crispembed_ocr_model_set_max_tokens(ctx->unified, ctx->unified_cap);
+        if (ctx->unified_custom_prompt &&
+            !crispembed_ocr_model_set_prompt(ctx->unified, st.params.vlm_prompt.c_str())) {
+            ctx->stage_error = "unified OCR model rejected the custom prompt";
+            return {};
+        }
         int w = pw, h = ph;
         unsigned char * loaded = nullptr;
         const unsigned char * img = px;
@@ -2553,6 +2636,8 @@ static result assemble(std::vector<ocr_pipeline::ocr_result> regions, engine eng
             if (std::fabs(x.y - y.y) > row) return x.y < y.y;
             return x.x < y.x;
         });
+    } else if (eng == engine::eynollah) {
+        r.reading_order = ocr_reading_order::columns(r.regions);
     } else {
         r.reading_order = ocr_reading_order::rows(r.regions);
     }
@@ -2825,6 +2910,8 @@ static const char * engine_name(engine e) {
         return "dbnet_trocr";
     case engine::ppocrv6:
         return "ppocrv6";
+    case engine::eynollah:
+        return "eynollah";
     case engine::surya:
         return "surya";
     case engine::got:
@@ -3071,6 +3158,13 @@ result run_file(context * ctx, const char * image_path) {
             stage_cleanup.enabled = false;
             stage_cleanup.denoise = false;
         }
+        if (s.eng == engine::eynollah && stage_cleanup.enabled) {
+            // Both models were trained on the page as scanned, and the outlines are
+            // exported as coordinates of that page.
+            if (verbose) fprintf(stderr, "ocr_orchestrator: eynollah stage reads the page as scanned\n");
+            stage_cleanup.enabled = false;
+            stage_cleanup.denoise = false;
+        }
         if (s.eng == engine::easyocr && stage_cleanup.enabled &&
             core_env::explicitly_off("CRISPEMBED_EASYOCR_CLEANUP")) {
             // Python EasyOCR runs on the raw page; the scan chain's classical
@@ -3238,6 +3332,8 @@ void free(context * ctx) {
     if (ctx->tess_ppdet) ppocrv6_det::free(ctx->tess_ppdet);
     if (ctx->pprec) ppocrv6_ocr_free(ctx->pprec);
     if (ctx->ppori) pplcnet_orientation::free(ctx->ppori);
+    eynollah_seg_free(ctx->eyseg);
+    eynollah_ocr_free(ctx->eyocr);
     if (ctx->easy) easyocr_pipeline::free(ctx->easy);
     if (ctx->layout) layout_detect::free(ctx->layout);
     if (ctx->table) table_parse_free(ctx->table);
