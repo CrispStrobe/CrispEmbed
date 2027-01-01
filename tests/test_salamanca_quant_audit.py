@@ -1,6 +1,8 @@
 import hashlib
 import importlib.util
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
 
@@ -75,6 +77,56 @@ class SalamancaQuantAuditTest(unittest.TestCase):
                 "unmatched-payload-rule",
             },
             {failure["reason"] for failure in result["failures"]},
+        )
+
+    @unittest.skipUnless(
+        shutil.which("crispembed-quantize"), "requires the C quantizer"
+    )
+    def test_records_real_q4_k_row_fallback_and_protected_head(self):
+        source = self.folder / "before.gguf"
+        candidate = self.folder / "after.gguf"
+        writer = GGUFWriter(source, "salamanca-test")
+        for name, width in (
+            ("block.0.proj.weight", 256),
+            ("block.1.proj.weight", 96),
+            ("classifier.weight", 256),
+        ):
+            writer.add_tensor(
+                name, np.arange(width * 2, dtype=np.float32).reshape(2, width)
+            )
+        writer.write_header_to_file()
+        writer.write_kv_data_to_file()
+        writer.write_tensors_to_file()
+        writer.close()
+
+        subprocess.run(
+            [
+                "crispembed-quantize",
+                str(source),
+                str(candidate),
+                "q4_k",
+                "--tensor-type",
+                "classifier.weight=f32",
+                "--threads",
+                "2",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        report = audit_module.audit(
+            source,
+            candidate,
+            required_types=[
+                ("block.0.proj.weight", "Q4_K"),
+                ("block.1.proj.weight", "Q4_0"),
+                ("classifier.weight", "F32"),
+            ],
+            keep_exact=["classifier.weight"],
+        )
+        self.assertEqual([], report["failures"])
+        self.assertEqual(
+            {"F32->F32": 1, "F32->Q4_0": 1, "F32->Q4_K": 1}, report["transitions"]
         )
 
 
