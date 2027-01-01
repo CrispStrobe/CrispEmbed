@@ -49,5 +49,5 @@
     "quant_sweep": "tests/results/heocr/20270101/quant-sweep.json",
     "cer_panel": "tests/results/heocr/20270101/cer-panel.json"
   },
-  "pr": "pending PR link"
+  "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/454"
 }

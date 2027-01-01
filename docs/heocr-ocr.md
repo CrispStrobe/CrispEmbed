@@ -417,7 +417,7 @@ Publication: `cstr/heocr-handwriting-mobile-v1.0-GGUF` revision
 13,047,328 B (SHA-256
 `f206e4e9168da1e0d7e6221d4f11b70cd017feed2cee833d150e4efad54c09e1`), uploaded
 private, read back and SHA-256 verified, then made public and re-verified
-anonymously (`tests/results/heocr/20270101/publish.json`). Registry aliases
+anonymously (`tests/results/heocr/20270101/publish.json`; PR [#454](https://github.com/CrispStrobe/CrispEmbed/pull/454)). Registry aliases
 `heocr-handwriting-mobile` (default F16), `heocr-handwriting-mobile-f16` and
 `heocr-handwriting-mobile-q8_0` are pinned to that revision with SHA-256 pins
 in `examples/cli/model_hashes.h`.
