@@ -25,13 +25,16 @@ CASES = (
 )
 
 
-def write_reference(model_dir, output, cases, max_new_tokens, synthetic):
+def write_reference(model_dir, output, cases, max_new_tokens, synthetic, device):
     import gguf
     import torch
     from safetensors import safe_open
     from transformers import AutoTokenizer, ByT5Tokenizer, T5Config, T5ForConditionalGeneration
 
     torch.set_num_threads(2)
+    torch.set_float32_matmul_precision("highest")
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = False
     if synthetic:
         torch.manual_seed(6142027)
         config = T5Config(
@@ -57,12 +60,12 @@ def write_reference(model_dir, output, cases, max_new_tokens, synthetic):
             model_dir, local_files_only=True, attn_implementation="eager",
             config=config, dtype=torch.float32,
         )
-    model.eval()
+    model.to(device).eval()
     output.mkdir()
     provenance = {
         "synthetic": synthetic, "max_new_tokens": max_new_tokens, "cases": len(cases),
         "transformers": importlib.metadata.version("transformers"),
-        "torch": torch.__version__, "weights": {},
+        "torch": torch.__version__, "device": device, "weights": {},
     }
     with safe_open(str(model_dir / "model.safetensors"), framework="numpy") as source:
         for key in ("shared.weight", "encoder.embed_tokens.weight", "decoder.embed_tokens.weight", "lm_head.weight"):
@@ -77,22 +80,22 @@ def write_reference(model_dir, output, cases, max_new_tokens, synthetic):
             folder = output / f"case-{i:03d}"
             folder.mkdir()
             raw = text.encode("utf-8")
-            inputs = tokenizer(text, return_tensors="pt")
+            inputs = tokenizer(text, return_tensors="pt").to(device)
             if len(raw) >= 512 or inputs.input_ids[0].tolist() != [byte + 3 for byte in raw] + [1]:
                 raise ValueError(f"Case {i} is outside the literal ByT5 UTF-8 input contract")
             (folder / "input.txt").write_bytes(raw)
-            inputs.input_ids.numpy().astype("<i4").tofile(folder / "inputs.i32")
+            inputs.input_ids.cpu().numpy().astype("<i4").tofile(folder / "inputs.i32")
             encoder_output = model.encoder(**inputs)
             encoder = encoder_output.last_hidden_state[0].detach().cpu().numpy().astype("<f4")
             encoder.tofile(folder / "encoder.f32")
             generated = model.generate(
                 **inputs, do_sample=False, num_beams=1, max_new_tokens=max_new_tokens, use_cache=True,
             )[0]
-            generated.numpy().astype("<i4").tofile(folder / "generated.i32")
+            generated.cpu().numpy().astype("<i4").tofile(folder / "generated.i32")
             text = tokenizer.decode(generated, skip_special_tokens=True)
             (folder / "output.txt").write_bytes(text.encode("utf-8"))
             history = generated[:-1]
-            history.numpy().astype("<i4").tofile(folder / "teacher_ids.i32")
+            history.cpu().numpy().astype("<i4").tofile(folder / "teacher_ids.i32")
             logits = model(
                 encoder_outputs=encoder_output, attention_mask=inputs.attention_mask,
                 decoder_input_ids=history.unsqueeze(0), use_cache=False,
@@ -181,6 +184,7 @@ def main():
     reference.add_argument("output", type=Path)
     reference.add_argument("--cases", type=Path, help="JSON array of literal historical text strings")
     reference.add_argument("--max-new-tokens", type=int, default=128, choices=range(1, 384), metavar="N")
+    reference.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     reference.add_argument("--synthetic", action="store_true", help="Create a tiny random asymmetric test checkpoint")
     replay = commands.add_parser("compare")
     for key in ("reference", "native_bin", "native_gguf", "output"):
@@ -191,7 +195,7 @@ def main():
     args = parser.parse_args()
     if args.action == "reference":
         cases = json.loads(args.cases.read_bytes()) if args.cases else CASES
-        write_reference(args.model_dir, args.output, cases, args.max_new_tokens, args.synthetic)
+        write_reference(args.model_dir, args.output, cases, args.max_new_tokens, args.synthetic, args.device)
     else:
         raise SystemExit(0 if compare(
             args.reference, args.native_bin.resolve(), args.native_gguf, args.output,

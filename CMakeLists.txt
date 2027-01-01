@@ -638,6 +638,11 @@ set_target_properties(crispembed-cli PROPERTIES
 )
 install(TARGETS crispembed-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
+add_executable(crispembed-byt5 examples/byt5/main.cpp)
+target_link_libraries(crispembed-byt5 PRIVATE crispembed)
+set_target_properties(crispembed-byt5 PROPERTIES INSTALL_RPATH "${CRISPEMBED_BIN_INSTALL_RPATH}")
+install(TARGETS crispembed-byt5 RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
 add_executable(crispembed-marker examples/marker/main.cpp)
 target_link_libraries(crispembed-marker PRIVATE crispembed)
 set_target_properties(crispembed-marker PROPERTIES INSTALL_RPATH "${CRISPEMBED_BIN_INSTALL_RPATH}")
