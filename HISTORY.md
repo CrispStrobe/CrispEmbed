@@ -47,6 +47,17 @@ Q4_0 for 96 columns, and preserved the original bytes of a matrix kept at F32.
 The [Salamanca port lanes](docs/salamanca-ggml-qualification.md) use the audit
 with their own model-specific precision comparisons.
 
+## Salamanca CANINE native boundary classifier
+
+The [native GGML classifier](https://github.com/CrispStrobe/CrispEmbed/pull/467)
+merged at `e19a5f300` with a GGUF converter and standalone CPU CLI. The portable
+Colab replay matched all 52 original threshold decisions across F32, F16, Q8_0
+and Q4_K, with 18 named stages and 194-tensor audits. Q8_0 reduced untapped
+CPU time from 29.980 to 19.060 seconds on the same panel. The mixed final-block
+restoration reduced Q4's raw-logit RMS error and slightly increased its maximum
+error. Independent editorial and other-backend tests remain open before default
+registration. [Native graph and results](docs/salamanca-canine-boundaries.md)
+
 ## Arabic literal clitic selection and annotation conventions
 
 A rule calibrated on permitted replay improves exact span and tag F1
