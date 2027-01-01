@@ -1,0 +1,75 @@
+{
+  "source": "https://raw.githubusercontent.com/kdarwish/Farasa/d1fa27050cee4af81b47b6f39ac671cefb22e049/WikiNews.pos.ref",
+  "source_sha256": "49e91338219d395ec2cd538fe21c071f45239079fdf15eae18d8aa3b5a7d429b",
+  "words": 18300,
+  "groups": 669,
+  "omitted": {
+    "outside_projection": 1816,
+    "incompatible_split": 4
+  },
+  "overlap": {
+    "excluded": 18,
+    "sentence": 0,
+    "phrase": 18
+  },
+  "models": {
+    "general": {
+      "sha256": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+      "all": {
+        "words": 16480,
+        "split_words": 7036,
+        "predicted_split_words": 2609,
+        "gold_components": 24393,
+        "predicted_components": 19198,
+        "boundary_hits": 13568,
+        "tag_hits": 10781,
+        "words_with_correct_boundaries": 11056,
+        "words_with_correct_tags": 8271,
+        "boundary_f1": 0.6225138216604345,
+        "span_and_tag_f1": 0.49464338969053245
+      },
+      "screened": {
+        "words": 15913,
+        "split_words": 6809,
+        "predicted_split_words": 2528,
+        "gold_components": 23576,
+        "predicted_components": 18548,
+        "boundary_hits": 13097,
+        "tag_hits": 10405,
+        "words_with_correct_boundaries": 10662,
+        "words_with_correct_tags": 7972,
+        "boundary_f1": 0.6218307853005413,
+        "span_and_tag_f1": 0.49401766214034754
+      }
+    },
+    "contextual": {
+      "sha256": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9",
+      "all": {
+        "words": 16480,
+        "split_words": 7036,
+        "predicted_split_words": 2609,
+        "gold_components": 24393,
+        "predicted_components": 19198,
+        "boundary_hits": 13568,
+        "tag_hits": 10735,
+        "words_with_correct_boundaries": 11056,
+        "words_with_correct_tags": 8240,
+        "boundary_f1": 0.6225138216604345,
+        "span_and_tag_f1": 0.492532862288087
+      },
+      "screened": {
+        "words": 15913,
+        "split_words": 6809,
+        "predicted_split_words": 2528,
+        "gold_components": 23576,
+        "predicted_components": 18548,
+        "boundary_hits": 13097,
+        "tag_hits": 10360,
+        "words_with_correct_boundaries": 10662,
+        "words_with_correct_tags": 7942,
+        "boundary_f1": 0.6218307853005413,
+        "span_and_tag_f1": 0.4918811129047574
+      }
+    }
+  }
+}

@@ -1,3 +1,22 @@
+## Arabic entity catalogs and clitic transfer
+
+The entity catalogs add 16 correct PUD candidates over the archived
+name-augmented set. The PUD ceiling rises to 18,883 of 20,747. The guarded
+selector abstains and reproduces 22,348 correct PADT tags and 16,448 correct
+PUD tags. [Full, screened and raw results](docs/validation/nlp/arabic-catalog-pos/README.md)
+
+On NoorGhateh, both released Arabic GGUFs score 64.02% literal component
+boundary F1. The Tafsir contextual encoder has 58.13% boundary-plus-coarse-POS
+F1, compared with 57.36% for general Q8. The 261 aligned words contain
+145 annotated split words and each model returns 77 predicted split words.
+[Independent classical test](docs/validation/nlp/arabic-noorghateh/README.md)
+
+Both models score 62.18% component boundary F1 on screened WikiNews.
+The general model reaches 49.40% span and tag F1 and the Tafsir contextual
+encoder reaches 49.19%. Each model predicts 2,528 split words across
+15,913 assessed written words with 6,809 reference split words.
+[Independent modern test](docs/validation/nlp/arabic-wikinews/README.md)
+
 ## Arabic written tokens, clitic spans, and joint POS training
 
 The matched joint fit scores 22,307 of 23,537 on PADT and 16,433 of

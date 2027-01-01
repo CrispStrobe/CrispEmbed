@@ -1,0 +1,294 @@
+{
+  "seal": "9d9c2fb7633217e0ac3a2d35455eda2411fafabf73c5b13aa6d9d03a7d933542",
+  "treebanks": {
+    "padt": {
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "further_entity_overlap": {
+        "entity_sentences": 0,
+        "entity_phrases": 11,
+        "excluded": 11
+      },
+      "raw": {
+        "earlier": {
+          "correct": 22342,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9491079014443501
+        },
+        "candidate": {
+          "correct": 22342,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9491079014443501
+        }
+      },
+      "all": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 22348,
+        "candidate_correct": 22348,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "earlier_candidate_hits": 23438,
+        "extra_catalog_hits": 0,
+        "new_candidate_hits": 23438,
+        "catalog_proposals": 1014,
+        "catalog_correct_propn": 3
+      },
+      "screened": {
+        "scored_sentences": 669,
+        "tokens": 23046,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 21873,
+        "candidate_correct": 21873,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "earlier_candidate_hits": 22949,
+        "extra_catalog_hits": 0,
+        "new_candidate_hits": 22949,
+        "catalog_proposals": 994,
+        "catalog_correct_propn": 2
+      },
+      "screened_entity": {
+        "scored_sentences": 669,
+        "tokens": 23046,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 21873,
+        "candidate_correct": 21873,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "earlier_candidate_hits": 22949,
+        "extra_catalog_hits": 0,
+        "new_candidate_hits": 22949,
+        "catalog_proposals": 994,
+        "catalog_correct_propn": 2
+      }
+    },
+    "ar_pud": {
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "further_entity_overlap": {
+        "entity_sentences": 0,
+        "entity_phrases": 11,
+        "excluded": 11
+      },
+      "raw": {
+        "earlier": {
+          "correct": 12137,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.622905386332726
+        },
+        "candidate": {
+          "correct": 12137,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.622905386332726
+        }
+      },
+      "all": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 16448,
+        "candidate_correct": 16448,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "earlier_candidate_hits": 18867,
+        "extra_catalog_hits": 16,
+        "new_candidate_hits": 18883,
+        "catalog_proposals": 807,
+        "catalog_correct_propn": 655
+      },
+      "screened": {
+        "scored_sentences": 989,
+        "tokens": 20485,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 16238,
+        "candidate_correct": 16238,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "earlier_candidate_hits": 18637,
+        "extra_catalog_hits": 15,
+        "new_candidate_hits": 18652,
+        "catalog_proposals": 800,
+        "catalog_correct_propn": 648
+      },
+      "screened_entity": {
+        "scored_sentences": 989,
+        "tokens": 20485,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 16238,
+        "candidate_correct": 16238,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ],
+        "earlier_candidate_hits": 18637,
+        "extra_catalog_hits": 15,
+        "new_candidate_hits": 18652,
+        "catalog_proposals": 800,
+        "catalog_correct_propn": 648
+      }
+    }
+  },
+  "reviewed_iahlt": {
+    "provenance": {
+      "annotation_copies": 238,
+      "labelled_tokens": 2980,
+      "unusable_boundaries": 16,
+      "masked_tokens": 63,
+      "sentences": 141,
+      "documents": 5
+    },
+    "overlap": {
+      "entity_sentences": 0,
+      "entity_phrases": 1,
+      "pos_replay": {
+        "excluded": 7,
+        "sentence": 0,
+        "phrase": 7
+      },
+      "excluded": 7
+    },
+    "scored_sentences": 134,
+    "tokens": 2529,
+    "fixed": 0,
+    "broken": 0,
+    "baseline_correct": 1674,
+    "candidate_correct": 1674,
+    "delta_points": 0.0,
+    "seed": 261226,
+    "draws": 10000,
+    "sentence_percentile_95": [
+      0.0,
+      0.0
+    ]
+  },
+  "al_ansari": {
+    "overlap": {
+      "entity_sentences": 0,
+      "entity_phrases": 1,
+      "pos_replay": {
+        "excluded": 6,
+        "sentence": 0,
+        "phrase": 6
+      },
+      "excluded": 6
+    },
+    "classical": {
+      "scored_sentences": 33,
+      "tokens": 3380,
+      "fixed": 0,
+      "broken": 0,
+      "baseline_correct": 2485,
+      "candidate_correct": 2485,
+      "delta_points": 0.0,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "modern": {
+      "scored_sentences": 24,
+      "tokens": 4006,
+      "fixed": 0,
+      "broken": 0,
+      "baseline_correct": 3297,
+      "candidate_correct": 3297,
+      "delta_points": 0.0,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "ner_test": {
+    "overlap": {
+      "entity_sentences": 18,
+      "entity_phrases": 87,
+      "excluded": 90
+    },
+    "scores": {
+      "control": {
+        "candidate": {
+          "picked": 633,
+          "correct": 479,
+          "positives": 510,
+          "precision": 0.7567140600315956,
+          "recall": 0.9392156862745098
+        },
+        "promotion_probe": {
+          "picked": 441,
+          "correct": 394,
+          "positives": 510,
+          "precision": 0.8934240362811792,
+          "recall": 0.7725490196078432
+        }
+      },
+      "catalog": {
+        "candidate": {
+          "picked": 628,
+          "correct": 480,
+          "positives": 510,
+          "precision": 0.7643312101910829,
+          "recall": 0.9411764705882353
+        },
+        "promotion_probe": {
+          "picked": 447,
+          "correct": 402,
+          "positives": 510,
+          "precision": 0.8993288590604027,
+          "recall": 0.788235294117647
+        }
+      }
+    }
+  },
+  "both_improved": false
+}

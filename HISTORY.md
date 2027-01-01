@@ -17,6 +17,18 @@ The optional OCR-D integration and PDF replay need additional dependencies.
 C++17 syntax checks covered the dispatcher, orchestrator, CLI, server,
 BLLA, Nuqta and both Eynollah engines. No fresh model inference was run.
 
+## Arabic name catalogs and independent clitic benchmarks
+
+Fitted Arabic name candidates from a CC BY 4.0 gazetteer and a CC0 entity
+atlas against native Q8 evidence. The two sources add 16 correct tag
+candidates on PUD. The cross-register POS gate abstains and ties both
+treebank selectors. The new NoorGhateh evaluation measures literal clitic
+undersegmentation on 261 byte-aligned words and records overlap with the
+CrispFolio OpenITI witness. The independent WikiNews comparison also
+finds lower split coverage than its reference. [Name catalog comparison](docs/validation/nlp/arabic-catalog-pos/README.md) ·
+[Jurisprudence benchmark](docs/validation/nlp/arabic-noorghateh/README.md) ·
+[WikiNews benchmark](docs/validation/nlp/arabic-wikinews/README.md)
+
 ## Arabic literal component POS and joint training
 
 Arabic v3 JSON now supplies POS labels for literal clitic splits through
