@@ -554,7 +554,7 @@ sentence ends still use it. The original projects' output is not affected.
 
 ## Kraken Genizah BLLA segmenter — 1 January 2027
 
-- Landed in [PR pending](https://github.com/CrispStrobe/CrispEmbed/pulls)
+- Landed in [#452](https://github.com/CrispStrobe/CrispEmbed/pull/452)
   (branch `feat/htr10-genizah-blla-20261231`).
 - Ported `isaacmg/kraken-genizah-segmenter` (Apache-2.0, revision
   `0f58d3f88bd0c5a17a493ebd1dde2ba3712952ae`, released

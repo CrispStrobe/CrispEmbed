@@ -14,6 +14,7 @@
   "converter": "models/convert-kraken-safetensors-to-gguf.py",
   "dumper": "tools/dump_kraken_blla_reference.py",
   "destination": "cstr/kraken-genizah-blla-GGUF",
+  "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/452",
   "hub_revision": "9fadff2e87dddb73c500b6aee62ab1485c33eb3d",
   "private_during_upload": true,
   "visibility_after_checks": "public",
