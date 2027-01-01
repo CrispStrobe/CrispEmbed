@@ -19,6 +19,8 @@ The scorer masked 46 words with spelling differences and six without parsed XML 
 
 CrispFolio offers an OpenITI edition of the same work as `openiti-sharai`. The inputs share 51 normalized five-word windows, covering 103 of 313 sample words. Fifty of those windows have a unique match in the edition. At twelve words there are nine matching windows and 20 covered sample words. The check folds alef forms, yeh and kaf, removes diacritics and tatweel, and excludes the OpenITI metadata header. It measures text overlap across editions. The separately licensed CC BY-NC-SA 4.0 witness enters this check only. [CrispFolio catalogue](https://github.com/CrispStrobe/CrispFolio/blob/main/docs/OPENITI_READINGS.md) · [Pinned OpenITI file](https://github.com/OpenITI/0700AH/blob/392e5507e87835ec4ecde5bb7845010074dea245/data/0676IbnHasanMuhaqqiqHilli/0676IbnHasanMuhaqqiqHilli.SharaicIslam/0676IbnHasanMuhaqqiqHilli.SharaicIslam.Shia000057Vols-ara1)
 
+The [paired reference comparison](../arabic-literal-selection/README.md#held-out-results) also scores the same texts with the annotated definite article attached to its nominal. Use the reference projection that matches the tokenizer convention being evaluated.
+
 ## Reproduce
 
 Use the [native Arabic evaluator](../arabic-catalog-pos/README.md#reproduce), the pinned POS replay and the [released Q8](../../../../examples/wasm-nlp/models.json). The script retrieves and checks the published Arabic contextual GGUF when needed and verifies the public XML digest.
