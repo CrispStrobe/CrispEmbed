@@ -162,6 +162,16 @@ std::vector<PosTrace> Context::component_trace(const Doc & doc, Sentence s) cons
     state->pos->run(doc, s, scratch, nullptr, &trace);
     return trace;
 }
+PosActivations Context::pos_activations(const Doc & doc, Sentence s) const {
+    if (!state->pos) throw std::runtime_error("POS activations require a v3 tagger");
+    if (s.begin >= s.end || s.end > doc.tokens.size() || s.end - s.begin > 512)
+        throw std::length_error("expected 1..512 tokens per sentence");
+    ggml_cpu_init();
+    Scores scratch;
+    PosActivations result;
+    state->pos->run(doc, s, scratch, nullptr, nullptr, &result);
+    return result;
+}
 Scores Context::predict(const Doc & doc, Sentence s, int threads) const {
     if (s.begin >= s.end || s.end > doc.tokens.size() || s.end - s.begin > 512)
         throw std::length_error("expected 1..512 tokens per sentence");

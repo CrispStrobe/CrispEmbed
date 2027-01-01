@@ -14,6 +14,11 @@ struct PosTrace {
 // A restored letter cannot be assigned a byte range in the original text.
 bool literal_split(const Token & token, const std::vector<std::string> & parts);
 
+struct PosActivations {
+    std::vector<size_t> representatives;
+    std::vector<float> hidden, logits;
+};
+
 struct Scores {
     std::vector<float> hidden, labels, arcs, pos_logits;
     std::vector<std::string> pos_tags;
@@ -28,6 +33,7 @@ public:
     explicit Context(const std::string & path, const std::string & language = "ar");
     std::vector<PosSpan> component_spans(const Doc & doc, Sentence sentence) const;
     std::vector<PosTrace> component_trace(const Doc & doc, Sentence sentence) const;
+    PosActivations pos_activations(const Doc & doc, Sentence sentence) const;
     Scores predict(const Doc & doc, Sentence sentence, int threads) const;
     void decode(Doc & doc, Sentence sentence, const Scores & scores, bool entities) const;
     // Keep the original decisions available for paired decoder evaluation.

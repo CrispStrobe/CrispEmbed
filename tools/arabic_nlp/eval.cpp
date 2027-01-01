@@ -46,11 +46,12 @@ int main(int argc, char ** argv) {
     const bool components = argc == 4 && std::string(argv[3]) == "--component-spans";
     const bool trace = argc == 4 && std::string(argv[3]) == "--component-trace";
     const bool supplied_trace = argc == 4 && std::string(argv[3]) == "--supplied-component-trace";
+    const bool activations = argc == 4 && std::string(argv[3]) == "--pos-activations";
     const bool audit = argc == 4 && std::string(argv[3]) == "--audit";
     const bool names = argc == 4 && std::string(argv[3]) == "--name-evidence";
     const bool span_names = argc == 4 && std::string(argv[3]) == "--span-name-evidence";
     if (!logits && !spans && !span_logits && !components && !trace && !supplied_trace && !audit && !names &&
-        !span_names && argc != 2 && argc != 3)
+        !span_names && !activations && argc != 2 && argc != 3)
         return 2;
     const std::string language = argc >= 3 ? argv[2] : "ar";
     std::ios::sync_with_stdio(false);
@@ -119,6 +120,17 @@ int main(int argc, char ** argv) {
             Sentence sentence{ 0, doc.tokens.size() };
             if (supplied_trace) {
                 print_trace(model, doc, sentence);
+                std::cout << '\n';
+                continue;
+            }
+            if (activations) {
+                const auto readout = model.pos_activations(doc, sentence);
+                std::cout.precision(9);
+                for (auto index : readout.representatives) std::cout << index << ' ';
+                std::cout << "| ";
+                for (float value : readout.hidden) std::cout << value << ' ';
+                std::cout << "| ";
+                for (float value : readout.logits) std::cout << value << ' ';
                 std::cout << '\n';
                 continue;
             }
