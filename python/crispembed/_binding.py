@@ -4445,6 +4445,8 @@ OCR_ENGINE_WARAQA = 28
 OCR_ENGINE_HEOCR = 29
 # PyLaia HOME-Alcar medieval Latin line reader needs CRISPEMBED_PYLAIA_OCR=1.
 OCR_ENGINE_PYLAIA = 30
+# Muharaf Arabic handwriting line CTC needs CRISPEMBED_MUHARAF_OCR=1.
+OCR_ENGINE_MUHARAF = 31
 
 
 class _CrispOcrStage(ctypes.Structure):

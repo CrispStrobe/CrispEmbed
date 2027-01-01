@@ -606,6 +606,78 @@ sentence ends still use it. The original projects' output is not affected.
   held-out CER panel, a 4-bit gate, Pillow thumbnail `reducing_gap` resize path
   for downscales, and GPU/Metal/batching.
 
+## Muharaf Arabic handwriting line OCR — 31 December 2026
+
+- Verified the licence of `sdkv2/muharaf-arabic-ocr` as MIT (HF model card
+  `license: mit`; README states code and model weights are MIT; the training
+  dataset Muharaf is CC-BY-NC-SA-4.0 and is not redistributed) and cleared the
+  HTR-09 licence gate.
+- Added `models/convert-muharaf-to-gguf.py` for the published 4.25M-parameter
+  `CNNTransformerCTC` checkpoint (`models/ctc_backbone/model.pt`, revision
+  `e75d5112`, 4,245,671 params upstream / 4,244,263 stored after folding the 4
+  eval BatchNorms into the 3x3 convs): PyTorch Linear weights kept `[out, in]`,
+  conv OIHW layout, final LayerNorm, sinusoidal positional encoding computed in
+  the runtime, 165-char charset + blank into `muharaf.*` metadata. Conv kernels,
+  `head.weight` and all 1-D tensors stay F32 under `--fp16` (storing convs F16
+  dropped near-cancelling GELU rows below the 0.999 per-row gate); other
+  matrices F16. `--parity-image/--crispembed/--parity-json` compares against the
+  real PyTorch model.
+- Added `src/muharaf_ocr.{h,cpp}`: conv frontend + `HeightAttentionPool`
+  (Conv1x1 256->64 + GELU + Conv1x1 64->1, softmax over height, weighted sum via
+  ggml permute/sum_rows) + 256->256 projection + sinusoidal positions + 4
+  pre-norm transformer layers (256d/8h/head_dim 32/FFN 1024, exact GELU) +
+  LayerNorm + 166 head; Pillow-exact uint8 bilinear resize (height 96, no
+  resize at height 96, nearest-even width rounding), PIL luma for RGB, pixels
+  / 255.0, greedy CTC decode (`greedy_ctc_decode`, logical order), C API
+  `muharaf_ocr_*`, `CRISPEMBED_MUHARAF_BENCH=1` timings.
+- Added `tools/dump_muharaf_reference.py` (real PyTorch forward hooks + wrapped
+  layer GELU activation, 42 stages), `tests/test_muharaf_diff.cpp`
+  (`build/test-muharaf-diff`), `tests/test_muharaf.cpp`, `tools/render_muharaf_lines.py`,
+  `tools/sweep_muharaf_quant.py`, `tools/bench_muharaf_panel.py`, fixture
+  `tests/data/muharaf/{short_line,long_line,remainder_line}.png` (real demo
+  crops + a 181x60 derivative exercising target width 290, T=72).
+- Evidence: F32 vs PyTorch all 42 stages cos_min = cos_global = 1.0000000
+  (stem0 max_abs 3.8e-6, logits 2.4e-5), decoded text identical, 0/72 (short)
+  and 0/384 (long) argmax mismatches; F16 all 42 stages PASS (logits cos_min
+  0.9999999, max_abs 1.0e-2), 0 argmax, text identical. 11-line quant stress
+  set (3 real fixtures + 8 synthetic Geeza Pro lines): F32 11/11, 0/1545;
+  F16 11/11, 0/1545; Q8_0 11/11 decoded, 8/1545 argmax, logits cos_global min
+  0.999936; Q6_K 7/11, 33/1545; Q5_K 6/11; Q4_K 3/11; Q4_0 4/11; IQ4_NL 5/11;
+  Q5_0 5/11. Single-tensor Q8_0 sensitivity: head 1, proj 5, qkv 2, out 4,
+  ffn.up 5, ffn.down 4 argmax flips. Recommended F16 + plain Q8_0; no q6_k or
+  4-bit publication. `crispembed-quantize` has a muharaf arch guard keeping
+  4-D conv kernels F32 as-is (never flattened/quantized).
+- CER panel: first 100 rows (offset 0) of the Muharaf test split via
+  `aamijar/muharaf-public` @`20f5f286` (CC-BY-NC-SA-4.0; manifest records row
+  indices + image SHA-256 only, no dataset text redistributed). Greedy CTC,
+  raw/norm (NFC, tatweel removed, spaces collapsed, stripped)/norm_np:
+  F32 raw CER 0.1713/norm 0.1709; F16 raw 0.1710/norm 0.1707; Q8_0 raw
+  0.1710/norm 0.1707; upstream PyTorch raw 0.1713. Native F32 text matches
+  PyTorch on 100/100 lines; F16 differs on 1/100 by one character; Q8_0
+  differs from F32 on 29/100 lines but aggregate CER is identical. Matches the
+  upstream reported ~0.170 greedy backbone figure.
+- Wiring: engine 31 (`CRISPEMBED_OCR_ENGINE_MUHARAF`, default-off
+  `CRISPEMBED_MUHARAF_OCR`, unified `-m` by architecture `muharaf`), CLI/server/
+  orchestrator/model_mgr (engine 31, alongside PyLaia engine 30),
+  Rust/Python/Dart constants, synthetic contract `exercise_muharaf` in
+  `tests/test_paddle_sequence.cpp`, `tests/test_muharaf.py`, `docs/muharaf-ocr.md`,
+  README matrix row, env docs (`list_env_vars.py --write/--check/--presence`).
+- Published `cstr/muharaf-arabic-ocr-GGUF` revision
+  `6f9554db6a931df8364c0d85fbfa941854638366` (uploaded private, read back and
+  SHA-256 verified, made public, anonymous re-download hash-checked) with
+  `muharaf-arabic-ocr-f16.gguf` (10,528,448 B, sha256 `ee5e1530…`) and
+  `muharaf-arabic-ocr-q8_0.gguf` (7,393,120 B, sha256 `805edab1…`), MIT
+  LICENSE, UPSTREAM.md, manifest.json and README card. Q8_0 reproduces
+  byte-identically from the published F16 with `crispembed-quantize`; registry
+  aliases `muharaf-arabic-ocr`, `-f16`, `-q8_0` pinned in `model_hashes.h`
+  (`fetch_model_hashes.py --check` current) and downloaded/hash-verified/
+  decoded locally (`المنشيديق`).
+- Open: hosted CI consumer test of the auto-download path, WASM, the upstream
+  calibrated beam + char 5-gram LM (~0.1416) and neural-LM + risk reranker
+  (~0.1331) pipeline (driver code unpublished, not ported), full 1,334-line CER
+  and comparisons with Tesseract/Qari.
+
+
 ## HeOCR Hebrew handwriting line OCR — 31 December 2026
 
 - Added `models/convert-heocr-to-gguf.py` for `HeOCR/heocr-reader-handwriting`

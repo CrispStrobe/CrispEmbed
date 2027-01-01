@@ -1684,6 +1684,7 @@ int main(int argc, char ** argv) {
             if (n == "waraqa") return 28;
             if (n == "heocr") return 29;
             if (n == "pylaia") return 30;
+            if (n == "muharaf") return 31;
             if (n == "minicpm-ocr" || n == "minicpm_ocr") return 23;
             if (n == "teleocr") return 24;
             return 0; // dbnet_trocr
@@ -1712,6 +1713,10 @@ int main(int argc, char ** argv) {
         if (eid == 30 && !core_env::on("CRISPEMBED_PYLAIA_OCR")) {
             fprintf(stderr,
                     "error: pylaia needs CRISPEMBED_PYLAIA_OCR=1 (DBNet + PyLaia HOME-Alcar Latin line CRNN-CTC)\n");
+            return 1;
+        }
+        if (eid == 31 && !core_env::on("CRISPEMBED_MUHARAF_OCR")) {
+            fprintf(stderr, "error: muharaf needs CRISPEMBED_MUHARAF_OCR=1 (DBNet + Muharaf Arabic line CTC)\n");
             return 1;
         }
         if (eid == 24) {
@@ -1824,6 +1829,7 @@ int main(int argc, char ** argv) {
                                  : (eid == 28) ? "waraqa-v1"
                                  : (eid == 29) ? "heocr-handwriting-v1.4"
                                  : (eid == 30) ? "pylaia-home-alcar"
+                                 : (eid == 31) ? "muharaf-arabic-ocr"
                                                : "qwen2vl-ocr";
             mb = resolve(ocr_rec_model_path.empty() ? rdflt : ocr_rec_model_path);
             if (!ocr_cls_model_path.empty()) mc = resolve(ocr_cls_model_path);

@@ -1775,6 +1775,34 @@ static const ModelEntry k_registry[] = {
       "pylaia-home-alcar-q8_0.gguf",
       "PyLaia HOME-Alcar medieval Latin line OCR Q8_0 (--ocr-engine pylaia)", "5.8 MB", "mit",
       "https://huggingface.co/cstr/pylaia-home-alcar-GGUF" },
+    // Muharaf Arabic handwriting line CTC (sdkv2/muharaf-arabic-ocr, MIT, 4.25M
+    // params, CNN + attention height pooling + 4L Transformer + CTC): converted
+    // by models/convert-muharaf-to-gguf.py and quantized with crispembed-quantize
+    // (cstr/muharaf-arabic-ocr-GGUF rev 6f9554db). `muharaf-arabic-ocr` is the
+    // engine's default recognizer alias and resolves to F16; Q8_0 keeps all
+    // 11 stress lines and the 100-line panel CER identical to F16.
+    { "muharaf-arabic-ocr", "muharaf-arabic-ocr-f16.gguf",
+      "https://huggingface.co/cstr/muharaf-arabic-ocr-GGUF/resolve/6f9554db6a931df8364c0d85fbfa941854638366/"
+      "muharaf-arabic-ocr-f16.gguf",
+      "Muharaf Arabic handwriting line CTC F16 (default, --ocr-engine muharaf)", "10.5 MB", "mit",
+      "https://huggingface.co/cstr/muharaf-arabic-ocr-GGUF" },
+    { "muharaf-arabic-ocr-f16", "muharaf-arabic-ocr-f16.gguf",
+      "https://huggingface.co/cstr/muharaf-arabic-ocr-GGUF/resolve/6f9554db6a931df8364c0d85fbfa941854638366/"
+      "muharaf-arabic-ocr-f16.gguf",
+      "Muharaf Arabic handwriting line CTC F16 (--ocr-engine muharaf)", "10.5 MB", "mit",
+      "https://huggingface.co/cstr/muharaf-arabic-ocr-GGUF" },
+    { "muharaf-arabic-ocr-q8_0", "muharaf-arabic-ocr-q8_0.gguf",
+      "https://huggingface.co/cstr/muharaf-arabic-ocr-GGUF/resolve/6f9554db6a931df8364c0d85fbfa941854638366/"
+      "muharaf-arabic-ocr-q8_0.gguf",
+      "Muharaf Arabic handwriting line CTC Q8_0 (--ocr-engine muharaf)", "7.4 MB", "mit",
+      "https://huggingface.co/cstr/muharaf-arabic-ocr-GGUF" },
+    // PP-LCNet text-line orientation: PaddlePaddle/PP-LCNet_x1_0_textline_ori
+    // @cd237a44 via models/convert-pplcnet-orientation-to-gguf.py, checked
+    // against Paddle's predictor by tools/ci-heavy/pplcnet_orientation.sh.
+    { "pplcnet-textline-ori", "PP-LCNet_x1_0_textline_ori-f16.gguf",
+      "https://huggingface.co/cstr/PP-LCNet_x1_0_textline_ori-GGUF/resolve/main/PP-LCNet_x1_0_textline_ori-f16.gguf",
+      "PP-LCNet x1.0 text-line 0/180 orientation classifier (F16 pointwise, F32 BN/depthwise/head)", "4.7 MB",
+      "apache-2.0", "https://huggingface.co/cstr/PP-LCNet_x1_0_textline_ori-GGUF" },
     // PP-LCNet text-line orientation: PaddlePaddle/PP-LCNet_x1_0_textline_ori
     // @cd237a44 via models/convert-pplcnet-orientation-to-gguf.py, checked
     // against Paddle's predictor by tools/ci-heavy/pplcnet_orientation.sh.

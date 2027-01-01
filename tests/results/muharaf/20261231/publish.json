@@ -1,0 +1,44 @@
+{
+ "profile": "muharaf-arabic-ocr (sdkv2/muharaf-arabic-ocr, MIT, 4.25M CNN-Transformer-CTC)",
+ "upstream": "sdkv2/muharaf-arabic-ocr",
+ "upstream_revision": "e75d511257d6a0c0ffdede92308e8e022c79e1c5",
+ "upstream_file": "models/ctc_backbone/model.pt",
+ "upstream_file_sha256": "bba3b6f5301822fcf6c3c0fcb592f34f0bbb4cccaf86c152aef697ca11e03153",
+ "upstream_license": "mit",
+ "converter": "models/convert-muharaf-to-gguf.py",
+ "source_commit": "4220bd38f",
+ "destination": "cstr/muharaf-arabic-ocr-GGUF",
+ "hub_revision": "6f9554db6a931df8364c0d85fbfa941854638366",
+ "private_during_upload": true,
+ "visibility_after_checks": "public",
+ "files": {
+  "f16": {
+   "filename": "muharaf-arabic-ocr-f16.gguf",
+   "bytes": 10528448,
+   "sha256": "ee5e1530c63ae26ea16665ec8dd9d8cafadf283b9cd6a62760d6f41125defb9d"
+  },
+  "q8_0": {
+   "filename": "muharaf-arabic-ocr-q8_0.gguf",
+   "bytes": 7393120,
+   "sha256": "805edab190ae452ffc87663ee3244bc3ecf4b04982393d5b5493a08e74a57c15"
+  }
+ },
+ "commands": [
+  "python3 models/convert-muharaf-to-gguf.py --checkpoint models/ctc_backbone/model.pt --output muharaf-arabic-ocr-f16.gguf --fp16",
+  "build/crispembed-quantize muharaf-arabic-ocr-f16.gguf muharaf-arabic-ocr-q8_0.gguf q8_0"
+ ],
+ "registry": {
+  "aliases": {
+   "muharaf-arabic-ocr": "muharaf-arabic-ocr-f16.gguf",
+   "muharaf-arabic-ocr-f16": "muharaf-arabic-ocr-f16.gguf",
+   "muharaf-arabic-ocr-q8_0": "muharaf-arabic-ocr-q8_0.gguf"
+  }
+ },
+ "readback": "uploaded private; read back both GGUF SHA-256 matched local bytes; flipped public via update_repo_settings(private=False); revision 6f9554db6a931df8364c0d85fbfa941854638366; anonymous (no-token) resolve download of both files after the public flip matched the same SHA-256 digests",
+ "q8_0_reproducible_from_f16": true,
+ "evidence": {
+  "stage_parity": "tests/results/muharaf/20261231/stage-parity-{f32,f16}.txt (42 stages each; F32 cos_min 1.0000000, F16 cos_min 0.9999995; 0/72 short, 0/384 long argmax)",
+  "quant_sweep": "tests/results/muharaf/20261231/quant-sweep.json",
+  "cer_panel": "tests/results/muharaf/20261231/cer-panel.json (100 test lines: F16 raw CER 0.1710/norm 0.1707, Q8_0 identical; PyTorch 0.1713)"
+ }
+}
