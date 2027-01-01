@@ -20,6 +20,15 @@ and output. Its 136-byte input reduced median subsequent decode from
 benchmarking before changing the release graph.
 [Timing and model identity](tests/results/salamanca-release/byt5-graph-comparison.json)
 
+## Arabic name transfer from MASSIVE
+
+The paired name fit adds 857 contextual positive examples to each arm.
+MASSIVE yields 27 new correct PUD candidates over the archived IAHLT
+proposal set, with one from resampling IAHLT. The guarded written POS
+and literal clitic scores tie the general release. All three native
+tests pass on Kaggle CPU.
+[Fit and held-out verification](docs/validation/nlp/arabic-massive-names/README.md)
+
 ## Arabic news review in CrispFolio
 
 The review export opens all 128 passages in CrispFolio's treebank editor

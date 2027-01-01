@@ -53,6 +53,7 @@
 - [x] [Expose and verify literal Arabic component POS](validation/nlp/arabic-joint-review/README.md) through the native helper, reader and editor CLIs and GUIs, and the browser. Compare matched split and POS fits and prepare an author-separated modern review packet.
 - [x] [Round-trip blind Tatoeba review](validation/nlp/arabic-tatoeba-review/README.md#independent-review-in-crispfolio) so CrispFolio editor and CLI annotations map back to the credited source byte ranges.
 - [x] [Round-trip the Arabic news review](validation/nlp/arabic-joint-review/README.md#written-pos-review-in-crispfolio) in separate contributor partitions with exact written-token and clitic byte ranges.
+- [x] [Test Arabic name transfer from MASSIVE](validation/nlp/arabic-massive-names/README.md) with a resampled IAHLT control. The candidate pool improves and the written override abstains.
 - [ ] Obtain human source review and adjudication for the Arabic news partitions before fitting a new POS or clitic selector.
 - [x] [Compare high-precision chooser agreement](validation/nlp/arabic-precision-compose/README.md) after the earlier lexical and decimal repairs.
 - [x] Offer the contextual encoder in the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-5) Linux previews. Verify each picker, packaged startup and live-model CLI output against native inference.

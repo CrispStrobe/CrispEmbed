@@ -1,0 +1,470 @@
+{
+  "pins": {
+    "model": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+    "replay": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "native": "017d0ac5ddaf4a2169d0e423c1b6c544a7ea1583816d120003befb673ac39138",
+    "files": {
+      "train": "20f7df8133499c988bd4703b6574f684198138fc3d0482c0912fd8221f5d65ee",
+      "val": "fde6df7118c13d50cb147bb0552ae509a5894e40556dd5cfb2f0c2f9b144e2b0"
+    },
+    "baseline_fit": "7aab9de8222a98d035c87b7c4ce84782086734e1dc54428d3b4dfb3d175b344c",
+    "source": "39f70ecf4468d75dbdf8fc302e3870ac11e96c23c69b6b38d6ae8dce85d7daa7",
+    "scorer": "f5b5b87874b8689e6a6a3736bf9d6f93d87f7775af08078c77ae425eebed198e"
+  },
+  "models": {
+    "iahlt_resampled": {
+      "center": [
+        -6.473095066174148,
+        -6.263683824246993,
+        -5.504878822392664,
+        -18.285981939233448,
+        0.6665510993238045,
+        0.24549540430011743,
+        0.5918532615297405,
+        0.23040416514826578,
+        0.3530388306272017,
+        0.5948378304468017,
+        3.1164276932167003,
+        -2.521589862770024
+      ],
+      "scale": [
+        3.8840802465695186,
+        3.7657044285176053,
+        3.167638349639479,
+        5.6861794721596475,
+        0.20917595587533938,
+        0.43038054180875834,
+        0.4914905679119098,
+        0.07087804516122743,
+        0.4779146521049255,
+        1.2481817919331597,
+        1.9000411621145243,
+        2.280347337234636
+      ],
+      "weights": [
+        -3.9495845112937182,
+        1.0602619467373977,
+        1.1323774067337429,
+        -0.553493158235361,
+        0.007745809165106844,
+        -0.20188135022778184,
+        0.3235937357034402,
+        -0.02047585853628716,
+        -0.16229772488408514,
+        0.09686160435068719,
+        0.5813138785158317,
+        -0.3938641297626049,
+        0.646367960408305
+      ]
+    },
+    "massive_added": {
+      "center": [
+        -6.601774423870721,
+        -6.364191790324663,
+        -5.610276481020214,
+        -18.389956082578326,
+        0.6715719520589545,
+        0.23233591124428069,
+        0.6059035510385877,
+        0.2295471109851427,
+        0.356723488682836,
+        0.5878272881238283,
+        3.1049132923611054,
+        -2.51708600423745
+      ],
+      "scale": [
+        3.6925874539399794,
+        3.6230606421650506,
+        3.1080279588845574,
+        5.632839436144886,
+        0.20506625626734848,
+        0.42232207566101215,
+        0.4886557457734753,
+        0.07091459622745944,
+        0.47903219234708705,
+        1.2367643278168177,
+        1.896974301230636,
+        2.2913823189946787
+      ],
+      "weights": [
+        -3.754458255366228,
+        0.8521991463692258,
+        1.0323474742205458,
+        -0.6573478727931826,
+        -0.00411347416372753,
+        -0.20745458316229576,
+        0.2920011071707222,
+        0.11378936139955788,
+        -0.31017250693031995,
+        0.20435261863899562,
+        0.5961015071661661,
+        -0.5621866038297544,
+        0.7871626680673084
+      ]
+    }
+  },
+  "thresholds": {
+    "iahlt_resampled": {
+      "candidate": 0.23431769849786793,
+      "promotion_probe": 0.6463282283402504
+    },
+    "massive_added": {
+      "candidate": 0.2660392521346109,
+      "promotion_probe": 0.6285656129334078
+    }
+  },
+  "validation": {
+    "iahlt_resampled": {
+      "candidate": {
+        "picked": 814,
+        "correct": 613,
+        "positives": 652,
+        "precision": 0.7530712530712531,
+        "recall": 0.9401840490797546
+      },
+      "promotion_probe": {
+        "picked": 576,
+        "correct": 520,
+        "positives": 652,
+        "precision": 0.9027777777777778,
+        "recall": 0.7975460122699386
+      }
+    },
+    "massive_added": {
+      "candidate": {
+        "picked": 816,
+        "correct": 615,
+        "positives": 652,
+        "precision": 0.7536764705882353,
+        "recall": 0.9432515337423313
+      },
+      "promotion_probe": {
+        "picked": 594,
+        "correct": 535,
+        "positives": 652,
+        "precision": 0.9006734006734006,
+        "recall": 0.8205521472392638
+      }
+    }
+  },
+  "fit": {
+    "pos": 2697,
+    "neg": 21143,
+    "added_per_arm": 857
+  },
+  "source": {
+    "utterances": 11514,
+    "sentence_candidates": 1148,
+    "screened_overlap": {
+      "entity_sentences": 0,
+      "entity_phrases": 0,
+      "pos_replay": {
+        "excluded": 0,
+        "sentence": 0,
+        "phrase": 0
+      },
+      "excluded": 0
+    },
+    "distinct_name_forms": 357,
+    "supported_name_forms": 128,
+    "sample_sentences": 854,
+    "positive_slots": 879
+  },
+  "supported_forms_sha256": "92d85e0a16d2c086301cca2d4c71c8db32445f0a6f0b678ee0699c7bb5f7e66d",
+  "calibration": {
+    "trials": {
+      "iahlt_resampled": [
+        0.23431769849786793,
+        0.6463282283402504,
+        0.75,
+        0.85,
+        0.9,
+        0.95,
+        0.975
+      ],
+      "massive_added": [
+        0.2660392521346109,
+        0.6285656129334078,
+        0.75,
+        0.85,
+        0.9,
+        0.95,
+        0.975
+      ]
+    },
+    "panels": {
+      "iahlt_resampled": {
+        "hindawi-hallberg-38039429": [
+          {
+            "exposed": 51,
+            "repairs": 0,
+            "losses": 49,
+            "gain": -49
+          },
+          {
+            "exposed": 35,
+            "repairs": 0,
+            "losses": 34,
+            "gain": -34
+          },
+          {
+            "exposed": 30,
+            "repairs": 0,
+            "losses": 29,
+            "gain": -29
+          },
+          {
+            "exposed": 25,
+            "repairs": 0,
+            "losses": 24,
+            "gain": -24
+          },
+          {
+            "exposed": 20,
+            "repairs": 0,
+            "losses": 19,
+            "gain": -19
+          },
+          {
+            "exposed": 11,
+            "repairs": 0,
+            "losses": 11,
+            "gain": -11
+          },
+          {
+            "exposed": 6,
+            "repairs": 0,
+            "losses": 6,
+            "gain": -6
+          }
+        ],
+        "hindawi-hallberg-97086179": [
+          {
+            "exposed": 32,
+            "repairs": 0,
+            "losses": 30,
+            "gain": -30
+          },
+          {
+            "exposed": 24,
+            "repairs": 0,
+            "losses": 22,
+            "gain": -22
+          },
+          {
+            "exposed": 22,
+            "repairs": 0,
+            "losses": 20,
+            "gain": -20
+          },
+          {
+            "exposed": 11,
+            "repairs": 0,
+            "losses": 10,
+            "gain": -10
+          },
+          {
+            "exposed": 6,
+            "repairs": 0,
+            "losses": 5,
+            "gain": -5
+          },
+          {
+            "exposed": 2,
+            "repairs": 0,
+            "losses": 2,
+            "gain": -2
+          },
+          {
+            "exposed": 2,
+            "repairs": 0,
+            "losses": 2,
+            "gain": -2
+          }
+        ],
+        "modern-replay": [
+          {
+            "exposed": 63,
+            "repairs": 0,
+            "losses": 61,
+            "gain": -61
+          },
+          {
+            "exposed": 56,
+            "repairs": 0,
+            "losses": 54,
+            "gain": -54
+          },
+          {
+            "exposed": 52,
+            "repairs": 0,
+            "losses": 51,
+            "gain": -51
+          },
+          {
+            "exposed": 45,
+            "repairs": 0,
+            "losses": 44,
+            "gain": -44
+          },
+          {
+            "exposed": 40,
+            "repairs": 0,
+            "losses": 39,
+            "gain": -39
+          },
+          {
+            "exposed": 29,
+            "repairs": 0,
+            "losses": 28,
+            "gain": -28
+          },
+          {
+            "exposed": 20,
+            "repairs": 0,
+            "losses": 19,
+            "gain": -19
+          }
+        ]
+      },
+      "massive_added": {
+        "hindawi-hallberg-38039429": [
+          {
+            "exposed": 55,
+            "repairs": 0,
+            "losses": 53,
+            "gain": -53
+          },
+          {
+            "exposed": 42,
+            "repairs": 0,
+            "losses": 40,
+            "gain": -40
+          },
+          {
+            "exposed": 35,
+            "repairs": 0,
+            "losses": 34,
+            "gain": -34
+          },
+          {
+            "exposed": 29,
+            "repairs": 0,
+            "losses": 28,
+            "gain": -28
+          },
+          {
+            "exposed": 25,
+            "repairs": 0,
+            "losses": 24,
+            "gain": -24
+          },
+          {
+            "exposed": 15,
+            "repairs": 0,
+            "losses": 14,
+            "gain": -14
+          },
+          {
+            "exposed": 9,
+            "repairs": 0,
+            "losses": 9,
+            "gain": -9
+          }
+        ],
+        "hindawi-hallberg-97086179": [
+          {
+            "exposed": 36,
+            "repairs": 0,
+            "losses": 33,
+            "gain": -33
+          },
+          {
+            "exposed": 28,
+            "repairs": 0,
+            "losses": 26,
+            "gain": -26
+          },
+          {
+            "exposed": 24,
+            "repairs": 0,
+            "losses": 22,
+            "gain": -22
+          },
+          {
+            "exposed": 20,
+            "repairs": 0,
+            "losses": 18,
+            "gain": -18
+          },
+          {
+            "exposed": 10,
+            "repairs": 0,
+            "losses": 9,
+            "gain": -9
+          },
+          {
+            "exposed": 3,
+            "repairs": 0,
+            "losses": 2,
+            "gain": -2
+          },
+          {
+            "exposed": 2,
+            "repairs": 0,
+            "losses": 2,
+            "gain": -2
+          }
+        ],
+        "modern-replay": [
+          {
+            "exposed": 63,
+            "repairs": 0,
+            "losses": 61,
+            "gain": -61
+          },
+          {
+            "exposed": 56,
+            "repairs": 0,
+            "losses": 54,
+            "gain": -54
+          },
+          {
+            "exposed": 53,
+            "repairs": 0,
+            "losses": 52,
+            "gain": -52
+          },
+          {
+            "exposed": 47,
+            "repairs": 0,
+            "losses": 46,
+            "gain": -46
+          },
+          {
+            "exposed": 40,
+            "repairs": 0,
+            "losses": 39,
+            "gain": -39
+          },
+          {
+            "exposed": 27,
+            "repairs": 0,
+            "losses": 26,
+            "gain": -26
+          },
+          {
+            "exposed": 20,
+            "repairs": 0,
+            "losses": 19,
+            "gain": -19
+          }
+        ]
+      }
+    },
+    "gates": {
+      "iahlt_resampled": null,
+      "massive_added": null
+    }
+  }
+}
