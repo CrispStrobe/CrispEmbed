@@ -151,8 +151,7 @@ public:
            bool strip_vowels = false, bool arabic_components = false)
         : compact(gguf_find_key(meta, "pos.training_sha256") >= 0), strip_hebrew_accents(strip_accents),
           restore_hebrew_accents(restore_parts), strip_hebrew_vowels(strip_vowels),
-          expose_component_pos(restore_parts || arabic_components), splitter(meta, raw),
-          tags(strings(meta, "upos")) {
+          expose_component_pos(restore_parts || arabic_components), splitter(meta, raw), tags(strings(meta, "upos")) {
         if (tags.size() > 64) throw std::runtime_error("invalid POS classes");
         const auto names_key = gguf_find_key(meta, "pos.hebrew_name_forms");
         if (names_key >= 0) {
