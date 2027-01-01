@@ -1,0 +1,52 @@
+{
+  "packet_sha256": "09b4e2081015905caf70716829a37d00520407176701ec7ee81f114de86d86a8",
+  "folio": {
+    "revision": "c70a1d91855c0636407cf4d352cf9ea0f0bb135f",
+    "dart": "3.12.2",
+    "executable_sha256": "13ff014ea466ae1112b09f2a1fb96796cd1b11531201e4bd6ef55da1254250c2"
+  },
+  "splits": {
+    "train": {
+      "passages": 80,
+      "written": 1514,
+      "edits_recovered": 1,
+      "split_annotation_recovered": true
+    },
+    "dev": {
+      "passages": 24,
+      "written": 491,
+      "edits_recovered": 1,
+      "split_annotation_recovered": false
+    },
+    "test": {
+      "passages": 24,
+      "written": 498,
+      "edits_recovered": 1,
+      "split_annotation_recovered": false
+    }
+  },
+  "draft_pilot": {
+    "passages": 10,
+    "written": 117,
+    "component_annotations": 117,
+    "literal_splits": 22,
+    "names": 11
+  },
+  "compare": {
+    "written_conflict": 1,
+    "components_agreed": 1
+  },
+  "rejected": [
+    "unreviewed_source",
+    "nonliteral_byte_cut",
+    "changed_written_form",
+    "same_reviewer",
+    "cross_partition"
+  ],
+  "tool_hashes": {
+    "arabic_press_conllu": "7aa2a5cf49d3805937cd17011195b32b941a32376c6d38dab77464f57cc6a275",
+    "arabic_press_review": "f81a56dee8c6f2501227429deaba1165a5b8eebf7245f80d0990b6a1fbe56113",
+    "arabic_tatoeba_conllu": "43e817286553c28731ef91c52b5b4ae2c01c29d24d07630eb905933f0cb82a29"
+  },
+  "worker": "Colab CPU"
+}
