@@ -2508,8 +2508,8 @@ static int cli_main(int argc, char ** argv) {
             if (meta) {
                 const std::string arch = core_gguf::kv_str(meta, "general.architecture", "");
                 const bool line_recognizer =
-                    arch == "tesseract_lstm" || arch == "waraqa" || arch == "heocr" || arch == "muharaf" || arch == "pylaia" ||
-                    (arch == "ppocrv6" && core_gguf::kv_str(meta, "ppocrv6.kind", "") == "rec");
+                    arch == "tesseract_lstm" || arch == "waraqa" || arch == "heocr" || arch == "muharaf" ||
+                    arch == "pylaia" || (arch == "ppocrv6" && core_gguf::kv_str(meta, "ppocrv6.kind", "") == "rec");
                 core_gguf::free_metadata(meta);
                 int iw = 0, ih = 0, ic = 0;
                 if (line_recognizer && ocr_rec_path.empty() && stbi_info(ocr_path.c_str(), &iw, &ih, &ic) && ih > 100) {

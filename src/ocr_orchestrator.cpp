@@ -382,20 +382,20 @@ struct context {
     ppocrv6_det::context * tess_ppdet = nullptr; // PP-OCRv6 detection for the tesseract engine (CJK line boxes)
     tesseract_lstm_context * tess = nullptr;     // Tesseract-LSTM line recognizer
     std::vector<tesseract_lstm_context *> tess_workers;
-    ocr_detect::context * parseq_det = nullptr; // DBNet detection for the parseq engine
-    parseq_ocr_context * parseq = nullptr;      // PARSeq scene-text recognizer (per-char conf)
-    ocr_detect::context * waraqa_det = nullptr; // DBNet detection for the waraqa engine
-    ocr_detect::context * heocr_det = nullptr;  // DBNet detection for the heocr engine
-    ocr_detect::context * pylaia_det = nullptr; // DBNet detection for the pylaia engine
+    ocr_detect::context * parseq_det = nullptr;  // DBNet detection for the parseq engine
+    parseq_ocr_context * parseq = nullptr;       // PARSeq scene-text recognizer (per-char conf)
+    ocr_detect::context * waraqa_det = nullptr;  // DBNet detection for the waraqa engine
+    ocr_detect::context * heocr_det = nullptr;   // DBNet detection for the heocr engine
+    ocr_detect::context * pylaia_det = nullptr;  // DBNet detection for the pylaia engine
     ocr_detect::context * muharaf_det = nullptr; // DBNet detection for the muharaf engine
-    waraqa_ocr_context * waraqa = nullptr;      // Waraqa v1 Arabic line CTC recognizer
-    heocr_ocr_context * heocr = nullptr;        // HeOCR Hebrew line reader
-    pylaia_ocr_context * pylaia = nullptr;      // PyLaia HOME-Alcar medieval Latin line reader
+    waraqa_ocr_context * waraqa = nullptr;       // Waraqa v1 Arabic line CTC recognizer
+    heocr_ocr_context * heocr = nullptr;         // HeOCR Hebrew line reader
+    pylaia_ocr_context * pylaia = nullptr;       // PyLaia HOME-Alcar medieval Latin line reader
     muharaf_ocr_context * muharaf = nullptr;     // Muharaf Arabic handwriting line reader
-    scan_cleanup_ctx * clean1 = nullptr;        // tier-1 classical (model = NULL)
-    scan_cleanup_ctx * clean2 = nullptr;        // tier-2 NAFNet (model = nafnet_model)
-    text_sr_context * sr = nullptr;             // NAFNet-SR (low-DPI upscale)
-    pan_sr_context * pan = nullptr;             // PAN 4x SR (alternative upscaler)
+    scan_cleanup_ctx * clean1 = nullptr;         // tier-1 classical (model = NULL)
+    scan_cleanup_ctx * clean2 = nullptr;         // tier-2 NAFNet (model = nafnet_model)
+    text_sr_context * sr = nullptr;              // NAFNet-SR (low-DPI upscale)
+    pan_sr_context * pan = nullptr;              // PAN 4x SR (alternative upscaler)
     enum { SR_NONE, SR_NAFNET, SR_PAN } sr_kind = SR_NONE;
 #if CRISPEMBED_HAS_LID
     text_lid_context * lid = nullptr; // text LID for language routing

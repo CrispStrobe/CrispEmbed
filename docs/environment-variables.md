@@ -645,7 +645,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-611 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+613 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1446,6 +1446,12 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_MOEDERN_TEXT_FRONTEND` | on | off | bool | default-off experimental / opt-in | `src/moedern_text_frontend.cpp` |  |
 
+### muharaf_ocr
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_MUHARAF_BENCH` | on | off | bool | debug | `src/muharaf_ocr.cpp` |  |
+
 ### nafnet_denoise
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
@@ -1483,6 +1489,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_EASYOCR_CLEANUP` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_HEOCR_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` | (model_b). HeOCR recognizes one cropped handwritten or printed line; each detected region is cropped (RGB) and recognized in turn. |
 | `CRISPEMBED_LECTOR_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` +6 |  |
+| `CRISPEMBED_MUHARAF_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` | DBNet detection (model_a) + Muharaf Arabic handwriting line recognition (model_b). One cropped line per detected region, RGB crop. |
 | `CRISPEMBED_OCR_ORCH_BENCH` | on | off | bool | debug | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_OCR_READING_ORDER_ROWS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_OVISOCR2_FRONTEND` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` +3 |  |
