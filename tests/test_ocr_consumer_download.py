@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Hosted consumer smoke for the OCR model registry auto-download path.
+
+Opt-in: runs only when CRISPEMBED_CONSUMER_BIN points at a built crispembed
+CLI (regression.yml full-cpu job). It invokes the CLI with registry aliases
+(`-m <alias>`) and a fresh cache dir so the whole path is exercised: pinned
+registry row -> SHA-256 verified download from the Hugging Face Hub -> native
+decode of a committed fixture line. No Python-side huggingface_hub download
+is used; the CLI itself fetches and verifies the GGUF.
+
+The aliases were published with SHA-256 pins in examples/cli/model_hashes.h;
+a pin mismatch makes the CLI refuse the payload and this test fail.
+"""
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BIN = os.environ.get("CRISPEMBED_CONSUMER_BIN")
+
+CASES = [
+    # registry alias, gate env, fixture, expected substring
+    ("waraqa-v1-q4_k", "CRISPEMBED_WARAQA_OCR", "tests/data/waraqa_arabic_line_crop.png", "أبجدية عربية"),
+    ("heocr-print", "CRISPEMBED_HEOCR_CRNN_OCR", "tests/data/heocr-crnn/line.png", "תהלה לאל"),
+    ("heocr-handwriting-mobile-q8_0", "CRISPEMBED_HEOCR_OCR", "tests/data/heocr/handwriting_line.png", "כמדומה"),
+    ("pylaia-home-alcar-q8_0", "CRISPEMBED_PYLAIA_OCR", "tests/data/pylaia/line00.png", "Regniacum"),
+]
+
+
+@unittest.skipUnless(BIN, "CRISPEMBED_CONSUMER_BIN is not set (hosted OCR consumer smoke)")
+class OcrRegistryDownloadConsumer(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cache = Path(os.environ.get("CRISPEMBED_CACHE_DIR") or
+                         tempfile.mkdtemp(prefix="crispembed-ocr-consumer-")).resolve()
+        cls.cache.mkdir(parents=True, exist_ok=True)
+        cls.bin = Path(BIN).resolve()
+        if not cls.bin.exists():
+            raise AssertionError(f"CRISPEMBED_CONSUMER_BIN does not exist: {cls.bin}")
+
+    def test_alias_downloads_and_decodes(self):
+        for alias, gate, fixture, expected in CASES:
+            with self.subTest(alias=alias):
+                image = ROOT / fixture
+                self.assertTrue(image.exists(), image)
+                env = {k: v for k, v in os.environ.items()
+                       if not k.startswith("CRISPEMBED_") or k in ("CRISPEMBED_CACHE_DIR",)}
+                env["CRISPEMBED_CACHE_DIR"] = str(self.cache)
+                env[gate] = "1"
+                # never let a pre-set token hide an unauthenticated consumer path
+                env.pop("HF_TOKEN", None)
+                env.pop("HUGGING_FACE_HUB_TOKEN", None)
+                proc = subprocess.run(
+                    [str(self.bin), "-m", alias, "--ocr", str(image)],
+                    capture_output=True, text=True, encoding="utf-8", errors="replace",
+                    env=env, timeout=300, check=False)
+                out = proc.stdout.strip()
+                self.assertEqual(proc.returncode, 0,
+                                 f"{alias}: rc={proc.returncode} stderr={proc.stderr[-600:]}")
+                self.assertTrue(out, f"{alias}: empty output")
+                self.assertIn(expected, out, f"{alias}: expected {expected!r} in {out!r}")
+        downloaded = [p for p in self.cache.rglob("*.gguf") if p.stat().st_size > 0]
+        self.assertGreaterEqual(len(downloaded), len(CASES),
+                                f"expected {len(CASES)} GGUF downloads in {self.cache}, got {downloaded}")
+
+
+if __name__ == "__main__":
+    if not BIN:
+        print("SKIP: CRISPEMBED_CONSUMER_BIN is not set")
+    unittest.main(verbosity=2)
