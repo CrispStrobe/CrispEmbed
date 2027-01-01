@@ -134,3 +134,11 @@ Both native TSVs were byte-identical with and without taps.
 Independent editorial supervision and validation of another printed sample
 remain separate from native conversion fidelity.
 [Native stage, logit, and timing report](../tests/results/salamanca-canine/20270101/native/summary.json) · [Build and source identities](../tests/results/salamanca-canine/20270101/native/environment.json)
+
+## Public GGUF release
+
+The canonical [F16 and Q8_0 development GGUFs](https://huggingface.co/cstr/canine-salamanca-boundary-GGUF/tree/a621f799ee21871350a775666eac6e54e84235ae)
+reproduced all 52 original threshold decisions and the preceding parity
+measurements on a fresh portable Colab CPU build. Both published files
+passed SHA-256 readback from a private stage and from the public revision.
+[Release and checksum receipts](../tests/results/salamanca-release/)

@@ -1,3 +1,17 @@
+## Salamanca F16 and Q8_0 GGUF publication — 1 January 2027
+
+Published the [ByT5 abbreviation expander](https://huggingface.co/cstr/byt5-salamanca-abbr-GGUF/tree/bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573)
+and [CANINE line-boundary classifier](https://huggingface.co/cstr/canine-salamanca-boundary-GGUF/tree/a621f799ee21871350a775666eac6e54e84235ae)
+under CC BY 4.0. Both precisions were rebuilt using the canonical converters
+and the stock quantizer on Colab CPU. ByT5 matched 9/9 generated outputs
+and CANINE matched 52/52 threshold decisions at both precisions. Final
+Q8_0 logit cosine was 0.999955 for ByT5 and 0.999898 for CANINE. Each
+artifact passed private and anonymous SHA-256 readback. The release
+retains the original model limitations and the independent editorial
+evaluation gate for use as a default.
+[Model comparisons](docs/salamanca-ggml-qualification.md) ·
+[Validation and publication receipts](tests/results/salamanca-release/)
+
 ## Arabic news review in CrispFolio
 
 The review export opens all 128 passages in CrispFolio's treebank editor

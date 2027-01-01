@@ -1,0 +1,28 @@
+{
+  "repo": "cstr/canine-salamanca-boundary-GGUF",
+  "revision": "a621f799ee21871350a775666eac6e54e84235ae",
+  "private_readback": [
+    {
+      "name": "canine-salamanca-boundary-F16.gguf",
+      "bytes": 238300800,
+      "sha256": "c025f9c1dc91f77b0d0ac3461ced536de19495312f0447cf60e874f3e80148d1"
+    },
+    {
+      "name": "canine-salamanca-boundary-Q8_0.gguf",
+      "bytes": 126879360,
+      "sha256": "83e7031e2cc5c9cb1e605c8b1e841a0437fd0e0644bbf8729af7d1f74ac36540"
+    }
+  ],
+  "anonymous_readback": [
+    {
+      "name": "canine-salamanca-boundary-F16.gguf",
+      "bytes": 238300800,
+      "sha256": "c025f9c1dc91f77b0d0ac3461ced536de19495312f0447cf60e874f3e80148d1"
+    },
+    {
+      "name": "canine-salamanca-boundary-Q8_0.gguf",
+      "bytes": 126879360,
+      "sha256": "83e7031e2cc5c9cb1e605c8b1e841a0437fd0e0644bbf8729af7d1f74ac36540"
+    }
+  ]
+}

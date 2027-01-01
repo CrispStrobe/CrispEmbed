@@ -1,0 +1,54 @@
+{
+  "release_scope": "Portable CPU conversion parity on a development panel",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "build": {
+    "crispembed": "64193364c2d692b8874561c24a73e2b7cb96963c",
+    "ggml": "1954f130d2ba20a40cd026b321edb61603b67906",
+    "GGML_NATIVE": false,
+    "native_threads": 2
+  },
+  "source": {
+    "repo": "mpilhlt/canine-salamanca-boundary-classifier",
+    "revision": "5502953e716422f146b277b7f8967d33fef011f3",
+    "doi": "10.57967/hf/8275",
+    "license": "CC-BY-4.0",
+    "checkpoint_sha256": "6fecd146edea5865f484cb6c5ced7c7083daa275bbf1e2ea569688487c6dd50a"
+  },
+  "variants": {
+    "f16": {
+      "name": "canine-salamanca-boundary-F16.gguf",
+      "bytes": 238300800,
+      "sha256": "c025f9c1dc91f77b0d0ac3461ced536de19495312f0447cf60e874f3e80148d1",
+      "architecture": "salamanca_canine",
+      "tensor_audit": "audit/f16-tensors.json",
+      "conversion_parity": {
+        "cases": 52,
+        "exact": 52,
+        "final_cosine": 1.0,
+        "worst_stage": "molecule.8",
+        "worst_stage_cosine": 0.999998748,
+        "max_final_abs": 0.010931015,
+        "sign_mismatches": 0,
+        "f32_strict_abs_limit": 0.0002
+      }
+    },
+    "q8_0": {
+      "name": "canine-salamanca-boundary-Q8_0.gguf",
+      "bytes": 126879360,
+      "sha256": "83e7031e2cc5c9cb1e605c8b1e841a0437fd0e0644bbf8729af7d1f74ac36540",
+      "architecture": "salamanca_canine",
+      "tensor_audit": "audit/q8_0-tensors.json",
+      "conversion_parity": {
+        "cases": 52,
+        "exact": 52,
+        "final_cosine": 0.999897599,
+        "worst_stage": "molecule.9",
+        "worst_stage_cosine": 0.994791389,
+        "max_final_abs": 0.780997336,
+        "sign_mismatches": 0,
+        "f32_strict_abs_limit": 0.0002
+      }
+    }
+  },
+  "panel_sha256": "3a8caa6331f32ef82cc6fcbb6a6be649bd827de5c2b203835d4a3e1262386f96"
+}
