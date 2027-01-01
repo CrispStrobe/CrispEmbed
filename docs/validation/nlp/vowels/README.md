@@ -45,6 +45,10 @@ Ichkil led on all four books. It matched 594 more whole words than the pilot and
 
 Adding CC BY 4.0 reports from al-Ṭūsī, *Tahḏīb al-aḥkām*, volumes 1–4, raised supplied-ending agreement to 90,610 of 110,300. Whole-word agreement fell to 79,428. We kept this model out of the downloads. Reserving volume 5 for overlap filtering also changed the development set. Absolute development hits across these two runs are incomparable. The same test volumes were reused. See [credits](../../../../tools/diacritics/train/arabic_extension.json), [training](expanded-train.json), [full Q8 comparison](expanded-native.json) and [sample](expanded-control.json). The additional Q8 weights also changed one of 42 probe decisions.
 
+## Native same-edition calibration
+
+CrispNLP's separate C++ experiment fits a small profile for letter offsets, spelling and repeated edits using marked samples from the edition being read. Across eight works it raises the independent Q8 from 12,375 to 13,440 exact words out of 15,998. Updating the embeddings and refitting the profile adds 135 more, reaching 84.85%. Equally calibrated Ichkil scores 14,087 (88.05%) on the same suffixes. On the separate Iʿlām excerpt the embedding update adds two words over the single-reader profile. These results measure same-edition calibration on the pointed source samples. [Paired method, seeds and results](https://github.com/CrispStrobe/CrispNLP/blob/aaa22dfe531e8b95fc14f76435ade22b2f125197/validation/sentence/standalone/README.md#calibrating-one-gguf-in-c)
+
 ## Quranic morphology and word syntax
 
 [CrispFolio PR 95](https://github.com/CrispStrobe/CrispFolio/commit/3053c6b124dc7c46f0eeeff587754841946f3d43) brought in 50 commentary and study resources. Sixteen entries carry CC BY 4.0 and 34 carry CC BY-NC-SA 4.0. Only the two attributed [Tafsir Center sources](../../../../tools/nlp/tafsir_sources.json) in our allowlist enter the experimental morphology pipeline. Keep their attribution and the [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/) with any derived material. Verse ordering and whitespace come from the CrispFolio mirror.

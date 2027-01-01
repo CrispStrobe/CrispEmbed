@@ -10,6 +10,11 @@ labels, while the incumbent chooses it 49 times.
 [Natural context results](docs/validation/nlp/arabic-natural-pos/README.md) ·
 [Token shape results](docs/validation/nlp/arabic-shape-pos/README.md)
 
+The grammatical cue selector abstains. Adding the archived local neural
+ranker yields a net gain of five tags in development and ties both full
+and overlap-screened treebanks. [Grammatical cues](docs/validation/nlp/arabic-grammar-pos/README.md) ·
+[Ranker composition](docs/validation/nlp/arabic-local-compose/README.md)
+
 ## Arabic POS precision
 
 The F16 POS recipe reaches 22,345 of 23,537 supplied PADT tags (94.94%)

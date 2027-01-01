@@ -31,6 +31,8 @@ python tools/nlp/arabic_tatoeba_conllu.py collect reviewed reviewer.json --revie
 
 The collector checks the complete sentence IDs, token order and exact written token forms before mapping the supplied tags back to the original spans. Retain the source packet and contributor credits alongside each review. Reconcile disagreements before fitting a new selector. The separate [provisional labels](../arabic-natural-pos/README.md) document a model-assisted experiment.
 
+The Colab CLI round-trip imported and exported all 255 passages. It wrote one test correction in each pack and recovered those two marked labels at the original targets. [CrispFolio revision used in the test](https://github.com/CrispStrobe/CrispFolio/tree/b13ea808996d4708bdd629eb36b2c5160f1d2347)
+
 ## Reproduce
 
 Restore the pinned Arabic replay at `ar.soft.jsonl`. The program verifies the source archive and uses the same normalized full-sentence and five-word screen as the earlier review. [Earlier replay source and checksums](../arabic-lexical-pos/README.md#reproduce)
