@@ -1362,6 +1362,86 @@
       "match": {
         "max_cer": 0.25
       }
+    },
+    {
+      "name": "waraqa-v1-q6_k",
+      "engine": "waraqa",
+      "_comment": "Waraqa v1 Q6_K; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/waraqa-v1-GGUF",
+        "file": "waraqa-v1-q6_k.gguf",
+        "revision": "4576dd702241ac12a2798625b6d1be7d503b165a"
+      },
+      "sample": "tests/data/waraqa_arabic_line_crop.png",
+      "expected_text": "أبجدية عربية",
+      "expected_text_source": "docs/waraqa-ocr.md real Arabic line fixture; local CLI decode",
+      "match": {
+        "max_cer": 0.0
+      }
+    },
+    {
+      "name": "waraqa-v1-q8_0",
+      "engine": "waraqa",
+      "_comment": "Waraqa v1 Q8_0; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/waraqa-v1-GGUF",
+        "file": "waraqa-v1-q8_0.gguf",
+        "revision": "4576dd702241ac12a2798625b6d1be7d503b165a"
+      },
+      "sample": "tests/data/waraqa_arabic_line_crop.png",
+      "expected_text": "أبجدية عربية",
+      "expected_text_source": "docs/waraqa-ocr.md real Arabic line fixture; local CLI decode",
+      "match": {
+        "max_cer": 0.0
+      }
+    },
+    {
+      "name": "heocr-handwriting-v1.4-q8_0",
+      "engine": "heocr",
+      "_comment": "HeOCR handwriting v1.4 Q8_0; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/heocr-handwriting-v1.4-GGUF",
+        "file": "heocr-handwriting-v1.4-q8_0.gguf",
+        "revision": "b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9"
+      },
+      "sample": "tests/data/heocr/handwriting_line.png",
+      "expected_text": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה, ורועדת בצללי הליל…",
+      "expected_text_source": "tests/data/heocr/fixture.json (HeOCR/hebrew-handwriting-lines-v1 row 480, CC0-1.0; upstream read differs in punctuation)",
+      "match": {
+        "max_cer": 0.35
+      }
+    },
+    {
+      "name": "heocr-modern-q8_0",
+      "engine": "heocr-crnn",
+      "_comment": "HeOCR 48 px CRNN modern v1.1 Q8_0; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/heocr-modern-v1.1-GGUF",
+        "file": "heocr-modern-v1.1-q8_0.gguf",
+        "revision": "ad4de4cdde2dfd1dc02f9d60369b66fa78451e05"
+      },
+      "sample": "tests/data/heocr-crnn/line.png",
+      "expected_text": "(תהלה לאל)",
+      "expected_text_source": "tests/data/heocr-crnn/fixture.json (Rivok dev/milhamot row, CC-BY-SA-4.0)",
+      "match": {
+        "max_cer": 0.05
+      }
+    },
+    {
+      "name": "muharaf-arabic-ocr-q8_0",
+      "engine": "muharaf",
+      "_comment": "Muharaf Arabic handwriting Q8_0; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/muharaf-arabic-ocr-GGUF",
+        "file": "muharaf-arabic-ocr-q8_0.gguf",
+        "revision": "6f9554db6a931df8364c0d85fbfa941854638366"
+      },
+      "sample": "tests/data/muharaf/short_line.png",
+      "expected_text": "المنشيديق",
+      "expected_text_source": "docs/muharaf-ocr.md native short-line decode; fixture reference is المنشدين and the demo PNG is a small noisy crop",
+      "match": {
+        "max_cer": 0.25
+      }
     }
   ]
 }

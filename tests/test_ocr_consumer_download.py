@@ -27,6 +27,11 @@ CASES = [
     ("heocr-print", "CRISPEMBED_HEOCR_CRNN_OCR", "tests/data/heocr-crnn/line.png", "תהלה לאל"),
     ("heocr-handwriting-mobile-q8_0", "CRISPEMBED_HEOCR_OCR", "tests/data/heocr/handwriting_line.png", "כמדומה"),
     ("pylaia-home-alcar-q8_0", "CRISPEMBED_PYLAIA_OCR", "tests/data/pylaia/line00.png", "Regniacum"),
+    ("waraqa-v1-q6_k", "CRISPEMBED_WARAQA_OCR", "tests/data/waraqa_arabic_line_crop.png", "أبجدية عربية"),
+    ("waraqa-v1-q8_0", "CRISPEMBED_WARAQA_OCR", "tests/data/waraqa_arabic_line_crop.png", "أبجدية عربية"),
+    ("heocr-handwriting-v1.4-q8_0", "CRISPEMBED_HEOCR_OCR", "tests/data/heocr/handwriting_line.png", "כמדומה"),
+    ("heocr-modern-q8_0", "CRISPEMBED_HEOCR_CRNN_OCR", "tests/data/heocr-crnn/line.png", "תהלה לאל"),
+    ("muharaf-arabic-ocr-q8_0", "CRISPEMBED_MUHARAF_OCR", "tests/data/muharaf/short_line.png", "المنشيديق"),
 ]
 
 
