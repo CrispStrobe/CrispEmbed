@@ -17,7 +17,11 @@ static int trocr_diff_main(int argc, char ** argv) {
         fprintf(stderr, "usage: %s <trocr.gguf> <reference.gguf> <line-image>\n", argv[0]);
         return 2;
     }
+#ifdef _WIN32
+    _putenv_s("MATH_OCR_DIFF_REF", argv[2]);
+#else
     setenv("MATH_OCR_DIFF_REF", argv[2], 1);
+#endif
     math_ocr_context * ctx = math_ocr_init(argv[1], 4);
     if (!ctx) return 3;
     int width = 0, height = 0, channels = 0;
