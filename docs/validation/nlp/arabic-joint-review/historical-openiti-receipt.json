@@ -1,0 +1,164 @@
+{
+  "interpretation-pollak": {
+    "source": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0298IshaqIbnHunayn/0298IshaqIbnHunayn.AristuFiCibara/0298IshaqIbnHunayn.AristuFiCibara.GRAR000025-ara1",
+    "sha256": "e8deaabf8109fd5c4d2f56eea6789e87fd3ee5c29aa1d77f7a3fe4b106d6f7b2",
+    "licence": "CC-BY-NC-SA-4.0",
+    "excerpts": [
+      {
+        "source_line": 393,
+        "excerpt_sha256": "0003fcc081a9d011cbf18d9a3599f28dde3f72ab3c305d5dbf60662cf890186f",
+        "written": 13,
+        "components": 14
+      },
+      {
+        "source_line": 731,
+        "excerpt_sha256": "0015dc0190afd91d29704ec9edda6fb6297fb5ae29a5832400fdb657b0477047",
+        "written": 12,
+        "components": 13
+      },
+      {
+        "source_line": 735,
+        "excerpt_sha256": "004ede75959fff09008f779e2f84caf3223c6142ad068aecd364f7539d524978",
+        "written": 11,
+        "components": 15
+      },
+      {
+        "source_line": 478,
+        "excerpt_sha256": "0058f22b69ea077d722e066f2bdaee0637a8b46e9b9015995b11d4f03150bf39",
+        "written": 12,
+        "components": 12
+      },
+      {
+        "source_line": 378,
+        "excerpt_sha256": "00721a3c7f8d4a9c1175707bcbdd8e8ebb698e83eb29f6ec0524bb631c3e841a",
+        "written": 14,
+        "components": 15
+      },
+      {
+        "source_line": 323,
+        "excerpt_sha256": "00c4ebc23de7019dc4b993fe1a5acb694619cf463c1fca65a673451bb343eabd",
+        "written": 13,
+        "components": 16
+      },
+      {
+        "source_line": 138,
+        "excerpt_sha256": "011a3c7712a1850da432d877fb6cde35339e660601a4f0f180edcda3da5ec156",
+        "written": 12,
+        "components": 14
+      },
+      {
+        "source_line": 297,
+        "excerpt_sha256": "0177a87516df4a28d4f884b264d5acd3c98439551f77cf70293e8d5ce0939404",
+        "written": 14,
+        "components": 15
+      },
+      {
+        "source_line": 459,
+        "excerpt_sha256": "02119dd64f92fc8bf649febd38b5290f645c0d28dc171ed81e39180f06c56969",
+        "written": 12,
+        "components": 15
+      },
+      {
+        "source_line": 358,
+        "excerpt_sha256": "024dfa9bbbe0b12574e1dc6d489bb4ec95d25f451f5dfe2b8ba7c03e8f78eb74",
+        "written": 13,
+        "components": 15
+      },
+      {
+        "source_line": 493,
+        "excerpt_sha256": "025e45aa88a817d081abcc10da3c9e67381bfff4f93c3ee85945245acfade548",
+        "written": 12,
+        "components": 14
+      },
+      {
+        "source_line": 354,
+        "excerpt_sha256": "02d4fff23b2b83ab1a9968ee441bcb8f76a64cbe8aed5b6c261ad273f4ce68e5",
+        "written": 12,
+        "components": 15
+      }
+    ],
+    "written": 150,
+    "components": 173
+  },
+  "categories-zenker": {
+    "source": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0298IshaqIbnHunayn/0298IshaqIbnHunayn.MaqulatLiAristutalis/0298IshaqIbnHunayn.MaqulatLiAristutalis.GRAR000019-ara1",
+    "sha256": "b2b15cad9f08c23e57619ca3c8ca8c5ab1501e1e9de9a4fc91ffddd5fa302409",
+    "licence": "CC-BY-NC-SA-4.0",
+    "excerpts": [
+      {
+        "source_line": 86,
+        "excerpt_sha256": "004c58225f439c414d342524378b195265ab477e7c2fef791afa045fe1aeb1df",
+        "written": 15,
+        "components": 17
+      },
+      {
+        "source_line": 676,
+        "excerpt_sha256": "0051bf2e05d3d12f9b7e629289c2134192944fabcd3680d328b064a3fe7b0d01",
+        "written": 13,
+        "components": 17
+      },
+      {
+        "source_line": 194,
+        "excerpt_sha256": "00815c8e4c5f9b58e421f6f358890d9b1af08e6f0b1f194d03fb68c4259b4265",
+        "written": 12,
+        "components": 14
+      },
+      {
+        "source_line": 802,
+        "excerpt_sha256": "010851d3f7fb97bd7917bc5ef9a16c32e0c5c797838c2b47464eadefeeafb99b",
+        "written": 15,
+        "components": 16
+      },
+      {
+        "source_line": 486,
+        "excerpt_sha256": "018cd906da7bd5de5894a154405a7f1b8f88d70064e12d86d005eaddc74ff8d9",
+        "written": 14,
+        "components": 16
+      },
+      {
+        "source_line": 40,
+        "excerpt_sha256": "0254be551ea1fc04f1fc685655301639daae2dfb321593bb9f54e4e23361f42c",
+        "written": 15,
+        "components": 18
+      },
+      {
+        "source_line": 496,
+        "excerpt_sha256": "02d07daa892c645122259f33c4e0a3f69260609f96ae5a6cf9d8e4d5431bb95b",
+        "written": 16,
+        "components": 18
+      },
+      {
+        "source_line": 226,
+        "excerpt_sha256": "03150810d11956cda2f50fd93625d22e71077a2a336214e67fb5290db6b6c0a6",
+        "written": 14,
+        "components": 14
+      },
+      {
+        "source_line": 140,
+        "excerpt_sha256": "03764a9c482ad41b7ead37532f9abe26bcbb38b540cc156e964238d7cd1c2b4a",
+        "written": 14,
+        "components": 17
+      },
+      {
+        "source_line": 362,
+        "excerpt_sha256": "04474fc35567cddb97bde9e37108b1dcd099ac81f3ba5436d6fb92b3176d2f82",
+        "written": 14,
+        "components": 16
+      },
+      {
+        "source_line": 638,
+        "excerpt_sha256": "05382ceff06733f46550b5733b3fa7806e275bf79b41e048e492d930a94c6feb",
+        "written": 15,
+        "components": 17
+      },
+      {
+        "source_line": 539,
+        "excerpt_sha256": "05a28b4d2cb285be831707de90243f1d06ab30e1a176905e9e087c1f9ecc0c8f",
+        "written": 14,
+        "components": 16
+      }
+    ],
+    "written": 171,
+    "components": 196
+  }
+}

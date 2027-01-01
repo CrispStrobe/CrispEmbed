@@ -91,7 +91,7 @@ struct Context::State {
                     hebrew_v3 &&
                     matches("pos.sha256", "fd17e87ce1cd50d77aa498cb1f76a1e1fa784cef02513e86c022f2a2a3dc265f");
                 pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw, hebrew_library, hebrew_clitics,
-                                                         hebrew_unpointed_pos);
+                                                         hebrew_unpointed_pos, language == "ar");
                 arabic_continued =
                     language == "ar" &&
                     matches("pos.sha256", "7528cf2fe717baf7c57f323ae331c1ae210a86e389d84300307ae1022205dea3") &&

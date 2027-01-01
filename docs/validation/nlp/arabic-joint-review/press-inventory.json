@@ -1,0 +1,943 @@
+{
+  "archive": "https://nlp.ilsp.gr/pgv/archives/ara.zip",
+  "archive_sha256": "b142369dc7169d370fc6a889978e1a65eea93b7a6326a1668d3fddae949c2744",
+  "replay_sha256": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+  "pool": 640,
+  "screens": {
+    "replay": {
+      "sentence": 0,
+      "phrase": 3
+    },
+    "padt": {
+      "sentence": 0,
+      "phrase": 1
+    },
+    "ar_pud": {
+      "sentence": 0,
+      "phrase": 0
+    }
+  },
+  "inventory": {
+    "train": {
+      "passages": 80,
+      "authors": 59,
+      "tokens": 1514
+    },
+    "dev": {
+      "passages": 24,
+      "authors": 17,
+      "tokens": 491
+    },
+    "test": {
+      "passages": 24,
+      "authors": 19,
+      "tokens": 498
+    }
+  },
+  "use": "source-and-language-review-required",
+  "packet_sha256": "09b4e2081015905caf70716829a37d00520407176701ec7ee81f114de86d86a8",
+  "splits": {
+    "train": [
+      {
+        "id": "gv-ara-20101227-7914:p2:4",
+        "source": "http://ar.globalvoicesonline.org/2010/12/27/7914/",
+        "credit": "Juliana Rincón Parra",
+        "author_key_sha256": "6a5d95ef0dbfd46baa51e64befa2e0165eeb68ed0c36922ae353ae7648497068",
+        "text_sha256": "45dd566a8b20f27556ae2acac49245e5e6074487bda2efb8e21e599c47486de4"
+      },
+      {
+        "id": "gv-ara-20120323-20238:p22:1",
+        "source": "http://ar.globalvoicesonline.org/2012/03/23/20238/",
+        "credit": "Ahmed Awadalla",
+        "author_key_sha256": "8845df4c064126a950ff6b30e6babf84fe72220f8c0a8c9aefdfafbbceaf5c44",
+        "text_sha256": "9b27365518aa2207fced761faf2bc11b5c95c74360f4a33ea8f9cfe2e8f39aa8"
+      },
+      {
+        "id": "gv-ara-20120505-21840:p25:1",
+        "source": "http://ar.globalvoicesonline.org/2012/05/05/21840/",
+        "credit": "Juan Arellano",
+        "author_key_sha256": "5b37cd41ba0b8f777c4f5fd61316f9e0684c1c2da9c4f42820bbecef2a9e038c",
+        "text_sha256": "bc77a536b2562f646e0d2cda5598ffce0b931665e72d2e96136d2d4d9b4b8116"
+      },
+      {
+        "id": "gv-ara-20130615-30094:p23:1",
+        "source": "http://ar.globalvoicesonline.org/2013/06/15/30094/",
+        "credit": "Thalia Rahme",
+        "author_key_sha256": "e5bac63304786c3d918a4747137dce52f7ecf856094d4577f199e8e8f431275e",
+        "text_sha256": "24dfa3ff5d6846073b749e339128e9ca36c2b0cf08c43d9354aa15e485a47871"
+      },
+      {
+        "id": "gv-ara-20140416-33139:p15:1",
+        "source": "http://ar.globalvoicesonline.org/2014/04/16/33139/",
+        "credit": "Hisham Almiraat",
+        "author_key_sha256": "e4e22ca9d88fda68fbb83197f293a2e26941d46c2f560708692444894abca1b1",
+        "text_sha256": "30cd8b543c603626ef6359ebee2a27d5933ccf7c1fa219dd1fcf4e5a604bbf62"
+      },
+      {
+        "id": "gv-ara-20100528-4912:p4:2",
+        "source": "http://ar.globalvoicesonline.org/2010/05/28/4912/",
+        "credit": "Tarek Amr",
+        "author_key_sha256": "93efa3ed86bad338c0a90950d61136de0142f0b59b4f42c8d2ea8ee59ac0edfd",
+        "text_sha256": "de6b0471b8946cb30c9be0723b7da9b26c0ab4a54d1610a8b24297199862880d"
+      },
+      {
+        "id": "gv-ara-20080128-523:p3:1",
+        "source": "http://ar.globalvoicesonline.org/2008/01/28/523/",
+        "credit": "Naruto",
+        "author_key_sha256": "846f6a76ffc111552f1c9ca3a06d989d0c9c9b79c4fc25ff67f6207be512955c",
+        "text_sha256": "afee5cdf9330d7a3aa596cf307ffc8f70d77e4121e9593ff5260c357bb910235"
+      },
+      {
+        "id": "gv-ara-20101012-7810:p7:2",
+        "source": "http://ar.globalvoicesonline.org/2010/10/12/7810/",
+        "credit": "Juliana Rincón Parra",
+        "author_key_sha256": "6a5d95ef0dbfd46baa51e64befa2e0165eeb68ed0c36922ae353ae7648497068",
+        "text_sha256": "3ea0ead8847305fc582b51e532a78a589bb2e571b4a0061c830bd41bb6b6c0de"
+      },
+      {
+        "id": "gv-ara-20071001-172:p38:1",
+        "source": "http://ar.globalvoicesonline.org/2007/10/01/172/",
+        "credit": "Janine Mendes-Franco",
+        "author_key_sha256": "5cfb44b2dcdf4e6361ec27c98b208dd1ef5dde6fd2dcffe42ff0d6637e0724d2",
+        "text_sha256": "9494085087eeb451be8e72418ba4afd50a89e9bb725b2f459b2d8e2ac33d73de"
+      },
+      {
+        "id": "gv-ara-20110419-10675:p2:1",
+        "source": "http://ar.globalvoicesonline.org/2011/04/19/10675/",
+        "credit": "Mona Kareem",
+        "author_key_sha256": "01bf8437b040605db10af7ce2fdbb7c607d47e610883df4f1ac99870ca6a2875",
+        "text_sha256": "08986887f62e46ef983a2b4954ad5d806c5d9ed8cec5e486ad81e78972e18e2b"
+      },
+      {
+        "id": "gv-ara-20100209-3322:p4:7",
+        "source": "http://ar.globalvoicesonline.org/2010/02/09/3322/",
+        "credit": "Mays Dagher",
+        "author_key_sha256": "75b0c24e166564657328259ebbb2ba0b9edd54dd8275d30f08edcd3cd30d4a15",
+        "text_sha256": "973fe9ea01e1b0828ad6864593d91fec9824fa1cae90f1b0df46d725c1f53718"
+      },
+      {
+        "id": "gv-ara-20080622-798:p5:1",
+        "source": "http://ar.globalvoicesonline.org/2008/06/22/798/",
+        "credit": "Hamid Tehrani",
+        "author_key_sha256": "3fbe7301cd9db92463b8a3029213aa6986207ff6da4f7603288e3b4ebf12673f",
+        "text_sha256": "09a87fe34b0523a101dc3f0b577378cb1f8efbfce207782c721950de9a1d3668"
+      },
+      {
+        "id": "gv-ara-20130717-30530:p36:3",
+        "source": "http://ar.globalvoicesonline.org/2013/07/17/30530/",
+        "credit": "Digital Citizen",
+        "author_key_sha256": "11727dd44754d0282af793e63edaaac117af626d74766fef1e05a8cc8eb69de1",
+        "text_sha256": "482243927f680c39795d171b7420fbb556a4300cad0448f9651b693790726842"
+      },
+      {
+        "id": "gv-ara-20081023-913:p5:4",
+        "source": "http://ar.globalvoicesonline.org/2008/10/23/913/",
+        "credit": "Nermeen Edrees",
+        "author_key_sha256": "805c7fefec73630c498d5b3202e05e92add096afe6c148f729c13f8a930833d0",
+        "text_sha256": "5dde89c0b91a18935b490d46f5c08303999e8bcba176472f3acdb949dfdda31a"
+      },
+      {
+        "id": "gv-ara-20120114-17417:p21:3",
+        "source": "http://ar.globalvoicesonline.org/2012/01/14/17417/",
+        "credit": "Eman AbdElRahman",
+        "author_key_sha256": "780b1dac2fef6e1657a838ebf43aec26b2c869338f87f9fdf2077039030e1f43",
+        "text_sha256": "c31bd38dd3bc1d64a1462a9328baf38a0aafabe8fa620693f36dd783f40a4642"
+      },
+      {
+        "id": "gv-ara-20120602-22561:p13:2",
+        "source": "http://ar.globalvoicesonline.org/2012/06/02/22561/",
+        "credit": "Thiana Biondo",
+        "author_key_sha256": "bf45d50c621ce275070ee5cffcf4029626a9ce7466237e44c1182de0b55cb53a",
+        "text_sha256": "68cabbaf1b579bb40d28c557b92014034dd12f4f864e7bfc63e7cdf01010af3e"
+      },
+      {
+        "id": "gv-ara-20111223-16822:p3:4",
+        "source": "http://ar.globalvoicesonline.org/2011/12/23/16822/",
+        "credit": "Mona Kareem",
+        "author_key_sha256": "01bf8437b040605db10af7ce2fdbb7c607d47e610883df4f1ac99870ca6a2875",
+        "text_sha256": "a1d9db8fda6b3ffa20314af370524dbe1c899f0cdfd88c872205b9905b58d71c"
+      },
+      {
+        "id": "gv-ara-20120604-22627:p8:1",
+        "source": "http://ar.globalvoicesonline.org/2012/06/04/22627/",
+        "credit": "Gershom Ndhlovu",
+        "author_key_sha256": "c59fb5d0af6cdc851a2afdf6a637e61d131e4f66211b92adafb586760ca43c1b",
+        "text_sha256": "bdff2533cf0d0ab061a804526635c3a1bcb66a4d18db88eac706a9b28cb634f3"
+      },
+      {
+        "id": "gv-ara-20100110-3025:p5:1",
+        "source": "http://ar.globalvoicesonline.org/2010/01/10/3025/",
+        "credit": "Tarek Amr",
+        "author_key_sha256": "93efa3ed86bad338c0a90950d61136de0142f0b59b4f42c8d2ea8ee59ac0edfd",
+        "text_sha256": "86ed72ff7d5c8fe66cde09b3068ae997b35e66db1be4e2813162ea9bc5defa27"
+      },
+      {
+        "id": "gv-ara-20080703-812:p2:1",
+        "source": "http://ar.globalvoicesonline.org/2008/07/03/812/",
+        "credit": "Oiwan Lam",
+        "author_key_sha256": "b0643845d59de3c074eddd8ad72516b5a71dde29b19ec798adb7cc9f54b8b925",
+        "text_sha256": "532969cb0a238f87bf8054b3d96084dff70e631891eb60740236bff40e1363b8"
+      },
+      {
+        "id": "gv-ara-20150924-39391:p5:2",
+        "source": "https://ar.globalvoices.org/2015/09/24/39391/",
+        "credit": "Mong Palatino",
+        "author_key_sha256": "5807cf84ab2d96bb122113c3e1cfa9219ef2cd481ba81cb596e631479bbec421",
+        "text_sha256": "31112688f596011684cb31afe892a74f40122ffb6db58c2016142aea7e36ef91"
+      },
+      {
+        "id": "gv-ara-20091010-4055:p22:1",
+        "source": "http://ar.globalvoicesonline.org/2009/10/10/4055/",
+        "credit": "Marwa Rakha",
+        "author_key_sha256": "817fa3116dac00d8e5abfa18702dc16285361afd8eeb6f8ecee1f61870171452",
+        "text_sha256": "7af3ad4c7ca15ab8750f73b39ef5dc44fab5aa3b0681f19b0019b87e07322472"
+      },
+      {
+        "id": "gv-ara-20120914-25804:p53:1",
+        "source": "http://ar.globalvoicesonline.org/2012/09/14/25804/",
+        "credit": "Rayna St",
+        "author_key_sha256": "93b2d4d7ab5e624af866210c3be1785682c7e147fcbd51983cd93cfbd69370ee",
+        "text_sha256": "d1e5b0ef417865370e92db0262e205649837812ada46df59a4daadc222e3a294"
+      },
+      {
+        "id": "gv-ara-20080904-897:p2:4",
+        "source": "http://ar.globalvoicesonline.org/2008/09/04/897/",
+        "credit": "Onnik Krikorian",
+        "author_key_sha256": "83bb7a06e67bda8e65f3aed961eaec1d7220d408ed0afc653acad8d760be306a",
+        "text_sha256": "f63aa8cfec6debcd15dbf65afd6b75eb2bc09019e22d03a28314fea6309659f6"
+      },
+      {
+        "id": "gv-ara-20120226-19040:p2:2",
+        "source": "http://ar.globalvoicesonline.org/2012/02/26/19040/",
+        "credit": "Rezwan",
+        "author_key_sha256": "e52cb362c149b5ef93285a06ceca982ad35b9e42ac99465cf45d0b67922f9c0b",
+        "text_sha256": "592e807c55b0b64fbcb0e0560ffc521c2d4d48ee78ccfb68b8e9d8eecd4c1442"
+      },
+      {
+        "id": "gv-ara-20130627-30243:p10:2",
+        "source": "http://ar.globalvoicesonline.org/2013/06/27/30243/",
+        "credit": "Arseh Sevom",
+        "author_key_sha256": "64585a144d7ae05e7ead74125a3ecdd2470743d95fdd31692bb94d8bd043289d",
+        "text_sha256": "a2a71292b81051d2566edda7a14ee8c05a0d93b7f2e3950c25447ca024a34e96"
+      },
+      {
+        "id": "gv-ara-20120404-20726:p2:2",
+        "source": "http://ar.globalvoicesonline.org/2012/04/04/20726/",
+        "credit": "Oiwan Lam",
+        "author_key_sha256": "b0643845d59de3c074eddd8ad72516b5a71dde29b19ec798adb7cc9f54b8b925",
+        "text_sha256": "c45dd2ca0518a14c220c1161dce147d30177e53b30a58ca76ada30ea37e59038"
+      },
+      {
+        "id": "gv-ara-20120513-21909:p13:1",
+        "source": "http://ar.globalvoicesonline.org/2012/05/13/21909/",
+        "credit": "Violeta Camarasa",
+        "author_key_sha256": "990d3fe274ec8f6fd403a5a4405f4406a47c7c1255de66c2cb4d8c35f017315d",
+        "text_sha256": "212dff88430b8661c09c3de60dbd5c1b5edb7f1a77a4efae6c02c6c968c3975a"
+      },
+      {
+        "id": "gv-ara-20120110-17306:p17:1",
+        "source": "http://ar.globalvoicesonline.org/2012/01/10/17306/",
+        "credit": "Hisham Almiraat",
+        "author_key_sha256": "e4e22ca9d88fda68fbb83197f293a2e26941d46c2f560708692444894abca1b1",
+        "text_sha256": "e44e35a75f92aaf1050b55b2095c303f63dfb1b09eccaaafff387dc907149f86"
+      },
+      {
+        "id": "gv-ara-20131112-31732:p32:5",
+        "source": "http://ar.globalvoicesonline.org/2013/11/12/31732/",
+        "credit": "Digital Citizen",
+        "author_key_sha256": "11727dd44754d0282af793e63edaaac117af626d74766fef1e05a8cc8eb69de1",
+        "text_sha256": "01825414f32afb444795d3d29e887384d2eec843a0af3294866375be10d2e443"
+      },
+      {
+        "id": "gv-ara-20110910-26721:p12:1",
+        "source": "http://ar.globalvoicesonline.org/2011/09/10/26721/",
+        "credit": "Sara Moreira",
+        "author_key_sha256": "d27d162686641ff14d04d0967256f817a54d47cdc5216bd1cc567522a1117eff",
+        "text_sha256": "67ab9122503ac2d11a2dbe3d9c7e97a2042f3334382bd8f13d01b8dd3522b7c7"
+      },
+      {
+        "id": "gv-ara-20080111-443:p52:1",
+        "source": "http://ar.globalvoicesonline.org/2008/01/11/443/",
+        "credit": "Hyejin Kim",
+        "author_key_sha256": "8d76d0ccdee0e08aad86da2da6178ac24363282ee941d9e273345293faafcbb0",
+        "text_sha256": "a0e0c95ff1e52ab92b360d243b7b8995158f581457ad140f55ae8a73dd5275c7"
+      },
+      {
+        "id": "gv-ara-20111104-15699:p2:1",
+        "source": "http://ar.globalvoicesonline.org/2011/11/04/15699/",
+        "credit": "Afef Abrougui",
+        "author_key_sha256": "9d0667f8022e43a83de7dbd785a9f570bb2ebac958527e2168930b8a4287e2fc",
+        "text_sha256": "b222f3d2f2044cd5d8bbdc1da5c771a7ac92d0885b17b5edc5ba7f574279773c"
+      },
+      {
+        "id": "gv-ara-20120131-17202:p3:1",
+        "source": "http://ar.globalvoicesonline.org/2012/01/31/17202/",
+        "credit": "Afef Abrougui",
+        "author_key_sha256": "9d0667f8022e43a83de7dbd785a9f570bb2ebac958527e2168930b8a4287e2fc",
+        "text_sha256": "bd68dee81e4aa18993737b83bddafbff99537c54baf6e1e5d143a1cc2f03badf"
+      },
+      {
+        "id": "gv-ara-20121216-27813:p2:1",
+        "source": "http://ar.globalvoicesonline.org/2012/12/16/27813/",
+        "credit": "Ahmed Awadalla",
+        "author_key_sha256": "8845df4c064126a950ff6b30e6babf84fe72220f8c0a8c9aefdfafbbceaf5c44",
+        "text_sha256": "3e066b1f6855e139a9987fd957b59b911e0e7839c5b5cab7ffca9df1a4003947"
+      },
+      {
+        "id": "gv-ara-20141127-36056:p24:1",
+        "source": "http://ar.globalvoicesonline.org/2014/11/27/36056/",
+        "credit": "Erkan Saka",
+        "author_key_sha256": "d5e46d8d9d5ced749470c2a13759ae77a5baf1966f7b353df706e5929230d639",
+        "text_sha256": "c80a7de3b367b4ba83a1c167969c762808399743441a0e98e9c6c8f6b273361c"
+      },
+      {
+        "id": "gv-ara-20140902-35161:p7:3",
+        "source": "http://ar.globalvoicesonline.org/2014/09/02/35161/",
+        "credit": "Kevin Rothrock",
+        "author_key_sha256": "9f3d32ed3b0b9a4717f1287cb97140daa62addf98cfce29df3d8719626730d4b",
+        "text_sha256": "037b1922ed9db2d40b149ee02179461c7c386ce5ffac6890c444a438fff46267"
+      },
+      {
+        "id": "gv-ara-20110216-9428:p2:3",
+        "source": "http://ar.globalvoicesonline.org/2011/02/16/9428/",
+        "credit": "Yacoub Al-Slaise",
+        "author_key_sha256": "9e635a42478719bd3551344dda315a9fb6603137e3469ba8f819755d33d08638",
+        "text_sha256": "5b62941c46f87a3a09eb822fb2855e8857187f67addc28652c9e06788032a7a7"
+      },
+      {
+        "id": "gv-ara-20110114-8386:p2:1",
+        "source": "http://ar.globalvoicesonline.org/2011/01/14/8386/",
+        "credit": "Eduardo Avila",
+        "author_key_sha256": "5222acfec05578deda13d1e4b9a4f770562d1c054eef55cacfef4dd9b04193ed",
+        "text_sha256": "472def9a6603f5303ef337f4aae30fdc70b76945a008cbc73c97bba062bf5455"
+      },
+      {
+        "id": "gv-ara-20120523-22350:p14:1",
+        "source": "http://ar.globalvoicesonline.org/2012/05/23/22350/",
+        "credit": "Noon Arabia",
+        "author_key_sha256": "7ed80a23e8431594f88578e9f7aaa37a2537c822b8209773a49c730513910ac6",
+        "text_sha256": "cdd3ef6ef591522db620aaa534df6476d91b188e8e4b78dc19d79b51642469de"
+      },
+      {
+        "id": "gv-ara-20110413-7519:p5:1",
+        "source": "http://ar.globalvoicesonline.org/2011/04/13/7519/",
+        "credit": "Lee Yoo Eun",
+        "author_key_sha256": "0bf613914e08fa3f0ce6a285158ba7d71245d106eb0e3146a595d59334a784f3",
+        "text_sha256": "5c92a241e7ab23dd6ebe4a6538ad7910ab58ef473086928a3f032b54377ddbd4"
+      },
+      {
+        "id": "gv-ara-20151110-40097:p16:1",
+        "source": "https://ar.globalvoices.org/2015/11/10/40097/",
+        "credit": "Tajik Voice",
+        "author_key_sha256": "3c0a0de629dec8d85eae0f088cc332e2e5363db60a74c0ca9341e2163fbc942f",
+        "text_sha256": "c497ca8c9c66bf6d38e29f181ae8a845015bef75f6afb8ec051147b6c587488c"
+      },
+      {
+        "id": "gv-ara-20081127-976:p5:1",
+        "source": "http://ar.globalvoicesonline.org/2008/11/27/976/",
+        "credit": "Neha Viswanathan",
+        "author_key_sha256": "cf968626883ded907b216d90fbf4de0df545fa075e18a8366920ef251001581e",
+        "text_sha256": "ebe07fbff589c123d1ce21309256db71d6783e4d49b03bb1c5f70f514ae98f34"
+      },
+      {
+        "id": "gv-ara-20111219-16639:p8:1",
+        "source": "http://ar.globalvoicesonline.org/2011/12/19/16639/",
+        "credit": "Rezwan",
+        "author_key_sha256": "e52cb362c149b5ef93285a06ceca982ad35b9e42ac99465cf45d0b67922f9c0b",
+        "text_sha256": "0d5abbbdc6e9ecae7de6e1d028397767891313878bbc017e34b07dc588e03014"
+      },
+      {
+        "id": "gv-ara-20090514-1487:p2:1",
+        "source": "http://ar.globalvoicesonline.org/2009/05/14/1487/",
+        "credit": "Eman AbdElRahman",
+        "author_key_sha256": "780b1dac2fef6e1657a838ebf43aec26b2c869338f87f9fdf2077039030e1f43",
+        "text_sha256": "3694ebbe4aa664fbdace9cfa32ceb775c197d60baba859e0c91161002ddc1555"
+      },
+      {
+        "id": "gv-ara-20081021-909:p4:3",
+        "source": "http://ar.globalvoicesonline.org/2008/10/21/909/",
+        "credit": "Juhie Bhatia",
+        "author_key_sha256": "353f32fb86f61524eb92f7d6e4a5a51661983402c836afc3be42b1072128b427",
+        "text_sha256": "f9a265aeeb2599b70d5d6b611eb303e4cd6f7193eb4c83bfebc2144d79221d9a"
+      },
+      {
+        "id": "gv-ara-20120925-25938:p4:1",
+        "source": "http://ar.globalvoicesonline.org/2012/09/25/25938/",
+        "credit": "Thalia Rahme",
+        "author_key_sha256": "e5bac63304786c3d918a4747137dce52f7ecf856094d4577f199e8e8f431275e",
+        "text_sha256": "96cc7073674b7fe6becf5dabb9af1387b81b78edae71940b096e4e332a45427c"
+      },
+      {
+        "id": "gv-ara-20130630-30378:p46:2",
+        "source": "http://ar.globalvoicesonline.org/2013/06/30/30378/",
+        "credit": "Thiana Biondo",
+        "author_key_sha256": "bf45d50c621ce275070ee5cffcf4029626a9ce7466237e44c1182de0b55cb53a",
+        "text_sha256": "f903fd15d92432e6e38618c0b46f2313169b06ad9ed4bdfdc037ea072df6be26"
+      },
+      {
+        "id": "gv-ara-20150813-38660:p13:7",
+        "source": "https://ar.globalvoices.org/2015/08/13/38660/",
+        "credit": "Ruslan Trad",
+        "author_key_sha256": "08a6b97ebaf527143ccda64a55d017db906387b5577365510c9318308c3d3519",
+        "text_sha256": "18cb9cf12d508c9cb54169f95b07ee9bef658ef319776d2a79fec611b3c566c0"
+      },
+      {
+        "id": "gv-ara-20150803-38519:p62:1",
+        "source": "http://ar.globalvoicesonline.org/2015/08/03/38519/",
+        "credit": "Noon Arabia",
+        "author_key_sha256": "7ed80a23e8431594f88578e9f7aaa37a2537c822b8209773a49c730513910ac6",
+        "text_sha256": "d4fab176aa9eeea5aa76c0fd33939130944742a2777055d9e8b00e955e651ba0"
+      },
+      {
+        "id": "gv-ara-20120318-19820:p3:3",
+        "source": "http://ar.globalvoicesonline.org/2012/03/18/19820/",
+        "credit": "Fred Petrossian",
+        "author_key_sha256": "9639fd1012d6fdd5b273fe70377d45b862afb1346a09d636f174e18dbd9e3056",
+        "text_sha256": "415cdc4e2a38a8fcdda803873666146f78fc9a2d00434695d4492a1b525cdc25"
+      },
+      {
+        "id": "gv-ara-20151203-40385:p24:4",
+        "source": "https://ar.globalvoices.org/2015/12/03/40385/",
+        "credit": "الأصوات العالمية",
+        "author_key_sha256": "8e15e1fc638c2433047a0b695bf1214d8d5bff4ed1628d26edf6885b5e593264",
+        "text_sha256": "58b9e00daff622d3074dd0ccbabbdd0c37d2f0c169b121239a33a1de04e60414"
+      },
+      {
+        "id": "gv-ara-20150113-36380:p17:1",
+        "source": "http://ar.globalvoicesonline.org/2015/01/13/36380/",
+        "credit": "Mohamed Hassan",
+        "author_key_sha256": "1a5c6c4fcf36fc932bba3629ae9bf3cc5bb1342e1ab94db2b53e692c6b16cc17",
+        "text_sha256": "5e4d747163b70698e0c5a14ddf239659de5112fa6e33d214e9b198558aa3f9f0"
+      },
+      {
+        "id": "gv-ara-20100210-3383:p9:1",
+        "source": "http://ar.globalvoicesonline.org/2010/02/10/3383/",
+        "credit": "Anas Qtiesh",
+        "author_key_sha256": "07872d265e2b5daac3fb558c400984ec67d9fa0bdd87cd296f55a9d226f940f1",
+        "text_sha256": "cdd81e5e966628db5b35a3d2f431eedc7cb6729fd57199a9fbf9c529242b52da"
+      },
+      {
+        "id": "gv-ara-20130107-28164:p3:2",
+        "source": "http://ar.globalvoicesonline.org/2013/01/07/28164/",
+        "credit": "Mong Palatino",
+        "author_key_sha256": "5807cf84ab2d96bb122113c3e1cfa9219ef2cd481ba81cb596e631479bbec421",
+        "text_sha256": "997a2f4e885887713876b126a71529041d2b60082736677d46ba88ec59695ba6"
+      },
+      {
+        "id": "gv-ara-20151009-39586:p15:2",
+        "source": "https://ar.globalvoices.org/2015/10/09/39586/",
+        "credit": "Caoimhe Butterly",
+        "author_key_sha256": "2c0f660a8b1203bd09f214c9c380519be1412989965a54ed7e8c82a3c7a90333",
+        "text_sha256": "ffa85fd6466744d6f890b6f6a51a2d386e85078455d3e935fd86c412634615e6"
+      },
+      {
+        "id": "gv-ara-20131030-31627:p4:1",
+        "source": "http://ar.globalvoicesonline.org/2013/10/30/31627/",
+        "credit": "أحمد جدو",
+        "author_key_sha256": "d1cfe9d7ec3b30ec77b4f7898dd755855276c906d8e0bcd915633d25d9a2e181",
+        "text_sha256": "16fd40640dd1eba9acdba461ad469bc3c6b4a7876e4b4965ab5802131a517931"
+      },
+      {
+        "id": "gv-ara-20140815-34985:p5:1",
+        "source": "http://ar.globalvoicesonline.org/2014/08/15/34985/",
+        "credit": "Mahsa Alimardani",
+        "author_key_sha256": "ac8466ac39a5638abb00c1fb784aa95e67225c3a42ebd237a9fa9b98ce0176af",
+        "text_sha256": "e15e0d790f01f7bcbf62fef0b1ed972cd46c07890bcb101d9a8725b3ae48dc00"
+      },
+      {
+        "id": "gv-ara-20120712-23639:p4:1",
+        "source": "http://ar.globalvoicesonline.org/2012/07/12/23639/",
+        "credit": "Richard Wanjohi",
+        "author_key_sha256": "dd4d9ea1d3b7eece7ca06ce5e3bde0cdcd8636a8f338a40ee4a11eb929d7f6fc",
+        "text_sha256": "a705f4c74ed8573ed9e8b71b47630d8badeffa3a59656e05278f1cabccc2d4c6"
+      },
+      {
+        "id": "gv-ara-20120426-21314:p12:4",
+        "source": "http://ar.globalvoicesonline.org/2012/04/26/21314/",
+        "credit": "Fernando Sapelli",
+        "author_key_sha256": "028ea71bc75484fc68ee5a8d90a86a89bc86d8bdf29afa8b624c9736ee4e40f3",
+        "text_sha256": "8b0a001bcb76cda6094bab1b6cc11f85fa092352937bfa918ba76bdb1809fbf7"
+      },
+      {
+        "id": "gv-ara-20080226-589:p11:2",
+        "source": "http://ar.globalvoicesonline.org/2008/02/26/589/",
+        "credit": "May Hnin Phyu",
+        "author_key_sha256": "e73e0bb2b27d78cd9e92f64b87efe6a4baf469de21277c94f0633f768bf50c23",
+        "text_sha256": "a5681c1d0d6d83d1d34032f9271d4a72dccbb6ef5f7bfc8b3a62e371f6ea21ed"
+      },
+      {
+        "id": "gv-ara-20110322-9943:p2:4",
+        "source": "http://ar.globalvoicesonline.org/2011/03/22/9943/",
+        "credit": "Anas Qtiesh",
+        "author_key_sha256": "07872d265e2b5daac3fb558c400984ec67d9fa0bdd87cd296f55a9d226f940f1",
+        "text_sha256": "2364beb8dc8c024934463c624b713ae64cc6c9b7aa6a56a7ddc0d4c5cdda2c6e"
+      },
+      {
+        "id": "gv-ara-20120728-24148:p7:2",
+        "source": "http://ar.globalvoicesonline.org/2012/07/28/24148/",
+        "credit": "Gershom Ndhlovu",
+        "author_key_sha256": "c59fb5d0af6cdc851a2afdf6a637e61d131e4f66211b92adafb586760ca43c1b",
+        "text_sha256": "e2afc4ef7afe8949247dcf6fe2680d855db4ac174b05d2cb88e3af6e4e96bb4c"
+      },
+      {
+        "id": "gv-ara-20120116-17409:p3:2",
+        "source": "http://ar.globalvoicesonline.org/2012/01/16/17409/",
+        "credit": "Solana Larsen",
+        "author_key_sha256": "5595ae1faaa48d5a422f1a5f185db654d6d2707ee98b15bffdb990b6bac297e8",
+        "text_sha256": "ef35b11701c3c6e547a732632eb406be8e689902dea5a88fe862ea20dbff062c"
+      },
+      {
+        "id": "gv-ara-20100206-3292:p15:2",
+        "source": "http://ar.globalvoicesonline.org/2010/02/06/3292/",
+        "credit": "Muhammad Karim",
+        "author_key_sha256": "539990c5761c3f88bb85fa395767fd64627f0a6d400fef7db3af636cad20eaac",
+        "text_sha256": "50d9833fc0edf81616a00e71bfd07db24bd8ff8d76b76dfcfa21825e0edee42a"
+      },
+      {
+        "id": "gv-ara-20130402-29369:p15:1",
+        "source": "http://ar.globalvoicesonline.org/2013/04/02/29369/",
+        "credit": "أحمد جدو",
+        "author_key_sha256": "d1cfe9d7ec3b30ec77b4f7898dd755855276c906d8e0bcd915633d25d9a2e181",
+        "text_sha256": "abf95ea54894437522a3b2611d849860a843bf583ee04dc5bf406f695b9d76ed"
+      },
+      {
+        "id": "gv-ara-20100611-5315:p7:1",
+        "source": "http://ar.globalvoicesonline.org/2010/06/11/5315/",
+        "credit": "Marwa Rakha",
+        "author_key_sha256": "817fa3116dac00d8e5abfa18702dc16285361afd8eeb6f8ecee1f61870171452",
+        "text_sha256": "7d6f13b23fb1ab888dfca8d56cd6962b595435753b1479b2e358ddc98796e28b"
+      },
+      {
+        "id": "gv-ara-20120422-21043:p12:2",
+        "source": "http://ar.globalvoicesonline.org/2012/04/22/21043/",
+        "credit": "Ahmed Medien",
+        "author_key_sha256": "45de38666f9a845e73d03bc32145ceb8f036dd8a293dccd94b0ddd3deae02ea0",
+        "text_sha256": "f5ede2ed4c71b4205ee672f58a2730f962958d1fe13d992f9db11bf6495124fa"
+      },
+      {
+        "id": "gv-ara-20110327-10112:p15:5",
+        "source": "http://ar.globalvoicesonline.org/2011/03/27/10112/",
+        "credit": "Claire Ulrich",
+        "author_key_sha256": "56321941a692a747fd0cd435b4a4d9b993dad1e537aa0a6967a640817b42908e",
+        "text_sha256": "93706a18d9858cc994bf464b1b41579559100cddde2f782ce7ed72ce91a18e4c"
+      },
+      {
+        "id": "gv-ara-20120604-22690:p45:2",
+        "source": "http://ar.globalvoicesonline.org/2012/06/04/22690/",
+        "credit": "Juan Arellano",
+        "author_key_sha256": "5b37cd41ba0b8f777c4f5fd61316f9e0684c1c2da9c4f42820bbecef2a9e038c",
+        "text_sha256": "68c2fd6b4332d9b8cdd5ebfba77369722ca36a58f61413fc7aa493bac98baf36"
+      },
+      {
+        "id": "gv-ara-20140430-33570:p22:1",
+        "source": "http://ar.globalvoicesonline.org/2014/04/30/33570/",
+        "credit": "Fernanda Canofre",
+        "author_key_sha256": "72bb3f760b7fc9ec550cb9e5a11e241fefddf4e487c250f0602fb5da1a12a909",
+        "text_sha256": "44327f0821151c98ff589cc5d4f38acf666bbaa1b31697b6ca89617e52e96228"
+      },
+      {
+        "id": "gv-ara-20141030-35896:p14:1",
+        "source": "http://ar.globalvoicesonline.org/2014/10/30/35896/",
+        "credit": "Gabriela García Calderón",
+        "author_key_sha256": "f5830447a1b3e2970ede07358e773703b729387d357e8c8d93605f6290499bb3",
+        "text_sha256": "94a74e45459e2fd59cd38ed98d747debf28798ae5bdb3be98e4a02282472fefa"
+      },
+      {
+        "id": "gv-ara-20111201-16047:p13:1",
+        "source": "http://ar.globalvoicesonline.org/2011/12/01/16047/",
+        "credit": "Eddie Avila",
+        "author_key_sha256": "65928303c8b22a7b9fef9e118109d34daae852eff4d91cdcd48f930a0a749578",
+        "text_sha256": "023cd0029c7a5a99ec96c932e8029ab1cbdf052efa275057110b02433d15e8ea"
+      },
+      {
+        "id": "gv-ara-20091124-2829:p2:1",
+        "source": "http://ar.globalvoicesonline.org/2009/11/24/2829/",
+        "credit": "Shabina Khatri",
+        "author_key_sha256": "c3f62c8f3cb5d9cb50bd56cf3faa9abcd9dbeb443785dc1b55be18133ae0c57b",
+        "text_sha256": "7bb8ceecda38cf6435dc50936c7bc0070f54ce11eb4afc7a706625d810505925"
+      },
+      {
+        "id": "gv-ara-20140212-32548:p11:2",
+        "source": "http://ar.globalvoicesonline.org/2014/02/12/32548/",
+        "credit": "Leila Nachawati",
+        "author_key_sha256": "dd4b4dbd3808734a3ca50b7636b8cb49d03144db86714787862c192470977bd7",
+        "text_sha256": "fa627806cf29e6b78a4469fec53b37fb92c9551ad919a1a02ff78e77cef8e7d5"
+      },
+      {
+        "id": "gv-ara-20110902-13461:p2:3",
+        "source": "http://ar.globalvoicesonline.org/2011/09/02/13461/",
+        "credit": "Solana Larsen",
+        "author_key_sha256": "5595ae1faaa48d5a422f1a5f185db654d6d2707ee98b15bffdb990b6bac297e8",
+        "text_sha256": "744cb41bd58812493f17615c4cc20e1ed56e351024480ec55ec4af5a14e37f77"
+      },
+      {
+        "id": "gv-ara-20151122-40189:p3:1",
+        "source": "https://ar.globalvoices.org/2015/11/22/40189/",
+        "credit": "Najiba Madadi",
+        "author_key_sha256": "028390b75e69420f72c4e0d9043079f029bfac08ef18c23e7566f1aded674345",
+        "text_sha256": "751b7070183ecd6730481f8d16ee111fb92bdd9f8aec08a4dd850f3215011a6f"
+      },
+      {
+        "id": "gv-ara-20121102-26817:p5:4",
+        "source": "http://ar.globalvoicesonline.org/2012/11/02/26817/",
+        "credit": "Veroniki Krikoni",
+        "author_key_sha256": "84a7c57f0e2929a35b86c198f6b1aa6d9ced42e71606f8397cbc34414002e242",
+        "text_sha256": "99ed2c564d79cf16dbe25c43a9f8b49540c8fd850c6a20de7ff1d35054e401a8"
+      },
+      {
+        "id": "gv-ara-20100331-3955:p15:3",
+        "source": "http://ar.globalvoicesonline.org/2010/03/31/3955/",
+        "credit": "Alexey Sidorenko",
+        "author_key_sha256": "c81100ad670b8bbe242be3ae92c4fc6cfb66e75b5d44c45c13f179af3c984d39",
+        "text_sha256": "60142270fa57ec27c4a03a00c51b1e30d134b7cd42fd11ba816ddcd81446476c"
+      },
+      {
+        "id": "gv-ara-20081028-927:p6:1",
+        "source": "http://ar.globalvoicesonline.org/2008/10/28/927/",
+        "credit": "Hamid Tehrani",
+        "author_key_sha256": "3fbe7301cd9db92463b8a3029213aa6986207ff6da4f7603288e3b4ebf12673f",
+        "text_sha256": "67d5ef6424bef53e1617a222f4b3da94683c15b68acee6f0c4324c388c024241"
+      }
+    ],
+    "dev": [
+      {
+        "id": "gv-ara-20080515-756:p2:5",
+        "source": "http://ar.globalvoicesonline.org/2008/05/15/756/",
+        "credit": "Jillian C. York",
+        "author_key_sha256": "f05d4daff2ec224573a87255e030518b52118abcbaab1c8dc858b0c8171a6f31",
+        "text_sha256": "678c7005e7b7ef1a83268ebcdcc92c75467a56ae950259147cf9a72381d5c321"
+      },
+      {
+        "id": "gv-ara-20100818-6775:p3:2",
+        "source": "http://ar.globalvoicesonline.org/2010/08/18/6775/",
+        "credit": "Amira Al Hussaini",
+        "author_key_sha256": "a756fe22e5d4e00bbd933ae19708ac20d0af874434f60f3d67d17da2d6e8072c",
+        "text_sha256": "1d24a79c948f17e79e5cb4cfc919a999f270c507e0c0ae7259d6b999334dbae3"
+      },
+      {
+        "id": "gv-ara-20130613-30016:p11:2",
+        "source": "http://ar.globalvoicesonline.org/2013/06/13/30016/",
+        "credit": "Global Voices Advocacy",
+        "author_key_sha256": "2058316d8a0f8fa6f1134e05cd8e4e4599923cd753a4cb17110d1ca5db3f939e",
+        "text_sha256": "e372ca981140673f1c229e330ada19db77ec1b82375d00ba0571e00824c68a0b"
+      },
+      {
+        "id": "gv-ara-20100905-7113:p5:2",
+        "source": "http://ar.globalvoicesonline.org/2010/09/05/7113/",
+        "credit": "Mohamed ElGohary",
+        "author_key_sha256": "1228d6a540efd6807c951708181b6e4651e25914ab5e7a0489224b7f5c1d385e",
+        "text_sha256": "943ebc9599ce86f65430975180d2e64dddfaf06b7d944cc6257282e66a5a0262"
+      },
+      {
+        "id": "gv-ara-20131222-32094:p8:1",
+        "source": "http://ar.globalvoicesonline.org/2013/12/22/32094/",
+        "credit": "Syria Untold",
+        "author_key_sha256": "02c137840a65977336c00d37e839923cb841bbb14398b944764556a132997a51",
+        "text_sha256": "b8b3bc5f2cf104541d23d140b44e127ad76cc9ca9311f03dc839f565daba6684"
+      },
+      {
+        "id": "gv-ara-20110612-11565:p18:1",
+        "source": "http://ar.globalvoicesonline.org/2011/06/12/11565/",
+        "credit": "Jillian C. York",
+        "author_key_sha256": "f05d4daff2ec224573a87255e030518b52118abcbaab1c8dc858b0c8171a6f31",
+        "text_sha256": "733799fec0c127911f29b2485f44cfa45462c765fc8478c45892a41877716f7c"
+      },
+      {
+        "id": "gv-ara-20121212-27684:p7:1",
+        "source": "http://ar.globalvoicesonline.org/2012/12/12/27684/",
+        "credit": "Rami Alhames",
+        "author_key_sha256": "e9997784c9edcba7de20af3ad26646e72a0e1685cabe5a9996aa4f71760edf95",
+        "text_sha256": "735d0976a3a23c84b5c558aa64f108c51a90c4f2b2b1857529d696c0a697e556"
+      },
+      {
+        "id": "gv-ara-20080530-761:p8:3",
+        "source": "http://ar.globalvoicesonline.org/2008/05/30/761/",
+        "credit": "Amira Al Hussaini",
+        "author_key_sha256": "a756fe22e5d4e00bbd933ae19708ac20d0af874434f60f3d67d17da2d6e8072c",
+        "text_sha256": "a846bc6d1999bdb0426a1150e4fdaedb324135fa862dca9ed882a2f6f6634e0c"
+      },
+      {
+        "id": "gv-ara-20120503-21791:p6:9",
+        "source": "http://ar.globalvoicesonline.org/2012/05/03/21791/",
+        "credit": "Mohamed ElGohary",
+        "author_key_sha256": "1228d6a540efd6807c951708181b6e4651e25914ab5e7a0489224b7f5c1d385e",
+        "text_sha256": "38b907e4037c3ab8577c0e8c2dbb2051511c91f72aac7dabe00d1184a2fb1e1d"
+      },
+      {
+        "id": "gv-ara-20130225-28760:p12:1",
+        "source": "http://ar.globalvoicesonline.org/2013/02/25/28760/",
+        "credit": "Rami Alhames",
+        "author_key_sha256": "e9997784c9edcba7de20af3ad26646e72a0e1685cabe5a9996aa4f71760edf95",
+        "text_sha256": "c85afde5e842ee66f0fc5e9485b9cafd7408c94f0e9a8764d77e69147f58f120"
+      },
+      {
+        "id": "gv-ara-20120926-25887:p10:1",
+        "source": "http://ar.globalvoicesonline.org/2012/09/26/25887/",
+        "credit": "Andrey Tselikov",
+        "author_key_sha256": "69db1b3801445b9e1fbdcbee34bcf778878f0cd54ba0245bd91e36e954b08d63",
+        "text_sha256": "72af7b6ea476f2ccc9e0eccfbc1551117d1f18228a333366799a3ff245291115"
+      },
+      {
+        "id": "gv-ara-20120109-17261:p33:2",
+        "source": "http://ar.globalvoicesonline.org/2012/01/09/17261/",
+        "credit": "Leila Nachawati Rego",
+        "author_key_sha256": "4d1e23670f35b05707d1d182294ce516df623d87f0e35fcbf6b8571e90cfa339",
+        "text_sha256": "ce07f5c93c85117542fb2dd5e0b3dbbf000556ce67e9a05fbd72d3e41d02978d"
+      },
+      {
+        "id": "gv-ara-20121015-26483:p3:2",
+        "source": "http://ar.globalvoicesonline.org/2012/10/15/26483/",
+        "credit": "Rakotomalala",
+        "author_key_sha256": "e222293bc639380fd037742ea12f304b2e831168673c5503f24396e70753c234",
+        "text_sha256": "3f38ebbc227cc47343c211566a30cdbeb4eeaf2f6fce2d8fb60b875f97662555"
+      },
+      {
+        "id": "gv-ara-20150429-37598:p4:5",
+        "source": "http://ar.globalvoicesonline.org/2015/04/29/37598/",
+        "credit": "مرآة البحرين",
+        "author_key_sha256": "b5487e9cc7d1a2e746cfff8f0f596513541323bdeee608616c09c6a43c9e5b5c",
+        "text_sha256": "bd61557f1ef0bd439ee74d94892694234c4bd52fb9731f951440ee6546861470"
+      },
+      {
+        "id": "gv-ara-20140625-34093:p26:1",
+        "source": "http://ar.globalvoicesonline.org/2014/06/25/34093/",
+        "credit": "Abdoulaye Bah",
+        "author_key_sha256": "1ddf32d7aa4fcbdf31eb648f666b70a55ba0fc55faa697a380452ce035323a57",
+        "text_sha256": "ab5c183bf6109b4872aea43a6905c444fbe0b705d9d929dfb8bddfe1816804c2"
+      },
+      {
+        "id": "gv-ara-20090124-1012:p14:1",
+        "source": "http://ar.globalvoicesonline.org/2009/01/24/1012/",
+        "credit": "Asteris Masouras",
+        "author_key_sha256": "744d4c5429837d51d09be53afbac85c1ab6449a5523cc03c01ceb94733b21e00",
+        "text_sha256": "124c327ba3037bf6b969f92ddc9b9ce1f9bff0a72e7862f778a02a7b696979ff"
+      },
+      {
+        "id": "gv-ara-20120622-23220:p2:2",
+        "source": "http://ar.globalvoicesonline.org/2012/06/22/23220/",
+        "credit": "Collins Mbalo",
+        "author_key_sha256": "514304820ca5ef20d4356bd72c9eec42469c5ae908476160461d508a5746044f",
+        "text_sha256": "478fa9b83f6b6aca92b2957a77d0588e364df541a77b5d689b7dcffdbaf3bf5c"
+      },
+      {
+        "id": "gv-ara-20151020-39769:p2:1",
+        "source": "https://ar.globalvoices.org/2015/10/20/39769/",
+        "credit": "Nevin Thompson",
+        "author_key_sha256": "19aa13b3f2ee4466e767780dc510d6f9701246783dbc63708a17f61925760efc",
+        "text_sha256": "1850ce5fd9e85661824ce4772be6a9ef6ce08ed314f305615d5c2d789b6317aa"
+      },
+      {
+        "id": "gv-ara-20110520-11361:p16:1",
+        "source": "http://ar.globalvoicesonline.org/2011/05/20/11361/",
+        "credit": "Leila Nachawati Rego",
+        "author_key_sha256": "4d1e23670f35b05707d1d182294ce516df623d87f0e35fcbf6b8571e90cfa339",
+        "text_sha256": "012d07d99ea9596eff5cda07d96ba0444f28cefa78e13420fd13586967cc0800"
+      },
+      {
+        "id": "gv-ara-20121121-27191:p10:1",
+        "source": "http://ar.globalvoicesonline.org/2012/11/21/27191/",
+        "credit": "Hooman Askary",
+        "author_key_sha256": "8a57fe2bfab2f54c17ce3acadc21abef07104c6a6bed330c9049a6ac2d72267d",
+        "text_sha256": "b82d6d42b9a47b9400e5c79d5550339c7ff1565ce05e67172589325bd49c8985"
+      },
+      {
+        "id": "gv-ara-20121031-26753:p27:2",
+        "source": "http://ar.globalvoicesonline.org/2012/10/31/26753/",
+        "credit": "Asteris Masouras",
+        "author_key_sha256": "744d4c5429837d51d09be53afbac85c1ab6449a5523cc03c01ceb94733b21e00",
+        "text_sha256": "a25022355083e674a11c3c2160c5e8c79ab665b2935e883af438301c3f055e84"
+      },
+      {
+        "id": "gv-ara-20110308-19378:p15:3",
+        "source": "http://ar.globalvoicesonline.org/2011/03/08/19378/",
+        "credit": "Haifa Alrasheed",
+        "author_key_sha256": "808bb588aa011aee917226fd8cc07b43e85809dd3293a5dbc3f25c5f4315352d",
+        "text_sha256": "f3d421c0da09c9c911285adf6c7c84b0e79b2e789bf6f70f67d216b83a3d3049"
+      },
+      {
+        "id": "gv-ara-20120130-17987:p4:1",
+        "source": "http://ar.globalvoicesonline.org/2012/01/30/17987/",
+        "credit": "Haifa Alrasheed",
+        "author_key_sha256": "808bb588aa011aee917226fd8cc07b43e85809dd3293a5dbc3f25c5f4315352d",
+        "text_sha256": "73bfa2b4869adcd964492dc311d924ef7ae45572372235afca5a85d34487c370"
+      },
+      {
+        "id": "gv-ara-20120110-26922:p20:2",
+        "source": "http://ar.globalvoicesonline.org/2012/01/10/26922/",
+        "credit": "Paola D'Orazio",
+        "author_key_sha256": "690c0c2ef56af635e4f2411bc9ad76c14dfdaf55c585943828257c2f6a786c45",
+        "text_sha256": "d3c55c97867f32577f780e6f6f9e9ca7011738daf3bf9b2341484c4d751b9904"
+      }
+    ],
+    "test": [
+      {
+        "id": "gv-ara-20130517-29758:p3:1",
+        "source": "http://ar.globalvoicesonline.org/2013/05/17/29758/",
+        "credit": "Ndesanjo Macha",
+        "author_key_sha256": "87524c4abfcaa35e4df0e8fc3ebd0b3004e10aaa01641b55aa17f088bdcb7510",
+        "text_sha256": "7c5fdcf4fe7067227486dd498602bea942522a3ffe48d64d36747583eb044f2a"
+      },
+      {
+        "id": "gv-ara-20090904-2554:p19:4",
+        "source": "http://ar.globalvoicesonline.org/2009/09/04/2554/",
+        "credit": "Ayesha Saldanha",
+        "author_key_sha256": "14e6a38abc6096f673f2dcef117bf29355bd2e68ef6f129bae20ce824007baea",
+        "text_sha256": "c42cfc06bb41d28ec23b70ba2a3da79ec3e9e0e5d5fba33d8f490c5ef0868e27"
+      },
+      {
+        "id": "gv-ara-20121023-26510:p5:1",
+        "source": "http://ar.globalvoicesonline.org/2012/10/23/26510/",
+        "credit": "Julián Ortega Martínez",
+        "author_key_sha256": "ed0e5a1a583364a3b1d7bc1c439c9bb6fdc2c2d019621d93d050b85e042dc3a6",
+        "text_sha256": "9eabfdcf722ff877c8703b523c7274c66dcdfb7fb9e3a71c457d6952934cea1b"
+      },
+      {
+        "id": "gv-ara-20091030-2767:p5:3",
+        "source": "http://ar.globalvoicesonline.org/2009/10/30/2767/",
+        "credit": "Ayesha Saldanha",
+        "author_key_sha256": "14e6a38abc6096f673f2dcef117bf29355bd2e68ef6f129bae20ce824007baea",
+        "text_sha256": "ddd6d05050619b2e769bcaccc641e9103ebb848e938f06d1ef761dcfdad416f9"
+      },
+      {
+        "id": "gv-ara-20120916-25842:p3:1",
+        "source": "http://ar.globalvoicesonline.org/2012/09/16/25842/",
+        "credit": "Donna Welles",
+        "author_key_sha256": "b95c55626a9d4d89777fc4e1c1f649b133b19d517fb143f1798392f177816e8b",
+        "text_sha256": "c184b99b422ceeed5fb552aa9be56d660f689432eca35953c555109e9ca27375"
+      },
+      {
+        "id": "gv-ara-20140729-34520:p3:2",
+        "source": "http://ar.globalvoicesonline.org/2014/07/29/34520/",
+        "credit": "Milton Ramirez",
+        "author_key_sha256": "fd269197684de3917323412e4fe183cb93ab80e6847f6f26d0ab8aeb17ec36a1",
+        "text_sha256": "becd9f9aabae2854dca04debc6d4ae10c0630d7bf324f1dcf45d1c72c71276a8"
+      },
+      {
+        "id": "gv-ara-20120425-21573:p12:1",
+        "source": "http://ar.globalvoicesonline.org/2012/04/25/21573/",
+        "credit": "Donna Welles",
+        "author_key_sha256": "b95c55626a9d4d89777fc4e1c1f649b133b19d517fb143f1798392f177816e8b",
+        "text_sha256": "8dd358595d2f0aba8a7338b30a02f5ca032527dbdca35baff1f981028e40a31f"
+      },
+      {
+        "id": "gv-ara-20140214-32592:p19:2",
+        "source": "http://ar.globalvoicesonline.org/2014/02/14/32592/",
+        "credit": "Danica Radisic",
+        "author_key_sha256": "dadea228615dfdb3a74e2622109eea4d423f74308ad72ece14402e2d15dfb654",
+        "text_sha256": "4590c76f2b28d5551a408f9aa2032c4cb8de653454b39578b1aedc59f558e474"
+      },
+      {
+        "id": "gv-ara-20130519-29751:p21:1",
+        "source": "http://ar.globalvoicesonline.org/2013/05/19/29751/",
+        "credit": "Faisal Kapadia",
+        "author_key_sha256": "833ca464a878588c6593698a203f39d07e18ae0c5643cbf73f45cda8f3614a39",
+        "text_sha256": "3524e70bc27b358c82c7d94f6ee180f0eee5f42f4004bd96d7d0ae6f4dc6bdb2"
+      },
+      {
+        "id": "gv-ara-20120830-24910:p11:1",
+        "source": "http://ar.globalvoicesonline.org/2012/08/30/24910/",
+        "credit": "Aparna Ray",
+        "author_key_sha256": "a2174ea49a9cdd62be61162d6aba96470f2069f2067ceb813d1805743646365b",
+        "text_sha256": "25cb9c644739adf6476b85e5e5eb4987c85e146a5abdc96e5f1d6b29117dfcc8"
+      },
+      {
+        "id": "gv-ara-20091114-2782:p12:1",
+        "source": "http://ar.globalvoicesonline.org/2009/11/14/2782/",
+        "credit": "Bhumika Ghimire",
+        "author_key_sha256": "febd182049f5a33fddf6e4f6afbd1a7f55b70b695dc3e1d2465546660f4d6efb",
+        "text_sha256": "c82d51c8a01ed5c5c786cc36f7241cf34e768915d780fbe48907f51ca109beaa"
+      },
+      {
+        "id": "gv-ara-20130131-28397:p15:2",
+        "source": "http://ar.globalvoicesonline.org/2013/01/31/28397/",
+        "credit": "Omid Bidar",
+        "author_key_sha256": "543f4c670adac97b134d0654cffa13c38dbf657ca0d067d30dd7023cb1000e56",
+        "text_sha256": "401d7265d2282d81c79cbcbe9c952dff1b7079dc2b5539a9a5c1568ca1c98620"
+      },
+      {
+        "id": "gv-ara-20120709-23469:p18:1",
+        "source": "http://ar.globalvoicesonline.org/2012/07/09/23469/",
+        "credit": "Aparna Ray",
+        "author_key_sha256": "a2174ea49a9cdd62be61162d6aba96470f2069f2067ceb813d1805743646365b",
+        "text_sha256": "57048c3dce70159551a4ffa3f33bb1e9fe930049592a25542acdd4547d0e4a9c"
+      },
+      {
+        "id": "gv-ara-20080703-813:p2:2",
+        "source": "http://ar.globalvoicesonline.org/2008/07/03/813/",
+        "credit": "Veronica Khokhlova",
+        "author_key_sha256": "9d008b97ce76b9beac1f77c5c40d0766b6ed1a7b4de12264e790be78d6417736",
+        "text_sha256": "319c98d61947b2dac2e32ee9053b6ba6f0994c47eae50b345ea8581801770ee5"
+      },
+      {
+        "id": "gv-ara-20121025-26534:p13:1",
+        "source": "http://ar.globalvoicesonline.org/2012/10/25/26534/",
+        "credit": "Julie Owono",
+        "author_key_sha256": "93632f05062a4fbe7bc5af7426b9603312f1c3218e597a66801378632e70f9b1",
+        "text_sha256": "6e23dbff10a4a66003a273b2affe2f1402b171d160c93d8771df1fe52579f865"
+      },
+      {
+        "id": "gv-ara-20070828-57:p3:2",
+        "source": "http://ar.globalvoicesonline.org/2007/08/28/57/",
+        "credit": "Nicholas Laughlin",
+        "author_key_sha256": "ed3c92bfbec364518eea8cdec605bec1b522b9defde2372b516768bf196b1eb5",
+        "text_sha256": "c652fece1fd2cf5fc4bdfa0e426e5ffbe03f1a780943fc498ae6231eccbd97b8"
+      },
+      {
+        "id": "gv-ara-20100928-7572:p2:3",
+        "source": "http://ar.globalvoicesonline.org/2010/09/28/7572/",
+        "credit": "Oluniyi D. Ajao",
+        "author_key_sha256": "b5bac84fcb1263238aeea2d134791b3905ce389180eb50b5752658990200a236",
+        "text_sha256": "109103a49821b7d7acfacd29f5d2df5f50e465582bd0825d467630fc4bd23703"
+      },
+      {
+        "id": "gv-ara-20120328-20447:p27:1",
+        "source": "http://ar.globalvoicesonline.org/2012/03/28/20447/",
+        "credit": "Ola Anan",
+        "author_key_sha256": "7732f0d8fd5612377e6a7997643783b1f5a11160111a94f566e323a40a908555",
+        "text_sha256": "72da29948bea02aded7e0e31134065f97625513feb410aecef3296c547d59e8b"
+      },
+      {
+        "id": "gv-ara-20130602-29911:p3:1",
+        "source": "http://ar.globalvoicesonline.org/2013/06/02/29911/",
+        "credit": "Farid",
+        "author_key_sha256": "9b563ac174cfb399c256a983f7ec2fcbfc64f9d2c7e8848ed18934fa65b59e61",
+        "text_sha256": "efca6816dc2158e7775302264eb31d912685965479e2cbf9b8216be57f4bc488"
+      },
+      {
+        "id": "gv-ara-20090426-1302:p19:1",
+        "source": "http://ar.globalvoicesonline.org/2009/04/26/1302/",
+        "credit": "Kevin Rennie",
+        "author_key_sha256": "3a448c27ffc1608ba25c036073344ebf4d9c9a8df296b0b548b6c578d70964c1",
+        "text_sha256": "37a3578dcdc80575e8ac9375399a0e22d747ca74c95e3ba57a56f980be23f4ea"
+      },
+      {
+        "id": "gv-ara-20080305-625:p5:3",
+        "source": "http://ar.globalvoicesonline.org/2008/03/05/625/",
+        "credit": "Yazan Badran",
+        "author_key_sha256": "de91d467dce550266a3215704da42faa97011b1bfe12bb2c1661f93846820c71",
+        "text_sha256": "d171da8d68845ace11322d6fba94a93e4eeb2f3f903eed0c84c114cb2a922b1c"
+      },
+      {
+        "id": "gv-ara-20120509-21902:p5:1",
+        "source": "http://ar.globalvoicesonline.org/2012/05/09/21902/",
+        "credit": "Julie Owono",
+        "author_key_sha256": "93632f05062a4fbe7bc5af7426b9603312f1c3218e597a66801378632e70f9b1",
+        "text_sha256": "7f14a60d481a62aa2edc8822498b96f53c3bc48a749e39a5127d30fad853be56"
+      },
+      {
+        "id": "gv-ara-20100115-3061:p2:1",
+        "source": "http://ar.globalvoicesonline.org/2010/01/15/3061/",
+        "credit": "Nicholas Laughlin",
+        "author_key_sha256": "ed3c92bfbec364518eea8cdec605bec1b522b9defde2372b516768bf196b1eb5",
+        "text_sha256": "1095466ea76bc50a47899a023a76ce04b7b76ae455e73a9fcfa616681607c0d6"
+      },
+      {
+        "id": "gv-ara-20140724-34281:p6:2",
+        "source": "http://ar.globalvoicesonline.org/2014/07/24/34281/",
+        "credit": "Jacobo Nájera",
+        "author_key_sha256": "a7396354654ab3541a456d5a05ab7322987abec8ce6b9dcdff0618e8718dab45",
+        "text_sha256": "f7d84d574e581d4f57aab51f3b2c539b81bbf154458f6fb741d29d8a04541102"
+      }
+    ]
+  }
+}

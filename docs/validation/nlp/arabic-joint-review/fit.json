@@ -1,0 +1,111 @@
+{
+  "inputs": {
+    "replay": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "pos_parent": "7528cf2fe717baf7c57f323ae331c1ae210a86e389d84300307ae1022205dea3",
+    "splitter": "3e3a249ce9323651d58654207eeb34bac1016a3ef7a0d1e4cd0293b5095690f1",
+    "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+    "scorer": "26d86e221c998802206db63057b7ad82410ab3a23cb35ebd5087f3dcc644b1ad"
+  },
+  "steps": 100,
+  "seed": 260101,
+  "arms": {
+    "independent": {
+      "weights": "f2ad8cd754f295fd0d287eb6100be474bd0a1111c0b80e183ade754265176478",
+      "splitter": "7a22e10c67d0a6a158b1cd68fa9ea6e95dfca15d95cb831fac2af35ad0ded766",
+      "development": {
+        "modern": {
+          "split_class": [
+            2362,
+            2461
+          ],
+          "pos_on_supplied_expansions": [
+            2456,
+            2508
+          ]
+        },
+        "literary": {
+          "split_class": [
+            1175,
+            1240
+          ],
+          "pos_on_supplied_expansions": [
+            1152,
+            1275
+          ]
+        }
+      }
+    },
+    "joint": {
+      "weights": "b413e3ac7b16f1240b05a1f50160b047ed1debf4b2cec67b9ab50bcd8e45ac0d",
+      "splitter": "26e45d85de407853e4071bf5432a795c28279ef19210ac5ca8c24cc1886d5965",
+      "development": {
+        "modern": {
+          "split_class": [
+            2364,
+            2461
+          ],
+          "pos_on_supplied_expansions": [
+            2460,
+            2508
+          ]
+        },
+        "literary": {
+          "split_class": [
+            1176,
+            1240
+          ],
+          "pos_on_supplied_expansions": [
+            1160,
+            1275
+          ]
+        }
+      }
+    }
+  },
+  "sample": {
+    "dev:modern": 120,
+    "dev:literary": 120,
+    "train:modern": 480,
+    "train:literary": 480
+  },
+  "baseline": {
+    "modern": {
+      "split_class": [
+        2362,
+        2461
+      ],
+      "pos_on_supplied_expansions": [
+        2462,
+        2508
+      ]
+    },
+    "literary": {
+      "split_class": [
+        1177,
+        1240
+      ],
+      "pos_on_supplied_expansions": [
+        1162,
+        1275
+      ]
+    }
+  },
+  "sparse_labels": {
+    "dev:modern": {
+      "proper_names": 7,
+      "unknown": 344
+    },
+    "dev:literary": {
+      "proper_names": 2,
+      "unknown": 288
+    },
+    "train:modern": {
+      "proper_names": 18,
+      "unknown": 1501
+    },
+    "train:literary": {
+      "proper_names": 29,
+      "unknown": 816
+    }
+  }
+}

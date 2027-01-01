@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 
+from arabic_output_contract import TEXT as ARABIC_CONTRACT_TEXT, component_contract
 from check_models import SAMPLES, check
 
 
@@ -37,6 +38,8 @@ def main():
         "--tafsir-encoder", action="store_true",
         help="Also check the contextual Qurʾanic Arabic encoder in both apps.",
     )
+    parser.add_argument("--arabic-contract", action="store_true",
+                        help="Check the shared Arabic written-token and clitic fixture only.")
     args = parser.parse_args()
     if not __debug__:
         parser.error("checks require Python assertions")
@@ -64,6 +67,8 @@ def main():
             samples["ar-tafsir"] = "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ. هل قرأ الكتاب؟"
         if args.tafsir_encoder:
             samples["ar-tafsir-encoder"] = "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ. هل قرأ الكتاب؟"
+        if args.arabic_contract:
+            samples = {"ar": ARABIC_CONTRACT_TEXT}
         for lang, text in samples.items():
             native_lang = lang.split("-")[0]
             variant = (
@@ -106,7 +111,7 @@ def main():
                 surface = text.encode()[item["start"]:item["end"]].decode()
                 expected.append(f"{surface} ({item['label']})")
             assert result["entities"] == expected
-            if lang == "ar" and variant == "continued":
+            if lang == "ar" and variant == "continued" and not args.arabic_contract:
                 sample = "سافر محمد من دمشق إلى بغداد."
                 calibrated = dict(env, CRISPEMBED_NLP_LEGACY_DECODE="0")
                 reader = run([args.folio, "nlp", lang], sample, calibrated)
@@ -121,9 +126,13 @@ def main():
             for native, office in zip(doc["tokens"], result["tokens"], strict=True):
                 for key in ("text", "pos", "head", "dep", "segments"):
                     assert office[key] == native[key], (lang, key, native, office)
+                assert office.get("segment_pos", []) == native.get("segment_pos", []), (lang, native, office)
                 for key in ("start", "end"):
                     prefix = text.encode()[: native[key]].decode()
                     assert office[key] == len(prefix.encode("utf-16-le")) // 2
+            if args.arabic_contract:
+                assert component_contract(folio) == component_contract(doc)
+                assert component_contract(result, utf16=True) == component_contract(doc)
             print(lang, len(doc["tokens"]), "tokens passed", flush=True)
 
 

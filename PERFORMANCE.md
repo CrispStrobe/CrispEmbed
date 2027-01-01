@@ -1,3 +1,11 @@
+## Arabic written tokens, clitic spans, and joint POS training
+
+The matched joint fit scores 22,307 of 23,537 on PADT and 16,433 of
+20,747 on PUD. Compared with released Q8, it loses three PADT tags and
+gains three PUD tags. The PUD raw component span and POS F1 changes from
+74.27% to 74.35%. The stronger research selector still leads on both
+treebanks. [Fit, benchmark and precision evidence](docs/validation/nlp/arabic-joint-review/README.md)
+
 ## Arabic POS with natural contexts, inflections and token shapes
 
 The sealed natural and shape selectors both score 22,348 of 23,537

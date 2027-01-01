@@ -1,0 +1,41 @@
+{
+  "seal": "836f17d99208cf60cce243bd1f77430086eddff7fe54995f979756943c7c587a",
+  "development_registers": [
+    "literary"
+  ],
+  "treebanks": {
+    "padt": {
+      "released": {
+        "correct": 22310,
+        "screened_correct": 21834
+      },
+      "independent": {
+        "correct": 22297,
+        "screened_correct": 21822
+      },
+      "joint": {
+        "correct": 22306,
+        "screened_correct": 21830
+      }
+    },
+    "ar_pud": {
+      "released": {
+        "correct": 16430,
+        "screened_correct": 16221
+      },
+      "independent": {
+        "correct": 16443,
+        "screened_correct": 16233
+      },
+      "joint": {
+        "correct": 16442,
+        "screened_correct": 16233
+      }
+    }
+  },
+  "modern_reviewed": {
+    "released": 1673,
+    "independent": 1681,
+    "joint": 1672
+  }
+}

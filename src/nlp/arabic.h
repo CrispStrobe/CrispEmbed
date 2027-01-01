@@ -15,7 +15,7 @@ struct Token {
     std::vector<Analysis> analyses;
     std::vector<std::string> segments;
     int selected = -1;
-    std::vector<std::string> segment_pos; // parallel to literal segments when supervised
+    std::vector<std::string> segment_pos; // parallel to literal segments when exposed by the tagger
     std::string classical_rule;
 };
 struct Sentence {

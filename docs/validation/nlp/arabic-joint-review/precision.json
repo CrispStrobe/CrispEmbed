@@ -1,0 +1,72 @@
+{
+  "source": "b413e3ac7b16f1240b05a1f50160b047ed1debf4b2cec67b9ab50bcd8e45ac0d",
+  "precision": {
+    "f16": {
+      "tokens": 1143,
+      "changed": 1,
+      "max_abs": 0.02702331543,
+      "min_cos": 1.0,
+      "sha256": "44ddc5954d877768ac7456f4449be61bcb5f2d41aa2d9bec44a4e5b7f903ce28",
+      "bytes": 12975456
+    },
+    "q8_0": {
+      "tokens": 1143,
+      "changed": 2,
+      "max_abs": 0.7438278198,
+      "min_cos": 0.9999966621,
+      "sha256": "51fa41ee7e962bea9e6a76863df1bb7bdb4518593bfc808babad594d074cd41e",
+      "bytes": 12970432
+    }
+  },
+  "corpus": "fixed modern and literary replay development subset",
+  "written_sentences": 72,
+  "retained": [
+    "encoder.weight",
+    "mixer.weight",
+    "labels.weight",
+    "arc.weight",
+    "arc.bias",
+    "distance.bias",
+    "pos.word.weight",
+    "pos.char.weight",
+    "pos.trans.weight",
+    "pos.attn",
+    "pos.chars.weight",
+    "pos.chars.bias",
+    "pos.chars.h",
+    "pos.chars.c",
+    "pos.l0_0.weight",
+    "pos.l0_0.bias",
+    "pos.l0_0.h",
+    "pos.l0_0.c",
+    "pos.l0_1.weight",
+    "pos.l0_1.bias",
+    "pos.l0_1.h",
+    "pos.l0_1.c",
+    "pos.gate0.weight",
+    "pos.gate0.bias",
+    "pos.highway0.weight",
+    "pos.highway0.bias",
+    "pos.l1_0.weight",
+    "pos.l1_0.bias",
+    "pos.l1_0.h",
+    "pos.l1_0.c",
+    "pos.l1_1.weight",
+    "pos.l1_1.bias",
+    "pos.l1_1.h",
+    "pos.l1_1.c",
+    "pos.gate1.weight",
+    "pos.gate1.bias",
+    "pos.highway1.weight",
+    "pos.highway1.bias",
+    "pos.upos_hid.weight",
+    "pos.upos_hid.bias",
+    "split.table",
+    "split.head",
+    "split.bias"
+  ],
+  "auxiliary": {
+    "split_table_type": "F32",
+    "arc_weight_type": "F16"
+  }
+}
