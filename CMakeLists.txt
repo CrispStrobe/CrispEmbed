@@ -638,6 +638,11 @@ set_target_properties(crispembed-cli PROPERTIES
 )
 install(TARGETS crispembed-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
+add_executable(crispembed-byt5 examples/byt5/main.cpp)
+target_link_libraries(crispembed-byt5 PRIVATE crispembed)
+set_target_properties(crispembed-byt5 PROPERTIES INSTALL_RPATH "${CRISPEMBED_BIN_INSTALL_RPATH}")
+install(TARGETS crispembed-byt5 RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
 add_executable(crispembed-marker examples/marker/main.cpp)
 target_link_libraries(crispembed-marker PRIVATE crispembed)
 set_target_properties(crispembed-marker PROPERTIES INSTALL_RPATH "${CRISPEMBED_BIN_INSTALL_RPATH}")
@@ -1959,6 +1964,9 @@ target_link_libraries(test-adair-diff PRIVATE crispembed)
 
 add_executable(test-pix2struct-diff tests/test_pix2struct_diff.cpp)
 target_link_libraries(test-pix2struct-diff PRIVATE crispembed)
+
+add_executable(test-byt5-diff tests/test_byt5_diff.cpp)
+target_link_libraries(test-byt5-diff PRIVATE crispembed)
 
 add_executable(test-lfm2-diff tests/test_lfm2_diff.cpp)
 target_link_libraries(test-lfm2-diff PRIVATE crispembed)

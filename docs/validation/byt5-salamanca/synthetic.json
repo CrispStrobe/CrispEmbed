@@ -1,0 +1,322 @@
+{
+  "ggml_revision": "1954f130d2ba20a40cd026b321edb61603b67906",
+  "transformers_commit": "41fc5b47f6ac7ce1220fbaf673eeec21761c4ae0",
+  "negative": {
+    "source": {
+      "synthetic": true,
+      "max_new_tokens": 12,
+      "cases": 3,
+      "transformers": "5.14.0.dev0",
+      "torch": "2.7.0+cpu",
+      "weights": {
+        "shared.weight": "e43462bf17318ba91ee1f7fd6b8cc5ce4df907a8b552e49610360f1fe5095e3a",
+        "encoder.embed_tokens.weight": "78d0b5e1a58071c950d9cc7a362ffcf54565b56a5d842613bff16a7d8a4e4b99",
+        "decoder.embed_tokens.weight": "a78afb6f899b65fdb4f86b3bc5f7d3ce593d8c8cd75b6d5b34ab9b0b07168f68",
+        "lm_head.weight": "590a4109c776adb4a77c044d25b20a5a99465e3b752ae4f6320c1abdf97c8a37"
+      }
+    },
+    "atol": 0.0001,
+    "ggml_decode": false,
+    "cases": [
+      {
+        "case": "case-000",
+        "stages": {
+          "inputs.i32": {
+            "pass": true
+          },
+          "encoder.f32": {
+            "pass": false,
+            "actual_elements": 1584,
+            "expected_elements": 1584,
+            "max_abs_error": 0.08270740881562233,
+            "max_abs_reference": 3.1576342582702637
+          },
+          "step0.f32": {
+            "pass": false,
+            "actual_elements": 384,
+            "expected_elements": 384,
+            "max_abs_error": 0.14928436279296875,
+            "max_abs_reference": 24.39259910583496
+          },
+          "generated.i32": {
+            "pass": true
+          },
+          "output.txt": {
+            "pass": true
+          }
+        },
+        "first_failure": "encoder.f32"
+      },
+      {
+        "case": "case-001",
+        "stages": {
+          "inputs.i32": {
+            "pass": true
+          },
+          "encoder.f32": {
+            "pass": false,
+            "actual_elements": 1152,
+            "expected_elements": 1152,
+            "max_abs_error": 0.09059605002403259,
+            "max_abs_reference": 2.8411121368408203
+          },
+          "step0.f32": {
+            "pass": false,
+            "actual_elements": 384,
+            "expected_elements": 384,
+            "max_abs_error": 0.39829349517822266,
+            "max_abs_reference": 22.52532386779785
+          },
+          "generated.i32": {
+            "pass": true
+          },
+          "output.txt": {
+            "pass": true
+          }
+        },
+        "first_failure": "encoder.f32"
+      },
+      {
+        "case": "case-002",
+        "stages": {
+          "inputs.i32": {
+            "pass": true
+          },
+          "encoder.f32": {
+            "pass": false,
+            "actual_elements": 1872,
+            "expected_elements": 1872,
+            "max_abs_error": 0.06777894496917725,
+            "max_abs_reference": 2.9665286540985107
+          },
+          "step0.f32": {
+            "pass": false,
+            "actual_elements": 384,
+            "expected_elements": 384,
+            "max_abs_error": 0.09586930274963379,
+            "max_abs_reference": 26.429283142089844
+          },
+          "generated.i32": {
+            "pass": true
+          },
+          "output.txt": {
+            "pass": true
+          }
+        },
+        "first_failure": "encoder.f32"
+      }
+    ]
+  },
+  "scalar": {
+    "source": {
+      "synthetic": true,
+      "max_new_tokens": 12,
+      "cases": 3,
+      "transformers": "5.14.0.dev0",
+      "torch": "2.7.0+cpu",
+      "weights": {
+        "shared.weight": "e43462bf17318ba91ee1f7fd6b8cc5ce4df907a8b552e49610360f1fe5095e3a",
+        "encoder.embed_tokens.weight": "78d0b5e1a58071c950d9cc7a362ffcf54565b56a5d842613bff16a7d8a4e4b99",
+        "decoder.embed_tokens.weight": "a78afb6f899b65fdb4f86b3bc5f7d3ce593d8c8cd75b6d5b34ab9b0b07168f68",
+        "lm_head.weight": "590a4109c776adb4a77c044d25b20a5a99465e3b752ae4f6320c1abdf97c8a37"
+      }
+    },
+    "atol": 0.0001,
+    "ggml_decode": false,
+    "cases": [
+      {
+        "case": "case-000",
+        "stages": {
+          "inputs.i32": {
+            "pass": true
+          },
+          "encoder.f32": {
+            "pass": true,
+            "actual_elements": 1584,
+            "expected_elements": 1584,
+            "max_abs_error": 1.1920928955078125e-06,
+            "max_abs_reference": 3.1576342582702637
+          },
+          "step0.f32": {
+            "pass": true,
+            "actual_elements": 384,
+            "expected_elements": 384,
+            "max_abs_error": 6.377696990966797e-06,
+            "max_abs_reference": 24.39259910583496
+          },
+          "generated.i32": {
+            "pass": true
+          },
+          "output.txt": {
+            "pass": true
+          }
+        },
+        "first_failure": null
+      },
+      {
+        "case": "case-001",
+        "stages": {
+          "inputs.i32": {
+            "pass": true
+          },
+          "encoder.f32": {
+            "pass": true,
+            "actual_elements": 1152,
+            "expected_elements": 1152,
+            "max_abs_error": 8.940696716308594e-07,
+            "max_abs_reference": 2.8411121368408203
+          },
+          "step0.f32": {
+            "pass": true,
+            "actual_elements": 384,
+            "expected_elements": 384,
+            "max_abs_error": 6.9141387939453125e-06,
+            "max_abs_reference": 22.52532386779785
+          },
+          "generated.i32": {
+            "pass": true
+          },
+          "output.txt": {
+            "pass": true
+          }
+        },
+        "first_failure": null
+      },
+      {
+        "case": "case-002",
+        "stages": {
+          "inputs.i32": {
+            "pass": true
+          },
+          "encoder.f32": {
+            "pass": true,
+            "actual_elements": 1872,
+            "expected_elements": 1872,
+            "max_abs_error": 1.0728836059570312e-06,
+            "max_abs_reference": 2.9665286540985107
+          },
+          "step0.f32": {
+            "pass": true,
+            "actual_elements": 384,
+            "expected_elements": 384,
+            "max_abs_error": 5.7220458984375e-06,
+            "max_abs_reference": 26.429283142089844
+          },
+          "generated.i32": {
+            "pass": true
+          },
+          "output.txt": {
+            "pass": true
+          }
+        },
+        "first_failure": null
+      }
+    ]
+  },
+  "graph": {
+    "source": {
+      "synthetic": true,
+      "max_new_tokens": 12,
+      "cases": 3,
+      "transformers": "5.14.0.dev0",
+      "torch": "2.7.0+cpu",
+      "weights": {
+        "shared.weight": "e43462bf17318ba91ee1f7fd6b8cc5ce4df907a8b552e49610360f1fe5095e3a",
+        "encoder.embed_tokens.weight": "78d0b5e1a58071c950d9cc7a362ffcf54565b56a5d842613bff16a7d8a4e4b99",
+        "decoder.embed_tokens.weight": "a78afb6f899b65fdb4f86b3bc5f7d3ce593d8c8cd75b6d5b34ab9b0b07168f68",
+        "lm_head.weight": "590a4109c776adb4a77c044d25b20a5a99465e3b752ae4f6320c1abdf97c8a37"
+      }
+    },
+    "atol": 0.0001,
+    "ggml_decode": true,
+    "cases": [
+      {
+        "case": "case-000",
+        "stages": {
+          "inputs.i32": {
+            "pass": true
+          },
+          "encoder.f32": {
+            "pass": true,
+            "actual_elements": 1584,
+            "expected_elements": 1584,
+            "max_abs_error": 1.1920928955078125e-06,
+            "max_abs_reference": 3.1576342582702637
+          },
+          "step0.f32": {
+            "pass": true,
+            "actual_elements": 384,
+            "expected_elements": 384,
+            "max_abs_error": 6.377696990966797e-06,
+            "max_abs_reference": 24.39259910583496
+          },
+          "generated.i32": {
+            "pass": true
+          },
+          "output.txt": {
+            "pass": true
+          }
+        },
+        "first_failure": null
+      },
+      {
+        "case": "case-001",
+        "stages": {
+          "inputs.i32": {
+            "pass": true
+          },
+          "encoder.f32": {
+            "pass": true,
+            "actual_elements": 1152,
+            "expected_elements": 1152,
+            "max_abs_error": 8.940696716308594e-07,
+            "max_abs_reference": 2.8411121368408203
+          },
+          "step0.f32": {
+            "pass": true,
+            "actual_elements": 384,
+            "expected_elements": 384,
+            "max_abs_error": 6.9141387939453125e-06,
+            "max_abs_reference": 22.52532386779785
+          },
+          "generated.i32": {
+            "pass": true
+          },
+          "output.txt": {
+            "pass": true
+          }
+        },
+        "first_failure": null
+      },
+      {
+        "case": "case-002",
+        "stages": {
+          "inputs.i32": {
+            "pass": true
+          },
+          "encoder.f32": {
+            "pass": true,
+            "actual_elements": 1872,
+            "expected_elements": 1872,
+            "max_abs_error": 1.0728836059570312e-06,
+            "max_abs_reference": 2.9665286540985107
+          },
+          "step0.f32": {
+            "pass": true,
+            "actual_elements": 384,
+            "expected_elements": 384,
+            "max_abs_error": 5.7220458984375e-06,
+            "max_abs_reference": 26.429283142089844
+          },
+          "generated.i32": {
+            "pass": true
+          },
+          "output.txt": {
+            "pass": true
+          }
+        },
+        "first_failure": null
+      }
+    ]
+  }
+}

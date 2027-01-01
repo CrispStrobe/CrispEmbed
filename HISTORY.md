@@ -1,3 +1,30 @@
+## Salamanca ByT5 expansion candidate — 1 January 2027
+
+The [ByT5 text probe](docs/byt5-salamanca.md) reuses the Pix2Struct decoder
+and adds UTF-8 token input with bidirectional encoder relative bias. The
+asymmetric synthetic checkpoint matches all three generated sequences in
+both F32 CPU decoder modes. Maximum absolute encoder and first-logit
+differences are `1.20e-6` and `6.92e-6`. The initial probe generated the
+same IDs despite a `9.06e-2` encoder error. The training checkpoint and
+Dux expansion quality have separate qualification gates.
+The trained F32 checkpoint matched all greedy IDs and output on a single
+development phrase on Colab CPU. Both implementations incorrectly
+expanded the decomposed `aīam` to `aiudam`. The first-logit error of
+`1.83e-4` exceeded the `1e-4` guard. A synthetic Pix2Struct image-path
+case had byte-identical pre-change and candidate output arrays.
+[Synthetic receipts](docs/validation/byt5-salamanca/synthetic.json) ·
+[Trained checkpoint and compatibility](docs/validation/byt5-salamanca/salamanca-f32.json)
+
+The full GGML path retains encoder and cross-attention state on the
+backend and reads back one token ID in normal generation. The standalone
+runner matched the original outputs from files and stdin. The five-case
+screen yielded 5/5 exact generated sequences in F32, F16 and Q8_0, and
+4/5 in base and mixed Q4_K. The Q4_K encoder FFN restoration improved
+cosine with the same token disagreement. The precision audit preserves
+56 normalization vectors and two learned position tables at F32.
+[CPU controls](docs/validation/byt5-salamanca/graph-cpu-summary.json) ·
+[Hosted run and tensor inventory](docs/validation/byt5-salamanca/graph-colab-summary.json)
+
 ## OCR integration — 1 January 2027
 
 Combined [Nuqta and Polish Tesseract](https://github.com/CrispStrobe/CrispEmbed/pull/389),

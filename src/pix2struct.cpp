@@ -48,9 +48,9 @@ static int t5_relative_bucket(int rel_pos, bool bidirectional, int n_buckets, in
     if (n < max_exact) {
         bucket += n;
     } else {
-        bucket += max_exact +
-                  (int)(logf((float)n / max_exact) / logf((float)max_distance / max_exact) * (n_buckets - max_exact));
-        bucket = std::min(bucket, n_buckets - 1);
+        const int distance_bucket = max_exact + (int)(logf((float)n / max_exact) /
+                                                      logf((float)max_distance / max_exact) * (n_buckets - max_exact));
+        bucket += std::min(distance_bucket, n_buckets - 1);
     }
     return bucket;
 }
@@ -95,6 +95,7 @@ struct pix2struct_context {
     int enc_layers, dec_layers, hidden, n_heads, d_kv, d_ff;
     int vocab_size, patch_size, max_patches;
     int n_threads = 1;
+    bool byt5 = false;
     // T5 sentencepiece pieces from tokenizer.tokens (empty on old GGUFs).
     std::vector<std::string> vocab;
     int rel_buckets, rel_max_dist;
@@ -103,6 +104,8 @@ struct pix2struct_context {
     // Encoder weights
     ggml_tensor *patch_proj_w, *patch_proj_b;
     ggml_tensor *row_emb, *col_emb;
+    ggml_tensor * enc_tok_emb = nullptr;
+    ggml_tensor * enc_rel_bias = nullptr;
     std::vector<enc_layer_wt> enc;
     ggml_tensor * enc_final_norm;
 
@@ -118,6 +121,15 @@ struct pix2struct_context {
     // Cached encoder output [n_patches, hidden]
     std::vector<float> enc_cache;
     int enc_cache_n;
+    struct byt5_device_state {
+        ggml_context * context = nullptr;
+        ggml_backend_buffer_t buffer = nullptr;
+        ggml_tensor * encoder = nullptr;
+        bool cross_ready = false;
+        double cross_setup_ms = 0.0;
+        double first_step_ms = 0.0;
+        double remaining_steps_ms = 0.0;
+    } byt5_device;
 
     // Pre-computed cross-attn K/V per decoder layer [n_patches, qkv_dim]
     std::vector<std::vector<float>> cross_k_cache;
@@ -171,9 +183,17 @@ static ggml_tensor * cast_f32(ggml_context * g, ggml_tensor * t) {
     return ggml_cast(g, t, GGML_TYPE_F32);
 }
 
+static ggml_tensor * byt5_gelu(ggml_context * g, ggml_tensor * x) {
+    // Preserve the F32 tanh GELU instead of the CPU GELU lookup's F16 index.
+    ggml_tensor * cube = ggml_mul(g, ggml_sqr(g, x), x);
+    ggml_tensor * argument = ggml_add(g, x, ggml_scale(g, cube, 0.044715f));
+    ggml_tensor * factor = ggml_tanh(g, ggml_scale(g, argument, 0.7978845608028654f));
+    return ggml_mul(g, x, ggml_scale_bias(g, factor, 0.5f, 0.5f));
+}
+
 // ── Init ──
 
-pix2struct_context * pix2struct_init(const char * model_path, int n_threads) {
+static pix2struct_context * init_seq2seq(const char * model_path, int n_threads, bool byt5) {
     if (!model_path) return nullptr;
 
     gguf_context * meta = core_gguf::open_metadata(model_path);
@@ -183,23 +203,40 @@ pix2struct_context * pix2struct_init(const char * model_path, int n_threads) {
     ctx->backend = nullptr;
     ctx->enc_sched = nullptr;
     ctx->backend_cpu = nullptr;
+    ctx->byt5 = byt5;
+    const std::string prefix = byt5 ? "byt5." : "pix2struct.";
+    auto parameter = [&](const char * name, uint32_t fallback) {
+        return (int)core_gguf::kv_u32(meta, (prefix + name).c_str(), byt5 ? 0 : fallback);
+    };
 
-    ctx->enc_layers = (int)core_gguf::kv_u32(meta, "pix2struct.enc_layers", 12);
-    ctx->dec_layers = (int)core_gguf::kv_u32(meta, "pix2struct.dec_layers", 12);
-    ctx->hidden = (int)core_gguf::kv_u32(meta, "pix2struct.hidden_size", 768);
-    ctx->n_heads = (int)core_gguf::kv_u32(meta, "pix2struct.n_heads", 12);
-    ctx->d_kv = (int)core_gguf::kv_u32(meta, "pix2struct.d_kv", 64);
-    ctx->d_ff = (int)core_gguf::kv_u32(meta, "pix2struct.d_ff", 2048);
-    ctx->vocab_size = (int)core_gguf::kv_u32(meta, "pix2struct.vocab_size", 50244);
-    ctx->patch_size = (int)core_gguf::kv_u32(meta, "pix2struct.patch_size", 16);
-    ctx->max_patches = (int)core_gguf::kv_u32(meta, "pix2struct.max_patches", 2048);
-    ctx->rel_buckets = (int)core_gguf::kv_u32(meta, "pix2struct.rel_attn_buckets", 32);
-    ctx->rel_max_dist = (int)core_gguf::kv_u32(meta, "pix2struct.rel_attn_max_dist", 128);
-    ctx->eos_id = (int)core_gguf::kv_u32(meta, "tokenizer.eos_token_id", 1);
+    ctx->enc_layers = parameter("enc_layers", 12);
+    ctx->dec_layers = parameter("dec_layers", 12);
+    ctx->hidden = parameter("hidden_size", 768);
+    ctx->n_heads = parameter("n_heads", 12);
+    ctx->d_kv = parameter("d_kv", 64);
+    ctx->d_ff = parameter("d_ff", 2048);
+    ctx->vocab_size = parameter("vocab_size", 50244);
+    ctx->patch_size = parameter("patch_size", 16);
+    ctx->max_patches = parameter("max_patches", 2048);
+    ctx->rel_buckets = parameter("rel_attn_buckets", 32);
+    ctx->rel_max_dist = parameter("rel_attn_max_dist", 128);
+    ctx->eos_id = (int)core_gguf::kv_u32(meta, byt5 ? "tokenizer.ggml.eos_token_id" : "tokenizer.eos_token_id", 1);
     ctx->vocab = core_gguf::kv_str_array(meta, "tokenizer.tokens");
-    ctx->pad_id = (int)core_gguf::kv_u32(meta, "tokenizer.pad_token_id", 0);
-    ctx->rms_eps = 1e-6f;
+    ctx->pad_id = (int)core_gguf::kv_u32(meta, byt5 ? "tokenizer.ggml.padding_token_id" : "tokenizer.pad_token_id", 0);
+    ctx->rms_eps = byt5 ? core_gguf::kv_f32(meta, "byt5.layer_norm_epsilon", 0.0f) : 1e-6f;
+    const bool valid_bytes =
+        !byt5 || (ctx->eos_id == 1 && ctx->pad_id == 0 && ctx->rms_eps == 1e-6f &&
+                  core_gguf::kv_u32(meta, "byt5.decoder_start_token_id", 1) == 0 &&
+                  core_gguf::kv_u32(meta, "byt5.byte_offset", 0) == 3 && ctx->enc_layers > 0 && ctx->enc_layers <= 64 &&
+                  ctx->dec_layers > 0 && ctx->dec_layers <= 64 && ctx->hidden > 0 && ctx->hidden <= 4096 &&
+                  ctx->n_heads > 0 && ctx->n_heads <= 32 && ctx->d_kv > 0 && ctx->d_kv <= 128 && ctx->d_ff > 0 &&
+                  ctx->d_ff <= 32768 && ctx->vocab_size >= 259 && ctx->vocab_size <= 4096 && ctx->rel_buckets >= 4 &&
+                  ctx->rel_buckets <= 256 && ctx->rel_buckets % 4 == 0 && ctx->rel_max_dist > ctx->rel_buckets / 2);
     core_gguf::free_metadata(meta);
+    if (!valid_bytes) {
+        delete ctx;
+        return nullptr;
+    }
 
     // Keep backend alive for ggml graph compute.
     // Ignored-n_threads bug class (O13b family): this engine is CPU-only —
@@ -240,7 +277,7 @@ pix2struct_context * pix2struct_init(const char * model_path, int n_threads) {
     }
     if (ggml_backend_is_cpu(ctx->backend)) ggml_backend_cpu_set_n_threads(ctx->backend, std::max(1, n_threads));
     ctx->n_threads = std::max(1, n_threads);
-    if (!core_gguf::load_weights(model_path, ctx->backend, "pix2struct", ctx->wl)) {
+    if (!core_gguf::load_weights(model_path, ctx->backend, byt5 ? "byt5" : "pix2struct", ctx->wl)) {
         ggml_backend_free(ctx->backend);
         delete ctx;
         return nullptr;
@@ -252,6 +289,11 @@ pix2struct_context * pix2struct_init(const char * model_path, int n_threads) {
     ctx->patch_proj_b = g("enc_emb.patch_proj.bias");
     ctx->row_emb = g("enc_emb.row_emb.weight");
     ctx->col_emb = g("enc_emb.col_emb.weight");
+    ctx->enc_tok_emb = g("enc_emb.weight");
+    if (byt5) {
+        ctx->enc_rel_bias = g("enc.0.attention.relative_position_embedding.weight");
+        if (!ctx->enc_rel_bias) ctx->enc_rel_bias = g("enc.0.attention.rel_bias.weight");
+    }
 
     ctx->enc.resize(ctx->enc_layers);
     for (int i = 0; i < ctx->enc_layers; i++) {
@@ -283,21 +325,57 @@ pix2struct_context * pix2struct_init(const char * model_path, int n_threads) {
             snprintf(pfx, sizeof(pfx), "dec.%d.%s", i, s);
             return g(pfx);
         };
+        auto k_byt5 = [&](const char * current, const char * legacy) {
+            ggml_tensor * tensor = byt5 ? k(current) : nullptr;
+            return tensor ? tensor : k(legacy);
+        };
         ctx->dec[i].sa_norm = k("sa_ln.weight");
         ctx->dec[i].sa_q = k("sattn.query.weight");
         ctx->dec[i].sa_k = k("sattn.key.weight");
         ctx->dec[i].sa_v = k("sattn.value.weight");
         ctx->dec[i].sa_o = k("sattn.output.weight");
-        ctx->dec[i].sa_rel_bias = k("sattn.rel_bias.weight");
+        ctx->dec[i].sa_rel_bias = k_byt5("sattn.relative_position_embedding.weight", "sattn.rel_bias.weight");
         ctx->dec[i].ca_norm = k("xa_ln.weight");
         ctx->dec[i].ca_q = k("xattn.query.weight");
         ctx->dec[i].ca_k = k("xattn.key.weight");
         ctx->dec[i].ca_v = k("xattn.value.weight");
         ctx->dec[i].ca_o = k("xattn.output.weight");
         ctx->dec[i].ffn_norm = k("ffn_ln.weight");
-        ctx->dec[i].wi_0 = k("mlp.dense.wi_0.weight");
-        ctx->dec[i].wi_1 = k("mlp.dense.wi_1.weight");
-        ctx->dec[i].wo = k("mlp.dense.wo.weight");
+        ctx->dec[i].wi_0 = k_byt5("mlp.wi_0.weight", "mlp.dense.wi_0.weight");
+        ctx->dec[i].wi_1 = k_byt5("mlp.wi_1.weight", "mlp.dense.wi_1.weight");
+        ctx->dec[i].wo = k_byt5("mlp.wo.weight", "mlp.dense.wo.weight");
+    }
+
+    if (byt5) {
+        const int H = ctx->hidden;
+        const int A = ctx->n_heads * ctx->d_kv;
+        const int F = ctx->d_ff;
+        auto shape = [](const ggml_tensor * tensor, int cols, int rows = 1) {
+            return tensor && tensor->ne[0] == cols && tensor->ne[1] == rows && tensor->ne[2] == 1 && tensor->ne[3] == 1;
+        };
+        auto attention = [&](ggml_tensor * q, ggml_tensor * k, ggml_tensor * v, ggml_tensor * o) {
+            return shape(q, H, A) && shape(k, H, A) && shape(v, H, A) && shape(o, A, H);
+        };
+        auto ffn = [&](ggml_tensor * gate, ggml_tensor * up, ggml_tensor * down) {
+            return shape(gate, H, F) && shape(up, H, F) && shape(down, F, H);
+        };
+        bool valid = shape(ctx->enc_tok_emb, H, ctx->vocab_size) && shape(ctx->tok_emb, H, ctx->vocab_size) &&
+                     shape(ctx->lm_head, H, ctx->vocab_size) && shape(ctx->enc_final_norm, H) &&
+                     shape(ctx->final_norm, H) && shape(ctx->enc_rel_bias, ctx->n_heads, ctx->rel_buckets) &&
+                     shape(ctx->dec[0].sa_rel_bias, ctx->n_heads, ctx->rel_buckets);
+        for (const auto & l : ctx->enc) {
+            valid = valid && shape(l.pre_attn_norm, H) && shape(l.pre_mlp_norm, H) &&
+                    attention(l.q_w, l.k_w, l.v_w, l.o_w) && ffn(l.wi_0, l.wi_1, l.wo);
+        }
+        for (const auto & l : ctx->dec) {
+            valid = valid && shape(l.sa_norm, H) && shape(l.ca_norm, H) && shape(l.ffn_norm, H) &&
+                    attention(l.sa_q, l.sa_k, l.sa_v, l.sa_o) && attention(l.ca_q, l.ca_k, l.ca_v, l.ca_o) &&
+                    ffn(l.wi_0, l.wi_1, l.wo);
+        }
+        if (!valid) {
+            pix2struct_free(ctx);
+            return nullptr;
+        }
     }
 
     ctx->enc_cache_n = 0;
@@ -306,7 +384,7 @@ pix2struct_context * pix2struct_init(const char * model_path, int n_threads) {
     // Create encoder scheduler (reusable across calls). sched_new asserts the
     // LAST backend is CPU, so a GPU primary gets a CPU fallback appended.
     {
-        int max_nodes = ctx->enc_layers * 40 + 64;
+        int max_nodes = ctx->enc_layers * (byt5 ? 64 : 40) + 80;
         ctx->backend_cpu = ggml_backend_is_cpu(ctx->backend) ? nullptr : ggml_backend_cpu_init();
         if (ctx->backend_cpu) ggml_backend_cpu_set_n_threads(ctx->backend_cpu, std::max(1, n_threads));
         ggml_backend_t backends[2] = { ctx->backend, ctx->backend_cpu };
@@ -318,11 +396,21 @@ pix2struct_context * pix2struct_init(const char * model_path, int n_threads) {
     return ctx;
 }
 
+pix2struct_context * pix2struct_init(const char * model_path, int n_threads) {
+    return init_seq2seq(model_path, n_threads, false);
+}
+
+pix2struct_context * byt5_init(const char * model_path, int n_threads) {
+    return init_seq2seq(model_path, n_threads, true);
+}
+
 void pix2struct_free(pix2struct_context * ctx) {
     if (!ctx) return;
     if (ctx->dg.galloc) ggml_gallocr_free(ctx->dg.galloc);
     if (ctx->dg.kv_buf) ggml_backend_buffer_free(ctx->dg.kv_buf);
     if (ctx->dg.kv_ctx) ggml_free(ctx->dg.kv_ctx);
+    if (ctx->byt5_device.buffer) ggml_backend_buffer_free(ctx->byt5_device.buffer);
+    if (ctx->byt5_device.context) ggml_free(ctx->byt5_device.context);
     if (ctx->enc_sched) ggml_backend_sched_free(ctx->enc_sched);
     core_gguf::free_weights(ctx->wl);
     if (ctx->backend) ggml_backend_free(ctx->backend);
@@ -332,22 +420,54 @@ void pix2struct_free(pix2struct_context * ctx) {
 
 // ── Phase 1: Encoder as ggml graph ──
 
-const float * pix2struct_encode_patches(pix2struct_context * ctx, const float * patches, int n_patches, int * out_dim) {
-    if (!ctx || !patches || n_patches <= 0) return nullptr;
+static ggml_tensor * relative_rows(ggml_context * g, ggml_tensor * table, ggml_tensor * buckets, int keys, int queries,
+                                   int heads) {
+    ggml_tensor * rows = ggml_get_rows(g, table, buckets);
+    return ggml_cont(g, ggml_permute(g, ggml_reshape_3d(g, rows, heads, keys, queries), 2, 0, 1, 3));
+}
 
+static bool store_byt5_encoder(pix2struct_context * ctx, ggml_tensor * encoded) {
+    auto & state = ctx->byt5_device;
+    if (!state.encoder || state.encoder->ne[1] != encoded->ne[1]) {
+        if (state.buffer) ggml_backend_buffer_free(state.buffer);
+        if (state.context) ggml_free(state.context);
+        state = {};
+        state.context = ggml_init({ ggml_tensor_overhead() + 256, nullptr, true });
+        if (!state.context) return false;
+        state.encoder = ggml_new_tensor_2d(state.context, GGML_TYPE_F32, encoded->ne[0], encoded->ne[1]);
+        state.buffer = ggml_backend_alloc_ctx_tensors(state.context, ctx->backend);
+        if (!state.buffer) {
+            ggml_free(state.context);
+            state = {};
+            return false;
+        }
+    }
+    ggml_backend_tensor_copy(encoded, state.encoder);
+    return true;
+}
+
+static bool encode_seq2seq(pix2struct_context * ctx, const float * patches, const int32_t * tokens, int n_patches,
+                           bool readback) {
+    ctx->enc_cache_n = 0;
+    ctx->byt5_device.cross_ready = false;
     const int H = ctx->hidden;
     const int patch_dim = ctx->patch_size * ctx->patch_size * 3; // 768
     const int n_heads = ctx->n_heads;
     const int hd = ctx->d_kv; // 64
-    const int d_ff = ctx->d_ff;
     const float eps = ctx->rms_eps;
 
-    // Step 1: Prepare pixel data + position embeddings on CPU
-    // Extract pixels into contiguous [patch_dim, n_patches] matrix
-    // Gather row/col embeddings into [H, n_patches] matrix
-    std::vector<float> pixels_flat(patch_dim * n_patches);
-    std::vector<float> pos_emb(H * n_patches);
-    {
+    std::vector<float> pixels_flat, pos_emb;
+    std::vector<int32_t> buckets;
+    if (tokens) {
+        buckets.resize(n_patches * n_patches);
+        for (int q = 0; q < n_patches; ++q) {
+            for (int k = 0; k < n_patches; ++k) {
+                buckets[q * n_patches + k] = t5_relative_bucket(k - q, true, ctx->rel_buckets, ctx->rel_max_dist);
+            }
+        }
+    } else {
+        pixels_flat.resize(patch_dim * n_patches);
+        pos_emb.resize(H * n_patches);
         const float * row_w = ctx->dc.get(ctx->row_emb);
         const float * col_w = ctx->dc.get(ctx->col_emb);
 
@@ -367,26 +487,30 @@ const float * pix2struct_encode_patches(pix2struct_context * ctx, const float * 
     }
 
     // Step 2: Build ggml graph: patch_proj + pos_emb + 12 encoder layers
-    int max_nodes = ctx->enc_layers * 40 + 80;
+    int max_nodes = ctx->enc_layers * (tokens ? 64 : 40) + 80;
     size_t meta_sz = ggml_tensor_overhead() * (max_nodes + 64) + ggml_graph_overhead_custom(max_nodes, false);
     std::vector<uint8_t> meta_buf(meta_sz);
     ggml_init_params ip = { meta_sz, meta_buf.data(), true };
     ggml_context * gc = ggml_init(ip);
 
-    // Patch projection: pixels [patch_dim, n_patches] @ proj_w → [H, n_patches]
-    ggml_tensor * px_inp = ggml_new_tensor_2d(gc, GGML_TYPE_F32, patch_dim, n_patches);
-    ggml_set_name(px_inp, "pixels");
-    ggml_set_input(px_inp);
-
-    ggml_tensor * x = ggml_mul_mat(gc, ctx->patch_proj_w, px_inp);
-    if (ctx->patch_proj_b) x = ggml_add(gc, x, cast_f32(gc, ctx->patch_proj_b));
-
-    // Add position embeddings (pre-gathered row+col on CPU)
-    ggml_tensor * pe_inp = ggml_new_tensor_2d(gc, GGML_TYPE_F32, H, n_patches);
-    ggml_set_name(pe_inp, "pos_emb");
-    ggml_set_input(pe_inp);
-    x = ggml_add(gc, x, pe_inp);
-    // This is computed from pixels and positions. Only those leaves are inputs.
+    ggml_tensor * x = nullptr;
+    ggml_tensor * primary = nullptr;
+    ggml_tensor * position = nullptr;
+    ggml_tensor * bias = nullptr;
+    if (tokens) {
+        primary = ggml_new_tensor_1d(gc, GGML_TYPE_I32, n_patches);
+        position = ggml_new_tensor_1d(gc, GGML_TYPE_I32, n_patches * n_patches);
+        x = ggml_get_rows(gc, ctx->enc_tok_emb, primary);
+        bias = relative_rows(gc, ctx->enc_rel_bias, position, n_patches, n_patches, n_heads);
+    } else {
+        primary = ggml_new_tensor_2d(gc, GGML_TYPE_F32, patch_dim, n_patches);
+        x = ggml_mul_mat(gc, ctx->patch_proj_w, primary);
+        if (ctx->patch_proj_b) x = ggml_add(gc, x, cast_f32(gc, ctx->patch_proj_b));
+        position = ggml_new_tensor_2d(gc, GGML_TYPE_F32, H, n_patches);
+        x = ggml_add(gc, x, position);
+    }
+    ggml_set_input(primary);
+    ggml_set_input(position);
     ggml_set_name(x, "enc_input");
 
     for (int li = 0; li < ctx->enc_layers; li++) {
@@ -408,12 +532,20 @@ const float * pix2struct_encode_patches(pix2struct_context * ctx, const float * 
         V = ggml_reshape_3d(gc, V, hd, n_heads, n_patches);
         Q = ggml_permute(gc, Q, 0, 2, 1, 3);
         K = ggml_permute(gc, K, 0, 2, 1, 3);
-        V = ggml_permute(gc, V, 0, 2, 1, 3);
-
-        // Flash attention: T5 encoder uses scale=1.0 (no 1/sqrt(d) scaling)
-        // No causal mask, no relative bias in encoder
-        ggml_tensor * attn = ggml_flash_attn_ext(gc, Q, K, V, nullptr, 1.0f, 0.0f, 0.0f);
-        attn = ggml_reshape_2d(gc, attn, H, n_patches);
+        ggml_tensor * attn = nullptr;
+        if (tokens) {
+            ggml_tensor * scores = ggml_mul_mat(gc, ggml_cont(gc, K), ggml_cont(gc, Q));
+            ggml_tensor * probs = ggml_soft_max(gc, ggml_add(gc, scores, bias));
+            ggml_tensor * values = ggml_cont(gc, ggml_permute(gc, V, 1, 2, 0, 3));
+            attn = ggml_mul_mat(gc, values, probs);
+            attn = ggml_cont(gc, ggml_permute(gc, attn, 0, 2, 1, 3));
+            attn = ggml_reshape_2d(gc, attn, hd * n_heads, n_patches);
+        } else {
+            V = ggml_permute(gc, V, 0, 2, 1, 3);
+            // Pix2Struct uses no relative bias in the image encoder.
+            attn = ggml_flash_attn_ext(gc, Q, K, V, nullptr, 1.0f, 0.0f, 0.0f);
+            attn = ggml_reshape_2d(gc, attn, H, n_patches);
+        }
 
         // Output projection + residual
         ggml_tensor * attn_proj = ggml_mul_mat(gc, L.o_w, attn);
@@ -426,7 +558,7 @@ const float * pix2struct_encode_patches(pix2struct_context * ctx, const float * 
 
         // GeGLU FFN: gate = GELU(x @ wi_0), up = x @ wi_1, out = (gate * up) @ wo
         ggml_tensor * gate = ggml_mul_mat(gc, L.wi_0, normed);
-        gate = ggml_gelu(gc, gate);
+        gate = tokens ? byt5_gelu(gc, gate) : ggml_gelu(gc, gate);
         ggml_tensor * up = ggml_mul_mat(gc, L.wi_1, normed);
         ggml_tensor * ffn_hidden = ggml_mul(gc, gate, up);
         ggml_tensor * ffn_out = ggml_mul_mat(gc, L.wo, ffn_hidden);
@@ -451,26 +583,71 @@ const float * pix2struct_encode_patches(pix2struct_context * ctx, const float * 
     if (!ggml_backend_sched_alloc_graph(ctx->enc_sched, gf)) {
         fprintf(stderr, "pix2struct: encoder graph alloc failed\n");
         ggml_free(gc);
-        return nullptr;
+        return false;
     }
 
-    // Feed pixel data and position embeddings
-    ggml_tensor * px_t = ggml_graph_get_tensor(gf, "pixels");
-    ggml_backend_tensor_set(px_t, pixels_flat.data(), 0, patch_dim * n_patches * sizeof(float));
-    ggml_tensor * pe_t = ggml_graph_get_tensor(gf, "pos_emb");
-    ggml_backend_tensor_set(pe_t, pos_emb.data(), 0, H * n_patches * sizeof(float));
+    if (tokens) {
+        ggml_backend_tensor_set(primary, tokens, 0, n_patches * sizeof(int32_t));
+        ggml_backend_tensor_set(position, buckets.data(), 0, buckets.size() * sizeof(int32_t));
+    } else {
+        ggml_backend_tensor_set(primary, pixels_flat.data(), 0, pixels_flat.size() * sizeof(float));
+        ggml_backend_tensor_set(position, pos_emb.data(), 0, pos_emb.size() * sizeof(float));
+    }
 
-    ggml_backend_sched_graph_compute(ctx->enc_sched, gf);
+    if (ggml_backend_sched_graph_compute(ctx->enc_sched, gf) != GGML_STATUS_SUCCESS) {
+        ggml_free(gc);
+        return false;
+    }
 
     // Read output
-    ctx->enc_cache.resize(n_patches * H);
     ggml_tensor * out_t = ggml_graph_get_tensor(gf, "enc_output");
-    ggml_backend_tensor_get(out_t, ctx->enc_cache.data(), 0, n_patches * H * sizeof(float));
+    if (tokens && !store_byt5_encoder(ctx, out_t)) {
+        ggml_free(gc);
+        return false;
+    }
+    if (readback) {
+        ctx->enc_cache.resize(n_patches * H);
+        ggml_backend_tensor_get(out_t, ctx->enc_cache.data(), 0, n_patches * H * sizeof(float));
+    }
     ctx->enc_cache_n = n_patches;
 
     ggml_free(gc);
 
-    if (out_dim) *out_dim = H;
+    return true;
+}
+
+const float * pix2struct_encode_patches(pix2struct_context * ctx, const float * patches, int n_patches, int * out_dim) {
+    if (!ctx || ctx->byt5 || !patches || n_patches <= 0) return nullptr;
+    if (!encode_seq2seq(ctx, patches, nullptr, n_patches, true)) return nullptr;
+    if (out_dim) *out_dim = ctx->hidden;
+    return ctx->enc_cache.data();
+}
+
+int byt5_tokenize_utf8(const char * text, int size, int32_t * ids) {
+    if (!text || !ids || size < 0 || size >= 512) return -1;
+    for (int i = 0; i < size; ++i) ids[i] = (uint8_t)text[i] + 3;
+    ids[size] = 1;
+    return size + 1;
+}
+
+static bool encode_byt5_utf8(pix2struct_context * ctx, const char * text, int size, bool readback) {
+    if (!ctx || !ctx->byt5) return false;
+    int32_t ids[512];
+    const int count = byt5_tokenize_utf8(text, size, ids);
+    if (count < 0) {
+        ctx->enc_cache_n = 0;
+        return false;
+    }
+    return encode_seq2seq(ctx, nullptr, ids, count, readback);
+}
+
+int byt5_prepare_utf8(pix2struct_context * ctx, const char * text, int size) {
+    return encode_byt5_utf8(ctx, text, size, false) ? 0 : -1;
+}
+
+const float * byt5_encode_utf8(pix2struct_context * ctx, const char * text, int size, int * out_dim) {
+    if (!encode_byt5_utf8(ctx, text, size, true)) return nullptr;
+    if (out_dim) *out_dim = ctx->hidden;
     return ctx->enc_cache.data();
 }
 
@@ -764,23 +941,23 @@ static void decoder_step_cached(pix2struct_context * ctx, int step, int tok_id, 
 // single-backend by construction — weights, KV, and compute all sit on
 // ctx->backend — so no sched and no split_graph per token).
 //
-// The T5 relative-position bias depends on the step, so it enters as a
-// per-step input tensor [n_kv, 1, n_heads] filled host-side from the same
-// t5_relative_bucket the scalar path uses. n_kv == step+1 exactly (the KV
-// read view never exposes future slots), so no causal mask is needed.
+// The T5 relative-position bias depends on the step. Pix2Struct fills
+// [n_kv, 1, n_heads] on the host. ByT5 fills integer bucket IDs and gathers
+// the learned bias on the backend. n_kv == step + 1, so the KV read view
+// never exposes future slots and needs no separate causal mask.
 // T5 attention is unscaled (scale = 1.0) in both attentions, matching the
 // scalar path.
 //
-// Default stays the scalar loop until the A/B wins speed AND quality
-// (decoded-output identity gate). GPU decode additionally requires the
-// weights on the GPU backend, i.e. CRISPEMBED_PIX2STRUCT_ENC_GPU=1.
+// Pix2Struct keeps its backend-dependent preference. ByT5 always takes this
+// graph route. GPU decode requires weights on the GPU backend.
 
 struct dec_step_graph {
     ggml_cgraph * gf = nullptr;
     ggml_context * gctx = nullptr;
     ggml_tensor * tok_in = nullptr;  // I32 [1]
-    ggml_tensor * bias_in = nullptr; // F32 [n_kv, 1, n_heads]
+    ggml_tensor * bias_in = nullptr; // I32 buckets for ByT5, F32 bias for Pix2Struct
     ggml_tensor * logits = nullptr;  // F32 [vocab]
+    ggml_tensor * token_out = nullptr;
 };
 
 static dec_step_graph build_dec_step_graph(pix2struct_context * ctx, int step) {
@@ -810,9 +987,11 @@ static dec_step_graph build_dec_step_graph(pix2struct_context * ctx, int step) {
     ggml_set_name(sg.tok_in, "tok");
     ggml_set_input(sg.tok_in);
 
-    sg.bias_in = ggml_new_tensor_3d(g, GGML_TYPE_F32, n_kv, 1, nh);
+    sg.bias_in =
+        ctx->byt5 ? ggml_new_tensor_1d(g, GGML_TYPE_I32, n_kv) : ggml_new_tensor_3d(g, GGML_TYPE_F32, n_kv, 1, nh);
     ggml_set_name(sg.bias_in, "sa_bias");
     ggml_set_input(sg.bias_in);
+    ggml_tensor * bias = ctx->byt5 ? relative_rows(g, ctx->dec[0].sa_rel_bias, sg.bias_in, n_kv, 1, nh) : sg.bias_in;
 
     // Token embedding (get_rows dequantizes the selected row to F32)
     ggml_tensor * x = ggml_get_rows(g, ctx->tok_emb, sg.tok_in); // [H, 1]
@@ -853,7 +1032,7 @@ static dec_step_graph build_dec_step_graph(pix2struct_context * ctx, int step) {
 
         ggml_tensor * Kv = ggml_view_2d(g, dg.k, qkv_dim, n_kv, dg.k->nb[1], (size_t)li * dg.k->nb[2]);
         ggml_tensor * Vv = ggml_view_2d(g, dg.v, qkv_dim, n_kv, dg.v->nb[1], (size_t)li * dg.v->nb[2]);
-        ggml_tensor * attn = attn_1q(q, Kv, Vv, n_kv, sg.bias_in);
+        ggml_tensor * attn = attn_1q(q, Kv, Vv, n_kv, bias);
         x = ggml_add(g, x, ggml_mul_mat(g, L.sa_o, attn));
 
         // ── Cross-attention (pre-computed device K/V) ──
@@ -867,7 +1046,8 @@ static dec_step_graph build_dec_step_graph(pix2struct_context * ctx, int step) {
         // ── GeGLU FFN (ggml_gelu is the tanh approximation, matching the
         //    scalar path's formula) ──
         normed = rmsnorm(x, L.ffn_norm);
-        ggml_tensor * gate = ggml_gelu(g, ggml_mul_mat(g, L.wi_0, normed));
+        ggml_tensor * gate = ggml_mul_mat(g, L.wi_0, normed);
+        gate = ctx->byt5 ? byt5_gelu(g, gate) : ggml_gelu(g, gate);
         ggml_tensor * up = ggml_mul_mat(g, L.wi_1, normed);
         x = ggml_add(g, x, ggml_mul_mat(g, L.wo, ggml_mul(g, gate, up)));
     }
@@ -877,13 +1057,46 @@ static dec_step_graph build_dec_step_graph(pix2struct_context * ctx, int step) {
     sg.logits = ggml_mul_mat(g, ctx->lm_head, x); // [vocab, 1]
     ggml_set_name(sg.logits, "logits");
     ggml_set_output(sg.logits);
-    ggml_build_forward_expand(sg.gf, sg.logits);
+    if (ctx->byt5) {
+        sg.token_out = ggml_argmax(g, sg.logits);
+        ggml_set_output(sg.token_out);
+        ggml_build_forward_expand(sg.gf, sg.token_out);
+    } else {
+        ggml_build_forward_expand(sg.gf, sg.logits);
+    }
     return sg;
 }
 
-// Allocate device KV, upload cross K/V (after precompute_cross_kv), reserve
-// the gallocr at max shapes. Returns false on any failure (caller falls back
-// to the scalar path).
+static bool populate_byt5_cross_kv(pix2struct_context * ctx) {
+    auto & state = ctx->byt5_device;
+    if (state.cross_ready) return true;
+    if (!state.encoder) return false;
+    auto & dg = ctx->dg;
+    const int nodes = 12 * ctx->dec_layers + 16;
+    const size_t size = ggml_tensor_overhead() * (nodes + 16) + ggml_graph_overhead_custom(nodes, false);
+    ggml_context * g = ggml_init({ size, nullptr, true });
+    if (!g) return false;
+    ggml_cgraph * graph = ggml_new_graph_custom(g, nodes, false);
+    const int inner = ctx->n_heads * ctx->d_kv;
+    for (int i = 0; i < ctx->dec_layers; ++i) {
+        const auto & layer = ctx->dec[i];
+        ggml_tensor * k = ggml_mul_mat(g, layer.ca_k, state.encoder);
+        ggml_tensor * v = ggml_mul_mat(g, layer.ca_v, state.encoder);
+        ggml_tensor * key = ggml_view_2d(g, dg.ck, inner, dg.n_enc, dg.ck->nb[1], (size_t)i * dg.ck->nb[2]);
+        ggml_tensor * value = ggml_view_2d(g, dg.cv, inner, dg.n_enc, dg.cv->nb[1], (size_t)i * dg.cv->nb[2]);
+        ggml_build_forward_expand(graph, ggml_cpy(g, k, key));
+        ggml_build_forward_expand(graph, ggml_cpy(g, v, value));
+    }
+    ggml_backend_sched_reset(ctx->enc_sched);
+    const bool success = ggml_backend_sched_alloc_graph(ctx->enc_sched, graph) &&
+                         ggml_backend_sched_graph_compute(ctx->enc_sched, graph) == GGML_STATUS_SUCCESS;
+    ggml_free(g);
+    state.cross_ready = success;
+    return success;
+}
+
+// Allocate device KV, populate cross K/V, and reserve the gallocr at max shapes.
+// Pix2Struct can use its scalar fallback. ByT5 sends preparation failures to the caller.
 static bool dec_ggml_prepare(pix2struct_context * ctx, int max_seq) {
     auto & dg = ctx->dg;
     const int qkv_dim = ctx->n_heads * ctx->d_kv;
@@ -898,6 +1111,7 @@ static bool dec_ggml_prepare(pix2struct_context * ctx, int max_seq) {
         dg.kv_buf = nullptr;
         dg.kv_ctx = nullptr;
         dg.ready = false;
+        ctx->byt5_device.cross_ready = false;
     }
 
     if (!dg.kv_buf) {
@@ -917,14 +1131,16 @@ static bool dec_ggml_prepare(pix2struct_context * ctx, int max_seq) {
         dg.max_seq = max_seq;
         dg.n_enc = n_enc;
     }
-    ggml_backend_buffer_clear(dg.kv_buf, 0);
-
-    // Upload the host cross K/V (already [n_enc, qkv_dim] row-major = the
-    // [qkv_dim, n_enc] ggml layout of one layer slice).
-    const size_t layer_bytes = (size_t)n_enc * qkv_dim * sizeof(float);
-    for (int li = 0; li < nl; li++) {
-        ggml_backend_tensor_set(dg.ck, ctx->cross_k_cache[li].data(), (size_t)li * dg.ck->nb[2], layer_bytes);
-        ggml_backend_tensor_set(dg.cv, ctx->cross_v_cache[li].data(), (size_t)li * dg.cv->nb[2], layer_bytes);
+    if (ctx->byt5) {
+        // Every self-attention slot is written before the current step uses it.
+        if (!populate_byt5_cross_kv(ctx)) return false;
+    } else {
+        ggml_backend_buffer_clear(dg.kv_buf, 0);
+        const size_t layer_bytes = (size_t)n_enc * qkv_dim * sizeof(float);
+        for (int li = 0; li < nl; li++) {
+            ggml_backend_tensor_set(dg.ck, ctx->cross_k_cache[li].data(), (size_t)li * dg.ck->nb[2], layer_bytes);
+            ggml_backend_tensor_set(dg.cv, ctx->cross_v_cache[li].data(), (size_t)li * dg.cv->nb[2], layer_bytes);
+        }
     }
 
     if (!dg.galloc) {
@@ -943,7 +1159,8 @@ static bool dec_ggml_prepare(pix2struct_context * ctx, int max_seq) {
     return true;
 }
 
-static bool decoder_step_ggml(pix2struct_context * ctx, int step, int tok_id, float * logits) {
+static bool decoder_step_ggml(pix2struct_context * ctx, int step, int tok_id, float * logits,
+                              int32_t * token_out = nullptr) {
     auto & dg = ctx->dg;
     const int nh = ctx->n_heads;
     const int n_kv = step + 1;
@@ -959,19 +1176,28 @@ static bool decoder_step_ggml(pix2struct_context * ctx, int step, int tok_id, fl
 
     // T5 relative bias for this step: bias[h][ki] over the [n_kv, 1, nh]
     // input; same bucket call as the scalar path (rel_pos = ki - q_pos <= 0).
-    const float * rel_bias_w = ctx->dc.get(ctx->dec[0].sa_rel_bias);
-    dg.bias_host.resize((size_t)n_kv * nh);
-    for (int ki = 0; ki < n_kv; ki++) {
-        const int bucket = t5_relative_bucket(ki - step, false, ctx->rel_buckets, ctx->rel_max_dist);
-        for (int h = 0; h < nh; h++) dg.bias_host[(size_t)h * n_kv + ki] = rel_bias_w[bucket * nh + h];
+    if (ctx->byt5) {
+        int32_t buckets[384];
+        for (int k = 0; k < n_kv; ++k) {
+            buckets[k] = t5_relative_bucket(k - step, false, ctx->rel_buckets, ctx->rel_max_dist);
+        }
+        ggml_backend_tensor_set(sg.bias_in, buckets, 0, (size_t)n_kv * sizeof(int32_t));
+    } else {
+        const float * rel_bias_w = ctx->dc.get(ctx->dec[0].sa_rel_bias);
+        dg.bias_host.resize((size_t)n_kv * nh);
+        for (int k = 0; k < n_kv; ++k) {
+            const int bucket = t5_relative_bucket(k - step, false, ctx->rel_buckets, ctx->rel_max_dist);
+            for (int h = 0; h < nh; ++h) dg.bias_host[(size_t)h * n_kv + k] = rel_bias_w[bucket * nh + h];
+        }
+        ggml_backend_tensor_set(sg.bias_in, dg.bias_host.data(), 0, (size_t)n_kv * nh * sizeof(float));
     }
-    ggml_backend_tensor_set(sg.bias_in, dg.bias_host.data(), 0, (size_t)n_kv * nh * sizeof(float));
 
     if (ggml_backend_graph_compute(ctx->backend, sg.gf) != GGML_STATUS_SUCCESS) {
         ggml_free(sg.gctx);
         return false;
     }
-    ggml_backend_tensor_get(sg.logits, logits, 0, (size_t)ctx->vocab_size * sizeof(float));
+    if (logits) ggml_backend_tensor_get(sg.logits, logits, 0, (size_t)ctx->vocab_size * sizeof(float));
+    if (token_out) ggml_backend_tensor_get(sg.token_out, token_out, 0, sizeof(int32_t));
     ggml_free(sg.gctx);
     return true;
 }
@@ -980,6 +1206,10 @@ static bool decoder_step_ggml(pix2struct_context * ctx, int step, int tok_id, fl
 
 int pix2struct_decode_step0(pix2struct_context * ctx, float * out_logits) {
     if (!ctx || ctx->enc_cache_n <= 0 || !out_logits) return -1;
+    if (ctx->byt5) {
+        const int32_t start = 0;
+        return byt5_decoder_logits(ctx, &start, 1, out_logits);
+    }
 
     // Pre-compute cross-attn K/V if not done
     if (ctx->cross_k_cache.empty()) precompute_cross_kv(ctx);
@@ -1006,11 +1236,32 @@ int pix2struct_decode_step0(pix2struct_context * ctx, float * out_logits) {
 
 // ── Greedy decode (incremental) ──
 
-static std::string greedy_decode(pix2struct_context * ctx, int max_tokens) {
-    if (!ctx || ctx->enc_cache_n <= 0) return "";
+static std::vector<int32_t> greedy_ids(pix2struct_context * ctx, int max_tokens) {
+    if (!ctx || ctx->enc_cache_n <= 0) return {};
     if (max_tokens <= 0) max_tokens = 256;
 
-    const int H = ctx->hidden;
+    if (ctx->byt5) {
+        const auto setup = std::chrono::steady_clock::now();
+        if (!dec_ggml_prepare(ctx, max_tokens)) return {};
+        const auto start = std::chrono::steady_clock::now();
+        ctx->byt5_device.cross_setup_ms = std::chrono::duration<double, std::milli>(start - setup).count();
+        ctx->byt5_device.first_step_ms = 0.0;
+        ctx->byt5_device.remaining_steps_ms = 0.0;
+        auto first_end = start;
+        std::vector<int32_t> ids{ 0 };
+        for (int step = 0; step < max_tokens; ++step) {
+            int32_t next = 0;
+            if (!decoder_step_ggml(ctx, step, ids.back(), nullptr, &next)) return {};
+            if (step == 0) first_end = std::chrono::steady_clock::now();
+            ids.push_back(next);
+            if (next == ctx->eos_id) break;
+        }
+        ctx->byt5_device.first_step_ms = std::chrono::duration<double, std::milli>(first_end - start).count();
+        ctx->byt5_device.remaining_steps_ms =
+            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - first_end).count();
+        return ids;
+    }
+
     const int qkv_dim = ctx->n_heads * ctx->d_kv;
 
     // Pre-compute cross-attn K/V (once per encoder call)
@@ -1086,6 +1337,48 @@ static std::string greedy_decode(pix2struct_context * ctx, int max_tokens) {
             break;
         }
     }
+    return generated;
+}
+
+int byt5_generate_ids(pix2struct_context * ctx, int max_tokens, int32_t * out) {
+    if (!ctx || !ctx->byt5 || !out || max_tokens < 1 || max_tokens > 383) return -1;
+    const auto ids = greedy_ids(ctx, max_tokens);
+    if (ids.empty()) return -1;
+    std::copy(ids.begin(), ids.end(), out);
+    return (int)ids.size();
+}
+
+int byt5_decoder_logits(pix2struct_context * ctx, const int32_t * ids, int count, float * out) {
+    if (!ctx || !ctx->byt5 || ctx->enc_cache_n <= 0 || !ids || !out || count < 1 || count > 383 || ids[0] != 0) {
+        return -1;
+    }
+    for (int i = 0; i < count; ++i) {
+        if (ids[i] < 0 || ids[i] >= ctx->vocab_size) return -1;
+    }
+    if (!dec_ggml_prepare(ctx, count)) return -1;
+    for (int step = 0; step < count; ++step) {
+        if (!decoder_step_ggml(ctx, step, ids[step], out + (size_t)step * ctx->vocab_size)) return -1;
+    }
+    return 0;
+}
+
+int byt5_vocabulary_size(const pix2struct_context * ctx) {
+    return ctx && ctx->byt5 ? ctx->vocab_size : 0;
+}
+
+const char * byt5_graph_backend(const pix2struct_context * ctx) {
+    return ctx && ctx->byt5 ? ggml_backend_name(ctx->backend) : nullptr;
+}
+
+void byt5_decode_timings(const pix2struct_context * ctx, double * out) {
+    if (!ctx || !ctx->byt5 || !out) return;
+    out[0] = ctx->byt5_device.cross_setup_ms;
+    out[1] = ctx->byt5_device.first_step_ms;
+    out[2] = ctx->byt5_device.remaining_steps_ms;
+}
+
+static std::string greedy_decode(pix2struct_context * ctx, int max_tokens) {
+    auto generated = greedy_ids(ctx, max_tokens);
 
     // Detokenize via the T5 sentencepiece pieces the converter has always
     // written to tokenizer.tokens — the engine just never read them (output
@@ -1200,7 +1493,7 @@ static std::vector<float> image_to_patches(const uint8_t * rgb, int W, int H, in
 
 const char * pix2struct_generate(pix2struct_context * ctx, const uint8_t * image, int width, int height,
                                  int max_tokens) {
-    if (!ctx || !image || width <= 0 || height <= 0) return nullptr;
+    if (!ctx || ctx->byt5 || !image || width <= 0 || height <= 0) return nullptr;
 
     const bool bench = ctx->bench;
     auto t_total = std::chrono::steady_clock::now();
