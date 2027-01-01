@@ -1,0 +1,100 @@
+{
+  "source": "https://zenodo.org/api/records/18138582/files/NoorGhateh_wordsxml.xml/content",
+  "source_sha256": "16b696705414824b230225d51b48b1e36fbbe7fcc9b7843150e65a3e41a5cadd",
+  "words": 313,
+  "omitted": {
+    "spelling_difference": 46,
+    "no_parsed_annotation": 6
+  },
+  "chunks": 10,
+  "chunk_size": 32,
+  "overlap": {
+    "excluded": 0,
+    "sentence": 0,
+    "phrase": 0
+  },
+  "models": {
+    "general": {
+      "sha256": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+      "all": {
+        "scored_words": 261,
+        "gold_split_words": 145,
+        "gold_components": 435,
+        "predicted_split_words": 77,
+        "predicted_components": 346,
+        "whole_boundary_correct": 168,
+        "whole_coarse_correct": 142,
+        "component_boundaries_correct": 250,
+        "component_coarse_correct": 224,
+        "component_boundary_f1": 0.6402048655569782,
+        "component_coarse_f1": 0.5736235595390525
+      },
+      "screened": {
+        "scored_words": 261,
+        "gold_split_words": 145,
+        "gold_components": 435,
+        "predicted_split_words": 77,
+        "predicted_components": 346,
+        "whole_boundary_correct": 168,
+        "whole_coarse_correct": 142,
+        "component_boundaries_correct": 250,
+        "component_coarse_correct": 224,
+        "component_boundary_f1": 0.6402048655569782,
+        "component_coarse_f1": 0.5736235595390525
+      }
+    },
+    "contextual": {
+      "sha256": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9",
+      "all": {
+        "scored_words": 261,
+        "gold_split_words": 145,
+        "gold_components": 435,
+        "predicted_split_words": 77,
+        "predicted_components": 346,
+        "whole_boundary_correct": 168,
+        "whole_coarse_correct": 147,
+        "component_boundaries_correct": 250,
+        "component_coarse_correct": 227,
+        "component_boundary_f1": 0.6402048655569782,
+        "component_coarse_f1": 0.5813060179257362
+      },
+      "screened": {
+        "scored_words": 261,
+        "gold_split_words": 145,
+        "gold_components": 435,
+        "predicted_split_words": 77,
+        "predicted_components": 346,
+        "whole_boundary_correct": 168,
+        "whole_coarse_correct": 147,
+        "component_boundaries_correct": 250,
+        "component_coarse_correct": 227,
+        "component_boundary_f1": 0.6402048655569782,
+        "component_coarse_f1": 0.5813060179257362
+      }
+    }
+  },
+  "folio_overlap": {
+    "witness": "0676IbnHasanMuhaqqiqHilli.SharaicIslam.Shia000057Vols-ara1",
+    "sha256": "58b34467a95d9eb52b810881615b8b043f402c0cf409b33429e9ac99172e5837",
+    "windows": {
+      "5": {
+        "windows": 309,
+        "matched": 51,
+        "covered_words": 103,
+        "unique": 50
+      },
+      "8": {
+        "windows": 306,
+        "matched": 21,
+        "covered_words": 56,
+        "unique": 21
+      },
+      "12": {
+        "windows": 302,
+        "matched": 9,
+        "covered_words": 20,
+        "unique": 9
+      }
+    }
+  }
+}
