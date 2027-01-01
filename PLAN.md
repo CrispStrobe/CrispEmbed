@@ -6713,3 +6713,9 @@ uses the same pre-write resolved-path/hardlink rejection. Five Q4M controls and
 four full-Q6 controls pass, including independent report-alias preservation
 cases for both importers. The Q4M header/type/transport controls remain unchanged;
 no model rerun, native build or production-runtime change is needed.
+
+## Georges personal pronouns and evaluation parity
+
+- Preserve the original clause boundaries in authored tests and send the same normalized contexts to Latin BERT as the live helper.
+- Check whether a personal pronoun unseen for the proposed sense is weak evidence when several competing readings also take personal pronouns. Retain the veto for ambiguous short phrases unless independent evidence supports a reading.
+- Recheck frozen dictionary citations, authored examples, passage suites and live helper predictions. Record both accuracy and abstentions.
