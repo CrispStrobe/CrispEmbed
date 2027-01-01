@@ -24,11 +24,16 @@ Options parse(int argc, char ** argv) {
         std::string option = argv[i];
         if (++i == argc) throw std::runtime_error("Missing option value");
         const std::string value = argv[i];
-        if (option == "--reference") result.reference = value;
-        else if (option == "--threads") result.threads = std::stoi(value);
-        else if (option == "--final-cosine") result.final_cosine = std::stof(value);
-        else if (option == "--max-logit-error") result.max_logit_error = std::stof(value);
-        else throw std::runtime_error("Unknown option " + option);
+        if (option == "--reference")
+            result.reference = value;
+        else if (option == "--threads")
+            result.threads = std::stoi(value);
+        else if (option == "--final-cosine")
+            result.final_cosine = std::stof(value);
+        else if (option == "--max-logit-error")
+            result.max_logit_error = std::stof(value);
+        else
+            throw std::runtime_error("Unknown option " + option);
     }
     if (result.threads < 1 || !(result.final_cosine > 0 && result.final_cosine <= 1) ||
         !(std::isfinite(result.max_logit_error) && result.max_logit_error > 0)) {
@@ -74,8 +79,8 @@ int run(int argc, char ** argv) {
         const auto id = line.substr(0, first);
         salamanca_canine::ids tokens;
         salamanca_canine::ids attention;
-        if (!salamanca_canine::encode(line.substr(first + 1, second - first - 1), line.substr(second + 1),
-                                     tokens, attention)) {
+        if (!salamanca_canine::encode(line.substr(first + 1, second - first - 1), line.substr(second + 1), tokens,
+                                      attention)) {
             throw std::runtime_error("Invalid tokenizer input " + id);
         }
         if (compare) {
@@ -97,8 +102,8 @@ int run(int argc, char ** argv) {
         if (compare && std::signbit(logit) != std::signbit(source_logits.first[pairs])) ++sign_mismatches;
         if (compare && join != (source_joins.first[pairs] == 1)) {
             ++mismatches;
-            std::fprintf(stderr, "CANINE decision mismatch %s, threshold margins native=%.9g source=%.9g\n",
-                         id.c_str(), probability - salamanca_canine::threshold,
+            std::fprintf(stderr, "CANINE decision mismatch %s, threshold margins native=%.9g source=%.9g\n", id.c_str(),
+                         probability - salamanca_canine::threshold,
                          salamanca_canine::probability(source_logits.first[pairs]) - salamanca_canine::threshold);
         }
         std::printf("%s\t%.9g\t%.9g\t%d\n", id.c_str(), double(logit), probability, int(join));
@@ -106,8 +111,8 @@ int run(int argc, char ** argv) {
     }
     if (pairs == 0) throw std::runtime_error("No input pairs");
     const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
-    std::fprintf(stderr, "CANINE pairs=%zu threads=%d seconds=%.5f pairs_per_second=%.4f\n",
-                 pairs, options.threads, seconds, pairs / seconds);
+    std::fprintf(stderr, "CANINE pairs=%zu threads=%d seconds=%.5f pairs_per_second=%.4f\n", pairs, options.threads,
+                 seconds, pairs / seconds);
     if (!compare) return 0;
     if (source_joins.second != pairs || source_logits.second != pairs ||
         source_ids.second != pairs * salamanca_canine::sequence ||
@@ -128,12 +133,13 @@ int run(int argc, char ** argv) {
     }
     const auto & logits = trace.at("logits");
     const auto final = reference.compare("logits", logits.data(), logits.size(), int(logits.size()));
-    const bool passed = final.cos_global > options.final_cosine && final.max_abs <= options.max_logit_error &&
-                        mismatches == 0;
-    std::fprintf(stderr, "CANINE parity stages=%zu minimum_stage_cosine=%.9g final_cosine=%.9g "
-                         "maximum_logit_error=%.9g sign_mismatches=%zu decision_mismatches=%zu %s\n",
-                 trace.size(), double(minimum_stage), double(final.cos_global), double(final.max_abs),
-                 sign_mismatches, mismatches, passed ? "PASS" : "FAIL");
+    const bool passed =
+        final.cos_global > options.final_cosine && final.max_abs <= options.max_logit_error && mismatches == 0;
+    std::fprintf(stderr,
+                 "CANINE parity stages=%zu minimum_stage_cosine=%.9g final_cosine=%.9g "
+                 "maximum_logit_error=%.9g sign_mismatches=%zu decision_mismatches=%zu %s\n",
+                 trace.size(), double(minimum_stage), double(final.cos_global), double(final.max_abs), sign_mismatches,
+                 mismatches, passed ? "PASS" : "FAIL");
     return passed ? 0 : 5;
 }
 } // namespace

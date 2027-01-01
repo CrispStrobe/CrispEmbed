@@ -31,5 +31,7 @@
     "f16.audit.json": "955617a132109ce09fb30f2703c2564810814b9b229a4e6ecc3480b1c9ed9be7",
     "q4_k.audit.json": "e341440952c7cf5258b26e0e02bb7ca5f0c6b078f0e6531e08f18ba911967ead",
     "q4_molecule11_q8.audit.json": "ed56891b6cb03bfb794e780ff64e158be3cb2e23410309abdbd2baf6017453e6"
-  }
+  },
+  "tested_implementation_commit": "57a5b93a20d9e565c7fd278612b0995891c55fe5",
+  "formatting_followup": "clang-format 18.1.8 changed only C++ formatting after the recorded native run"
 }

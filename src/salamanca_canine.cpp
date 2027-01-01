@@ -35,14 +35,14 @@ void require(bool condition, const char * message) {
 }
 
 bool valid_codepoint(int32_t cp) {
-    return cp > 0 && cp <= 0x10ffff && !(0xd800 <= cp && cp <= 0xdfff) &&
-           !(0xe000 <= cp && cp <= 0xe004) && cp != '\n' && cp != '\r' && cp != boundary;
+    return cp > 0 && cp <= 0x10ffff && !(0xd800 <= cp && cp <= 0xdfff) && !(0xe000 <= cp && cp <= 0xe004) &&
+           cp != '\n' && cp != '\r' && cp != boundary;
 }
 
 bool space(int32_t cp) {
-    return (0x09 <= cp && cp <= 0x0d) || (0x1c <= cp && cp <= 0x20) || cp == 0x85 || cp == 0xa0 ||
-           cp == 0x1680 || (0x2000 <= cp && cp <= 0x200a) || cp == 0x2028 || cp == 0x2029 ||
-           cp == 0x202f || cp == 0x205f || cp == 0x3000;
+    return (0x09 <= cp && cp <= 0x0d) || (0x1c <= cp && cp <= 0x20) || cp == 0x85 || cp == 0xa0 || cp == 0x1680 ||
+           (0x2000 <= cp && cp <= 0x200a) || cp == 0x2028 || cp == 0x2029 || cp == 0x202f || cp == 0x205f ||
+           cp == 0x3000;
 }
 
 bool codepoints(const std::string & text, std::vector<int32_t> & output) {
@@ -115,8 +115,7 @@ struct model {
         auto found = weights.tensors.find(name);
         if (found == weights.tensors.end()) throw std::runtime_error("Missing tensor " + name);
         auto * result = found->second;
-        if (result->ne[0] != columns || result->ne[1] != rows ||
-            result->ne[2] != 1 || result->ne[3] != 1 ||
+        if (result->ne[0] != columns || result->ne[1] != rows || result->ne[2] != 1 || result->ne[3] != 1 ||
             (rows == 1 && result->type != GGML_TYPE_F32)) {
             throw std::runtime_error("Unexpected shape or scalar precision for " + name);
         }
@@ -128,8 +127,8 @@ namespace {
 std::unique_ptr<Graph> build(model & loaded, bool capture) {
     auto graph = std::make_unique<Graph>();
     constexpr size_t capacity = 4096;
-    graph->context = ggml_init({ ggml_tensor_overhead() * capacity +
-                                ggml_graph_overhead_custom(capacity, false), nullptr, true });
+    graph->context =
+        ggml_init({ ggml_tensor_overhead() * capacity + ggml_graph_overhead_custom(capacity, false), nullptr, true });
     require(graph->context != nullptr, "Unable to allocate CANINE graph");
     auto * g = graph->context;
     graph->computation = ggml_new_graph_custom(g, capacity, false);
@@ -155,9 +154,7 @@ std::unique_ptr<Graph> build(model & loaded, bool capture) {
         return ggml_add(g, ggml_mul(g, normalized, loaded.weight(name + ".weight", hidden)),
                         loaded.weight(name + ".bias", hidden));
     };
-    auto view = [&](ggml_tensor * x, int length) {
-        return ggml_view_2d(g, x, hidden, length, x->nb[1], 0);
-    };
+    auto view = [&](ggml_tensor * x, int length) { return ggml_view_2d(g, x, hidden, length, x->nb[1], 0); };
     auto block = [&](ggml_tensor * x, ggml_tensor * mask, const std::string & name, bool cls_only) {
         const int count = int(x->ne[1]);
         auto * residual = cls_only ? view(x, 1) : x;
@@ -174,8 +171,8 @@ std::unique_ptr<Graph> build(model & loaded, bool capture) {
         } else {
             auto * qkv = linear(x, name + ".qkv", 3 * hidden);
             auto split = [&](int part) {
-                return head_view(ggml_view_2d(g, qkv, hidden, count, qkv->nb[1],
-                                             part * hidden * ggml_element_size(qkv)), count);
+                return head_view(
+                    ggml_view_2d(g, qkv, hidden, count, qkv->nb[1], part * hidden * ggml_element_size(qkv)), count);
             };
             q = split(0);
             k = split(1);
@@ -188,8 +185,7 @@ std::unique_ptr<Graph> build(model & loaded, bool capture) {
         auto * attended = ggml_mul_mat(g, v, ggml_soft_max(g, ggml_add(g, score, mask)));
         attended = ggml_cont(g, ggml_permute(g, attended, 0, 2, 1, 3));
         attended = ggml_reshape_2d(g, attended, hidden, residual->ne[1]);
-        auto * attn = norm(ggml_add(g, residual, linear(attended, name + ".attn_out", hidden)),
-                          name + ".attn_norm");
+        auto * attn = norm(ggml_add(g, residual, linear(attended, name + ".attn_out", hidden)), name + ".attn_norm");
         auto * ffn = ggml_gelu_erf(g, linear(attn, name + ".ffn_in", intermediate));
         return stage(name, norm(ggml_add(g, attn, linear(ffn, name + ".ffn_out", hidden)), name + ".ffn_norm"));
     };
@@ -210,8 +206,8 @@ std::unique_ptr<Graph> build(model & loaded, bool capture) {
     graph->upsample = input(GGML_TYPE_I32, sequence);
     graph->positions = input(GGML_TYPE_I32, sequence);
     auto * embedded = ggml_add(g, shards[0], loaded.weight("embedding.type", hidden));
-    embedded = ggml_add(g, embedded, ggml_get_rows(
-        g, loaded.weight("embedding.position", hidden, sequence), graph->positions));
+    embedded = ggml_add(g, embedded,
+                        ggml_get_rows(g, loaded.weight("embedding.position", hidden, sequence), graph->positions));
     embedded = stage("embedding", norm(embedded, "embedding.norm"));
     auto * initial = block(embedded, graph->char_mask, "initial", false);
 
@@ -266,7 +262,9 @@ model * load(const char * path, int threads) {
     }
 }
 
-void free(model * context) { delete context; }
+void free(model * context) {
+    delete context;
+}
 
 bool encode(const std::string & left, const std::string & right, ids & tokens, ids & attention) {
     std::vector<int32_t> a;
@@ -294,8 +292,10 @@ bool infer(model * context, const ids & tokens, const ids & attention, float & l
         require(count >= 5 && tokens[0] == cls && tokens[count - 1] == sep, "Invalid CANINE frame");
         int separators = 0;
         for (int i = 1; i < count - 1; ++i) {
-            if (tokens[i] == boundary) ++separators;
-            else require(valid_codepoint(tokens[i]), "Invalid CANINE codepoint");
+            if (tokens[i] == boundary)
+                ++separators;
+            else
+                require(valid_codepoint(tokens[i]), "Invalid CANINE codepoint");
         }
         require(separators == 1, "Invalid line boundary");
         auto & cached = trace ? context->diagnostic : context->production;
