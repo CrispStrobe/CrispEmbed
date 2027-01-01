@@ -296,3 +296,29 @@ The main sample uses the Biblical references from the three existing Clementine 
 | Additional nouns | 22 | 19 | 16 | 7 | 5 | 11 | 7 | 12 |
 
 On the 47 comparable main cases, aligned verses produced 15 correct first choices and the other-verse expectation was 15.744. On the 15 comparable additional cases both counts were 11. All three rankers agreed on ten main cases, only three of them correct. The results provide no support for using verse-level German similarity to automatically resolve the target occurrence. Future evaluations should test word or phrase alignment on passages with contrasting senses for the same lemma.
+
+## Word and phrase evidence
+
+Use [Folio's occurrence export](https://github.com/CrispStrobe/CrispFolio/blob/main/tool/GEORGES.md#align-individual-words-and-short-phrases) after generating the reciprocal verse export. Keep the two JSON files and source archives together.
+
+```sh
+python3 georges_word_links.py "$dir" "$archives/latVUC.zip" "$archives/parallel.json" "$e5" "$archives/word-links.json"
+python3 georges_word_links.py "$dir" "$archives/latVUC.zip" "$archives/parallel.json" "$e5" "$archives/word-links.json" --trial-index "$trial/georges.npz"
+python3 -m unittest test_georges_word_links test_georges_parallel
+```
+
+The [lexical anchors](georges_word_links.tsv) were assigned by the coding assistant before alignment. Each names one expected content token per edition. A dash omits a rendering without a clear anchor. This small check counts the presence of the token within the aligned span, so it cannot certify a complete phrase or distinguish repeated target words. Genesis 1.1 is an alignment check only.
+
+Sense comparisons use the same cases across three views, retaining only passages with a valid link in both editions. E5 embeds either the complete verse, the linked tokens, or the linked tokens with one neighbour on each side where available. Each view is scored against the same candidate definitions as the verse experiment, including the same-lemma substitution control. Coverage uses the original paired, singly labelled passages as its denominator.
+
+### Local results
+
+The [recorded run](georges_word_links_results.json) used 7,707 verse pairs for Luther and 7,694 for Elberfelder. Both linked *creavit* to *schuf*. Luther found 8 expected anchors among 9 links and abstained twice. Elberfelder found 6 among 8 links and abstained four times. In Genesis 34.19, for example, *amabat* was linked to *hatte* and *tun*, missing the content words *Lust* and *Gefallen*.
+
+| Main sample | Correct / 37 | Correct in control subset / 34 | Expected with other verses / 34 |
+| --- | ---: | ---: | ---: |
+| Whole verse | 13 | 12 | 13.447 |
+| Linked span | 15 | 14 | 16.572 |
+| Span with neighbours | 19 | 18 | 13.658 |
+
+Luther supplied 40 links and Elberfelder 42 among 49 eligible cases. Only 37 had both, including 20 for *amo*. The secondary sample had both links for 8 of 16 cases, all *saltus* with the same provisional meaning. Whole verses scored 8/8 and each shorter view scored 5/8. Substituting another verse yielded identical expected counts there. Neighbouring words look promising for review, but both the omissions and the small, skewed sample limit the conclusions. The serving path remains unchanged.

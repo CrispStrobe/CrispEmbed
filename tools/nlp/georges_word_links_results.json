@@ -1,0 +1,436 @@
+{
+  "main": {
+    "anchors": {
+      "luther": {
+        "tested": 11,
+        "linked": 9,
+        "correct": 8,
+        "abstained": 2
+      },
+      "elberfelder": {
+        "tested": 12,
+        "linked": 8,
+        "correct": 6,
+        "abstained": 4
+      }
+    },
+    "eligible": 49,
+    "linked": {
+      "luther": 40,
+      "elberfelder": 42
+    },
+    "both": 37,
+    "verse": {
+      "total": {
+        "tested": 37,
+        "frequency": 6,
+        "latin": 8,
+        "luther": 10,
+        "elberfelder": 10,
+        "mean": 13,
+        "agree": 24,
+        "agree_correct": 6,
+        "control_size": 34,
+        "aligned_control_correct": 12,
+        "unanimous": 9,
+        "unanimous_correct": 3
+      },
+      "other_verse_expected_correct": 13.447,
+      "lemmas": {
+        "amo": {
+          "tested": 20,
+          "frequency": 0,
+          "latin": 3,
+          "luther": 3,
+          "elberfelder": 4,
+          "mean": 5,
+          "agree": 13,
+          "agree_correct": 2,
+          "control_size": 20,
+          "aligned_control_correct": 5,
+          "unanimous": 6,
+          "unanimous_correct": 1
+        },
+        "anima": {
+          "tested": 1,
+          "frequency": 1,
+          "latin": 1,
+          "luther": 0,
+          "elberfelder": 0,
+          "mean": 0,
+          "agree": 1,
+          "agree_correct": 0
+        },
+        "creo": {
+          "tested": 1,
+          "frequency": 1,
+          "latin": 1,
+          "luther": 1,
+          "elberfelder": 0,
+          "mean": 1
+        },
+        "lux": {
+          "tested": 1,
+          "frequency": 0,
+          "latin": 0,
+          "luther": 0,
+          "elberfelder": 0,
+          "mean": 0,
+          "agree": 1,
+          "agree_correct": 0
+        },
+        "nox": {
+          "tested": 2,
+          "frequency": 2,
+          "latin": 1,
+          "luther": 2,
+          "elberfelder": 2,
+          "mean": 2,
+          "agree": 2,
+          "agree_correct": 2,
+          "unanimous": 1,
+          "unanimous_correct": 1,
+          "control_size": 2,
+          "aligned_control_correct": 2
+        },
+        "uolo": {
+          "tested": 3,
+          "frequency": 2,
+          "latin": 1,
+          "luther": 2,
+          "elberfelder": 2,
+          "mean": 2,
+          "agree": 3,
+          "agree_correct": 2,
+          "unanimous": 2,
+          "unanimous_correct": 1,
+          "control_size": 3,
+          "aligned_control_correct": 2
+        },
+        "lego": {
+          "tested": 9,
+          "frequency": 0,
+          "latin": 1,
+          "luther": 2,
+          "elberfelder": 2,
+          "mean": 3,
+          "control_size": 9,
+          "aligned_control_correct": 3,
+          "agree": 4,
+          "agree_correct": 0
+        }
+      }
+    },
+    "linked_span": {
+      "total": {
+        "tested": 37,
+        "frequency": 6,
+        "latin": 8,
+        "luther": 14,
+        "elberfelder": 16,
+        "mean": 15,
+        "agree": 28,
+        "agree_correct": 12,
+        "control_size": 34,
+        "aligned_control_correct": 14,
+        "unanimous": 2,
+        "unanimous_correct": 1
+      },
+      "other_verse_expected_correct": 16.572,
+      "lemmas": {
+        "amo": {
+          "tested": 20,
+          "frequency": 0,
+          "latin": 3,
+          "luther": 11,
+          "elberfelder": 11,
+          "mean": 12,
+          "agree": 15,
+          "agree_correct": 9,
+          "control_size": 20,
+          "aligned_control_correct": 12
+        },
+        "anima": {
+          "tested": 1,
+          "frequency": 1,
+          "latin": 1,
+          "luther": 1,
+          "elberfelder": 1,
+          "mean": 1,
+          "agree": 1,
+          "agree_correct": 1,
+          "unanimous": 1,
+          "unanimous_correct": 1
+        },
+        "creo": {
+          "tested": 1,
+          "frequency": 1,
+          "latin": 1,
+          "luther": 0,
+          "elberfelder": 1,
+          "mean": 0
+        },
+        "lux": {
+          "tested": 1,
+          "frequency": 0,
+          "latin": 0,
+          "luther": 0,
+          "elberfelder": 0,
+          "mean": 0,
+          "agree": 1,
+          "agree_correct": 0
+        },
+        "nox": {
+          "tested": 2,
+          "frequency": 2,
+          "latin": 1,
+          "luther": 0,
+          "elberfelder": 0,
+          "mean": 0,
+          "agree": 2,
+          "agree_correct": 0,
+          "control_size": 2,
+          "aligned_control_correct": 0,
+          "unanimous": 1,
+          "unanimous_correct": 0
+        },
+        "uolo": {
+          "tested": 3,
+          "frequency": 2,
+          "latin": 1,
+          "luther": 0,
+          "elberfelder": 0,
+          "mean": 0,
+          "agree": 3,
+          "agree_correct": 0,
+          "control_size": 3,
+          "aligned_control_correct": 0
+        },
+        "lego": {
+          "tested": 9,
+          "frequency": 0,
+          "latin": 1,
+          "luther": 2,
+          "elberfelder": 3,
+          "mean": 2,
+          "agree": 6,
+          "agree_correct": 2,
+          "control_size": 9,
+          "aligned_control_correct": 2
+        }
+      }
+    },
+    "neighbours": {
+      "total": {
+        "tested": 37,
+        "frequency": 6,
+        "latin": 8,
+        "luther": 17,
+        "elberfelder": 18,
+        "mean": 19,
+        "agree": 23,
+        "agree_correct": 13,
+        "control_size": 34,
+        "aligned_control_correct": 18,
+        "unanimous": 2,
+        "unanimous_correct": 1
+      },
+      "other_verse_expected_correct": 13.658,
+      "lemmas": {
+        "amo": {
+          "tested": 20,
+          "frequency": 0,
+          "latin": 3,
+          "luther": 12,
+          "elberfelder": 14,
+          "mean": 14,
+          "agree": 14,
+          "agree_correct": 11,
+          "control_size": 20,
+          "aligned_control_correct": 14,
+          "unanimous": 1,
+          "unanimous_correct": 1
+        },
+        "anima": {
+          "tested": 1,
+          "frequency": 1,
+          "latin": 1,
+          "luther": 0,
+          "elberfelder": 0,
+          "mean": 0,
+          "agree": 1,
+          "agree_correct": 0
+        },
+        "creo": {
+          "tested": 1,
+          "frequency": 1,
+          "latin": 1,
+          "luther": 0,
+          "elberfelder": 1,
+          "mean": 1
+        },
+        "lux": {
+          "tested": 1,
+          "frequency": 0,
+          "latin": 0,
+          "luther": 0,
+          "elberfelder": 0,
+          "mean": 0,
+          "agree": 1,
+          "agree_correct": 0
+        },
+        "nox": {
+          "tested": 2,
+          "frequency": 2,
+          "latin": 1,
+          "luther": 1,
+          "elberfelder": 0,
+          "mean": 0,
+          "control_size": 2,
+          "aligned_control_correct": 0,
+          "agree": 1,
+          "agree_correct": 0,
+          "unanimous": 1,
+          "unanimous_correct": 0
+        },
+        "uolo": {
+          "tested": 3,
+          "frequency": 2,
+          "latin": 1,
+          "luther": 0,
+          "elberfelder": 0,
+          "mean": 0,
+          "agree": 1,
+          "agree_correct": 0,
+          "control_size": 3,
+          "aligned_control_correct": 0
+        },
+        "lego": {
+          "tested": 9,
+          "frequency": 0,
+          "latin": 1,
+          "luther": 4,
+          "elberfelder": 3,
+          "mean": 4,
+          "agree": 5,
+          "agree_correct": 2,
+          "control_size": 9,
+          "aligned_control_correct": 4
+        }
+      }
+    }
+  },
+  "trial": {
+    "anchors": {
+      "luther": {
+        "tested": 11,
+        "linked": 9,
+        "correct": 8,
+        "abstained": 2
+      },
+      "elberfelder": {
+        "tested": 12,
+        "linked": 8,
+        "correct": 6,
+        "abstained": 4
+      }
+    },
+    "eligible": 16,
+    "linked": {
+      "elberfelder": 9,
+      "luther": 8
+    },
+    "both": 8,
+    "verse": {
+      "total": {
+        "tested": 8,
+        "frequency": 0,
+        "latin": 0,
+        "luther": 8,
+        "elberfelder": 5,
+        "mean": 8,
+        "agree": 5,
+        "agree_correct": 5,
+        "control_size": 8,
+        "aligned_control_correct": 8
+      },
+      "other_verse_expected_correct": 8.0,
+      "lemmas": {
+        "saltus": {
+          "tested": 8,
+          "frequency": 0,
+          "latin": 0,
+          "luther": 8,
+          "elberfelder": 5,
+          "mean": 8,
+          "agree": 5,
+          "agree_correct": 5,
+          "control_size": 8,
+          "aligned_control_correct": 8
+        }
+      }
+    },
+    "linked_span": {
+      "total": {
+        "tested": 8,
+        "frequency": 0,
+        "latin": 0,
+        "luther": 5,
+        "elberfelder": 3,
+        "mean": 5,
+        "agree": 6,
+        "agree_correct": 3,
+        "control_size": 8,
+        "aligned_control_correct": 5,
+        "unanimous": 1,
+        "unanimous_correct": 0
+      },
+      "other_verse_expected_correct": 5.0,
+      "lemmas": {
+        "saltus": {
+          "tested": 8,
+          "frequency": 0,
+          "latin": 0,
+          "luther": 5,
+          "elberfelder": 3,
+          "mean": 5,
+          "agree": 6,
+          "agree_correct": 3,
+          "control_size": 8,
+          "aligned_control_correct": 5,
+          "unanimous": 1,
+          "unanimous_correct": 0
+        }
+      }
+    },
+    "neighbours": {
+      "total": {
+        "tested": 8,
+        "frequency": 0,
+        "latin": 0,
+        "luther": 6,
+        "elberfelder": 5,
+        "mean": 5,
+        "agree": 3,
+        "agree_correct": 3,
+        "control_size": 8,
+        "aligned_control_correct": 5
+      },
+      "other_verse_expected_correct": 5.0,
+      "lemmas": {
+        "saltus": {
+          "tested": 8,
+          "frequency": 0,
+          "latin": 0,
+          "luther": 6,
+          "elberfelder": 5,
+          "mean": 5,
+          "agree": 3,
+          "agree_correct": 3,
+          "control_size": 8,
+          "aligned_control_correct": 5
+        }
+      }
+    }
+  }
+}
