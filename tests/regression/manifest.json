@@ -1,5 +1,5 @@
 {
-  "_comment": "CrispEmbed OCR portfolio regression manifest. Each model entry pins the GGUF under test (repo/file/revision), a fixture image, a proven-correct expected_text (lenient CER match), and an OPTIONAL diff block. The diff block runs test-<model>-diff against a reference GGUF downloaded from HF; if that ref is absent on HF the diff step is SKIPPED (opt-in by ref presence). expected_text=null means 'not captured yet' \u2014 run with --rebake on the GPU portfolio kernel, verify the output by eye, and paste it in. See README.md. This suite exists because a vision-neck permute regression (3fb1f8e) shipped garbage OCR that a pure exit-code smoke test could not catch.",
+  "_comment": "CrispEmbed OCR portfolio regression manifest. Each model entry pins the GGUF under test (repo/file/revision), a fixture image, a proven-correct expected_text (lenient CER match), and an OPTIONAL diff block. The diff block runs test-<model>-diff against a reference GGUF downloaded from HF; if that ref is absent on HF the diff step is SKIPPED (opt-in by ref presence). expected_text=null means 'not captured yet' — run with --rebake on the GPU portfolio kernel, verify the output by eye, and paste it in. See README.md. This suite exists because a vision-neck permute regression (3fb1f8e) shipped garbage OCR that a pure exit-code smoke test could not catch.",
   "version": 1,
   "match_defaults": {
     "max_cer": 0.1,
@@ -37,7 +37,7 @@
         "thresholds": {
           "*": 0.95
         },
-        "_note": "test-got-ocr-diff <gguf> <ref>. Vision cos varies by backend: ~0.998 CPU, 0.9999 Metal, but ~0.982 on Kaggle CUDA (T4/P100) \u2014 so the floor is 0.95 to absorb backend FP variance while still catching a real regression (a scrambled-permute craters vis_proj_output to ~0). Decoder layers stay ~0.9998 everywhere."
+        "_note": "test-got-ocr-diff <gguf> <ref>. Vision cos varies by backend: ~0.998 CPU, 0.9999 Metal, but ~0.982 on Kaggle CUDA (T4/P100) — so the floor is 0.95 to absorb backend FP variance while still catching a real regression (a scrambled-permute craters vis_proj_output to ~0). Decoder layers stay ~0.9998 everywhere."
       }
     },
     {
@@ -66,7 +66,7 @@
       },
       "sample": "tests/regression/images/fox.png",
       "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
-      "expected_text_source": "captured 2026-07-01 on M1 Metal after reverting the c714758 vision-graph cache to fresh-build-per-tile. fox.png dynamic-tiles to 5 tiles, so this entry is the regression guard for the cross-tile SIGSEGV/hang \u2014 a re-crash makes crispembed --ocr exit non-zero and FAILs here.",
+      "expected_text_source": "captured 2026-07-01 on M1 Metal after reverting the c714758 vision-graph cache to fresh-build-per-tile. fox.png dynamic-tiles to 5 tiles, so this entry is the regression guard for the cross-tile SIGSEGV/hang — a re-crash makes crispembed --ocr exit non-zero and FAILs here.",
       "match": {
         "max_cer": 0.12
       },
@@ -118,7 +118,7 @@
       },
       "sample": "tests/regression/images/fox.png",
       "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
-      "expected_text_source": "captured 2026-07-02 on M4 Metal + CPU (CRISPEMBED_FORCE_CPU=1) at q4_k. Guards the Qwen3-VL vision preprocessing-order path (shared qwen2vl_ocr engine, is_qwen2_vl=true + deepstack): rope + merger grouping must be unconditional merge-block/consecutive. A gate keyed off is_qwen2_vl or deepstack re-garbles this (T11123456789\u2026).",
+      "expected_text_source": "captured 2026-07-02 on M4 Metal + CPU (CRISPEMBED_FORCE_CPU=1) at q4_k. Guards the Qwen3-VL vision preprocessing-order path (shared qwen2vl_ocr engine, is_qwen2_vl=true + deepstack): rope + merger grouping must be unconditional merge-block/consecutive. A gate keyed off is_qwen2_vl or deepstack re-garbles this (T11123456789…).",
       "match": {
         "max_cer": 0.12
       }
@@ -203,7 +203,7 @@
       },
       "sample": "tests/regression/images/fox.png",
       "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
-      "expected_text_source": "captured 2026-07-02 on M4 Metal at q4_k after reverting the Jun-20 perf-sweep regression (restored deepseek_ocr2.cpp to c58913c). Revision pinned to a465ab6cf4b5 \u2014 the character-perfect Jun-19 q4_k (the newer 04:00 HF q4_k has lm_head\u2192Q8_0 but was not re-verified against the fixed engine). Guards the perf-sweep regression class: any flash_attn_ext / graph-restructure that garbles the Qwen2 vision encoder makes this crater. Also guards the loader BACKWARD-COMPAT path (per-expert l.blk.*.exp.*.ffn_* tensors) after the converter-#4 stacked-experts change.",
+      "expected_text_source": "captured 2026-07-02 on M4 Metal at q4_k after reverting the Jun-20 perf-sweep regression (restored deepseek_ocr2.cpp to c58913c). Revision pinned to a465ab6cf4b5 — the character-perfect Jun-19 q4_k (the newer 04:00 HF q4_k has lm_head→Q8_0 but was not re-verified against the fixed engine). Guards the perf-sweep regression class: any flash_attn_ext / graph-restructure that garbles the Qwen2 vision encoder makes this crater. Also guards the loader BACKWARD-COMPAT path (per-expert l.blk.*.exp.*.ffn_* tensors) after the converter-#4 stacked-experts change.",
       "match": {
         "max_cer": 0.12
       }
@@ -219,7 +219,7 @@
       },
       "sample": "tests/regression/images/fox.png",
       "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
-      "expected_text_source": "Converter #4 emits the 64 routed experts as STACKED 3D tensors (l.blk.{i}.ffn_{gate,up,down}_exps.weight, ggml ne=[in,out,n_exp]) so the loader skips the runtime per-expert\u2192stacked copy (peak footprint 5.27\u21923.97 GB, \u22121.3 GB, on M1 q4_k). Guards the PRESTACKED loader path (deepseek_ocr2: 'using prestacked MoE experts'). Byte-identical expert data to the per-expert GGUF (validated on Kaggle vs source); decoded output identical to the a465ab6cf4b5 baseline (verified 2026-07-13 M1 Metal, cer 0.0). Same fox fixture; the lm_head\u2192Q8_0 quantizer floor is now re-verified against the fixed engine here.",
+      "expected_text_source": "Converter #4 emits the 64 routed experts as STACKED 3D tensors (l.blk.{i}.ffn_{gate,up,down}_exps.weight, ggml ne=[in,out,n_exp]) so the loader skips the runtime per-expert→stacked copy (peak footprint 5.27→3.97 GB, −1.3 GB, on M1 q4_k). Guards the PRESTACKED loader path (deepseek_ocr2: 'using prestacked MoE experts'). Byte-identical expert data to the per-expert GGUF (validated on Kaggle vs source); decoded output identical to the a465ab6cf4b5 baseline (verified 2026-07-13 M1 Metal, cer 0.0). Same fox fixture; the lm_head→Q8_0 quantizer floor is now re-verified against the fixed engine here.",
       "match": {
         "max_cer": 0.12
       }
@@ -478,7 +478,7 @@
       "name": "nafnet",
       "engine": "nafnet",
       "diff_only": true,
-      "_comment": "NAFNet-SIDD denoise engine (no --ocr): diff harness is the only regression signal. Guards the 2026-06 scalar->ggml conv wave \u2014 the conv2d_ggml port had scrambled every kernel (declared ne=[OC,IC,KH,KW] but PyTorch-row-major bytes) so output cratered to cos 0.538; fixed by building [KW,KH,IC,OC] kernels from the dequant bytes unchanged (like swinir) + backend-resident kernels so Metal/CUDA weights don't abort the CPU conv sched. Ref = tools/dump_nafnet_reference.py on NAFNet-SIDD-width32.pth; scalar and ggml paths both cos 0.999998 vs it on Metal+CPU.",
+      "_comment": "NAFNet-SIDD denoise engine (no --ocr): diff harness is the only regression signal. Guards the 2026-06 scalar->ggml conv wave — the conv2d_ggml port had scrambled every kernel (declared ne=[OC,IC,KH,KW] but PyTorch-row-major bytes) so output cratered to cos 0.538; fixed by building [KW,KH,IC,OC] kernels from the dequant bytes unchanged (like swinir) + backend-resident kernels so Metal/CUDA weights don't abort the CPU conv sched. Ref = tools/dump_nafnet_reference.py on NAFNet-SIDD-width32.pth; scalar and ggml paths both cos 0.999998 vs it on Metal+CPU.",
       "gguf": {
         "repo": "cstr/nafnet-sidd-GGUF",
         "file": "nafnet-sidd-w32-f16.gguf",
@@ -596,7 +596,10 @@
       },
       "run_check": {
         "binary": "test-punct-diff",
-        "args": ["hello world how are you today i am fine thanks", "Hello world. How are you today? I am fine. Thanks."],
+        "args": [
+          "hello world how are you today i am fine thanks",
+          "Hello world. How are you today? I am fine. Thanks."
+        ],
         "expect_exit": 0
       }
     },
@@ -612,7 +615,10 @@
       },
       "run_check": {
         "binary": "test-punct-diff",
-        "args": ["hello world how are you today i am fine thanks", "Hello world, how are you today? I am fine, thanks."],
+        "args": [
+          "hello world how are you today i am fine thanks",
+          "Hello world, how are you today? I am fine, thanks."
+        ],
         "expect_exit": 0
       }
     },
@@ -628,7 +634,10 @@
       },
       "run_check": {
         "binary": "test-punct-diff",
-        "args": ["she asked why are you late the bus was delayed unexpectedly", "She asked: why are you late? The bus was delayed unexpectedly."],
+        "args": [
+          "she asked why are you late the bus was delayed unexpectedly",
+          "She asked: why are you late? The bus was delayed unexpectedly."
+        ],
         "expect_exit": 0
       }
     },
@@ -689,7 +698,9 @@
       },
       "diff": {
         "binary": "test-face-diff",
-        "args": ["tests/regression/images/face.png"],
+        "args": [
+          "tests/regression/images/face.png"
+        ],
         "ref": {
           "repo": "cstr/scrfd-det-10g-GGUF",
           "file": "face-ref.gguf"
@@ -712,7 +723,9 @@
       },
       "diff": {
         "binary": "test-vit-embed-diff",
-        "args": ["tests/regression/images/fox.png"],
+        "args": [
+          "tests/regression/images/fox.png"
+        ],
         "ref": {
           "repo": "cstr/siglip-base-GGUF",
           "file": "vit-ref.gguf"
@@ -748,7 +761,7 @@
       "name": "lilt",
       "engine": "lilt",
       "diff_only": true,
-      "_comment": "LiLT KIE encoder guardrail (no --ocr). Ref = dump_lilt_reference.py all 12 layers; 24/24 encoder stages cos 1.0 locally. NOTE: label predictions are meaningless (base checkpoint ships an untrained classifier head) \u2014 the encoder stages are the signal.",
+      "_comment": "LiLT KIE encoder guardrail (no --ocr). Ref = dump_lilt_reference.py all 12 layers; 24/24 encoder stages cos 1.0 locally. NOTE: label predictions are meaningless (base checkpoint ships an untrained classifier head) — the encoder stages are the signal.",
       "gguf": {
         "repo": "cstr/lilt-base-GGUF",
         "file": "lilt-base-f32.gguf",
@@ -847,7 +860,7 @@
       "name": "bert_ner",
       "engine": "bert_ner",
       "diff_only": true,
-      "_comment": "BERT-NER encoder guardrail. Ref = dump_bert_ner_reference.py (AutoModel from .bin \u2014 safetensors SIGBUSes on M1) on the harness's fixed text. q8_0 model vs f32 ref -> final_hidden ~0.995, floor 0.99.",
+      "_comment": "BERT-NER encoder guardrail. Ref = dump_bert_ner_reference.py (AutoModel from .bin — safetensors SIGBUSes on M1) on the harness's fixed text. q8_0 model vs f32 ref -> final_hidden ~0.995, floor 0.99.",
       "gguf": {
         "repo": "cstr/bert-base-NER-GGUF",
         "file": "bert-base-ner-q8_0.gguf",
@@ -992,7 +1005,7 @@
       "sample": "tests/regression/images/page_transcoda.png",
       "expected_text": "*clefG2 *k[f#] *M2/4 8d = 16gLL 16a 16b 16ccJJ 8ddL 8bJ = 8ccL 8ee 8dd 8gJ = 8.aL 16bJk 16ddLL 16cc 16b 16aJJ = 8gL 8f# 8g 8dJ = 16gLL 16a 16b 16ccJJ 8ddL 8bJ = 8ccL 8ee 8dd 8gJ = 8aL 8bJ 16ddLL 16cc 16b 16aJJ = 8gL 8f#J 8g =:|!|: 8dd = 8ggL 8ggJ 16ggLL 16aa 16bb 16ggJJ = 8eeL 8eeJ 4ee = 8aaL 8aaJ 16aaLL 16bb 16aa 16ggJJ = 8ff#L 8ddJ 8ddL 16eeL 16ff#JJ = 8ggL 8ee 8ee 8aaJ = 8ff#L 8dd 8dd 8ggJ = 16eeLL 16dd 16cc 16bJJ 16aLL 16b 16cc 16ddJJ = 8bL 8gJ 8g =:|!",
       "match": {
-        "max_cer": 0.10
+        "max_cer": 0.1
       }
     },
     {
@@ -1009,49 +1022,79 @@
       "sample": "tests/regression/images/fox.png",
       "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "match": {
-        "max_cer": 0.20
+        "max_cer": 0.2
       }
     },
     {
       "name": "texo-distill",
       "engine": "texo-distill",
       "_comment": "Printed math small model; uses the PP-FormulaNet/Texo-compatible GGML path.",
-      "gguf": {"repo": "cstr/texo-distill-GGUF", "file": "texo-distill-q4_k.gguf", "revision": "main"},
+      "gguf": {
+        "repo": "cstr/texo-distill-GGUF",
+        "file": "texo-distill-q4_k.gguf",
+        "revision": "main"
+      },
       "sample": "tests/regression/images/formula_quadratic.png",
       "expected_text": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
-      "match": {"max_cer": 0.20}
+      "match": {
+        "max_cer": 0.2
+      }
     },
     {
       "name": "bttr-live",
       "engine": "bttr",
-      "gguf": {"repo": "cstr/bttr-handwritten-math-gguf", "file": "bttr-hw-q4_k.gguf", "revision": "main"},
+      "gguf": {
+        "repo": "cstr/bttr-handwritten-math-gguf",
+        "file": "bttr-hw-q4_k.gguf",
+        "revision": "main"
+      },
       "sample": "tests/regression/images/formula_quadratic.png",
       "expected_text": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
-      "match": {"max_cer": 0.20}
+      "match": {
+        "max_cer": 0.2
+      }
     },
     {
       "name": "hmer-live",
       "engine": "hmer",
-      "gguf": {"repo": "cstr/hmer-handwritten-math-gguf", "file": "hmer-hw-q4_k.gguf", "revision": "main"},
+      "gguf": {
+        "repo": "cstr/hmer-handwritten-math-gguf",
+        "file": "hmer-hw-q4_k.gguf",
+        "revision": "main"
+      },
       "sample": "tests/regression/images/formula_quadratic.png",
       "expected_text": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
-      "match": {"max_cer": 0.20}
+      "match": {
+        "max_cer": 0.2
+      }
     },
     {
       "name": "posformer-live",
       "engine": "posformer",
-      "gguf": {"repo": "cstr/posformer-hw-GGUF", "file": "posformer-hw-q4_k.gguf", "revision": "main"},
+      "gguf": {
+        "repo": "cstr/posformer-hw-GGUF",
+        "file": "posformer-hw-q4_k.gguf",
+        "revision": "main"
+      },
       "sample": "tests/regression/images/formula_quadratic.png",
       "expected_text": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
-      "match": {"max_cer": 0.20}
+      "match": {
+        "max_cer": 0.2
+      }
     },
     {
       "name": "ppformulanet-l-q4-live",
       "engine": "ppformulanet-l",
-      "gguf": {"repo": "cstr/ppformulanet-l-GGUF", "file": "ppformulanet-l-q4_k.gguf", "revision": "main"},
+      "gguf": {
+        "repo": "cstr/ppformulanet-l-GGUF",
+        "file": "ppformulanet-l-q4_k.gguf",
+        "revision": "main"
+      },
       "sample": "tests/regression/images/formula_quadratic.png",
       "expected_text": "\\begin{array} { r } { { \\pmb { \\mathscr { x } } } = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c \\, } } { 2 a } } \\end{array}",
-      "match": {"max_cer": 0.20}
+      "match": {
+        "max_cer": 0.2
+      }
     },
     {
       "name": "smt",
@@ -1165,37 +1208,160 @@
       "name": "ppocrv6-tiny-long-line",
       "engine": "ppocrv6",
       "_comment": "Recognizer-only fixture for horizontal CTC time steps; two symmetric strides used to truncate this generated line.",
-      "gguf": {"repo": "cstr/PP-OCRv6_tiny_rec-GGUF", "file": "PP-OCRv6_tiny_rec-q8-head.gguf", "revision": "048985e2a4d59ba3cb3387c7b6580a6e8d11886d"},
+      "gguf": {
+        "repo": "cstr/PP-OCRv6_tiny_rec-GGUF",
+        "file": "PP-OCRv6_tiny_rec-q8-head.gguf",
+        "revision": "048985e2a4d59ba3cb3387c7b6580a6e8d11886d"
+      },
       "sample": "tests/regression/images/ppocrv6_tiny_long_line.png",
       "expected_text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.",
       "expected_text_source": "Generated text, verified against the official Paddle ONNX model and the corrected scalar and GGML CPU decoders.",
-      "match": {"max_cer": 0.0}
+      "match": {
+        "max_cer": 0.0
+      }
     },
     {
       "name": "ppocrv6-tiny",
       "engine": "ppocrv6",
       "_comment": "PP-OCRv6 tiny detector and Q8-head recognizer. Refresh the activation reference with the official asymmetric strides before restoring the diff gate.",
-      "gguf": {"repo": "cstr/PP-OCRv6_tiny_rec-GGUF", "file": "PP-OCRv6_tiny_rec-q8-head.gguf", "revision": "main"},
-      "detector": {"repo": "cstr/PP-OCRv6-tiny-det-GGUF", "file": "PP-OCRv6_tiny_det-f16.gguf", "revision": "main"},
-      "sample": "tests/regression/images/fox.png", "expected_text": "The quick brown fox jumps over the lazy dog. 12345"
+      "gguf": {
+        "repo": "cstr/PP-OCRv6_tiny_rec-GGUF",
+        "file": "PP-OCRv6_tiny_rec-q8-head.gguf",
+        "revision": "main"
+      },
+      "detector": {
+        "repo": "cstr/PP-OCRv6-tiny-det-GGUF",
+        "file": "PP-OCRv6_tiny_det-f16.gguf",
+        "revision": "main"
+      },
+      "sample": "tests/regression/images/fox.png",
+      "expected_text": "The quick brown fox jumps over the lazy dog. 12345"
     },
     {
       "name": "ppocrv6-small",
       "engine": "ppocrv6",
       "_comment": "PP-OCRv6 small detector + Q8-head recognizer through the native detector-to-line-crop pipeline.",
-      "gguf": {"repo": "cstr/PP-OCRv6_small_rec-GGUF", "file": "PP-OCRv6_small_rec-q8-head.gguf", "revision": "main"},
-      "detector": {"repo": "cstr/PP-OCRv6-small-det-GGUF", "file": "PP-OCRv6_small_det-f16.gguf", "revision": "main"},
-      "sample": "tests/regression/images/fox.png", "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
-      "diff": {"binary": "test-ppocrv6-rec", "ref": {"repo": "cstr/PP-OCRv6_small_rec-GGUF", "file": "PP-OCRv6_small_rec-fox-ref.gguf", "revision": "main"}, "args": ["tests/regression/images/fox.png"], "thresholds": {"*": 0.999}}
+      "gguf": {
+        "repo": "cstr/PP-OCRv6_small_rec-GGUF",
+        "file": "PP-OCRv6_small_rec-q8-head.gguf",
+        "revision": "main"
+      },
+      "detector": {
+        "repo": "cstr/PP-OCRv6-small-det-GGUF",
+        "file": "PP-OCRv6_small_det-f16.gguf",
+        "revision": "main"
+      },
+      "sample": "tests/regression/images/fox.png",
+      "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
+      "diff": {
+        "binary": "test-ppocrv6-rec",
+        "ref": {
+          "repo": "cstr/PP-OCRv6_small_rec-GGUF",
+          "file": "PP-OCRv6_small_rec-fox-ref.gguf",
+          "revision": "main"
+        },
+        "args": [
+          "tests/regression/images/fox.png"
+        ],
+        "thresholds": {
+          "*": 0.999
+        }
+      }
     },
     {
       "name": "ppocrv6-medium",
       "engine": "ppocrv6",
       "_comment": "PP-OCRv6 medium detector + Q8-head recognizer through the native detector-to-line-crop pipeline.",
-      "gguf": {"repo": "cstr/PP-OCRv6_medium_rec-GGUF", "file": "PP-OCRv6_medium_rec-q8-head.gguf", "revision": "main"},
-      "detector": {"repo": "cstr/PP-OCRv6-medium-det-GGUF", "file": "PP-OCRv6_medium_det-f16.gguf", "revision": "main"},
-      "sample": "tests/regression/images/fox.png", "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
-      "diff": {"binary": "test-ppocrv6-rec", "ref": {"repo": "cstr/PP-OCRv6_medium_rec-GGUF", "file": "PP-OCRv6_medium_rec-fox-ref.gguf", "revision": "main"}, "args": ["tests/regression/images/fox.png"], "thresholds": {"*": 0.999}}
+      "gguf": {
+        "repo": "cstr/PP-OCRv6_medium_rec-GGUF",
+        "file": "PP-OCRv6_medium_rec-q8-head.gguf",
+        "revision": "main"
+      },
+      "detector": {
+        "repo": "cstr/PP-OCRv6-medium-det-GGUF",
+        "file": "PP-OCRv6_medium_det-f16.gguf",
+        "revision": "main"
+      },
+      "sample": "tests/regression/images/fox.png",
+      "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
+      "diff": {
+        "binary": "test-ppocrv6-rec",
+        "ref": {
+          "repo": "cstr/PP-OCRv6_medium_rec-GGUF",
+          "file": "PP-OCRv6_medium_rec-fox-ref.gguf",
+          "revision": "main"
+        },
+        "args": [
+          "tests/regression/images/fox.png"
+        ],
+        "thresholds": {
+          "*": 0.999
+        }
+      }
+    },
+    {
+      "name": "waraqa-v1-q4_k",
+      "engine": "waraqa",
+      "_comment": "Waraqa v1 Q4_K published after the 185-line real-scan CER gate; hosted consumer download/decode smoke (also CLI registry auto-download in tests/test_ocr_consumer_download.py).",
+      "gguf": {
+        "repo": "cstr/waraqa-v1-GGUF",
+        "file": "waraqa-v1-q4_k.gguf",
+        "revision": "396c526824f4e2b4c202c8ed1a35a2a766577039"
+      },
+      "sample": "tests/data/waraqa_arabic_line_crop.png",
+      "expected_text": "أبجدية عربية",
+      "expected_text_source": "docs/waraqa-ocr.md real Arabic line fixture; local CLI and test-waraqa decode identical",
+      "match": {
+        "max_cer": 0.0
+      }
+    },
+    {
+      "name": "heocr-print",
+      "engine": "heocr-crnn",
+      "_comment": "HeOCR 48 px CRNN print v1.1 F16; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/heocr-print-v1.1-GGUF",
+        "file": "heocr-print-v1.1-f16.gguf",
+        "revision": "e1492d4e7881f4eb666a6552d0c2b5470f6a0dce"
+      },
+      "sample": "tests/data/heocr-crnn/line.png",
+      "expected_text": "(תהלה לאל)",
+      "expected_text_source": "tests/data/heocr-crnn/fixture.json (Rivok dev/milhamot row, CC-BY-SA-4.0)",
+      "match": {
+        "max_cer": 0.0
+      }
+    },
+    {
+      "name": "heocr-handwriting-mobile-q8_0",
+      "engine": "heocr",
+      "_comment": "HeOCR handwriting mobile v1.0 Q8_0; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/heocr-handwriting-mobile-v1.0-GGUF",
+        "file": "heocr-handwriting-mobile-v1.0-q8_0.gguf",
+        "revision": "5965a41fb7a418ec125d8bb69778b87dd764cd83"
+      },
+      "sample": "tests/data/heocr/handwriting_line.png",
+      "expected_text": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה, ורועדת בצללי הליל…",
+      "expected_text_source": "tests/data/heocr/fixture.json (HeOCR/hebrew-handwriting-lines-v1 row 480, CC0-1.0; upstream read differs in punctuation)",
+      "match": {
+        "max_cer": 0.35
+      }
+    },
+    {
+      "name": "pylaia-home-alcar-q8_0",
+      "engine": "pylaia",
+      "_comment": "PyLaia HOME-Alcar Q8_0; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/pylaia-home-alcar-GGUF",
+        "file": "pylaia-home-alcar-q8_0.gguf",
+        "revision": "7d5bf46b4643ad32b74c01bd2395790d627f7a4b"
+      },
+      "sample": "tests/data/pylaia/line00.png",
+      "expected_text": "pud Regniacum, in Valle Vi¬",
+      "expected_text_source": "tests/data/pylaia/fixture.json (Teklia/HOME-Alcar-line row 0, MIT; greedy CTC without the upstream 6-gram LM)",
+      "match": {
+        "max_cer": 0.25
+      }
     }
   ]
 }

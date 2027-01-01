@@ -282,6 +282,14 @@ jobs:
         run: python tests/regression/run_one.py --name got-ocr2
       - name: Verify PP-OCRv6 tiny long-line output (CPU)
         run: python tests/regression/run_one.py --name ppocrv6-tiny-long-line
+      - name: OCR registry auto-download consumer smoke
+        # Exercises registry alias -> pinned row -> SHA-256 verified Hub
+        # download -> native decode for one published model per OCR engine
+        # (Waraqa, HeOCR CRNN print, HeOCR handwriting mobile, PyLaia).
+        env:
+          CRISPEMBED_CONSUMER_BIN: build/crispembed
+          CRISPEMBED_CACHE_DIR: ${{ runner.temp }}/ocr-consumer-cache
+        run: python tests/test_ocr_consumer_download.py -v
       # The smoke-tier copy of this can only skip: it has no build and no
       # models. Here both exist, and the two face models are small (37 MB +
       # 0.2 MB), so this is where POLICY.md §4 actually gets enforced.
