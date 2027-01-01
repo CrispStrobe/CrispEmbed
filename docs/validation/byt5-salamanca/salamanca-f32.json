@@ -1,0 +1,71 @@
+{
+  "source": {
+    "synthetic": false,
+    "max_new_tokens": 64,
+    "cases": 1,
+    "transformers": "5.5.0",
+    "torch": "2.14.1+cpu",
+    "weights": {
+      "shared.weight": "3a3588242f4b455b518e98f940487973c6f9fe066e6a3b45ed4995cbf931f4b4",
+      "encoder.embed_tokens.weight": "a31c38c1c9434fcb73952eadc4c6ad57e46e0578d5eb1c3285e5d4b0f5935697",
+      "decoder.embed_tokens.weight": "41bafdff359563f6be357accb42b36ab96bc3f16153c2171adf47fa35207bffc",
+      "lm_head.weight": "08633a08c1293890fcb7fb68613a0e81099ec97eab4b0c1472b89d80b33b0bbd"
+    }
+  },
+  "atol": 0.0001,
+  "ggml_decode": false,
+  "cases": [
+    {
+      "case": "case-000",
+      "stages": {
+        "inputs.i32": {
+          "pass": true
+        },
+        "encoder.f32": {
+          "pass": true,
+          "actual_elements": 50688,
+          "expected_elements": 50688,
+          "max_abs_error": 8.940696716308594e-08,
+          "max_abs_reference": 0.23878608644008636
+        },
+        "step0.f32": {
+          "pass": false,
+          "actual_elements": 384,
+          "expected_elements": 384,
+          "max_abs_error": 0.00018310546875,
+          "max_abs_reference": 40.7880973815918
+        },
+        "generated.i32": {
+          "pass": true
+        },
+        "output.txt": {
+          "pass": true
+        }
+      },
+      "first_failure": "step0.f32"
+    }
+  ],
+  "model": {
+    "repo": "mpilhlt/byt5-salamanca-abbr",
+    "revision": "ee7a37cfcf3f7ef06e8de23e6e6a982c26319662",
+    "precision": "F32"
+  },
+  "ggml_revision": "1954f130d2ba20a40cd026b321edb61603b67906",
+  "candidate_commit": "e23ff4dd67fa7f4eea4ddd3d3d196b5c7ecbf5a3",
+  "fixture": {
+    "text": "videt homo aīam ſuã cupidam",
+    "utf8_hex": "766964657420686f6d6f206169cc84616d20c5bf7561cc83206375706964616d",
+    "normalization": "none, including i + U+0304 and a + U+0303",
+    "expected_expansion": "videt homo animam ſuam cupidam",
+    "transformers_prediction": "videt homo aiudam ſuam cupidam",
+    "crispembed_prediction": "videt homo aiudam ſuam cupidam"
+  },
+  "scope": "Single development phrase on Colab CPU. Exact output and IDs. The first-logit guard fails at the original 1e-4 absolute tolerance.",
+  "pix2struct_legacy_control": {
+    "baseline": "610944208be146d6ba7c6d3a3cffb5fd07b58799",
+    "patch_count": 7,
+    "encoder_and_first_logits_bytes": 3328,
+    "sha256_both_outputs": "4582c60dfad0515aadfc9ebf0572fc4d753e4e2d4fb897170353ab05175fc9f9",
+    "qualification": "Byte-identical F32 encoder and first-logit arrays between baseline and candidate on one deterministic synthetic Pix2Struct image-path fixture."
+  }
+}

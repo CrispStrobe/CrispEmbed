@@ -7,7 +7,13 @@ both F32 CPU decoder modes. Maximum absolute encoder and first-logit
 differences are `1.20e-6` and `6.92e-6`. The initial probe generated the
 same IDs despite a `9.06e-2` encoder error. The training checkpoint and
 Dux expansion quality have separate qualification gates.
-[Receipts](docs/validation/byt5-salamanca/synthetic.json)
+The trained F32 checkpoint matched all greedy IDs and output on a single
+development phrase on Colab CPU. Both implementations incorrectly
+expanded the decomposed `aīam` to `aiudam`. The first-logit error of
+`1.83e-4` exceeded the `1e-4` guard. A synthetic Pix2Struct image-path
+case had byte-identical pre-change and candidate output arrays.
+[Synthetic receipts](docs/validation/byt5-salamanca/synthetic.json) ·
+[Trained checkpoint and compatibility](docs/validation/byt5-salamanca/salamanca-f32.json)
 
 ## OCR integration — 1 January 2027
 
