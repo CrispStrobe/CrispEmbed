@@ -156,7 +156,7 @@ Mean cosine can favor a sense with just one example over a broader sense with ma
 - Both examples outrank every rival citation, including the original leader. A tie blocks the suggestion.
 - The weaker example clears the next pair’s mean by at least 0.035. The existing grammatical checks also apply.
 
-This changes only previous abstentions. The model weights, citation index format and response schema stay compatible. Restart the helper from updated source. To reproduce the earlier rankings add `--citation-mean` to the passage evaluator.
+This changes only previous abstentions. The model weights, citation index format and response schema stay compatible. Restart the helper from updated source. The later [object checks](#personal-objects) also need a rebuilt index. To reproduce the earlier rankings add `--citation-mean` to the passage evaluator.
 
 | Evaluation | One labelled sense | Earlier correct / wrong | Updated correct / wrong |
 | --- | ---: | ---: | ---: |
@@ -173,3 +173,36 @@ python3 georges_passages.py "$dir" /path/to/latVUC_usfm.zip "$dir/Georges-1843/f
 ```
 
 These 28 passages were selected from the seven candidate lemmas and provisionally labelled before scoring. The six cases outside the single-label comparison include four uncertain readings, one missing sense and one with two acceptable senses. Both versions abstained on all six. Correct first ranks across the 28 rose from five to fourteen. Both versions confused personal affection with liking a thing in sentence 76881. The labels need independent review. The examples are neither a random sample nor known to be absent from encoder pretraining.
+
+## Personal objects
+
+Re-run the forms export and index preparation above to enable these checks. Older indexes retain their prior behavior. The optional helper uses the new fields locally. Both Folio and Office keep the same response format.
+
+The [WORDS generator and notice](../../packages/crisp_language/tool/words_NOTICE.md) cover the 5,639 forms in [latin_personal_acc.txt](latin_personal_acc.txt). To regenerate this file, from the repository root run
+
+```sh
+python3 packages/crisp_language/tool/words.py /path/to/words-inputs --personal-objects > tools/nlp/latin_personal_acc.txt
+```
+
+The generator keeps accusatives identified as personal nouns by the pinned WORDS data, omitting noun forms that can also be nominatives or accusatives of nonpersonal nouns. The forms export supplies finite active verb agreement and personal pronoun readings. A pronoun that can agree with the verb is weak evidence for an object. The helper also excludes preposition-governed neighbors and does not count ambiguous pronoun forms such as *mei* as sufficient evidence for an infinitive complement.
+
+The check can only withhold a suggestion. It compares nearby forms against checked citations for the same lemma and compatible paradigms. A competing construction needs diverse evidence. A personal noun also requires support from several competing senses. When a pronoun occurs across multiple senses, look for additional words from the local clause or a fixed verb form. This is a surface heuristic. It misses distant arguments and cannot establish the referent of a pronoun.
+
+From tools/nlp run the evaluation commands below with the rebuilt index. Use the same forms and the old index in a separate directory for comparison.
+
+```sh
+python3 georges_passages.py "$dir" /path/to/latVUC_usfm.zip "$data/forms.jsonl" --affection --reader-fixture /tmp/affection.json
+python3 georges_eval.py "$dir" --objects
+python3 -m unittest test_georges test_georges_frames test_georges_passages test_latin_wsd
+```
+
+The [29-verse development set](georges_affection.tsv) uses single occurrences of selected forms of *amo* from the same Clementine archive. It excludes previously sampled contexts. The first run exposed errors that informed this rule. The [20 additional authored sentences](georges_objects.tsv) were labelled after the rule was fixed. Labels are provisional. The model still abstains frequently.
+
+| Sample | Earlier correct / wrong | Updated correct / wrong |
+| --- | ---: | ---: |
+| 26 singly labelled affection cases | 1 / 4 | 1 / 0 |
+| 22 singly labelled PROIEL cases | 5 / 1 | 5 / 0 |
+| 20 additional authored cases | 5 / 2 | 5 / 1 |
+| 187 dictionary citation holdouts | 45 / 6 | 43 / 6 |
+
+The original Clementine, verb challenge and earlier authored suites kept the same suggestion counts. On PROIEL 76881 and John 21.15–16 the helper now abstains. Two short held-out dictionary phrases lost correct suggestions because their shared pronouns offered little independent evidence. The new checks do not add a translation for those cases.

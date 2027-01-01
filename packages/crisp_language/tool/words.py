@@ -38,7 +38,7 @@ OUT = Path(__file__).resolve().parents[1] / 'lib/src'
 
 
 def lines(name):
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and sys.argv[1] != '--personal-objects':
         data = (Path(sys.argv[1]) / name).read_bytes()
     else:
         with urllib.request.urlopen(BASE + name, timeout=60) as response:
@@ -325,6 +325,11 @@ def compile_entry(pos, cls, kind, stems, rank, suffix=''):
     add(pos,lemma,citation,rank,stems,rules)
 
 
+# An optional compact inventory for contextual analysis. Keep only
+# accusatives whose noun readings all identify a person and which
+# cannot be nominatives. P is the WORDS noun-kind field for a person.
+personal_export = '--personal-objects' in sys.argv
+object_kinds = defaultdict(set)
 for line in lines('DICTLINE.GEN'):
     stems = tuple(line[i:i+19].strip().lower().replace('j','i') or None for i in range(0,76,19))
     pos,*attrs = line[76:100].split()
@@ -340,7 +345,23 @@ for line in lines('DICTLINE.GEN'):
         cls,kind = '',next(iter(attrs),'')
     else:
         cls,kind = ''.join(attrs[:2]),attrs[2]
+    if personal_export:
+        if pos == 'N':
+            for index, end, feats, _ in paradigm(pos, cls, kind, '', suffix):
+                if stems[index] in (None, 'zzz'):
+                    continue
+                form = (stems[index] + end).translate(SHORT).replace('v','u')
+                if 'Case=Nom' in feats:
+                    object_kinds[form].add('Nom')
+                if 'Case=Acc' in feats:
+                    object_kinds[form].add(attrs[3])
+        continue
     compile_entry(pos,cls,kind,stems,rank,suffix)
+
+if personal_export:
+    print('\n'.join(sorted(form for form, kinds in object_kinds.items()
+                           if kinds == {'P'} and form.isalpha())))
+    sys.exit(0)
 
 # Standalone sum has a zero stem in est, esse, erat. The raw dictionary
 # contains compounds but no entry for the unprefixed verb.

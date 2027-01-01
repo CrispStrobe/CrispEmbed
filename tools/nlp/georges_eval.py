@@ -77,11 +77,15 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--validation", action="store_true")
     group.add_argument("--second-sample", action="store_true")
+    group.add_argument("--objects", action="store_true")
     args = parser.parse_args()
     rows, vectors = load(args.root / "georges.npz")
     data = list(cases(Path(__file__).with_name("georges_contrasts.tsv"), rows))
-    if args.validation:
-        held = list(cases(Path(__file__).with_name("georges_validation.tsv"), rows))
+    if args.validation or args.objects:
+        name = "georges_objects.tsv" if args.objects else "georges_validation.tsv"
+        held = list(cases(Path(__file__).with_name(name), rows))
+        if args.objects:
+            data.extend(cases(Path(__file__).with_name("georges_validation.tsv"), rows))
         if {normalize(" ".join(t[2])) for t in held} & {
             normalize(" ".join(t[2])) for t in data
         }:

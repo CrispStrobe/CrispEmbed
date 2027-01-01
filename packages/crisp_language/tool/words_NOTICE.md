@@ -1,6 +1,7 @@
 # William Whitaker’s WORDS data
 
 The generated Dart tables in `lib/src/words_{endings,stems1,stems2}.dart`
+and the [personal noun inventory](../../../tools/nlp/latin_personal_acc.txt)
 derive from [DICTLINE.GEN](https://github.com/mk270/whitakers-words/blob/e958a5bbc17327884dacfcfe8ec5df789a30eaa4/DICTLINE.GEN)
 and [INFLECTS.LAT](https://github.com/mk270/whitakers-words/blob/e958a5bbc17327884dacfcfe8ec5df789a30eaa4/INFLECTS.LAT).
 They include selected quantity marks, exceptions, and contracted forms

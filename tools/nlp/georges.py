@@ -1,6 +1,7 @@
 """Fit source-specific sense prototypes from Georges 1843 citations."""
 
 import argparse
+from bisect import bisect_left
 from collections import defaultdict, Counter
 import json
 from pathlib import Path
@@ -106,6 +107,19 @@ def morphology(path):
     return forms, paradigms
 
 
+def agreement_map(groups):
+    # Multiple readings can collapse to one spelling after quantity folding.
+    by_form = defaultdict(set)
+    for agreement, words in groups.items():
+        for word in words:
+            by_form[word].add(agreement)
+    return {
+        word: next(iter(tags))
+        for word, tags in sorted(by_form.items())
+        if len(tags) == 1
+    }
+
+
 def records(path, include_ocr=False, forms_path=None):
     forms, paradigms = morphology(forms_path)
     seen = defaultdict(dict)
@@ -154,6 +168,36 @@ def records(path, include_ocr=False, forms_path=None):
     rows = [next(iter(v.values())) for v in seen.values() if len(v) == 1]
     if rows and forms["", "INF"]:
         rows[0]["infinitives"] = sorted(forms["", "INF"])
+    if rows and paradigms["", "PERSONAL_ACC"]:
+        # A pronoun homograph alone cannot establish an infinitive complement.
+        pronouns = {
+            w for (_, pos), words in forms.items() if pos == "PRON" for w in words
+        }
+        if "infinitives" in rows[0]:
+            rows[0]["infinitives"] = sorted(forms["", "INF"] - pronouns)
+        rows[0]["personal_nouns"] = (
+            Path(__file__)
+            .with_name("latin_personal_acc.txt")
+            .read_text(encoding="utf8")
+            .splitlines()
+        )
+        rows[0]["intervening"] = sorted(
+            {
+                w
+                for (_, pos), words in forms.items()
+                if pos in {"ADV", "CONJ"}
+                for w in words
+            }
+        )
+        rows[0]["personal_acc"] = agreement_map(paradigms["", "PERSONAL_ACC"])
+        rows[0]["prepositions"] = sorted(
+            {w for (_, pos), words in forms.items() if pos == "PREP" for w in words}
+        )
+        rows[0]["finite_active"] = {
+            lemma: agreement_map(groups)
+            for (lemma, tag), groups in paradigms.items()
+            if tag == "ACTIVE_FIN"
+        }
     for key, ids in inventory(rows).items():
         if paradigms[key]:
             rows[ids[0]]["forms"] = {
@@ -249,8 +293,107 @@ def compatible_ids(rows, ids, word):
     return [i for i in ids if rows[i]["infinitive"] in candidates]
 
 
-def supported_frame(rows, ids, winner, ctx):
-    """Abstain on a missing complement shared by all examples of a verb sense."""
+def nearby_objects(ctx, metadata, finite):
+    """Return possible personal accusatives, without crossing punctuation."""
+    left, word, right = ctx
+    agreement = finite.get(normalize(word))
+    if not agreement:
+        return set()
+    before = left.split()
+    after = right.split()
+    neighbors = set()
+    if before and (
+        len(before) < 2 or normalize(before[-2]) not in metadata["prepositions"]
+    ):
+        neighbors.add(before[-1].lstrip('«“("['))
+    if after:
+        # Allow one intervening adverb or conjunction without punctuation.
+        neighbors.add(after[0].rstrip('.,;:!?»”)" ]'))
+        if (
+            len(after) > 1
+            and after[0].isalpha()
+            and normalize(after[0]) in metadata["intervening"]
+        ):
+            neighbors.add(after[1].rstrip('.,;:!?»”)" ]'))
+    personal = metadata["personal_acc"]
+    nouns = metadata["personal_nouns"]
+    found = set()
+    for w in neighbors:
+        if not w.isalpha():
+            continue
+        key = normalize(w)
+        if key in personal:
+            if personal[key] != agreement:
+                found.add(key)
+        else:
+            at = bisect_left(nouns, key)
+            if at < len(nouns) and nouns[at] == key:
+                found.add(key)
+    return found
+
+
+def pronoun_conflict(rows, ids, winner, ctx):
+    metadata = rows[0]
+    if (
+        winner["pos"] != "VERB"
+        or "personal_acc" not in metadata
+        or not winner.get("reviewed")
+    ):
+        return False
+    finite = metadata["finite_active"].get(winner["lemma"])
+    if not finite:
+        return False
+    query = nearby_objects(ctx, metadata, finite)
+    if not query:
+        return False
+    support = defaultdict(set)
+    examples = []
+    for i in ids:
+        r = rows[i]
+        if not r["reviewed"]:
+            continue
+        support[r["id"]].update(nearby_objects(r["ctx"], metadata, finite))
+        if r["id"] == winner["id"]:
+            examples.append(r["ctx"])
+    if len(examples) < 3:
+        return False
+    own = support.pop(winner["id"])
+    if not own:
+        # Generalizing from a pronoun to an unseen personal noun requires
+        # evidence from several senses. Titles alone need not imply that
+        # every reference to a person belongs to the same construction.
+        varied = [words for words in support.values() if len(words) >= 2]
+        return any(words & query for words in varied) or (
+            bool(varied)
+            and sum(bool(words) for words in support.values()) >= 2
+            and bool(query - metadata["personal_acc"].keys())
+        )
+    # A pronoun shared by several senses is weak evidence on its own.
+    if sum(bool(query & rivals) for rivals in support.values()) < 2:
+        return False
+    # Fixed-form expressions have independent evidence in the verb itself.
+    if all(normalize(c[1]) == normalize(ctx[1]) for c in examples):
+        return False
+
+    def other_words(c):
+        left = re.split(r"[.!?;:,]", c[0])[-1]
+        right = re.split(r"[.!?;:,]", c[2], maxsplit=1)[0]
+        words = {normalize(w) for w in (left + " " + right).split()}
+        return (
+            words
+            - metadata["personal_acc"].keys()
+            - set(metadata["intervening"])
+            - {""}
+        )
+
+    anchors = other_words(ctx)
+    return not any(anchors & other_words(c) for c in examples)
+
+
+def supported_frame(rows, ids, winner, ctx, *, original=None):
+    """Reject conflicts with the grammatical evidence of the competing senses."""
+    if pronoun_conflict(rows, ids, winner, original or ctx):
+        return False
     if winner["pos"] != "VERB" or "infinitives" not in rows[0]:
         return True
     examples = [rows[i]["ctx"] for i in ids if rows[i]["id"] == winner["id"]]
@@ -333,7 +476,9 @@ def load_predictor(root, index, *, diagnostics=False, citation_mean=False):
                 confident = gap >= MIN_GAP and consistent
                 if not diagnostics and not confident:
                     continue
-                frame_ok = supported_frame(rows, ids, best, ctx)
+                frame_ok = supported_frame(
+                    rows, ids, best, ctx, original=target(text, t)
+                )
                 if diagnostics:
                     rankings.append(
                         dict(

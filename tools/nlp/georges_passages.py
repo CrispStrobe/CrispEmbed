@@ -238,25 +238,33 @@ if __name__ == "__main__":
         nargs="+",
         help="Add Perseus CoNLL-U paths for the separate verb challenge",
     )
+    suite.add_argument(
+        "--affection",
+        action="store_true",
+        help="Separate test of personal and nonpersonal objects",
+    )
     args = parser.parse_args()
     rows, data = passages(args.root, args.archive, args.forms)
     labels = Path(__file__).with_suffix(".tsv").read_text(encoding="utf8").splitlines()
     original = (data, labels)
-    if args.challenge or args.proiel:
+    if args.challenge or args.proiel or args.affection:
         excluded = excluded_contexts() | {r["group"] for r in rows}
         excluded.update(
             normalize(" ".join(clean(target(text, t)))) for _, text, t in data
         )
+        suite_name = (
+            "challenge" if args.challenge else "proiel" if args.proiel else "affection"
+        )
         labels = (
             Path(__file__)
-            .with_name("georges_proiel.tsv" if args.proiel else "georges_challenge.tsv")
+            .with_name(f"georges_{suite_name}.tsv")
             .read_text(encoding="utf8")
             .splitlines()
         )
         sources = (
             [treebank(args.proiel)]
             if args.proiel
-            else [verses(args.archive), *map(treebank, args.challenge)]
+            else [verses(args.archive), *map(treebank, args.challenge or [])]
         )
         data = challenge(sources, labels, excluded, keys=inventory(rows))
     predictor = load_predictor(
@@ -268,7 +276,7 @@ if __name__ == "__main__":
     report = evaluate(rows, data, labels, predictor)
     if args.reader_fixture:
         details = report["details"]
-        if args.challenge or args.proiel:
+        if args.challenge or args.proiel or args.affection:
             # Keep positive controls from the original suite in the widget test.
             details = evaluate(rows, *original, predictor)["details"] + details
             data = original[0] + data
@@ -280,6 +288,7 @@ if __name__ == "__main__":
                 token=token,
                 category=result["category"],
                 matched=result["outcome"] == "correct",
+                abstained=result["outcome"] == "abstained",
                 definition=definitions.get(result["actual"]),
             )
             for (ref, text, token), result in zip(data, details, strict=True)
