@@ -1,0 +1,74 @@
+{
+  "checkpoint_revision": "ee7a37cfcf3f7ef06e8de23e6e6a982c26319662",
+  "ggml_revision": "1954f130d2ba20a40cd026b321edb61603b67906",
+  "scope": "Five Dux development cases using pinned Transformers 5.5.0 and complete Linux CPU GGML graphs. These CPU runs completed before VPS execution was retired for this work.",
+  "graph_runtime_commit": "68559b34e24977f47e4e2a72ad741d62049ac57b",
+  "files": {
+    "f32": {
+      "file": "graph-cpu-f32.json.gz",
+      "sha256": "c04a2d0ede531329c715c09ebecf9d26dbc2e082914f9898398a74e697c61c6c",
+      "cases": 5,
+      "exact_ids": 5,
+      "min_final_cos": 1,
+      "max_abs_by_tap": {
+        "encoder": 2.272427082e-07,
+        "step0": 5.340576172e-05,
+        "teacher": 0.0001068115234
+      },
+      "native_peak_rss_bytes": 4238868480
+    },
+    "f16": {
+      "file": "graph-cpu-f16.json.gz",
+      "sha256": "b05952f5c7718487514732e143e64b262e7b0e9b2ffe3ddf4103d769c713c550",
+      "cases": 5,
+      "exact_ids": 5,
+      "min_final_cos": 1,
+      "max_abs_by_tap": {
+        "encoder": 9.111315012e-05,
+        "step0": 0.01724624634,
+        "teacher": 0.03727722168
+      },
+      "native_peak_rss_bytes": 2337931264
+    },
+    "f16-before-policy-tensors": {
+      "file": "graph-cpu-f16-before-policy-tensors.json.gz",
+      "sha256": "2f4dccdfd0d5b0a7035cdaa41d0e9fc5b43fc2b8edc639fcf67d20e9ae4f8c48",
+      "transitions": {
+        "F32->F16": 180,
+        "F32->F32": 74
+      },
+      "failures": [
+        {
+          "reason": "changed-protected-tensor",
+          "name": "enc.0.attention.rel_bias.weight"
+        },
+        {
+          "reason": "changed-protected-tensor",
+          "name": "dec.0.sattn.rel_bias.weight"
+        }
+      ],
+      "candidate": {
+        "name": "f16.gguf",
+        "bytes": 1385269024,
+        "sha256": "10ca510d5cd9544b8803b39b1ab43493a07b3bd5758ecf067c3f87718601f18d",
+        "architecture": "byt5"
+      }
+    },
+    "f16-tensors": {
+      "file": "graph-cpu-f16-tensors.json.gz",
+      "sha256": "0cad03a22a2dd71b8d3f8a0008f3c899a2596ae89525f8204ba1efa28106240b",
+      "transitions": {
+        "F32->F16": 196,
+        "F32->F32": 58
+      },
+      "failures": [],
+      "candidate": {
+        "name": "f16.gguf",
+        "bytes": 1165856032,
+        "sha256": "a4bd30966f83a8ba26a2fefe8fa5cb6060284cef46605ae54054b342593fdd3d",
+        "architecture": "byt5"
+      }
+    }
+  },
+  "focused_quantizer_controls": "ByT5, Pix2Struct and BERT precision role controls passed"
+}
