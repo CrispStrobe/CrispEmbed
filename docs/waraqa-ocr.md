@@ -179,7 +179,8 @@ Frozen panel `wikisource-arabic-print-3books-v1`: 185 line crops from nine
 proofread `Page:` pages (namespace 104, quality level 3) of three Arabic
 Wikisource books whose scanned PDFs are on Wikimedia Commons. Receipts are in
 `tests/results/waraqa/20270101/` (`manifest.json`, `panel-summary.json`,
-`cer-panel-{f16,q6_k,q8_0}.json`, `cer-panel-tesseract-ara.json`); the 185
+`cer-panel-{f16,q6_k,q8_0}.json`, `cer-panel-tesseract-ara.json`,
+`cer-panel-qari-0.2.2.1.json`, `cer-panel-qari-v0.3.json`); the 185
 grayscale PNG crops are committed under `tests/data/waraqa-panel/`.
 
 ### Sources, revisions and licences
@@ -244,13 +245,35 @@ punctuation, the "norm" headline below); and
 codepoints, WER over whitespace words; micro and macro (per-line mean) are both
 reported, as are exact lines.
 
-### Results (local CPU, 1 January 2027)
+### Results (1 January 2027)
 
 Waraqa runs used `build/test-waraqa <gguf> <crop> --bench` (4 threads, greedy
 CTC; model SHA-256 checked against the published files:
 `1b3fe9b7…821d2`, `9ce8cb38…1a8c`, `a75689af…2f58`). Tesseract-LSTM
 `ara` is `/opt/homebrew/bin/tesseract` 5.5.2 with `-l ara --psm 13` (raw line)
-on the identical crops.
+on the identical crops. Qari 2B runs used a hosted Google Colab Tesla T4
+(Colab session, `torch.float16`, greedy decoding, `max_new_tokens=2000`) via
+`tools/bench_waraqa_panel_qari.py` and were scored on the same 185 lines with
+`tools/bench_waraqa_panel.py --engine predictions`.
+
+Qari models and revisions (all repos public, card metadata `license:
+apache-2.0`; the cards also say the models follow Qwen2-VL licensing terms):
+
+- `NAMAA-Space/Qari-OCR-0.2.2.1-VL-2B-Instruct` @`6a3fe1f00c3d358674b74d07f9d54764f84ac8f2`
+  — PEFT LoRA adapter on `Qwen/Qwen2-VL-2B-Instruct` @`1860c46f12b7449d0f5b426a7474ab715342bc65`
+  (bf16/fp16 weights, adapter merged; the saved adapter keys use the
+  transformers 4.x `model.layers`/`visual` names, remapped to the installed
+  transformers 5.24.1 `model.language_model.layers`/`model.visual` names before
+  loading, 392 language + 256 visual LoRA keys, 0 missing).
+- `NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct` @`dabe11e3990176858b26eacfef3ee16fff1d5970`
+  — full Qwen2-VL 2B checkpoint.
+
+Both used the prompt documented on the model cards verbatim ("Below is the
+image of one page of a document, as well as some raw textual content that was
+previously extracted for it. Just return the plain text representation of this
+document as if you were reading it naturally. Do not hallucinate.") with the
+card's chat template and `max_new_tokens=2000`. `Qari-OCR-0.1-VL-2B-Instruct`
+was not run: the card disclaims tashkeel support and it is superseded by 0.2.2.1.
 
 | Model | raw CER micro / macro | norm CER micro / macro | raw WER micro / macro | norm WER micro / macro | exact (norm) | mean ms/line |
 |---|---|---|---|---|---|---|
@@ -258,25 +281,27 @@ on the identical crops.
 | Waraqa v1 `q6_k` | 0.0860 / 0.0926 | 0.0227 / 0.0230 | 0.3810 / 0.4012 | 0.0560 / 0.0606 | 120/185 | 1194 |
 | Waraqa v1 `q8_0` | 0.0860 / 0.0923 | 0.0226 / 0.0229 | 0.3789 / 0.3971 | 0.0556 / 0.0601 | 121/185 | 208 |
 | Tesseract-LSTM `ara` | 0.2420 / 0.2454 | 0.1383 / 0.1394 | 0.7040 / 0.7323 | 0.3402 / 0.3550 | 8/185 | 703 |
+| Qari-OCR 0.2.2.1 VL-2B (T4) | 0.3479 / 0.3878 | 0.1907 / 0.1779 | 0.4977 / 0.5223 | 0.1690 / 0.1565 | 65/185 | 2957 |
+| Qari-OCR v0.3 VL-2B (T4) | 0.9360 / 1.0126 | 0.8261 / 0.7833 | 0.8444 / 0.8178 | 0.6540 / 0.6197 | 0/185 | 4181 |
 
 CER micro across every normalisation variant (WER micro in parentheses):
 
-| Variant | F16 | `q6_k` | `q8_0` | Tesseract `ara` |
-|---|---|---|---|---|
-| raw | 0.0861 (0.3797) | 0.0860 (0.3810) | 0.0860 (0.3789) | 0.2420 (0.7040) |
-| nfkc | 0.0743 (0.3594) | 0.0742 (0.3607) | 0.0742 (0.3586) | 0.2486 (0.7076) |
-| nfkc_nopunct | 0.0652 (0.2742) | 0.0650 (0.2742) | 0.0651 (0.2737) | 0.2378 (0.6579) |
-| nfkc_nomarks | 0.0388 (0.1704) | 0.0391 (0.1720) | 0.0388 (0.1695) | 0.1579 (0.4443) |
-| nfkc_nomarks_nopunct | 0.0226 (0.0556) | 0.0227 (0.0560) | 0.0226 (0.0556) | 0.1383 (0.3402) |
-| nfkc_nomarks_nopunct_nospace | 0.0227 (0.3243) | 0.0228 (0.3297) | 0.0227 (0.3243) | 0.1492 (0.9459) |
+| Variant | F16 | `q6_k` | `q8_0` | Tesseract `ara` | Qari 0.2.2.1 | Qari v0.3 |
+|---|---|---|---|---|---|---|
+| raw | 0.0861 (0.3797) | 0.0860 (0.3810) | 0.0860 (0.3789) | 0.2420 (0.7040) | 0.3479 (0.4977) | 0.9360 (0.8444) |
+| nfkc | 0.0743 (0.3594) | 0.0742 (0.3607) | 0.0742 (0.3586) | 0.2486 (0.7076) | 0.3455 (0.4973) | 0.9232 (0.8438) |
+| nfkc_nopunct | 0.0652 (0.2742) | 0.0650 (0.2742) | 0.0651 (0.2737) | 0.2378 (0.6579) | 0.3436 (0.4047) | 0.8813 (0.8260) |
+| nfkc_nomarks | 0.0388 (0.1704) | 0.0391 (0.1720) | 0.0388 (0.1695) | 0.1579 (0.4443) | 0.2043 (0.3031) | 0.8869 (0.6981) |
+| nfkc_nomarks_nopunct | 0.0226 (0.0556) | 0.0227 (0.0560) | 0.0226 (0.0556) | 0.1383 (0.3402) | 0.1907 (0.1690) | 0.8261 (0.6540) |
+| nfkc_nomarks_nopunct_nospace | 0.0227 (0.3243) | 0.0228 (0.3297) | 0.0227 (0.3243) | 0.1492 (0.9459) | 0.2159 (0.6270) | 0.9463 (1.0000) |
 
 Per-book norm (`nfkc_nomarks_nopunct`) CER / WER and raw CER:
 
-| Subset (lines) | F16 norm CER / WER (raw CER) | `q6_k` norm CER / WER (raw CER) | `q8_0` norm CER / WER (raw CER) | Tesseract norm CER / WER (raw CER) |
-|---|---|---|---|---|
-| riyad vocalized hadith (152) | 0.0218 / 0.0405 (0.0904) | 0.0219 / 0.0410 (0.0902) | 0.0218 / 0.0405 (0.0902) | 0.1235 / 0.2873 (0.2371) |
-| araa modern print (25) | 0.0291 / 0.1401 (0.0374) | 0.0291 / 0.1401 (0.0380) | 0.0291 / 0.1401 (0.0380) | 0.1169 / 0.4459 (0.1311) |
-| adab 1911 microfilm scan (8) | 0.0124 / 0.0769 (0.1363) | 0.0124 / 0.0769 (0.1382) | 0.0124 / 0.0769 (0.1382) | 0.6615 / 1.3385 (0.7294) |
+| Subset (lines) | F16 norm CER / WER (raw CER) | `q6_k` norm CER / WER (raw CER) | `q8_0` norm CER / WER (raw CER) | Tesseract norm CER / WER (raw CER) | Qari 0.2.2.1 norm CER / WER (raw CER) | Qari v0.3 norm CER / WER (raw CER) |
+|---|---|---|---|---|---|---|
+| riyad vocalized hadith (152) | 0.0218 / 0.0405 (0.0904) | 0.0219 / 0.0410 (0.0902) | 0.0218 / 0.0405 (0.0902) | 0.1235 / 0.2873 (0.2371) | 0.2172 / 0.1674 (0.2387) | 0.8882 / 0.6803 (0.9939) |
+| araa modern print (25) | 0.0291 / 0.1401 (0.0374) | 0.0291 / 0.1401 (0.0380) | 0.0291 / 0.1401 (0.0380) | 0.1169 / 0.4459 (0.1311) | 0.0818 / 0.2038 (1.2580) | 0.5336 / 0.5318 (0.6191) |
+| adab 1911 microfilm scan (8) | 0.0124 / 0.0769 (0.1363) | 0.0124 / 0.0769 (0.1382) | 0.0124 / 0.0769 (0.1382) | 0.6615 / 1.3385 (0.7294) | 0.0093 / 0.0462 (0.1075) | 0.5963 / 0.4923 (0.5202) |
 
 Observations and limits:
 
@@ -290,24 +315,42 @@ Observations and limits:
   its `nfkc` CER is slightly above its raw CER.
 - The 8-line adab subset is a noisy 1911 microfilm scan; it carries
   diacritics-heavy classical prose but is too small to rank models alone.
-- Timings are local wall-clock observations, not a controlled speed comparison:
+- Timings are wall-clock observations, not a controlled speed comparison:
   the F16 and `q6_k` sweeps ran while other work shared the host (1191/1194 ms
   per line mean, maxima 10.2/26.2 s), whereas `q8_0` ran idle (208 ms mean).
-  Each line spawns a fresh `test-waraqa` process (model load included in wall
-  time, excluded from `total_ms`). Tesseract's 703 ms per line includes process
-  start-up on every crop.
+  Each Waraqa line spawns a fresh `test-waraqa` process (model load included in
+  wall time, excluded from `total_ms`). Tesseract's 703 ms per line includes
+  process start-up on every crop. Qari timings are single-line sequential
+  greedy generation from one loaded model on a hosted T4, excluding model
+  download/load; the means (2.96 s and 4.18 s) and maxima (~70 s) include the
+  degenerate 2000-token lines described below.
 - The panel is small (nine pages, three books, one modern book and one scan per
   classical book), uses greedy CTC without an LM for Waraqa and single-line
   `--psm 13` without LM tuning for Tesseract, and crops lines with a projection
   heuristic rather than DBNet. It is a first frozen real-scan panel, not a
   general quality claim, and it is not hosted CI.
-- Qari 2B was not run: the working public repos are
-  `NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct` (Apache-2.0, `qwen2_vl` 2B),
-  `NAMAA-Space/Qari-OCR-0.1-VL-2B-Instruct` and
-  `NAMAA-Space/Qari-OCR-0.2.2.1-VL-2B-Instruct` (both Apache-2.0 PEFT adapters);
-  the old `Qari/*` ids return 401. A Qwen2-VL 2B comparison needs a hosted GPU
-  (Colab/Kaggle) and its own image/prompt recipe, so Qari remains an explicit
-  open gate.
+- Qari 2B was measured on hosted Colab T4 (1 January 2027, same 185 crops and
+  same variants; per-line predictions, timings and model revisions in
+  `cer-panel-qari-0.2.2.1.json` and `cer-panel-qari-v0.3.json`).
+  `Qari-OCR-0.2.2.1-VL-2B-Instruct` (the best-fitting public Qari for this
+  vocalized panel) reached norm CER 0.1907 / macro 0.1779, WER 0.1690 / 0.1565,
+  65/185 exact lines, raw CER 0.3479 (macro 0.3878), mean 2.96 s/line on T4. It
+  beats Tesseract on WER and exact lines and is excellent on the 8-line adab
+  scan (norm CER 0.0093, 5/8 exact), but is far behind Waraqa on norm CER
+  (0.0226) and fails on much of the vocalized riyad hadith (0.2172; the model
+  substitutes the ﷺ ligature with corrupted words such as `بَكَّةٍ`, drops four
+  lines to empty output, and twice degenerated to the 2000-token cap: one line
+  of repeated digits and one of repeated tatweel, 70 s each). The v0.3 card's
+  newer repo is a structural/markdown model: its output carries `<p>`, `<b>`,
+  `<i>`, `<u>`, `<h2>` tags on all 185 lines, so the frozen variants score
+  tag-inclusive text at norm CER 0.8261 / raw 0.9360 with 0 exact lines
+  (three 2000-token degenerations); stripping HTML tags is only an exploratory
+  diagnostic (norm CER 0.2686, 58 exact) and is not a receipt variant. Both
+  Qari cards were trained on synthetic digital-font pages rather than real
+  scans, and the cards list full-page input and limited fonts as limitations;
+  the measured 2B runs are not better than the 11.8M Waraqa CTC model on this
+  panel. `Qari-OCR-0.1-VL-2B-Instruct` was not run (superseded and its card
+  disclaims tashkeel support).
 
 ## Open gates
 
@@ -317,11 +360,13 @@ Observations and limits:
   `-m waraqa-v1-q6_k`, `-m waraqa-v1-q8_0`) on 31 December 2026, not by a
   hosted CI consumer test.
 - The 185-line real-scan panel above measures Waraqa F16/`q6_k`/`q8_0` against
-  Tesseract-LSTM `ara`; it is small and has no Qari 2B comparison yet. A 4-bit
+  Tesseract-LSTM `ara` and Qari-OCR 0.2.2.1 / v0.3 VL-2B; it is small. A 4-bit
   quantized publication still needs its own real-scan CER gate (no 4-bit row
   was measured here), and a larger hosted panel (more books, more modern print,
   small-high Quranic annotation marks U+06D6..U+06ED, named-book held-out
-  split) is the next evidence step for any improvement claim.
+  split) is the next evidence step for any improvement claim. Qari v0.1 and
+  other Qwen2-VL prompts/recipes (e.g. max-token caps or repetition penalty)
+  were not measured.
 - The upstream page helper (line cropping, gentle contrast normalization) is not
   part of this recognizer; callers supply the line crop (DBNet or BLLA). The
   panel uses a committed projection cropper, not the DBNet pipeline.

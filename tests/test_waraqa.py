@@ -109,6 +109,8 @@ class WaraqaPanel(unittest.TestCase):
         "waraqa-v1-q6_k": "cer-panel-q6_k.json",
         "waraqa-v1-q8_0": "cer-panel-q8_0.json",
         "tesseract-lstm-ara": "cer-panel-tesseract-ara.json",
+        "qari-ocr-0.2.2.1-vl-2b-instruct": "cer-panel-qari-0.2.2.1.json",
+        "qari-ocr-v0.3-vl-2b-instruct": "cer-panel-qari-v0.3.json",
     }
     VARIANTS = ("raw", "nfkc", "nfkc_nopunct", "nfkc_nomarks", "nfkc_nomarks_nopunct",
                 "nfkc_nomarks_nopunct_nospace")
@@ -209,6 +211,16 @@ class WaraqaPanel(unittest.TestCase):
                 self.assertIn("confidence", d)
                 self.assertEqual(d["confidence"]["n"], 185)
                 self.assertRegex(d["engine"]["model_sha256"], r"^[0-9a-f]{64}$")
+            elif label.startswith("qari"):
+                self.assertEqual(d["engine"]["engine"], "qari")
+                self.assertTrue(d["engine"]["model"].startswith("NAMAA-Space/Qari-OCR-"))
+                self.assertRegex(d["engine"]["repo_revision"], r"^[0-9a-f]{40}$")
+                self.assertIn("Do not hallucinate", d["engine"]["prompt"])
+                self.assertEqual(d["engine"]["max_new_tokens"], 2000)
+                self.assertNotIn("confidence", d)
+                for row in d["per_line"]:
+                    self.assertGreater(row["wall_ms"], 0.0)
+                    self.assertIn("generated_tokens", row)
             else:
                 self.assertEqual(d["engine"]["lang"], "ara")
                 self.assertEqual(d["engine"]["psm"], 13)
@@ -224,7 +236,8 @@ class WaraqaPanel(unittest.TestCase):
         self.assertGreater(s["coverage"]["tashkeel_064b_0652"], 3000)
         self.assertGreaterEqual(s["coverage"]["ornate_quran_brackets"], 2)
         self.assertEqual([m["id"] for m in s["models"]],
-                         ["waraqa-v1-f16", "waraqa-v1-q6_k", "waraqa-v1-q8_0", "tesseract-lstm-ara"])
+                         ["waraqa-v1-f16", "waraqa-v1-q6_k", "waraqa-v1-q8_0", "tesseract-lstm-ara",
+                          "qari-ocr-0.2.2.1-vl-2b-instruct", "qari-ocr-v0.3-vl-2b-instruct"])
         for m in s["models"]:
             self.assertTrue((ROOT / m["receipt"]).exists())
             d = json.loads(text(m["receipt"]))
