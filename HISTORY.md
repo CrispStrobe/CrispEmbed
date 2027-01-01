@@ -15,6 +15,16 @@ case had byte-identical pre-change and candidate output arrays.
 [Synthetic receipts](docs/validation/byt5-salamanca/synthetic.json) ·
 [Trained checkpoint and compatibility](docs/validation/byt5-salamanca/salamanca-f32.json)
 
+The full GGML path retains encoder and cross-attention state on the
+backend and reads back one token ID in normal generation. The standalone
+runner matched the original outputs from files and stdin. The five-case
+screen yielded 5/5 exact generated sequences in F32, F16 and Q8_0, and
+4/5 in base and mixed Q4_K. The Q4_K encoder FFN restoration improved
+cosine with the same token disagreement. The precision audit preserves
+56 normalization vectors and two learned position tables at F32.
+[CPU controls](docs/validation/byt5-salamanca/graph-cpu-summary.json) ·
+[Hosted run and tensor inventory](docs/validation/byt5-salamanca/graph-colab-summary.json)
+
 ## OCR integration — 1 January 2027
 
 Combined [Nuqta and Polish Tesseract](https://github.com/CrispStrobe/CrispEmbed/pull/389),

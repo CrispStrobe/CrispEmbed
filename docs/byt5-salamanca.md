@@ -36,4 +36,17 @@ In the complete CPU graph replay of five Dux development cases, both F32 and cor
 
 The generic quantizer first kept 18 ByT5 decoder matrices in F32 under the SentenceTransformer `.dense.*` rule and cast both learned relative-bias tables to F16. The exact ByT5 roles now admit those decoder FFN matrices and keep the two bias tables byte-identical in F32. On the F16 control this changed 196 out of 254 tensors and reduced the file from 1,385,269,024 to 1,165,856,032 bytes. Focused controls verified the existing Pix2Struct and BERT precision behavior.
 
+The follow-up used a pinned Transformers float32 reference on a Colab T4 GPU and ran the native graph on the worker’s CPU. [Hosted graph results, standalone timing and complete tensor audits](validation/byt5-salamanca/graph-colab-summary.json)
+
+| GGUF precision | Bytes | Lowest teacher-forced cosine | Exact generated IDs |
+|---|---:|---:|---:|
+| F32 | 2,331,348,224 | 1.0 at report precision | 5/5 |
+| Q8_0 | 619,531,552 | 0.99995476 | 5/5 |
+| Q4_K class | 346,148,128 | 0.99977613 | 4/5 |
+| Q4_K with Q8 encoder FFN outputs | 401,001,760 | 0.99982834 | 4/5 |
+
+All quantized controls retain 56 RMSNorm vectors and two learned relative-bias tables in exact F32, totaling 347,136 payload bytes. The base Q4_K layout uses Q4_0 for 24 FFN outputs because width 3968 is not a multiple of 256. The quantizer’s default policy also keeps 30 attention output projections and the LM head at Q8_0. The separate restoration raises 18 encoder FFN outputs to Q8_0 after observing lower encoder cosine. It improves encoder cosine at a cost of 54,853,632 bytes. The longer decomposed input still changes from upstream *aiudam* to *aiueam*. Q8_0 is the smaller candidate with exact decoded parity across this development panel.
+
+The standalone F32 file and stdin invocations returned exactly the upstream output. In one additional warm-page-cache CPU invocation per precision, the same NFC stdin phrase took 6.014 seconds at F32 and 1.896 seconds at Q8_0, including process and model loading. Both returned the same bytes. This timing covers one input on one worker.
+
 The trained checkpoint needs independent full-token expansion and ordinary-word preservation tests before publication. Apply expansion candidates to the existing diplomatic-to-reading alignment and keep word joins and critical apparatus in their respective layers.

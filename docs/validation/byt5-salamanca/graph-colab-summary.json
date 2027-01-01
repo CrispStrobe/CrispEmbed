@@ -1,0 +1,469 @@
+{
+  "source": {
+    "repo": "mpilhlt/byt5-salamanca-abbr",
+    "revision": "ee7a37cfcf3f7ef06e8de23e6e6a982c26319662",
+    "checkpoint_sha256": "61d95ff371e572c60429dcbf274f1262b1fcadaa566110e146f6e4ee35caa5b2",
+    "framework_and_embeddings": {
+      "synthetic": false,
+      "max_new_tokens": 160,
+      "cases": 5,
+      "transformers": "5.5.0",
+      "torch": "2.14.1+cu130",
+      "device": "cuda",
+      "weights": {
+        "shared.weight": "3a3588242f4b455b518e98f940487973c6f9fe066e6a3b45ed4995cbf931f4b4",
+        "encoder.embed_tokens.weight": "a31c38c1c9434fcb73952eadc4c6ad57e46e0578d5eb1c3285e5d4b0f5935697",
+        "decoder.embed_tokens.weight": "41bafdff359563f6be357accb42b36ab96bc3f16153c2171adf47fa35207bffc",
+        "lm_head.weight": "08633a08c1293890fcb7fb68613a0e81099ec97eab4b0c1472b89d80b33b0bbd"
+      }
+    }
+  },
+  "runtime": {
+    "candidate_commit": "efa4c42345e93861a257379e8fe2a865628aff26",
+    "ggml_revision": "1954f130d2ba20a40cd026b321edb61603b67906",
+    "tensor_audit_revision": "de532df76",
+    "platform": "Colab T4 GPU for the upstream float32 reference. Linux CPU GGML for native model execution and CLI.",
+    "host_gpu": "Tesla T4, 580.82.07",
+    "native_configuration": "GGML_NATIVE=OFF, two threads, F32 K/V caches"
+  },
+  "standalone_cli": {
+    "result": "F32 standalone file and stdin exact upstream output",
+    "nfc_file_stdout": "videt homo animam ſuam cupidam",
+    "decomposed_stdin_stdout": "videt homo aiudam ſuam cupidam",
+    "timing": {
+      "input": "videt homo aīam ſuã cupidam",
+      "source_case": "case-001",
+      "backend": "CPU",
+      "scope": "Standalone binary using stdin. End-to-end includes process and model loading. One warm-page-cache invocation per model.",
+      "arms": [
+        {
+          "precision": "f32",
+          "cli_end_to_end_seconds": 6.01389046700001,
+          "model_bytes": 2331348224,
+          "stdout": "videt homo animam ſuam cupidam",
+          "stdout_sha256": "a5b906a3ca6ffa3ed6b292c244e2831021f89865c8f81f077f0c04ce3d23e875",
+          "matched_upstream": true,
+          "graph_probe_timing": {
+            "backend": "CPU",
+            "graph_encoder_ms": 1278.250885,
+            "cross_setup_ms": 40.021879,
+            "initial_step_ms": 51.505832,
+            "subsequent_steps_ms": 1630.534487,
+            "subsequent_steps": 31
+          }
+        },
+        {
+          "precision": "q8",
+          "cli_end_to_end_seconds": 1.8964827610000157,
+          "model_bytes": 619531552,
+          "stdout": "videt homo animam ſuam cupidam",
+          "stdout_sha256": "a5b906a3ca6ffa3ed6b292c244e2831021f89865c8f81f077f0c04ce3d23e875",
+          "matched_upstream": true,
+          "graph_probe_timing": {
+            "backend": "CPU",
+            "graph_encoder_ms": 906.948485,
+            "cross_setup_ms": 28.924859,
+            "initial_step_ms": 16.4359,
+            "subsequent_steps_ms": 556.125022,
+            "subsequent_steps": 31
+          }
+        }
+      ]
+    }
+  },
+  "precision": {
+    "f32": {
+      "cases": 5,
+      "exact_generated_ids": 5,
+      "exact_decoded_text": 5,
+      "full_eos": 5,
+      "min_row_cosine": {
+        "encoder": 1,
+        "step0": 1,
+        "teacher": 1
+      },
+      "max_absolute_error": {
+        "encoder": 2.086162567e-07,
+        "step0": 5.912780762e-05,
+        "teacher": 8.010864258e-05
+      },
+      "native_peak_rss_bytes": 4668915712,
+      "precision_threshold": 0.99,
+      "cases_above_precision_threshold": 5,
+      "first_mismatches": [],
+      "candidate_file": {
+        "name": "full-f32.gguf",
+        "bytes": 2331348224,
+        "sha256": "277f726da8ada21a70ead3a01ce8ae043691fc02bb312dc7d3c0729ea86404fa",
+        "architecture": "byt5"
+      }
+    },
+    "q8": {
+      "cases": 5,
+      "exact_generated_ids": 5,
+      "exact_decoded_text": 5,
+      "full_eos": 5,
+      "min_row_cosine": {
+        "encoder": 0.9997938275,
+        "step0": 0.9999642968,
+        "teacher": 0.9999547601
+      },
+      "max_absolute_error": {
+        "encoder": 0.003574699163,
+        "step0": 1.795927048,
+        "teacher": 1.795927048
+      },
+      "native_peak_rss_bytes": 1245315072,
+      "precision_threshold": 0.97,
+      "cases_above_precision_threshold": 5,
+      "first_mismatches": [],
+      "candidate_file": {
+        "name": "q8.gguf",
+        "bytes": 619531552,
+        "sha256": "a35ab357e7eaf6aaa645684f531bf658c55de21c7f5fcd71edd1252a0cee238b",
+        "architecture": "byt5"
+      },
+      "transitions": {
+        "F32->F32": 58,
+        "F32->Q8_0": 196
+      }
+    },
+    "q4": {
+      "cases": 5,
+      "exact_generated_ids": 4,
+      "exact_decoded_text": 4,
+      "full_eos": 5,
+      "min_row_cosine": {
+        "encoder": 0.9933057427,
+        "step0": 0.9998996258,
+        "teacher": 0.999776125
+      },
+      "max_absolute_error": {
+        "encoder": 0.0311699342,
+        "step0": 2.743858337,
+        "teacher": 5.333805084
+      },
+      "native_peak_rss_bytes": 698482688,
+      "precision_threshold": 0.94,
+      "cases_above_precision_threshold": 5,
+      "first_mismatches": [
+        {
+          "case": "case-002",
+          "first_generated_id_difference": 41,
+          "reference_text": "Quędam vero ſunt quorum videt homo aiudam ſuam cupidam vt ſciat ea",
+          "native_text": "Quędam vero ſunt quorum videt homo aiueam ſuam cupidam vt ſciat ea",
+          "native_top2_at_split": [
+            {
+              "id": 104,
+              "logit": -1.9067957401275635
+            },
+            {
+              "id": 103,
+              "logit": -1.9764111042022705
+            }
+          ],
+          "reference_top2_at_split": [
+            {
+              "id": 103,
+              "logit": -1.872121810913086
+            },
+            {
+              "id": 104,
+              "logit": -3.0104215145111084
+            }
+          ]
+        }
+      ],
+      "candidate_file": {
+        "name": "q4.gguf",
+        "bytes": 346148128,
+        "sha256": "14bad73bed70fde178a739809cf78c8550fc043825adaed9d8e4ecc3f5626874",
+        "architecture": "byt5"
+      },
+      "transitions": {
+        "F32->F32": 58,
+        "F32->Q4_0": 24,
+        "F32->Q4_K": 141,
+        "F32->Q8_0": 31
+      }
+    },
+    "q4-restore-enc-ffn": {
+      "cases": 5,
+      "exact_generated_ids": 4,
+      "exact_decoded_text": 4,
+      "full_eos": 5,
+      "min_row_cosine": {
+        "encoder": 0.9954962134,
+        "step0": 0.9998894334,
+        "teacher": 0.9998283386
+      },
+      "max_absolute_error": {
+        "encoder": 0.0229690969,
+        "step0": 2.591308594,
+        "teacher": 5.125980377
+      },
+      "native_peak_rss_bytes": 808321024,
+      "precision_threshold": 0.94,
+      "cases_above_precision_threshold": 5,
+      "first_mismatches": [
+        {
+          "case": "case-002",
+          "first_generated_id_difference": 41,
+          "reference_text": "Quędam vero ſunt quorum videt homo aiudam ſuam cupidam vt ſciat ea",
+          "native_text": "Quędam vero ſunt quorum videt homo aiueam ſuam cupidam vt ſciat ea",
+          "native_top2_at_split": [
+            {
+              "id": 104,
+              "logit": -2.033710241317749
+            },
+            {
+              "id": 103,
+              "logit": -2.0587682723999023
+            }
+          ],
+          "reference_top2_at_split": [
+            {
+              "id": 103,
+              "logit": -1.872121810913086
+            },
+            {
+              "id": 104,
+              "logit": -3.0104215145111084
+            }
+          ]
+        }
+      ],
+      "candidate_file": {
+        "name": "q4-restore-enc-ffn.gguf",
+        "bytes": 401001760,
+        "sha256": "bd1d90fec2bc67662a140da38a1686399c556ccd8482dbc96b2d5f9890d13aaf",
+        "architecture": "byt5"
+      },
+      "transitions": {
+        "F32->F32": 58,
+        "F32->Q4_0": 6,
+        "F32->Q4_K": 141,
+        "F32->Q8_0": 49
+      }
+    },
+    "f16_cpu_reference": {
+      "file": "graph-cpu-f16.json.gz",
+      "sha256": "b05952f5c7718487514732e143e64b262e7b0e9b2ffe3ddf4103d769c713c550",
+      "cases": 5,
+      "exact_ids": 5,
+      "min_final_cos": 1,
+      "max_abs_by_tap": {
+        "encoder": 9.111315012e-05,
+        "step0": 0.01724624634,
+        "teacher": 0.03727722168
+      },
+      "native_peak_rss_bytes": 2337931264,
+      "candidate_file": {
+        "name": "f16.gguf",
+        "bytes": 1165856032,
+        "sha256": "a4bd30966f83a8ba26a2fefe8fa5cb6060284cef46605ae54054b342593fdd3d",
+        "architecture": "byt5"
+      }
+    }
+  },
+  "exact_f32_policy": {
+    "rmsnorm": {
+      "tensors": 56,
+      "payload_bytes": 344064
+    },
+    "learned_relative_bias": {
+      "tensors": 2,
+      "payload_bytes": 3072
+    },
+    "total": {
+      "tensors": 58,
+      "payload_bytes": 347136
+    },
+    "reason": "The F32 norms and tiny learned relative-position tables are fixed arithmetic inputs. The audit verifies the original bytes. They are distinct from the empirical FFN restoration."
+  },
+  "q4_default_precision_policy": {
+    "q8_attention_output_matrices": 30,
+    "q8_lm_head_matrices": 1,
+    "q4_0_ffn_outputs": 24,
+    "ffn_reason": "GGML row width 3968 is not divisible by the Q4_K block size 256. Q4_0 uses blocks of 32.",
+    "q8_reason": "These projection types come from the tool default. Individual sensitivity remains unmeasured."
+  },
+  "empirical_restoration": {
+    "target": "Encoder FFN output group",
+    "reason": "The Q4 baseline lost one sequence and had lower minimum encoder cosine than teacher logits.",
+    "types": {
+      "Q4_0->Q8_0": 18
+    },
+    "added_payload_bytes": 54853632,
+    "completed": true,
+    "checked_matrices": [
+      {
+        "name": "enc.0.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.1.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.10.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.11.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.12.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.13.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.14.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.15.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.16.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.17.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.2.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.3.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.4.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.5.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.6.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.7.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.8.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      },
+      {
+        "name": "enc.9.mlp.wo.weight",
+        "before": "Q4_0",
+        "after": "Q8_0",
+        "added_bytes": 3047424
+      }
+    ]
+  },
+  "quantizer_architecture_controls": "ByT5, Pix2Struct and BERT precision role controls passed",
+  "scope": "Five Dux development cases representing three textual loci. Numerical parity and the small editorial examples have distinct gates.",
+  "editorial_cases": [
+    {
+      "case": "case-000",
+      "input": "videt homo aīam ſuã cupidam",
+      "upstream_prediction": "videt homo aiudam ſuam cupidam"
+    },
+    {
+      "case": "case-001",
+      "input": "videt homo aīam ſuã cupidam",
+      "upstream_prediction": "videt homo animam ſuam cupidam"
+    },
+    {
+      "case": "case-002",
+      "input": "Quędã vero ſunt quorũ videt homo aīam ſuã cupidam vt ſciat ea",
+      "upstream_prediction": "Quędam vero ſunt quorum videt homo aiudam ſuam cupidam vt ſciat ea"
+    },
+    {
+      "case": "case-003",
+      "input": "Quędã vero ſunt quorũ videt homo aīam ſuã cupidam vt ſciat ea",
+      "upstream_prediction": "Quędam vero ſunt quorum videt homo animam ſuam cupidam vt ſciat ea"
+    },
+    {
+      "case": "case-004",
+      "input": "Sicut ignoramus astrorum numerū, utrum sint paria an imparia, et ignoramus numerū vinoꝝ et metalloꝝ et plantarū et ſimiliũ.",
+      "upstream_prediction": "Sicut ignoramus astrorum numerum, utrum sint paria an imparia, et ignoramus numerum vinous et metallous et plantarum et ſimilium."
+    }
+  ],
+  "files": {
+    "f32": {
+      "file": "graph-colab-f32.json.gz",
+      "sha256": "65f3a527b7650fdfe968fbaa5837b23261f0dc9fb5bf5fbed21708d0a90e72a3"
+    },
+    "q8": {
+      "file": "graph-colab-q8.json.gz",
+      "sha256": "d4fd146d597712da403a758a80d414ac6cda60484335e506d02d932324d69205"
+    },
+    "q4": {
+      "file": "graph-colab-q4.json.gz",
+      "sha256": "7534848efc6ea95fa5c99024c14176e7b236d53c1b2844693cf3c5da7046a1e8"
+    },
+    "q4-restore-enc-ffn": {
+      "file": "graph-colab-q4-restore-enc-ffn.json.gz",
+      "sha256": "3b4f6f4397a66076a6ea545183e8eafcb347403b69612259dd023f649413ac2c"
+    },
+    "q8-tensors": {
+      "file": "graph-colab-q8-tensors.json.gz",
+      "sha256": "5d10879d9aedae8ce651a5b33d43bfd3b3840b6750516f11279fec0b45e197bf"
+    },
+    "q4-tensors": {
+      "file": "graph-colab-q4-tensors.json.gz",
+      "sha256": "a2dc0b921735e3f6be8a879192f0a13450045d4b4bfd4ac9ccae18520f4ed566"
+    },
+    "q4-restore-enc-ffn-tensors": {
+      "file": "graph-colab-q4-restore-enc-ffn-tensors.json.gz",
+      "sha256": "f9825b4ab0db5837368ffd27c078bce9ba28ea6dc3a1458800b9834e638c984c"
+    }
+  }
+}
