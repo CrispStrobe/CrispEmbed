@@ -1,3 +1,13 @@
+## Arabic news review in CrispFolio
+
+The review export opens all 128 passages in CrispFolio's treebank editor
+with the contributor partitions and source byte offsets. Colab CPU
+verified all 2,503 written tokens through the CLI and recovered written
+edits and a literal clitic annotation. Two model-assisted drafts agree on
+116 of 117 jointly labelled words. Human adjudication and source review
+are pending.
+[Review workflow and verification](docs/validation/nlp/arabic-joint-review/README.md#written-pos-review-in-crispfolio)
+
 ## Salamanca ByT5 expansion candidate — 1 January 2027
 
 The [ByT5 text probe](docs/byt5-salamanca.md) reuses the Pix2Struct decoder
