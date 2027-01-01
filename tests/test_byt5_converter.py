@@ -14,6 +14,7 @@ from safetensors.numpy import save_file
 
 MODULE = runpy.run_path(str(Path(__file__).resolve().parents[1] / "models/convert-byt5-to-gguf.py"))
 NATIVE_BIN = os.environ.get("CRISPEMBED_BYT5_TEST_BIN")
+BASELINE_BIN = os.environ.get("BYT5_BASELINE_TEST_BIN")
 
 
 class ByT5ConverterTest(unittest.TestCase):
@@ -83,7 +84,7 @@ class ByT5ConverterTest(unittest.TestCase):
     @unittest.skipUnless(NATIVE_BIN, "requires the native ByT5 CLI, probe and quantizer")
     def test_native_tensor_aliases_and_quantizer(self):
         build = Path(NATIVE_BIN).resolve()
-        config = self.config | {"d_model": 32, "d_ff": 64, "d_kv": 16}
+        config = self.config | {"num_decoder_layers": 2, "d_model": 64, "d_ff": 64, "d_kv": 16}
         rng = np.random.default_rng(42)
         specs = list(MODULE["expected_tensors"](config))
         arrays = {
@@ -109,10 +110,14 @@ class ByT5ConverterTest(unittest.TestCase):
                     target = target.replace(".mlp.", ".mlp.dense.")
                 yield source, target, shape
 
-        def run(binary, *args):
-            output = subprocess.run([build / binary, *args], capture_output=True, timeout=30)
+        def run(binary, *args, binaries=build):
+            output = subprocess.run([binaries / binary, *args], capture_output=True, timeout=30)
             self.assertEqual(output.returncode, 0, output.stderr.decode(errors="replace"))
             return output.stdout
+
+        def compare_taps(expected, actual):
+            for tap in ("inputs.i32", "encoder.f32", "step0.f32", "generated.i32", "output.txt"):
+                self.assertEqual((expected / tap).read_bytes(), (actual / tap).read_bytes(), tap)
 
         with tempfile.TemporaryDirectory() as work:
             path = Path(work)
@@ -138,8 +143,18 @@ class ByT5ConverterTest(unittest.TestCase):
                 self.assertEqual(run("crispembed-byt5", model, input_path), b"a")
             for model in (canonical, legacy):
                 run("test-byt5-diff", model, input_path, path / model.stem, "2")
-            for tap in ("inputs.i32", "encoder.f32", "step0.f32", "generated.i32", "output.txt"):
-                self.assertEqual((path / canonical.stem / tap).read_bytes(), (path / legacy.stem / tap).read_bytes(), tap)
+            compare_taps(path / legacy.stem, path / canonical.stem)
+
+            if BASELINE_BIN:
+                baseline = Path(BASELINE_BIN).resolve()
+                for case, data in enumerate((b"", input_path.read_bytes(), b"a" * 511)):
+                    input_path.write_bytes(data)
+                    for model in (canonical, quantized):
+                        expected = path / f"baseline-{model.stem}-{case}"
+                        actual = path / f"candidate-{model.stem}-{case}"
+                        run("test-byt5-diff", model, input_path, expected, "2", binaries=baseline)
+                        run("test-byt5-diff", model, input_path, actual, "2")
+                        compare_taps(expected, actual)
 
 
 if __name__ == "__main__":

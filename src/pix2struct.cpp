@@ -162,10 +162,12 @@ struct pix2struct_context {
     struct dec_ggml_state {
         ggml_context * kv_ctx = nullptr;
         ggml_backend_buffer_t kv_buf = nullptr;
-        ggml_tensor * k = nullptr;  // F32 [qkv_dim, max_seq, n_layers]
-        ggml_tensor * v = nullptr;  // F32 [qkv_dim, max_seq, n_layers]
-        ggml_tensor * ck = nullptr; // F32 [qkv_dim, n_enc, n_layers]
-        ggml_tensor * cv = nullptr; // F32 [qkv_dim, n_enc, n_layers]
+        ggml_tensor * k = nullptr; // F32 [qkv_dim, max_seq, n_layers]
+        ggml_tensor * v = nullptr; // F32 [qkv_dim, max_seq, n_layers]
+        // ByT5 stores cross K/V in their final attention layouts. Pix2Struct
+        // uploads both as [qkv_dim, n_enc, n_layers] from the scalar cache.
+        ggml_tensor * ck = nullptr; // ByT5 F32 [head_dim, n_enc, heads, n_layers]
+        ggml_tensor * cv = nullptr; // ByT5 F32 [n_enc, head_dim, heads, n_layers]
         ggml_gallocr_t galloc = nullptr;
         std::vector<uint8_t> meta;
         std::vector<float> bias_host; // [n_kv * n_heads] staged per step
@@ -960,6 +962,11 @@ struct dec_step_graph {
     ggml_tensor * token_out = nullptr;
 };
 
+static ggml_tensor * byt5_cross_view(ggml_context * g, ggml_tensor * cache, int layer) {
+    return ggml_view_3d(g, cache, cache->ne[0], cache->ne[1], cache->ne[2], cache->nb[1], cache->nb[2],
+                        (size_t)layer * cache->nb[3]);
+}
+
 static dec_step_graph build_dec_step_graph(pix2struct_context * ctx, int step) {
     const int H = ctx->hidden;
     const int nh = ctx->n_heads;
@@ -999,19 +1006,19 @@ static dec_step_graph build_dec_step_graph(pix2struct_context * ctx, int step) {
     auto rmsnorm = [&](ggml_tensor * t, ggml_tensor * w) {
         return ggml_mul(g, ggml_rms_norm(g, t, eps), cast_f32(g, w));
     };
-    // Single-query attention over a [qkv_dim, n_kv_len] K/V view.
-    // q2d: [qkv_dim, 1]. bias: nullptr or [n_kv_len, 1, nh]. Returns [qkv_dim, 1].
-    auto attn_1q = [&](ggml_tensor * q2d, ggml_tensor * Kv, ggml_tensor * Vv, int n_kv_len, ggml_tensor * bias) {
+    auto attend = [&](ggml_tensor * q2d, ggml_tensor * K, ggml_tensor * Vt, ggml_tensor * bias) {
         ggml_tensor * Q = ggml_permute(g, ggml_reshape_3d(g, q2d, hd, nh, 1), 0, 2, 1, 3); // [hd, 1, nh]
-        ggml_tensor * K = ggml_permute(g, ggml_reshape_3d(g, Kv, hd, nh, n_kv_len), 0, 2, 1, 3);
-        ggml_tensor * scores = ggml_mul_mat(g, ggml_cont(g, K), ggml_cont(g, Q)); // [n_kv_len, 1, nh]
+        ggml_tensor * scores = ggml_mul_mat(g, K, ggml_cont(g, Q));                        // [n_kv_len, 1, nh]
         if (bias) scores = ggml_add(g, scores, bias);
-        ggml_tensor * probs = ggml_soft_max(g, scores); // T5: unscaled
-        // V^T layout [n_kv_len, hd, nh] so mul_mat gives [hd, 1, nh]
-        ggml_tensor * Vt = ggml_cont(g, ggml_permute(g, ggml_reshape_3d(g, Vv, hd, nh, n_kv_len), 1, 2, 0, 3));
+        ggml_tensor * probs = ggml_soft_max(g, scores);       // T5: unscaled
         ggml_tensor * out = ggml_mul_mat(g, Vt, probs);       // [hd, 1, nh]
         out = ggml_cont(g, ggml_permute(g, out, 0, 2, 1, 3)); // [hd, nh, 1]
         return ggml_reshape_2d(g, out, qkv_dim, 1);
+    };
+    auto attn_1q = [&](ggml_tensor * q, ggml_tensor * Kv, ggml_tensor * Vv, int count, ggml_tensor * bias) {
+        ggml_tensor * K = ggml_cont(g, ggml_permute(g, ggml_reshape_3d(g, Kv, hd, nh, count), 0, 2, 1, 3));
+        ggml_tensor * Vt = ggml_cont(g, ggml_permute(g, ggml_reshape_3d(g, Vv, hd, nh, count), 1, 2, 0, 3));
+        return attend(q, K, Vt, bias);
     };
 
     for (int li = 0; li < ctx->dec_layers; li++) {
@@ -1038,9 +1045,13 @@ static dec_step_graph build_dec_step_graph(pix2struct_context * ctx, int step) {
         // ── Cross-attention (pre-computed device K/V) ──
         normed = rmsnorm(x, L.ca_norm);
         q = ggml_mul_mat(g, L.ca_q, normed);
-        ggml_tensor * CKv = ggml_view_2d(g, dg.ck, qkv_dim, n_enc, dg.ck->nb[1], (size_t)li * dg.ck->nb[2]);
-        ggml_tensor * CVv = ggml_view_2d(g, dg.cv, qkv_dim, n_enc, dg.cv->nb[1], (size_t)li * dg.cv->nb[2]);
-        attn = attn_1q(q, CKv, CVv, n_enc, nullptr);
+        if (ctx->byt5) {
+            attn = attend(q, byt5_cross_view(g, dg.ck, li), byt5_cross_view(g, dg.cv, li), nullptr);
+        } else {
+            ggml_tensor * CKv = ggml_view_2d(g, dg.ck, qkv_dim, n_enc, dg.ck->nb[1], (size_t)li * dg.ck->nb[2]);
+            ggml_tensor * CVv = ggml_view_2d(g, dg.cv, qkv_dim, n_enc, dg.cv->nb[1], (size_t)li * dg.cv->nb[2]);
+            attn = attn_1q(q, CKv, CVv, n_enc, nullptr);
+        }
         x = ggml_add(g, x, ggml_mul_mat(g, L.ca_o, attn));
 
         // ── GeGLU FFN (ggml_gelu is the tanh approximation, matching the
@@ -1077,15 +1088,17 @@ static bool populate_byt5_cross_kv(pix2struct_context * ctx) {
     ggml_context * g = ggml_init({ size, nullptr, true });
     if (!g) return false;
     ggml_cgraph * graph = ggml_new_graph_custom(g, nodes, false);
-    const int inner = ctx->n_heads * ctx->d_kv;
+    const int heads = ctx->n_heads;
+    const int depth = ctx->d_kv;
     for (int i = 0; i < ctx->dec_layers; ++i) {
         const auto & layer = ctx->dec[i];
         ggml_tensor * k = ggml_mul_mat(g, layer.ca_k, state.encoder);
         ggml_tensor * v = ggml_mul_mat(g, layer.ca_v, state.encoder);
-        ggml_tensor * key = ggml_view_2d(g, dg.ck, inner, dg.n_enc, dg.ck->nb[1], (size_t)i * dg.ck->nb[2]);
-        ggml_tensor * value = ggml_view_2d(g, dg.cv, inner, dg.n_enc, dg.cv->nb[1], (size_t)i * dg.cv->nb[2]);
-        ggml_build_forward_expand(graph, ggml_cpy(g, k, key));
-        ggml_build_forward_expand(graph, ggml_cpy(g, v, value));
+        // Pack the same F32 operands used by attend() once per encoder pass.
+        k = ggml_permute(g, ggml_reshape_3d(g, k, depth, heads, dg.n_enc), 0, 2, 1, 3);
+        v = ggml_permute(g, ggml_reshape_3d(g, v, depth, heads, dg.n_enc), 1, 2, 0, 3);
+        ggml_build_forward_expand(graph, ggml_cpy(g, k, byt5_cross_view(g, dg.ck, i)));
+        ggml_build_forward_expand(graph, ggml_cpy(g, v, byt5_cross_view(g, dg.cv, i)));
     }
     ggml_backend_sched_reset(ctx->enc_sched);
     const bool success = ggml_backend_sched_alloc_graph(ctx->enc_sched, graph) &&
@@ -1120,8 +1133,13 @@ static bool dec_ggml_prepare(pix2struct_context * ctx, int max_seq) {
         dg.kv_ctx = ggml_init(ip);
         dg.k = ggml_new_tensor_3d(dg.kv_ctx, GGML_TYPE_F32, qkv_dim, max_seq, nl);
         dg.v = ggml_new_tensor_3d(dg.kv_ctx, GGML_TYPE_F32, qkv_dim, max_seq, nl);
-        dg.ck = ggml_new_tensor_3d(dg.kv_ctx, GGML_TYPE_F32, qkv_dim, n_enc, nl);
-        dg.cv = ggml_new_tensor_3d(dg.kv_ctx, GGML_TYPE_F32, qkv_dim, n_enc, nl);
+        if (ctx->byt5) {
+            dg.ck = ggml_new_tensor_4d(dg.kv_ctx, GGML_TYPE_F32, ctx->d_kv, n_enc, ctx->n_heads, nl);
+            dg.cv = ggml_new_tensor_4d(dg.kv_ctx, GGML_TYPE_F32, n_enc, ctx->d_kv, ctx->n_heads, nl);
+        } else {
+            dg.ck = ggml_new_tensor_3d(dg.kv_ctx, GGML_TYPE_F32, qkv_dim, n_enc, nl);
+            dg.cv = ggml_new_tensor_3d(dg.kv_ctx, GGML_TYPE_F32, qkv_dim, n_enc, nl);
+        }
         dg.kv_buf = ggml_backend_alloc_ctx_tensors(dg.kv_ctx, ctx->backend);
         if (!dg.kv_buf) {
             ggml_free(dg.kv_ctx);
