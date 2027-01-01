@@ -237,3 +237,39 @@ Choosing the most frequently cited compatible sense for each verb form scored 14
 Subtrees corrected seven first choices and spoiled seven compared with sentence context. They scored 2/11 on Perseus, 1/5 on non-Biblical PROIEL, 3/9 on ITTB and 6/8 on LLCT. Several charter passages repeat the same formula. No change to the default helper is justified by these data.
 
 Labels were assigned by the coding assistant before inference, without independent philological review. In particular, distinctions between willingness and desire are uncertain. Prior corpus use and possible BERT exposure limit generalization. Scores describe the restricted four-verb sample with annotated lemmas and dependencies. Raw reader text, predicted parses and other dictionaries require separate evaluation.
+
+## Combining citation evidence across lemmas
+
+[georges_rerank.py](georges_rerank.py) is an offline experiment. It fits ranking weights using unchecked OCR labels and evaluates the resulting scorer on separate OCR lemmas and the 33 provisionally labelled passages above. For passage lookup the candidate definitions and citations come exclusively from the original reviewed index. The experiment has no serving path.
+
+Use Python 3.11 and the Latin BERT environment above. Set `dir` to the Latin BERT directory, `ud` to the pinned treebank directory and `extended` to the 8,768-context extended OCR trial index. The original trial file has SHA-256 `464aa4a14a07603389552b50766898e3e4861478ae5f87f241baa56c153375cc`. To regenerate an equivalent index, run the preparation step with the extended extraction, matching WORDS forms and `--include-ocr`. Archive hashes can differ after regeneration.
+
+These explicit downloads total about 488 MB. See the [multilingual E5 small model card](https://huggingface.co/intfloat/multilingual-e5-small). The script checks the three file digests before loading weights. No reader passages are uploaded. An optional local cache contains vectors for both dictionary examples and passages. Use a fresh cache when changing the model or preprocessing.
+
+```sh
+e5="$(mktemp -d)"
+revision=614241f622f53c4eeff9890bdc4f31cfecc418b3
+for file in config.json tokenizer.json model.safetensors; do
+  curl -fL "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$revision/$file" -o "$e5/$file" || exit 1
+done
+OMP_NUM_THREADS=2 python3 georges_rerank.py "$dir" "$ud" "$extended" "$e5" --cache "$e5/vectors.npz"
+python3 -m unittest test_georges_rerank test_georges_dependencies test_georges test_georges_frames test_georges_passages test_latin_wsd
+```
+
+The script excludes reviewed lemmas from OCR learning, removes normalized passage and reviewed citation overlaps and drops quotations shared across split boundaries. SHA-256 of each normalized lemma modulo five assigns buckets 0–2 to training, 3 to calibration and 4 to evaluation. Each eligible OCR query holds out every equivalent citation. The remaining compatible examples must include the intended sense and a competitor. Eligibility therefore favours well-attested senses.
+
+Features in output order are log citation count, mean and maximum Latin BERT target cosine, mean and maximum E5 sentence cosine, fraction matching the target form and fraction sharing its last two normalized letters. E5 uses the symmetric query prefix, masked mean pooling and a 128-piece cap. Infinitive compatibility applies to every baseline. The Latin mean baseline uses plain mean cosine, without the helper's pair rule. A regularized pairwise logistic fit gives each query equal weight. Temperature scaling minimizes log loss on held-out calibration lemmas. Temperature changes confidence without changing the order. The diagnostic acceptance threshold is 0.80. Multiclass Brier score sums squared probability errors over senses and averages over examples, with lower values better.
+
+### Observed transfer
+
+The [recorded run](georges_rerank_results.json) used 733 eligible OCR lemmas across the three splits. There were 2,743 fitting queries, 869 calibration queries and 962 OCR test queries. These are counts of eligible queries after exclusions. The OCR column measures agreement with potentially erroneous extraction labels. The passage column measures agreement with the provisional labels above.
+
+| First choice | OCR / 962 | Passages / 33 |
+| --- | ---: | ---: |
+| Citation count | 356 | 14 |
+| Latin BERT mean | 376 | 5 |
+| Multilingual E5 mean | 346 | 12 |
+| Combined without E5 | 456 | 12 |
+| Combined with E5 | 433 | 14 |
+
+After calibration, the full ranker accepted 55 OCR cases with 12 disagreements and zero passages. The reduced ranker accepted 56 OCR cases with 12 disagreements and zero passages. On the full model the Brier score changed from 0.6478 to 0.6483 on OCR and from 0.7751 to 0.7713 on passages. Neither result supports assuming well-calibrated confidence on reader text. No automatic selection is enabled. A future comparison needs independently reviewed passages with broader verb and sense coverage.

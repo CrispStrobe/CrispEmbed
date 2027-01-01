@@ -1,0 +1,69 @@
+{
+  "no_e5": {
+    "ocr": {
+      "total": 962,
+      "first": 456,
+      "accepted": 56,
+      "errors": 12,
+      "brier": 0.6492
+    },
+    "passages": {
+      "total": 33,
+      "first": 12,
+      "accepted": 0,
+      "errors": 0,
+      "brier": 0.7713
+    }
+  },
+  "ocr_lemmas": 733,
+  "fit": 2743,
+  "calibration": 869,
+  "temperature": 0.93303,
+  "coefficients": [
+    0.27513,
+    3.29072,
+    4.09815,
+    -3.08503,
+    10.34678,
+    -0.07283,
+    -0.11679
+  ],
+  "ocr": {
+    "frequency": 356,
+    "latin_mean": 376,
+    "e5_mean": 346,
+    "raw": {
+      "total": 962,
+      "first": 433,
+      "accepted": 50,
+      "errors": 11,
+      "brier": 0.6478
+    },
+    "calibrated": {
+      "total": 962,
+      "first": 433,
+      "accepted": 55,
+      "errors": 12,
+      "brier": 0.6483
+    }
+  },
+  "passages": {
+    "frequency": 14,
+    "latin_mean": 5,
+    "e5_mean": 12,
+    "raw": {
+      "total": 33,
+      "first": 14,
+      "accepted": 0,
+      "errors": 0,
+      "brier": 0.7751
+    },
+    "calibrated": {
+      "total": 33,
+      "first": 14,
+      "accepted": 0,
+      "errors": 0,
+      "brier": 0.7713
+    }
+  }
+}
