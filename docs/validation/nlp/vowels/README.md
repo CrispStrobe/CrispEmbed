@@ -11,6 +11,8 @@ crispembed --diacritize crisp-tashkeel --json 'ذهب الرجل إلى السو
 
 The existing [C++ API](../../../../src/diacritizer.h), Python, Rust and Dart bindings accept a local file. The pilot uses exactly the existing version 1 graph. Select the flag to preserve whole partially marked words. The model generates combining marks and preserves base letters. Confidence values are uncalibrated. Consult editions before quoting any text.
 
+The [mixed-domain training recipe](arabic-candidate.md) is a separate experiment. It keeps shared contributors together and treats missing vowels in partially pointed text as unknown. The pilot measurements below apply to the original weights.
+
 ## What improved
 
 We withheld both Thaqalayn volumes of *ʿUyūn aḫbār al-Riḍā*. All 152,625 parsed words supplied context. We compared 146,206 words with at least one mark and no unsupported class. Inputs contain normalized Arabic letters with single spaces. A whole-word match requires the same normalized labels at every position including bare letters. Internal agreement ignores the final letter. Marked-letter and ending counts use only positive supplied marks. Partial editions affect the denominators and an additional valid vowel can make a whole word disagree.
@@ -48,6 +50,8 @@ Adding CC BY 4.0 reports from al-Ṭūsī, *Tahḏīb al-aḥkām*, volumes 1–
 ## Native same-edition calibration
 
 CrispNLP's separate C++ experiment fits a small profile for letter offsets, spelling and repeated edits using marked samples from the edition being read. Across eight works it raises the independent Q8 from 12,375 to 13,440 exact words out of 15,998. Updating the embeddings and refitting the profile adds 135 more, reaching 84.85%. Equally calibrated Ichkil scores 14,087 (88.05%) on the same suffixes. On the separate Iʿlām excerpt the embedding update adds two words over the single-reader profile. These results measure same-edition calibration on the pointed source samples. [Paired method, seeds and results](https://github.com/CrispStrobe/CrispNLP/blob/aaa22dfe531e8b95fc14f76435ade22b2f125197/validation/sentence/standalone/README.md#calibrating-one-gguf-in-c)
+
+A later [C++ output-layer fit](https://github.com/CrispStrobe/CrispNLP/blob/b8e6c5d5a00a0b085492506fd1548a33c0193d41/validation/sentence/standalone/README.md#fitting-the-output-layer) reached 13,384 exact words (83.66%) with a single GRU and no separate profile. Reusing the prior profile after changing the output layer cost 516 matches against the original profiled reader. With an Ichkil-derived first reader and a cross-fitted profile the combination reached 14,474 (90.47%). A single work supplied 313 of its 387 extra matches against equally calibrated Ichkil. These private research weights are separate from the downloadable pilot.
 
 ## Quranic morphology and word syntax
 

@@ -251,6 +251,9 @@ No runtime default, alias, published artifact, quantizer policy or app pin chang
 
 ## Diacritic restoration — 24 December 2026
 
+[Arabic prose candidate](docs/validation/nlp/vowels/arabic-candidate.md). Obtain independently reviewed classical and modern references with complete contributor credits and verified absences. Audit the split against the protected prose, devotional and speech sources before training. Check native parity before any model comparison. Keep Ichkil preferred.
+
+
 Add vowel points and accents to Hebrew, Arabic and Ancient Greek as character
 labelling, so that no letter can change. CrispFolio is the first consumer
 ([its lanes](https://github.com/CrispStrobe/CrispFolio/blob/main/docs/PLAN.md)),
