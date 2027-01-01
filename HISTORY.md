@@ -17,6 +17,16 @@ The optional OCR-D integration and PDF replay need additional dependencies.
 C++17 syntax checks covered the dispatcher, orchestrator, CLI, server,
 BLLA, Nuqta and both Eynollah engines. No fresh model inference was run.
 
+## Single-pass Arabic clitic distillation
+
+Trained a gold-only control and a consensus-distilled splitter on 99,997
+permitted replay words with the Q8 POS and syntax tensors frozen. The
+distilled candidate improves raw literal span and tag F1 on both
+treebanks and loses two written POS tags on PADT and seven on PUD.
+The tested one-pass runtime uses one third of the three-pass consensus
+elapsed time on the same WikiNews sample.
+[Fit, precision and held-out results](docs/validation/nlp/arabic-single-pass/README.md)
+
 ## Arabic literal clitic selection and annotation conventions
 
 A rule calibrated on permitted replay improves exact span and tag F1
