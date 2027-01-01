@@ -102,5 +102,137 @@ class WaraqaWiring(unittest.TestCase):
             self.assertIn(name, env)
 
 
+class WaraqaPanel(unittest.TestCase):
+    RES = "tests/results/waraqa/20270101"
+    CROPS = "tests/data/waraqa-panel"
+    RECEIPTS = {
+        "waraqa-v1-f16": "cer-panel-f16.json",
+        "waraqa-v1-q6_k": "cer-panel-q6_k.json",
+        "waraqa-v1-q8_0": "cer-panel-q8_0.json",
+        "tesseract-lstm-ara": "cer-panel-tesseract-ara.json",
+    }
+    VARIANTS = ("raw", "nfkc", "nfkc_nopunct", "nfkc_nomarks", "nfkc_nomarks_nopunct",
+                "nfkc_nomarks_nopunct_nospace")
+
+    def manifest(self):
+        import json
+        return json.loads(text(f"{self.RES}/manifest.json"))
+
+    def test_panel_manifest_frozen(self):
+        import hashlib
+        m = self.manifest()
+        self.assertEqual(m["label"], "wikisource-arabic-print-3books-v1")
+        self.assertEqual(m["counts"], {"pages": 9, "books": 3, "lines": 185,
+                                       "lines_by_book": {"riyad": 152, "araa": 25, "adab": 8}})
+        self.assertEqual(len(m["pages"]), 9)
+        self.assertEqual(len(m["rows"]), 185)
+        ids = [r["id"] for r in m["rows"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual({p["book"] for p in m["pages"]}, {"riyad", "araa", "adab"})
+        for src in m["sources"]:
+            self.assertIn("Public domain", src["file_licence"])
+            self.assertIn("CC-BY-SA-4.0", src["page_text_licence"])
+            self.assertRegex(src["file_sha1"], r"^[0-9a-f]{40}$")
+        for p in m["pages"]:
+            self.assertRegex(p["page_title"], r"^صفحة:.+/\d+$")
+            self.assertGreaterEqual(p["quality"], 3)
+            self.assertRegex(p["revid"].__str__(), r"^\d+$")
+            self.assertRegex(p["render_sha256"], r"^[0-9a-f]{64}$")
+            self.assertIn("upload.wikimedia.org", p["render_url"])
+            self.assertEqual(p["gt_lines"], p["lines"])
+            self.assertEqual(p["gt_lines"], p["detected_bands"])
+        for r in m["rows"]:
+            self.assertRegex(r["id"], r"^(riyad|araa|adab)-p\d+-l\d+$")
+            self.assertGreaterEqual(r["quality"], 3)
+            self.assertRegex(r["crop_sha256"], r"^[0-9a-f]{64}$")
+            crop = ROOT / self.CROPS / r["file"]
+            self.assertTrue(crop.exists(), r["file"])
+            self.assertEqual(hashlib.sha256(crop.read_bytes()).hexdigest(), r["crop_sha256"], r["file"])
+            self.assertEqual(len(r["crop_box"]), 4)
+            self.assertTrue(r["text"].strip())
+        self.assertGreaterEqual(len(m["rejected_pages"]), 8)
+
+    def test_panel_marks_and_script_coverage(self):
+        m = self.manifest()
+        alltext = "\n".join(r["text"] for r in m["rows"])
+        self.assertGreater(sum(1 for c in alltext if "\u064b" <= c <= "\u0652"), 3000)
+        self.assertGreaterEqual(sum(1 for c in alltext if c in "\ufd3e\ufd3f"), 2)
+        self.assertIn("\u0670", alltext)
+        self.assertIn("\ufdfa", alltext)
+        self.assertGreater(sum(1 for c in alltext if "\u0660" <= c <= "\u0669"), 100)
+        self.assertEqual(sum(1 for c in alltext if c.isascii() and c.isalpha()), 0)
+
+    def test_bench_normalization_and_scoring(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("bench_waraqa_panel", ROOT / "tools/bench_waraqa_panel.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        s = "كتابٌ ﴿٢﴾ ١٢٣!"
+        self.assertEqual(mod.normalize(s, "raw"), s)
+        self.assertEqual(mod.normalize(s, "nfkc"), s)
+        self.assertEqual(mod.normalize(s, "nfkc_nopunct"), "كتابٌ ٢ ١٢٣")
+        self.assertEqual(mod.normalize(s, "nfkc_nomarks"), "كتاب ٢ ١٢٣!")
+        self.assertEqual(mod.normalize(s, "nfkc_nomarks_nopunct"), "كتاب ٢ ١٢٣")
+        self.assertEqual(mod.normalize(s, "nfkc_nomarks_nopunct_nospace"), "كتاب٢١٢٣")
+        self.assertEqual(mod.normalize("a\u200fb", "raw"), "a\u200fb")
+        self.assertEqual(mod.normalize("a\u200fb", "nfkc"), "ab")
+        self.assertEqual(mod.lev(list("abc"), list("abd")), 1)
+        sc = mod.score([("abc", "abd")], "raw")
+        self.assertEqual(sc["char_edits"], 1)
+        self.assertEqual(sc["ref_chars"], 3)
+        self.assertAlmostEqual(sc["cer_micro"], 1 / 3)
+        self.assertEqual(sc["exact"], 0)
+
+    def test_panel_receipts(self):
+        import json
+        for label, fname in self.RECEIPTS.items():
+            d = json.loads(text(f"{self.RES}/{fname}"))
+            self.assertEqual(d["label"], label)
+            self.assertEqual(d["lines"], 185)
+            self.assertEqual(len(d["per_line"]), 185)
+            self.assertEqual(d["raw"], d["variants"]["raw"])
+            self.assertEqual(d["norm"], d["variants"]["nfkc_nomarks_nopunct"])
+            for v in self.VARIANTS:
+                self.assertIn(v, d["variants"])
+                s = d["variants"][v]
+                for k in ("lines", "exact", "exact_rate", "char_edits", "ref_chars", "cer_micro", "cer_macro",
+                          "word_edits", "ref_words", "wer_micro", "wer_macro"):
+                    self.assertIn(k, s, (label, v, k))
+                self.assertEqual(s["lines"], 185)
+                self.assertGreaterEqual(s["cer_micro"], 0.0)
+                self.assertLessEqual(s["cer_micro"], 1.0)
+            exact = sum(1 for r in d["per_line"] if r["hyp"] == r["ref"])
+            self.assertEqual(exact, d["variants"]["raw"]["exact"])
+            self.assertEqual(sum(1 for r in d["per_line"] if r["book"] == "riyad"), 152)
+            self.assertGreater(d["timing"]["mean_ms_per_line"], 0.0)
+            self.assertEqual(sorted(d["by_book"]), ["adab", "araa", "riyad"])
+            if label.startswith("waraqa"):
+                self.assertIn("confidence", d)
+                self.assertEqual(d["confidence"]["n"], 185)
+                self.assertRegex(d["engine"]["model_sha256"], r"^[0-9a-f]{64}$")
+            else:
+                self.assertEqual(d["engine"]["lang"], "ara")
+                self.assertEqual(d["engine"]["psm"], 13)
+                self.assertNotIn("confidence", d)
+
+    def test_panel_summary(self):
+        import json
+        s = json.loads(text(f"{self.RES}/panel-summary.json"))
+        self.assertEqual(s["label"], "wikisource-arabic-print-3books-v1")
+        self.assertEqual(s["lines"], 185)
+        self.assertEqual(s["pages"], 9)
+        self.assertEqual(s["lines_by_book"], {"riyad": 152, "araa": 25, "adab": 8})
+        self.assertGreater(s["coverage"]["tashkeel_064b_0652"], 3000)
+        self.assertGreaterEqual(s["coverage"]["ornate_quran_brackets"], 2)
+        self.assertEqual([m["id"] for m in s["models"]],
+                         ["waraqa-v1-f16", "waraqa-v1-q6_k", "waraqa-v1-q8_0", "tesseract-lstm-ara"])
+        for m in s["models"]:
+            self.assertTrue((ROOT / m["receipt"]).exists())
+            d = json.loads(text(m["receipt"]))
+            for v in self.VARIANTS:
+                self.assertAlmostEqual(m["variants"][v]["cer_micro"], d["variants"][v]["cer_micro"])
+                self.assertAlmostEqual(m["variants"][v]["wer_micro"], d["variants"][v]["wer_micro"])
+
+
 if __name__ == "__main__":
     unittest.main()
