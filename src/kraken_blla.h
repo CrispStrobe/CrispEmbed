@@ -39,6 +39,16 @@ const char * kraken_blla_vectorize_heatmap(kraken_blla_context * ctx, const floa
 
 const char * kraken_blla_last_error(const kraken_blla_context * ctx);
 
+// Stage-by-stage parity harness against an archive written by
+// tools/dump_kraken_blla_reference.py (real kraken 7 TorchVGSL intermediates).
+// Runs preprocessing + the full VGSL forward, compares the input canvas and
+// every layer output with the 0.999 per-row cosine gate ("F16 PASS"), checks
+// that the class-map argmax is identical (mismatches over all heatmap pixels)
+// and returns the failure count (0 = pass). `f16 PASS` means all stages pass
+// the 0.999 per-row cosine gate with zero argmax mismatches.
+int kraken_blla_diff(kraken_blla_context * ctx, const char * ref_path, const uint8_t * pixels, int width, int height,
+                     int channels);
+
 #ifdef __cplusplus
 }
 #endif

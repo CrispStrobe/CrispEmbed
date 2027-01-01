@@ -552,6 +552,84 @@ now 40.7). Time falls by about a fifth.
 `CRISPEMBED_WORD_ALIGN_SENTENCES=0` brings the older method back. Texts without
 sentence ends still use it. The original projects' output is not affected.
 
+## Kraken Genizah BLLA segmenter — 1 January 2027
+
+- Landed in [#452](https://github.com/CrispStrobe/CrispEmbed/pull/452)
+  (branch `feat/htr10-genizah-blla-20261231`).
+- Ported `isaacmg/kraken-genizah-segmenter` (Apache-2.0, revision
+  `0f58d3f88bd0c5a17a493ebd1dde2ba3712952ae`, released
+  `ktivseg_e10.safetensors`, 5,054,432 B, SHA-256
+  `c4d29e841c2f1dbf9f712031c6b8cb839d4bfe363fb473e82c0dca4e40546488`;
+  fine-tune of BLLA 2026, Zenodo 10.5281/zenodo.22879549, Apache-2.0).
+- Added `models/convert-kraken-safetensors-to-gguf.py`: stdlib + numpy + gguf
+  safetensors reader, parsers for the `kraken_meta` UUID prefix and VGSL
+  (`Cr`, `Gn`, `Lbx/Lby` bidirectional, heatmap `O{...}2lN`), shape/name
+  validation, PyTorch `bias_ih + bias_hh` summation, `blla.layer_specs` +
+  `blla.layer_names` metadata, VGSL input geometry and class mapping. The
+  17-layer/50-tensor topology (6 convs incl. 7×7 s2 + three 1×1, GN(32),
+  4 separable BiLSTMs) runs on the existing metadata-driven `kraken_blla`
+  runtime, so no engine id or new environment variable was added.
+- Extended `src/kraken_blla.{h,cpp}`: preprocessing now matches kraken 7
+  `ImageInputTransforms` exactly (Pillow 12 LANCZOS uint8 resize to height 1800
+  with width `int(w*1800/h)`, RGB, `/255`, global `max - image` inversion;
+  shared fixed-point routine with `src/pylaia_ocr.cpp`), plus
+  `kraken_blla_diff()` / `build/test-kraken-blla-diff`
+  (`tests/test_kraken_blla_diff.cpp`) with the same dead-ReLU absolute-row
+  allowance used by the Muharaf diff.
+- Added `tools/dump_kraken_blla_reference.py` (actual kraken 7.0.3
+  `TorchVGSLModel` from `kraken.models.load_models` with forward hooks;
+  `input_canvas` + 17 layer outputs), `tools/parity_kraken_blla_page.py`
+  (upstream full-page `net.predict` probability map/baselines vs native) and
+  `tools/sweep_genizah_blla_quant.py`.
+- Stage parity on four real page crops (one 350×4385 strip + three
+  full-height crops, lossless PNG decoded once from public-domain Genizah
+  scans; `stage-parity-{f32,f16}.txt`): F32 all 72 stage/crop checks PASS
+  (`cos_min >= 0.9999999`, `cos_global` 1.0000000), class argmax
+  0/16,200, 0/36,000, 0/49,500, 0/41,850. Standard body-wide F16 and single
+  F16 C_0/C_2/C_6/C_8/C_12 variants dip below the 0.999 per-row gate on at
+  least one crop (C_8 rows 0.9980, Gn_13 rows 0.9943/0.9986); the qualified
+  F16 file stores only `blla.l4.w` (C_4 3×3 128->128 conv) F16 and 49 tensors
+  F32, and passes all 72 checks (`cos_min >= 0.9995027`, argmax 0).
+- Real-page parity on the full public-domain Genizah page (Wikimedia Commons
+  `File:Ms. Heb. e. 39.78b.jpg`, 3293×4385, public domain; lossless PNG input
+  so both pipelines see identical pixels; `parity-msheb-*.json`): F32
+  probability map `cos_global` 1.0000000, `max_abs` 6.7e-6, class argmax
+  0/2,431,800, 23/23 baselines, 1/1 region, polyline distance median 2.58 /
+  mean 3.12 / p95 7.07 px; F16 argmax 0/2,431,800, same baselines; Q8_0
+  argmax 64/2,431,800 (99.9974 % agreement), 23/23 baselines, median 2.56 px;
+  Q6_K 48/2,431,800. The native vectorizer is the existing simplified
+  CrispEmbed implementation, not kraken's polygonization (midpoint-within-25px
+  69.6 %), and JPEG input via `stb_image` differs from Pillow/libjpeg by up
+  to 2/255 (`input_canvas` `cos_min` 0.99996 on one strip; class argmax still
+  0/16,200).
+- Quantize sweep on the four crops (143,550 heatmap pixels,
+  `quant-sweep.json`): F32/F16 0 argmax; `q8_0` 12/143,550 (cos_global min
+  0.999991, 28 F32 + 22 Q8_0), `q6_k` 9/143,550 (3 Q6_K + 19 Q8_0 + 28 F32),
+  `q5_k` 49, `q5_0` 56, `q4_k` 123, `q4_0` 115, `iq4_nl` 89; overrides
+  conv-F32/LSTM-Q8_0 3/143,550, conv-F16/LSTM-Q8_0 3/143,550, LSTM-F16/Q8_0
+  convs 5. K-quant requests fall back to Q8_0/Q4_0/Q5_0 except three
+  256-aligned rows; 1-D biases/GN stay F32 and `blla.l0.w` (row 147) stays
+  F32. F16 + plain Q8_0 recommended/published.
+- Published `cstr/kraken-genizah-blla-GGUF` revision
+  `9fadff2e87dddb73c500b6aee62ab1485c33eb3d` (F16
+  `kraken-genizah-blla-f16.gguf` 4,751,200 B SHA-256
+  `e1b1e076e43094fb21518180eca3bb2db5e2210132bfaaf909032061d574bd11`; Q8_0
+  `kraken-genizah-blla-q8_0.gguf` 1,381,728 B SHA-256
+  `8729621e9bc4cda835742bd7b71ab8689fcbf7cc9a6cf466c02f30ca4f6c2af3`; private
+  upload, SHA-256 readback, public flip, anonymous readback verified; Q8_0
+  byte-reproducible from F16). No registry alias (segmentation is C ABI only).
+  Record `tests/results/genizah-blla/20261231/publish.json`; page source and
+  licence `page-source.json`; committed 640×640 public-domain crop at
+  `tests/data/genizah/`.
+- Added `docs/kraken-genizah-blla.md`, README engine-matrix row, PLAN HTR-10
+  Done row/claim, `tests/test_genizah_blla.py`, and extended
+  `tests/test_kraken_blla_parity.py` with a 17-layer Genizah-like synthetic
+  GGUF and Pillow-LANCZOS 96->64 resize case (`cos=1.0000000`, `max_abs`
+  5.96e-8). Open: `views.py` multi-view search not ported, native vectorizer
+  approximate vs kraken `segmentation.py`, no segmentation ground-truth
+  panel/CER panel, JPEG decoder alignment, quantized GGUFs dequantize to F32
+  at load (disk-size only), e03/e09 not converted, no hosted CI/WASM run.
+
 ## PyLaia HOME-Alcar medieval Latin line OCR — 1 January 2027
 
 - Landed in [#449](https://github.com/CrispStrobe/CrispEmbed/pull/449).

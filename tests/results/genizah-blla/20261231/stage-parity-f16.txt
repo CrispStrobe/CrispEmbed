@@ -1,0 +1,88 @@
+=== crop=strip_350 image=strip_350.png model=ktivseg_e10-f16.gguf
+crispembed_diff: loaded 18 tensors from /Volumes/PortableSSD/mac-offload/work/htr10-prep/ref_strip350_png.gguf
+input_canvas         cos_min=1.0000000 cos_global=1.0000000 max_abs=1.192e-07 rms=5.717e-08 mine=290.9 ref=290.9 PASS
+C_0                  cos_min=1.0000000 cos_global=1.0000000 max_abs=3.099e-06 rms=1.182e-07 mine=981.9 ref=981.9 PASS
+Gn_1                 cos_min=1.0000000 cos_global=1.0000000 max_abs=7.057e-05 rms=5.047e-07 mine=1928 ref=1928 PASS
+C_2                  cos_min=1.0000000 cos_global=1.0000000 max_abs=3.433e-05 rms=8.192e-07 mine=3114 ref=3114 PASS
+Gn_3                 cos_min=1.0000000 cos_global=1.0000000 max_abs=2.003e-05 rms=4.217e-07 mine=1442 ref=1442 PASS
+C_4                  cos_min=0.9996159 cos_global=1.0000000 max_abs=5.880e-03 rms=2.763e-04 mine=3476 ref=3476 PASS
+Gn_5                 cos_min=0.9999949 cos_global=1.0000000 max_abs=3.406e-03 rms=1.309e-04 mine=1444 ref=1444 PASS
+C_6                  cos_min=0.9999423 cos_global=1.0000000 max_abs=5.013e-03 rms=1.765e-04 mine=3270 ref=3270 PASS
+Gn_7                 cos_min=0.9999918 cos_global=1.0000000 max_abs=4.902e-03 rms=1.223e-04 mine=2024 ref=2024 PASS
+C_8                  cos_min=0.9995027 cos_global=1.0000000 max_abs=5.663e-03 rms=3.553e-04 mine=7964 ref=7964 PASS
+Gn_9                 cos_min=0.9999989 cos_global=1.0000000 max_abs=1.979e-03 rms=9.916e-05 mine=1995 ref=1995 PASS
+L_10                 cos_min=0.9999886 cos_global=1.0000000 max_abs=1.756e-03 rms=4.231e-05 mine=463.5 ref=463.5 PASS
+L_11                 cos_min=0.9999992 cos_global=1.0000000 max_abs=2.884e-04 rms=1.517e-05 mine=291.3 ref=291.3 PASS
+C_12                 cos_min=0.9999891 cos_global=1.0000000 max_abs=1.034e-04 rms=7.743e-06 mine=190.9 ref=190.9 PASS
+Gn_13                cos_min=0.9999982 cos_global=1.0000000 max_abs=8.261e-03 rms=9.390e-05 mine=736.7 ref=736.7 PASS
+L_14                 cos_min=0.9999997 cos_global=1.0000000 max_abs=2.471e-03 rms=3.789e-05 mine=540.2 ref=540.2 PASS
+L_15                 cos_min=0.9999975 cos_global=1.0000000 max_abs=1.267e-03 rms=2.886e-05 mine=755.7 ref=755.7 PASS
+l_16                 cos_min=0.9999994 cos_global=1.0000000 max_abs=3.194e-03 rms=1.920e-04 mine=3008 ref=3008 PASS
+class_argmax         mismatches=0/16200 PASS
+rc=0
+=== crop=piyyut_crop image=piyyut_crop.png model=ktivseg_e10-f16.gguf
+crispembed_diff: loaded 18 tensors from /Volumes/PortableSSD/mac-offload/work/htr10-prep/ref_piyyut_crop.gguf
+input_canvas         cos_min=1.0000000 cos_global=1.0000000 max_abs=5.960e-08 rms=2.526e-08 mine=682.8 ref=682.8 PASS
+C_0                  cos_min=1.0000000 cos_global=1.0000000 max_abs=2.623e-06 rms=1.215e-07 mine=2266 ref=2266 PASS
+Gn_1                 cos_min=1.0000000 cos_global=1.0000000 max_abs=3.910e-05 rms=5.498e-07 mine=2801 ref=2801 PASS
+C_2                  cos_min=1.0000000 cos_global=1.0000000 max_abs=2.670e-05 rms=8.342e-07 mine=5088 ref=5088 PASS
+Gn_3                 cos_min=1.0000000 cos_global=1.0000000 max_abs=1.526e-05 rms=4.657e-07 mine=2133 ref=2133 PASS
+C_4                  cos_min=0.9999115 cos_global=1.0000000 max_abs=5.805e-03 rms=2.965e-04 mine=5436 ref=5436 PASS
+Gn_5                 cos_min=0.9999928 cos_global=1.0000000 max_abs=3.504e-03 rms=1.372e-04 mine=2159 ref=2159 PASS
+C_6                  cos_min=0.9995794 cos_global=1.0000000 max_abs=6.363e-03 rms=2.185e-04 mine=5209 ref=5210 PASS
+Gn_7                 cos_min=0.9999595 cos_global=1.0000000 max_abs=3.303e-03 rms=1.363e-04 mine=2992 ref=2992 PASS
+C_8                  cos_min=0.9998804 cos_global=1.0000000 max_abs=1.134e-02 rms=4.159e-04 mine=1.147e+04 ref=1.147e+04 PASS
+Gn_9                 cos_min=0.9999929 cos_global=1.0000000 max_abs=2.556e-03 rms=1.202e-04 mine=2980 ref=2980 PASS
+L_10                 cos_min=0.9999498 cos_global=1.0000000 max_abs=1.322e-02 rms=6.747e-05 mine=716 ref=716 PASS
+L_11                 cos_min=0.9999971 cos_global=1.0000000 max_abs=7.810e-04 rms=2.209e-05 mine=434.1 ref=434.1 PASS
+C_12                 cos_min=0.9999704 cos_global=1.0000000 max_abs=4.041e-04 rms=1.163e-05 mine=283.9 ref=283.9 PASS
+Gn_13                cos_min=0.9995307 cos_global=1.0000000 max_abs=2.230e-02 rms=1.620e-04 mine=1107 ref=1107 PASS
+L_14                 cos_min=0.9999861 cos_global=1.0000000 max_abs=9.724e-03 rms=7.090e-05 mine=802.2 ref=802.2 PASS
+L_15                 cos_min=0.9999674 cos_global=1.0000000 max_abs=2.187e-03 rms=6.947e-05 mine=1186 ref=1186 PASS
+l_16                 cos_min=0.9999993 cos_global=1.0000000 max_abs=5.754e-03 rms=4.255e-04 mine=4797 ref=4797 PASS
+class_argmax         mismatches=0/36000 PASS
+rc=0
+=== crop=rois_crop image=rois_crop.png model=ktivseg_e10-f16.gguf
+crispembed_diff: loaded 18 tensors from /Volumes/PortableSSD/mac-offload/work/htr10-prep/ref_rois_crop.gguf
+input_canvas         cos_min=1.0000000 cos_global=1.0000000 max_abs=1.192e-07 rms=5.363e-08 mine=554.3 ref=554.3 PASS
+C_0                  cos_min=1.0000000 cos_global=1.0000000 max_abs=2.265e-06 rms=1.246e-07 mine=1832 ref=1832 PASS
+Gn_1                 cos_min=1.0000000 cos_global=1.0000000 max_abs=5.674e-05 rms=5.885e-07 mine=3317 ref=3317 PASS
+C_2                  cos_min=1.0000000 cos_global=1.0000000 max_abs=2.289e-05 rms=8.819e-07 mine=5273 ref=5273 PASS
+Gn_3                 cos_min=1.0000000 cos_global=1.0000000 max_abs=2.193e-05 rms=4.758e-07 mine=2512 ref=2512 PASS
+C_4                  cos_min=0.9999626 cos_global=1.0000000 max_abs=6.555e-03 rms=2.800e-04 mine=5794 ref=5794 PASS
+Gn_5                 cos_min=0.9999990 cos_global=1.0000000 max_abs=3.554e-03 rms=1.402e-04 mine=2533 ref=2533 PASS
+C_6                  cos_min=0.9999363 cos_global=1.0000000 max_abs=6.769e-03 rms=1.907e-04 mine=5556 ref=5556 PASS
+Gn_7                 cos_min=0.9999985 cos_global=1.0000000 max_abs=5.049e-03 rms=1.347e-04 mine=3553 ref=3553 PASS
+C_8                  cos_min=0.9999555 cos_global=1.0000000 max_abs=8.110e-03 rms=3.953e-04 mine=1.391e+04 ref=1.391e+04 PASS
+Gn_9                 cos_min=0.9999992 cos_global=1.0000000 max_abs=2.279e-03 rms=1.120e-04 mine=3493 ref=3493 PASS
+L_10                 cos_min=0.9999956 cos_global=1.0000000 max_abs=3.475e-03 rms=4.951e-05 mine=868.1 ref=868.1 PASS
+L_11                 cos_min=0.9999974 cos_global=1.0000000 max_abs=3.316e-04 rms=1.595e-05 mine=513.3 ref=513.3 PASS
+C_12                 cos_min=0.9999774 cos_global=1.0000000 max_abs=1.151e-04 rms=8.072e-06 mine=338.4 ref=338.4 PASS
+Gn_13                cos_min=0.9999589 cos_global=1.0000000 max_abs=1.270e-02 rms=1.046e-04 mine=1273 ref=1273 PASS
+L_14                 cos_min=0.9999977 cos_global=1.0000000 max_abs=1.144e-02 rms=6.006e-05 mine=929.8 ref=929.8 PASS
+L_15                 cos_min=0.9999974 cos_global=1.0000000 max_abs=4.093e-03 rms=4.806e-05 mine=1390 ref=1390 PASS
+l_16                 cos_min=0.9999999 cos_global=1.0000000 max_abs=7.898e-03 rms=3.077e-04 mine=5585 ref=5585 PASS
+class_argmax         mismatches=0/49500 PASS
+rc=0
+=== crop=msheb_crop image=msheb_crop.png model=ktivseg_e10-f16.gguf
+crispembed_diff: loaded 18 tensors from /Volumes/PortableSSD/mac-offload/work/htr10-prep/ref_msheb_crop.gguf
+input_canvas         cos_min=1.0000000 cos_global=1.0000000 max_abs=1.192e-07 rms=5.718e-08 mine=504.2 ref=504.2 PASS
+C_0                  cos_min=1.0000000 cos_global=1.0000000 max_abs=2.861e-06 rms=1.235e-07 mine=1695 ref=1695 PASS
+Gn_1                 cos_min=1.0000000 cos_global=1.0000000 max_abs=6.676e-05 rms=5.217e-07 mine=3074 ref=3074 PASS
+C_2                  cos_min=1.0000000 cos_global=1.0000000 max_abs=2.766e-05 rms=8.040e-07 mine=4981 ref=4981 PASS
+Gn_3                 cos_min=1.0000000 cos_global=1.0000000 max_abs=2.289e-05 rms=4.334e-07 mine=2311 ref=2311 PASS
+C_4                  cos_min=0.9999668 cos_global=1.0000000 max_abs=7.221e-03 rms=2.755e-04 mine=5598 ref=5598 PASS
+Gn_5                 cos_min=0.9999920 cos_global=1.0000000 max_abs=4.029e-03 rms=1.302e-04 mine=2316 ref=2316 PASS
+C_6                  cos_min=0.9999377 cos_global=1.0000000 max_abs=4.905e-03 rms=1.736e-04 mine=5255 ref=5255 PASS
+Gn_7                 cos_min=0.9999937 cos_global=1.0000000 max_abs=4.279e-03 rms=1.206e-04 mine=3244 ref=3244 PASS
+C_8                  cos_min=0.9999536 cos_global=1.0000000 max_abs=7.091e-03 rms=3.492e-04 mine=1.284e+04 ref=1.284e+04 PASS
+Gn_9                 cos_min=0.9999960 cos_global=1.0000000 max_abs=2.430e-03 rms=9.679e-05 mine=3206 ref=3206 PASS
+L_10                 cos_min=0.9999977 cos_global=1.0000000 max_abs=3.894e-03 rms=4.455e-05 mine=801.4 ref=801.4 PASS
+L_11                 cos_min=0.9999995 cos_global=1.0000000 max_abs=3.316e-04 rms=1.534e-05 mine=479.6 ref=479.6 PASS
+C_12                 cos_min=0.9999281 cos_global=1.0000000 max_abs=1.011e-04 rms=8.051e-06 mine=313.8 ref=313.8 PASS
+Gn_13                cos_min=0.9999701 cos_global=1.0000000 max_abs=1.635e-02 rms=1.042e-04 mine=1239 ref=1239 PASS
+L_14                 cos_min=0.9999987 cos_global=1.0000000 max_abs=1.247e-02 rms=6.100e-05 mine=870.6 ref=870.6 PASS
+L_15                 cos_min=0.9999987 cos_global=1.0000000 max_abs=2.445e-03 rms=4.005e-05 mine=1276 ref=1276 PASS
+l_16                 cos_min=0.9999997 cos_global=1.0000000 max_abs=6.514e-03 rms=2.605e-04 mine=4891 ref=4891 PASS
+class_argmax         mismatches=0/41850 PASS
+rc=0
