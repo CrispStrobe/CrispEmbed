@@ -28,6 +28,15 @@ took 10.80 s. Batch layouts differ between runtimes. Timings describe
 these CLI workflows on this two-thread worker. Join agreement compares
 with the source classifier, so it does not measure editorial accuracy.
 
+The standalone GGML build below inherited `GGML_LLAMAFILE=OFF` and
+`GGML_OPENMP=ON` from the pinned GGML repository. CrispEmbed's Linux
+release sets `GGML_LLAMAFILE=ON` and defaults to `GGML_OPENMP=OFF`.
+Treat the table as a comparison with that standalone build. It does
+not isolate graph topology or measure release-configured throughput.
+The [matched follow-up](../salamanca-cpu-profile/README.md#matched-float32-comparison-on-colab-cpu)
+measured 12.55 s for release-configured GGML and 12.61 s for ONNX
+Runtime at float32 with identical batch and padding shapes.
+
 The INT8 export preserves the float classifier head but changes the
 join decision for `bamberg214-34-35` at the published threshold. The
 logit cosine of 0.998578 did not prevent that decision change. Keep

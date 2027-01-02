@@ -133,3 +133,11 @@ remains the local choice. F32 ONNX is an option for hosted CANINE runs.
 
 Keeping the native ByT5 Q8_0 model loaded saved 11% on the four-window
 probe and preserved all 12 decoded outputs byte for byte.
+
+The [same-shape float32 replay](../tests/results/salamanca-cpu-profile/README.md)
+with release kernel settings brought GGML to 12.55 s versus 12.61 s
+for ONNX Runtime over 52 pairs. ONNX's inference phase was faster and
+its peak RSS was higher. The associated Q8_0 CPU profile attributed
+94% of elapsed operator time to matrix multiplies. Repacking the 60
+eligible matrices with GGML's existing CPU kernels cut Kaggle runtime
+by a further 27% while preserving all 52 join decisions.

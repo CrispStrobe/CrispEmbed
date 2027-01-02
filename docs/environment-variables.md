@@ -96,7 +96,7 @@ inventory: *production default (opt-out)*, *default-off experimental / opt-in*,
 | Variable | Default | Meaning |
 |---|---|---|
 | `CRISPEMBED_ENCODER_PACKED`, `CRISPEMBED_ENCODER_PACK_MAXTOK`, `CRISPEMBED_ENCODER_4D`, `CRISPEMBED_ENCODER_4D_GROUP`, `CRISPEMBED_ENCODER_NO_SWA` | unset | Encoder batching layout (packed sequences, 4-D attention) and sliding-window override. |
-| `CRISPEMBED_ENCODER_REPACK` | on (x86-64), off elsewhere | Q8_0 and Q4_K encoder matrices in the layout of ggml's multi-row CPU kernels; `=0` restores the plain layout and its exact output, `=1` turns it on for Arm. |
+| `CRISPEMBED_ENCODER_REPACK` | encoder default on x86-64, CANINE opt-in | Packs supported quantized projection matrices for ggml CPU kernels. `=0` uses the ordinary layout. `=1` also enables the experimental Q8_0 path for `crispembed-salamanca-canine` on CPUs with an eligible kernel. |
 | `CRISPEMBED_DECODER_PREFIX_CACHE` | unset | Decoder-embedding prompt-prefix KV cache. |
 | `CRISPEMBED_EMBED_RAW_NORM`, `CRISPEMBED_DECODER_EMBED_RAW_NORM` | unset | Print the pre-normalisation norm (debug). |
 | `CRISPEMBED_SPARSE_KEEP_SPECIAL` | off | Keep special tokens in SPLADE/BGE-M3 sparse output. |
@@ -787,7 +787,6 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_ENCODER_NO_SWA` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_ENCODER_PACKED` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_ENCODER_PACK_MAXTOK` | value | unset | int | tuning / config | `src/crispembed.cpp` |  |
-| `CRISPEMBED_ENCODER_REPACK` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/crispembed.cpp` | else |
 | `CRISPEMBED_ENFORCE_LICENSE_GATE` | on | off | bool | default-off experimental / opt-in | `src/core/license_gate.h` |  |
 | `CRISPEMBED_FOO_REF` | value | unset | path | tuning / config | `src/core/env_value.h` | if (const char * ref = core_env::value("CRISPEMBED_FOO_REF")) { ... } |
 | `CRISPEMBED_GGUF_REPARSE` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
@@ -1840,6 +1839,12 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_SAFMN_SR_BENCH` | on | off | bool | debug | `src/safmn_sr.cpp` |  |
 | `CRISPEMBED_SAFMN_TILE` | value | unset | int | tuning / config | `src/safmn_sr.cpp` |  |
+
+### salamanca_canine
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_ENCODER_REPACK` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/crispembed.cpp`, `src/salamanca_canine.cpp` | else |
 
 ### sam2
 

@@ -1,0 +1,62 @@
+{
+  "default": {
+    "runs": [
+      {
+        "seconds": 14.178165047999983,
+        "max_rss_kib": 137660
+      },
+      {
+        "seconds": 11.547451369999976,
+        "max_rss_kib": 138100
+      },
+      {
+        "seconds": 9.321035208000012,
+        "max_rss_kib": 137924
+      }
+    ],
+    "median": {
+      "seconds": 11.547451369999976,
+      "max_rss_kib": 137924
+    },
+    "parity": {
+      "max_logit_error": 0.7809973350846864,
+      "max_logit_error_id": "bamberg214-12-13",
+      "logit_rms": 0.14633557162449917,
+      "final_logit_cosine": 0.9998982243276638,
+      "decision_mismatches": [],
+      "nearest_margin_id": "window",
+      "nearest_probability_margin": 0.00020102578807893031
+    }
+  },
+  "opt-in": {
+    "runs": [
+      {
+        "seconds": 7.484370380999962,
+        "max_rss_kib": 143544
+      },
+      {
+        "seconds": 9.155700398000022,
+        "max_rss_kib": 143440
+      },
+      {
+        "seconds": 8.780274910000003,
+        "max_rss_kib": 143704
+      }
+    ],
+    "median": {
+      "seconds": 8.780274910000003,
+      "max_rss_kib": 143544
+    },
+    "parity": {
+      "max_logit_error": 0.7557545350846864,
+      "max_logit_error_id": "bamberg214-12-13",
+      "logit_rms": 0.12803701348809995,
+      "final_logit_cosine": 0.9999220757460541,
+      "decision_mismatches": [],
+      "nearest_margin_id": "window",
+      "nearest_probability_margin": 0.0003026012880789303
+    }
+  },
+  "q8_0_before_default_and_explicit_off_exact": true,
+  "f32_opt_in_exact_and_plain": true
+}

@@ -1,11 +1,14 @@
 #include "salamanca_canine.h"
+#include "core/env_gate.h"
 #include "core/gguf_loader.h"
+#include "core/repack_weights.h"
 #include "ggml-alloc.h"
 #include "ggml-cpu.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <limits>
 #include <memory>
 #include <stdexcept>
@@ -127,6 +130,7 @@ struct Graph {
 struct model {
     ggml_backend_t backend = nullptr;
     core_gguf::WeightLoad weights;
+    core_repack::weights repacked;
     bool compact = false;
     using GraphCache = std::array<std::array<std::unique_ptr<Graph>, max_batch>, padding_widths.size()>;
     GraphCache production;
@@ -137,6 +141,7 @@ struct model {
             for (auto & graph : bucket) graph.reset();
         for (auto & bucket : diagnostic)
             for (auto & graph : bucket) graph.reset();
+        repacked.clear();
         core_gguf::free_weights(weights);
         if (backend) ggml_backend_free(backend);
     }
@@ -303,8 +308,20 @@ model * load(const char * path, int threads, bool compact) {
         context->backend = ggml_backend_cpu_init();
         require(context->backend != nullptr, "CPU backend unavailable");
         ggml_backend_cpu_set_n_threads(context->backend, threads);
-        require(core_gguf::load_weights(path, context->backend, "salamanca-canine", context->weights, true),
-                "Unable to load CANINE weights");
+        // Hash tables feed GET_ROWS and need ordinary buffers. The other
+        // quantized matrices only serve as the first operands of MUL_MAT.
+        const auto matrix = [](const char * name) { return std::strncmp(name, "embedding.", 10) != 0; };
+        const bool pack_matrices = core_env::on("CRISPEMBED_ENCODER_REPACK") &&
+                                   core_gguf::kv_u32(meta.get(), "general.file_type", 0) == GGML_FTYPE_MOSTLY_Q8_0;
+        const bool weights_loaded =
+            pack_matrices ? core_repack::load(path, context->backend, "salamanca-canine", matrix, context->weights,
+                                              context->repacked)
+                          : core_gguf::load_weights(path, context->backend, "salamanca-canine", context->weights, true);
+        require(weights_loaded, "Unable to load CANINE weights");
+        if (context->repacked.tensors) {
+            std::fprintf(stderr, "salamanca-canine: %zu matrices packed in %s\n", context->repacked.tensors,
+                         context->repacked.kinds.c_str());
+        }
         return context.release();
     } catch (const std::exception & error) {
         std::fprintf(stderr, "CANINE: %s\n", error.what());
