@@ -121,3 +121,15 @@ comparison on those rows is justified by MinerU's result with its narrow
 decoder. For CANINE, the smaller Q4_K layout retained the 52 decisions but
 lost fidelity in the final molecule block even with Q8_0 hash embeddings.
 A larger near-threshold panel is needed to evaluate a smaller release.
+
+## CPU runtime comparison
+
+In the [Colab comparison](../tests/results/salamanca-backends/README.md),
+ONNX Runtime F32 matched all 52 PyTorch CANINE join decisions and reduced
+median runtime from 14.02 s for GGML Q8_0 to 11.57 s. Peak RSS increased
+from 135 MiB to 707 MiB. Dynamic INT8 took 7.01 s and changed one join
+at the released threshold despite a 0.998578 logit cosine. GGML Q8_0
+remains the local choice. F32 ONNX is an option for hosted CANINE runs.
+
+Keeping the native ByT5 Q8_0 model loaded saved 11% on the four-window
+probe and preserved all 12 decoded outputs byte for byte.

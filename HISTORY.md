@@ -10,6 +10,15 @@ relative to the release. A separate calibrated written rule fails the
 joint held-out gate.
 [Paired evaluation and receipts](docs/validation/nlp/arabic-paired-pos/README.md)
 
+## Salamanca CPU backend comparison — 2 January 2027
+
+Compared CANINE GGML and ONNX Runtime on a two-thread Colab CPU worker.
+Float32 ONNX agreed with all 52 PyTorch join decisions. Dynamic INT8
+changed one decision despite retaining the float classifier head. The
+ByT5 Q8_0 lifetime probe reduced four-window median elapsed time by 11%
+with byte-identical decoded output. Reproduction commands and measurements
+are in the [benchmark receipt](tests/results/salamanca-backends/README.md).
+
 ## HeOCR page helpers: UVDoc flattening and scan-table detector — 1 January 2027
 
 The two page-level HeOCR helper models are now native CrispEmbed runtimes: UVDoc
