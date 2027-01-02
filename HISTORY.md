@@ -47,6 +47,15 @@ and output. Its 136-byte input reduced median subsequent decode from
 benchmarking before changing the release graph.
 [Timing and model identity](tests/results/salamanca-release/byt5-graph-comparison.json)
 
+## Arabic adjacent-name guards and focused news review
+
+The singleton confidence probe gains 32 PUD tags and loses 190 PADT
+tags. The two adjacent-name profiles recover no held-out tags. All
+three profiles abstain after calibration and the literal component
+scores tie the release. A separate blind news packet supplies 96
+passages with attested name phrases for independent annotation.
+[Native results and source review packet](docs/validation/nlp/arabic-name-phrase-guard/README.md)
+
 ## Arabic name transfer from MASSIVE
 
 The paired name fit adds 857 contextual positive examples to each arm.
