@@ -9,6 +9,16 @@ kept every join decision with small logit changes. Use
 `CRISPEMBED_ENCODER_REPACK=1` to exercise this path.
 [Benchmark protocol and receipts](tests/results/salamanca-cpu-profile/README.md)
 
+## Matched Arabic splitter training with applicable rules — 2 January 2027
+
+Trained dense and applicable-rule objectives on the same permitted replay
+with two seeds. All four selected runs improved clitic F1 over the frozen
+distilled splitter on PADT and PUD and lost written POS. Using the fixed
+released-tag router improved both clitic panels over the prior route
+while preserving every raw written decision. Hosted CPU passed the
+native contracts and verified all four mixed Q8 exports.
+[Training, precision and composition](docs/validation/nlp/arabic-compatible-training/README.md)
+
 ## Arabic splitter coverage and compatible decoding — 2 January 2027
 
 Enumerated the literal byte spans reachable by the released and distilled

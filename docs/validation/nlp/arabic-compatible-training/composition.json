@@ -1,0 +1,451 @@
+{
+  "pins": {
+    "training_seal": "f1ba3aa77ed91a151981bec22ee75d297c1afd0e7dfea0c31f2ae90be5ff0ba5",
+    "training_scores": "36146783521c8d725aa75cbbd89b74f41eb5aff35f8830471f77f3c4d76b6070",
+    "scorer": "df03d4dcb655a7d8a08d0c5c64dca61e587bcdf1fe1f4243c7f28a9d6be6396b",
+    "native": "17c4284e189fee98d2714654419418e3f7c5b03129d15f035f700c96b623208d",
+    "baseline_scores": "e3b3a9ad1af524724bb10f4842700076541c3db24bad996dae3ba3a0de5c1f33",
+    "baseline_fit": "c8b5a1a5b373eaa329fa10e7f1448b54c6ae42e290d7662e95bfc551d404c5b0"
+  },
+  "rule": {
+    "direction": "any",
+    "agree": false,
+    "affixes": false
+  },
+  "improves_clitic_f1_on_both_treebanks": {
+    "dense-270104": true,
+    "compatible-270104": true,
+    "dense-270105": true,
+    "compatible-270105": true
+  },
+  "treebanks": {
+    "padt": {
+      "baseline": {
+        "raw": {
+          "surface": {
+            "gold": 23537,
+            "predicted": 23543,
+            "correct": 22303,
+            "boundaries": 23534,
+            "ignored": 664,
+            "boundary_f1": 0.9997451146983857,
+            "joint_f1": 0.9474511469838572
+          },
+          "piece": {
+            "gold": 26775,
+            "predicted": 26745,
+            "correct": 25044,
+            "boundaries": 26056,
+            "ignored": 919,
+            "boundary_f1": 0.9736920777279522,
+            "joint_f1": 0.9358744394618834
+          }
+        },
+        "raw_screened": {
+          "surface": {
+            "gold": 23046,
+            "predicted": 23052,
+            "correct": 21827,
+            "boundaries": 23043,
+            "ignored": 653,
+            "boundary_f1": 0.9997396850188728,
+            "joint_f1": 0.9469825155104343
+          },
+          "piece": {
+            "gold": 26237,
+            "predicted": 26202,
+            "correct": 24537,
+            "boundaries": 25538,
+            "ignored": 902,
+            "boundary_f1": 0.9740078948873929,
+            "joint_f1": 0.9358302027117222
+          }
+        }
+      },
+      "arms": {
+        "dense-270104": {
+          "raw": {
+            "surface": {
+              "gold": 23537,
+              "predicted": 23543,
+              "correct": 22303,
+              "boundaries": 23534,
+              "ignored": 664,
+              "boundary_f1": 0.9997451146983857,
+              "joint_f1": 0.9474511469838572
+            },
+            "piece": {
+              "gold": 26775,
+              "predicted": 26844,
+              "correct": 25111,
+              "boundaries": 26123,
+              "ignored": 928,
+              "boundary_f1": 0.9743934053227401,
+              "joint_f1": 0.9366455920475951
+            }
+          },
+          "raw_screened": {
+            "surface": {
+              "gold": 23046,
+              "predicted": 23052,
+              "correct": 21827,
+              "boundaries": 23043,
+              "ignored": 653,
+              "boundary_f1": 0.9997396850188728,
+              "joint_f1": 0.9469825155104343
+            },
+            "piece": {
+              "gold": 26237,
+              "predicted": 26297,
+              "correct": 24599,
+              "boundaries": 25600,
+              "ignored": 910,
+              "boundary_f1": 0.974606921231964,
+              "joint_f1": 0.9364982677884799
+            }
+          }
+        },
+        "compatible-270104": {
+          "raw": {
+            "surface": {
+              "gold": 23537,
+              "predicted": 23543,
+              "correct": 22303,
+              "boundaries": 23534,
+              "ignored": 664,
+              "boundary_f1": 0.9997451146983857,
+              "joint_f1": 0.9474511469838572
+            },
+            "piece": {
+              "gold": 26775,
+              "predicted": 26873,
+              "correct": 25118,
+              "boundaries": 26128,
+              "ignored": 924,
+              "boundary_f1": 0.9740530867879511,
+              "joint_f1": 0.9364002385923054
+            }
+          },
+          "raw_screened": {
+            "surface": {
+              "gold": 23046,
+              "predicted": 23052,
+              "correct": 21827,
+              "boundaries": 23043,
+              "ignored": 653,
+              "boundary_f1": 0.9997396850188728,
+              "joint_f1": 0.9469825155104343
+            },
+            "piece": {
+              "gold": 26237,
+              "predicted": 26326,
+              "correct": 24606,
+              "boundaries": 25605,
+              "ignored": 906,
+              "boundary_f1": 0.9742594600764797,
+              "joint_f1": 0.9362479310541636
+            }
+          }
+        },
+        "dense-270105": {
+          "raw": {
+            "surface": {
+              "gold": 23537,
+              "predicted": 23543,
+              "correct": 22303,
+              "boundaries": 23534,
+              "ignored": 664,
+              "boundary_f1": 0.9997451146983857,
+              "joint_f1": 0.9474511469838572
+            },
+            "piece": {
+              "gold": 26775,
+              "predicted": 26820,
+              "correct": 25101,
+              "boundaries": 26114,
+              "ignored": 925,
+              "boundary_f1": 0.9744938893553503,
+              "joint_f1": 0.9366918555835433
+            }
+          },
+          "raw_screened": {
+            "surface": {
+              "gold": 23046,
+              "predicted": 23052,
+              "correct": 21827,
+              "boundaries": 23043,
+              "ignored": 653,
+              "boundary_f1": 0.9997396850188728,
+              "joint_f1": 0.9469825155104343
+            },
+            "piece": {
+              "gold": 26237,
+              "predicted": 26274,
+              "correct": 24588,
+              "boundaries": 25590,
+              "ignored": 907,
+              "boundary_f1": 0.9746529298623146,
+              "joint_f1": 0.9364894974386319
+            }
+          }
+        },
+        "compatible-270105": {
+          "raw": {
+            "surface": {
+              "gold": 23537,
+              "predicted": 23543,
+              "correct": 22303,
+              "boundaries": 23534,
+              "ignored": 664,
+              "boundary_f1": 0.9997451146983857,
+              "joint_f1": 0.9474511469838572
+            },
+            "piece": {
+              "gold": 26775,
+              "predicted": 26851,
+              "correct": 25134,
+              "boundaries": 26150,
+              "ignored": 916,
+              "boundary_f1": 0.9752731883787715,
+              "joint_f1": 0.9373811210979749
+            }
+          },
+          "raw_screened": {
+            "surface": {
+              "gold": 23046,
+              "predicted": 23052,
+              "correct": 21827,
+              "boundaries": 23043,
+              "ignored": 653,
+              "boundary_f1": 0.9997396850188728,
+              "joint_f1": 0.9469825155104343
+            },
+            "piece": {
+              "gold": 26237,
+              "predicted": 26305,
+              "correct": 24621,
+              "boundaries": 25626,
+              "ignored": 899,
+              "boundary_f1": 0.9754482128582848,
+              "joint_f1": 0.9371931026607285
+            }
+          }
+        }
+      }
+    },
+    "ar_pud": {
+      "baseline": {
+        "raw": {
+          "surface": {
+            "gold": 20747,
+            "predicted": 18222,
+            "correct": 12125,
+            "boundaries": 15763,
+            "ignored": 0,
+            "boundary_f1": 0.8090020272524314,
+            "joint_f1": 0.6222895121763453
+          },
+          "piece": {
+            "gold": 20747,
+            "predicted": 20323,
+            "correct": 15356,
+            "boundaries": 19299,
+            "ignored": 0,
+            "boundary_f1": 0.9398100803506209,
+            "joint_f1": 0.7477964450937424
+          }
+        },
+        "raw_screened": {
+          "surface": {
+            "gold": 20485,
+            "predicted": 17976,
+            "correct": 11948,
+            "boundaries": 15538,
+            "ignored": 0,
+            "boundary_f1": 0.8079873118223655,
+            "joint_f1": 0.6213046982657757
+          },
+          "piece": {
+            "gold": 20485,
+            "predicted": 20056,
+            "correct": 15155,
+            "boundaries": 19047,
+            "ignored": 0,
+            "boundary_f1": 0.9396413507313583,
+            "joint_f1": 0.7476381934338078
+          }
+        }
+      },
+      "arms": {
+        "dense-270104": {
+          "raw": {
+            "surface": {
+              "gold": 20747,
+              "predicted": 18222,
+              "correct": 12125,
+              "boundaries": 15763,
+              "ignored": 0,
+              "boundary_f1": 0.8090020272524314,
+              "joint_f1": 0.6222895121763453
+            },
+            "piece": {
+              "gold": 20747,
+              "predicted": 20402,
+              "correct": 15397,
+              "boundaries": 19346,
+              "ignored": 0,
+              "boundary_f1": 0.9402901650100853,
+              "joint_f1": 0.7483535444360738
+            }
+          },
+          "raw_screened": {
+            "surface": {
+              "gold": 20485,
+              "predicted": 17976,
+              "correct": 11948,
+              "boundaries": 15538,
+              "ignored": 0,
+              "boundary_f1": 0.8079873118223655,
+              "joint_f1": 0.6213046982657757
+            },
+            "piece": {
+              "gold": 20485,
+              "predicted": 20134,
+              "correct": 15196,
+              "boundaries": 19095,
+              "ignored": 0,
+              "boundary_f1": 0.9402003988281347,
+              "joint_f1": 0.7482212757576504
+            }
+          }
+        },
+        "compatible-270104": {
+          "raw": {
+            "surface": {
+              "gold": 20747,
+              "predicted": 18222,
+              "correct": 12125,
+              "boundaries": 15763,
+              "ignored": 0,
+              "boundary_f1": 0.8090020272524314,
+              "joint_f1": 0.6222895121763453
+            },
+            "piece": {
+              "gold": 20747,
+              "predicted": 20432,
+              "correct": 15406,
+              "boundaries": 19358,
+              "ignored": 0,
+              "boundary_f1": 0.9401879598824644,
+              "joint_f1": 0.7482454649214405
+            }
+          },
+          "raw_screened": {
+            "surface": {
+              "gold": 20485,
+              "predicted": 17976,
+              "correct": 11948,
+              "boundaries": 15538,
+              "ignored": 0,
+              "boundary_f1": 0.8079873118223655,
+              "joint_f1": 0.6213046982657757
+            },
+            "piece": {
+              "gold": 20485,
+              "predicted": 20164,
+              "correct": 15205,
+              "boundaries": 19107,
+              "ignored": 0,
+              "boundary_f1": 0.9400969273536864,
+              "joint_f1": 0.7481118846712096
+            }
+          }
+        },
+        "dense-270105": {
+          "raw": {
+            "surface": {
+              "gold": 20747,
+              "predicted": 18222,
+              "correct": 12125,
+              "boundaries": 15763,
+              "ignored": 0,
+              "boundary_f1": 0.8090020272524314,
+              "joint_f1": 0.6222895121763453
+            },
+            "piece": {
+              "gold": 20747,
+              "predicted": 20387,
+              "correct": 15388,
+              "boundaries": 19337,
+              "ignored": 0,
+              "boundary_f1": 0.9401954587445909,
+              "joint_f1": 0.748188846209948
+            }
+          },
+          "raw_screened": {
+            "surface": {
+              "gold": 20485,
+              "predicted": 17976,
+              "correct": 11948,
+              "boundaries": 15538,
+              "ignored": 0,
+              "boundary_f1": 0.8079873118223655,
+              "joint_f1": 0.6213046982657757
+            },
+            "piece": {
+              "gold": 20485,
+              "predicted": 20119,
+              "correct": 15187,
+              "boundaries": 19086,
+              "ignored": 0,
+              "boundary_f1": 0.940104423209536,
+              "joint_f1": 0.7480543788789282
+            }
+          }
+        },
+        "compatible-270105": {
+          "raw": {
+            "surface": {
+              "gold": 20747,
+              "predicted": 18222,
+              "correct": 12125,
+              "boundaries": 15763,
+              "ignored": 0,
+              "boundary_f1": 0.8090020272524314,
+              "joint_f1": 0.6222895121763453
+            },
+            "piece": {
+              "gold": 20747,
+              "predicted": 20427,
+              "correct": 15411,
+              "boundaries": 19375,
+              "ignored": 0,
+              "boundary_f1": 0.9411278962452033,
+              "joint_f1": 0.7485792004663137
+            }
+          },
+          "raw_screened": {
+            "surface": {
+              "gold": 20485,
+              "predicted": 17976,
+              "correct": 11948,
+              "boundaries": 15538,
+              "ignored": 0,
+              "boundary_f1": 0.8079873118223655,
+              "joint_f1": 0.6213046982657757
+            },
+            "piece": {
+              "gold": 20485,
+              "predicted": 20159,
+              "correct": 15210,
+              "boundaries": 19124,
+              "ignored": 0,
+              "boundary_f1": 0.9410491093396319,
+              "joint_f1": 0.7484499557130204
+            }
+          }
+        }
+      }
+    }
+  }
+}
