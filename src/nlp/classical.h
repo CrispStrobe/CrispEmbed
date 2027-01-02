@@ -717,5 +717,58 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
     }
     nominal(ts, begin, end, out, preps, punctuation);
     tagged(ts, begin, end, out, preps);
+    // Keep these lexical repairs last. A question prefix, an
+    // imperative object and an active participle are all valid elsewhere.
+    for (size_t i = begin + 1; i + 1 < end; ++i) {
+        if (out[i].index >= 0) continue;
+        const S & w = word(i);
+        if (w == "أوحي" &&
+            ((prop(i, "prc3") == ">a_ques" && prop(i, "prc2") == "wa_conj" &&
+              one(prop(i, "pos"), { "noun", "adj", "noun_prop" })) ||
+             (prop(i, "pos") == "verb" && prop(i, "asp") == "c" && prop(i, "lex") == "أَوْحَى" &&
+              one(word(i - 1), { "قد", "لقد", "بما", "فيما" }))) &&
+            one(word(i + 1), { "إلى", "إليه", "إليها", "إليك", "إليهم" }) &&
+            one(word(i - 1), { "ولهذا", "فلذلك", "ولذلك", "قد", "لقد", "بما", "فيما" }) && punctuation != "؟" &&
+            punctuation != "?") {
+            // The first pass may treat إليك as an imperative interjection.
+            // Verify a prepositional analysis without guessing the addressee's gender.
+            if (find(ts[i + 1], [](const Analysis & a) { return field(a, "pos") == "prep"; }) < 0) continue;
+            put(i,
+                find(ts[i],
+                     [](const Analysis & a) {
+                         return field(a, "pos") == "verb" && field(a, "lex") == "أَوْحَى" && field(a, "root") == "و.ح.ي" &&
+                                field(a, "asp") == "p" && field(a, "vox") == "p" && field(a, "diac") == "أُوْحِيَ";
+                     }),
+                "passive-revelation");
+        } else if (w == "مسكنه" && word(i - 1) == "الذي" && prop(i - 1, "pos") == "pron_rel" &&
+                   prop(i, "pos") == "verb" && prop(i, "asp") == "c" && prop(i, "enc0") == "3ms_dobj" &&
+                   prop(i + 1, "pos") == "noun" && prop(i + 1, "cas") == "n" && prop(i + 1, "stt") == "d" &&
+                   word(i + 1).find("ال") == 0) {
+            // A relative clause with a definite predicate.
+            // مُسَكِّنُهُ (his painkiller) is another nominative candidate.
+            put(i,
+                find(ts[i],
+                     [](const Analysis & a) {
+                         return field(a, "pos") == "noun" && field(a, "lex") == "مَسْكَن" && field(a, "root") == "س.ك.ن" &&
+                                field(a, "cas") == "n" && field(a, "stt") == "c" && field(a, "enc0") == "3ms_poss";
+                     }),
+                "relative-residence");
+        } else if (i + 2 < end && one(w, { "منعم", "منعمة" }) && word(i - 1) == "إما" && word(i + 1) == "وإما" &&
+                   word(i + 2) == (w == "منعم" ? "معذب" : "معذبة") && prop(i, "lex") == "مُنْعِم" &&
+                   prop(i + 2, "lex") == "مُعَذَّب" && prop(i + 2, "pos") == "adj" &&
+                   one(prop(i + 2, "cas"), { "n", "a", "g" }) && prop(i + 2, "num") == "s" &&
+                   prop(i + 2, "stt") == "i") {
+            // Opposed passive predicates: blessed or tormented.
+            put(i,
+                find(ts[i],
+                     [&](const Analysis & a) {
+                         return field(a, "pos") == "adj" && field(a, "lex") == "مُنَعَّم" && field(a, "root") == "ن.ع.م" &&
+                                field(a, "gen") == (w == "منعم" ? "m" : "f") && field(a, "enc0") == "0" &&
+                                field(a, "gen") == prop(i + 2, "gen") && field(a, "cas") == prop(i + 2, "cas") &&
+                                field(a, "stt") == "i" && field(a, "num") == "s";
+                     }),
+                "opposed-participles");
+        }
+    }
 }
 } // namespace crisparabic::classical

@@ -42,4 +42,15 @@ check([
     {lex:'جَنَّة',pos:'noun',cas:'g',diac:'الجَنَّةِ'},
   ]},
 ], [[-1,''],[1,'prepositional-case']]);
+const revelation = [
+  {text:'قد', analyses:[]},
+  {text:'أوحي', analyses:[
+    {diac:'أَوْحِي', lex:'أَوْحَى', pos:'verb', asp:'c'},
+    {diac:'أُوْحِيَ', lex:'أَوْحَى', pos:'verb', root:'و.ح.ي', asp:'p', vox:'p'},
+  ]},
+  {text:'إليك', analyses:[{diac:'إِلَيْكَ', pos:'prep'}]},
+];
+check(revelation, [[-1,''],[1,'passive-revelation'],[-1,'']]);
+revelation[0].text = 'أنت';
+check(revelation, [[-1,''],[-1,''],[-1,'']]);
 console.log('Classical Arabic Wasm ranking passed');

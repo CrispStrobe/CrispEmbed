@@ -119,5 +119,42 @@ int main() {
         R"([[-1,""],[1,"prepositional-construct"],[1,"prepositional-construct"],[1,"prepositional-construct"]])")
         return 32;
     if (rank_json(in + head + garden + "]") != R"([[-1,""],[-1,""],[-1,""]])") return 33;
+    const S revelation = R"([{"text":"قد","analyses":[]},
+    {"text":"أوحي","selected":0,"analyses":[{"pos":"adj","prc3":">a_ques","prc2":"wa_conj","diac":"أَوَحَيَّ"},
+    {"pos":"verb","lex":"أَوْحَى","diac":"أُوْحِيَ","root":"و.ح.ي","asp":"p","vox":"p"}]},
+    {"text":"إليك","analyses":[{"pos":"prep","diac":"إِلَيْكَ"}])";
+    if (rank_json(revelation + "}]").find(R"([1,"passive-revelation"])") == S::npos) return 34;
+    if (rank_json(revelation + R"(,"after":"؟"}])").find("passive-revelation") != S::npos) return 35;
+    const S residence = R"([{"text":"الذي","analyses":[{"pos":"pron_rel","diac":"الَّذِي"}]},
+    {"text":"مسكنه","analyses":[{"pos":"verb","diac":"مَسِّكَنْهُ","asp":"c","enc0":"3ms_dobj"},
+    {"pos":"noun","lex":"مَسْكَن","diac":"مَسْكَنُهُ","root":"س.ك.ن","stt":"c","cas":"n","enc0":"3ms_poss"}]},
+    {"text":"البيت","analyses":[{"pos":"noun","diac":"البَيْتُ","stt":"d","cas":")";
+    if (rank_json(residence + R"(n"}]}])").find(R"([1,"relative-residence"])") == S::npos) return 36;
+    if (rank_json(residence + R"(g"}]}])").find("relative-residence") != S::npos) return 37;
+    const S contrast = R"([{"text":"إما","analyses":[]},{"text":"منعمة","analyses":[
+    {"pos":"noun","diac":"مُنْعِمَةٌ","lex":"مُنْعِم"},
+    {"pos":"adj","diac":"مُنَعَّمَةٌ","lex":"مُنَعَّم","root":"ن.ع.م","gen":"f","num":"s","stt":"i","cas":"n","enc0":"0"}]},
+    {"text":"وإما","analyses":[]},{"text":"معذبة","analyses":[
+    {"pos":"adj","diac":"مُعَذَّبَةٌ","lex":"مُعَذَّب","gen":"f","num":"s","stt":"i","cas":")";
+    if (rank_json(contrast + R"(n"}]}])").find(R"([1,"opposed-participles"])") == S::npos) return 38;
+    if (rank_json(contrast + R"(a"}]}])").find("opposed-participles") != S::npos) return 39;
+    auto supplied = contrast;
+    supplied.replace(supplied.find("منعمة"), S("منعمة").size(), "مُنْعِمة");
+    if (rank_json(supplied + R"(n"}]}])").find("opposed-participles") != S::npos) return 40;
+    auto command = revelation;
+    const auto at = command.find(R"({"pos":"adj")");
+    command.replace(at, command.find("}", at) - at + 1, R"({"pos":"verb","asp":"c","lex":"أَوْحَى","diac":"أَوْحِي"})");
+    if (rank_json(command + "}]").find("passive-revelation") == S::npos) return 41;
+    auto ambiguous = command;
+    ambiguous.insert(ambiguous.find(R"({"pos":"prep")"), R"({"pos":"interj","diac":"إِلَيْكَ"},)");
+    if (rank_json(ambiguous + "}]").find("passive-revelation") == S::npos) return 44;
+    auto no_prep = command;
+    no_prep.replace(no_prep.find("prep"), 4, "interj");
+    if (rank_json(no_prep + "}]").find("passive-revelation") != S::npos) return 45;
+    auto first_person = command;
+    first_person.replace(first_person.find(R"("asp":"c")"), 9, R"("asp":"i")");
+    if (rank_json(first_person + "}]").find("passive-revelation") != S::npos) return 42;
+    command.replace(command.find("قد"), S("قد").size(), "أنت");
+    if (rank_json(command + "}]").find("passive-revelation") != S::npos) return 43;
     return 0;
 }

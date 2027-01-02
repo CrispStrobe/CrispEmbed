@@ -667,6 +667,10 @@ current work. Model/platform/consumer qualification remains separately scoped.
 
 ## Arabic language support
 
+Before releasing the classical frame changes, independently review first-person
+أوحي after relative ما and ambiguous possessive nouns. Evaluate projected
+stem POS separately from document UPOS on new, unselected prose.
+
 Follow the [CrispFolio source priorities](docs/nlp-source-priorities.md) for compact v3. Close the POS gap on Arabic, Ancient Greek, Hebrew and Persian with disjoint, reviewed work-level tests. Review ambiguous titles and adjectives in disjoint Latin prose before promoting the [Latin editions candidate](docs/validation/nlp/latin-editions/README.md). Collect independent Arabic POS labels with explicit guidance for PROPN, X and NOUN. The [IAHLT calibration](docs/validation/nlp/arabic-registers/README.md) improved entity recall while lowering precision. Check multiword entity boundaries on independent documents. Test literal clitic splits against reviewed component boundaries. Extend the equal-update Greek comparison with separately annotated narrative and particle usage from disjoint authors. Extend the [three-seed Hebrew comparisons](docs/validation/nlp/replay/README.md) with equal update budgets and independently annotated historical genres before changing defaults.
 
 The [five-language pipeline](docs/nlp-tasklist.md) is enabled in desktop builds. Before a stable release, expand independent Classical Arabic evaluation and review low attachment scores on PADT. Obtain adjudicated multiword entity spans for Greek, Latin and Persian. Qualify Biblical and Rabbinic Hebrew separately. The original Arabic v1 small Q4_K tag change on case 22 remains open.
