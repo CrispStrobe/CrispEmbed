@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'src/words.dart';
 import 'src/crispnlp.dart' show decodeCrispNlp, CrispNlpResult;
 part 'src/latin_rules.dart';
+part 'src/latin_dependencies.dart';
 
 const analysisVersion = '0.2.1';
 const wordsRevision = 'e958a5bbc17327884dacfcfe8ec5df789a30eaa4';

@@ -31,3 +31,10 @@ Run `dart test` and `dart analyze`. Compare `dart tool/parity.dart` with
 `python3 tool/sync.py /path/to/consumer` then repeat with `--check`.
 The consumers pin the supplier package tree and every file digest for
 offline workspace builds. Only workspace resolution is added.
+
+Use `analysis.syntaxHints` for tentative zero-based Latin dependencies without
+a supplied parse. For already ranked token streams call `latinDependencies`
+with the preferred readings and separators. Missing links mean abstention.
+These local case, agreement and single-verb heuristics are intended for
+inspection. Keep the relation, head and evidence together and label them as
+estimates. Prefer annotated and model-supplied dependency layers.
