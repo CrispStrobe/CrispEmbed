@@ -77,7 +77,8 @@ int run(int argc, char ** argv) {
     size_t pending = 0;
     auto score_batch = [&]() {
         std::array<float, salamanca_canine::max_batch> logits;
-        if (!salamanca_canine::infer_batch(model.get(), frames.data(), pending, logits.data(), compare ? &trace : nullptr))
+        if (!salamanca_canine::infer_batch(model.get(), frames.data(), pending, logits.data(),
+                                           compare ? &trace : nullptr))
             return false;
         for (size_t i = 0; i < pending; ++i, ++pairs) {
             const float logit = logits[i];
@@ -106,19 +107,21 @@ int run(int argc, char ** argv) {
         }
         labels[pending] = line.substr(0, first);
         auto & pair = frames[pending];
-        if (!salamanca_canine::encode(line.substr(first + 1, second - first - 1), line.substr(second + 1),
-                                     pair.tokens, pair.attention)) {
+        if (!salamanca_canine::encode(line.substr(first + 1, second - first - 1), line.substr(second + 1), pair.tokens,
+                                      pair.attention)) {
             throw std::runtime_error("Invalid tokenizer input " + labels[pending]);
         }
         if (compare) {
             const size_t index = pairs + pending;
             const size_t offset = index * salamanca_canine::sequence;
-            if (source_ids.second < offset + pair.tokens.size() || source_mask.second < offset + pair.attention.size() ||
-                source_joins.second <= index || source_logits.second <= index) {
+            if (source_ids.second < offset + pair.tokens.size() ||
+                source_mask.second < offset + pair.attention.size() || source_joins.second <= index ||
+                source_logits.second <= index) {
                 throw std::runtime_error("Missing source inputs " + labels[pending]);
             }
             for (size_t i = 0; i < pair.tokens.size(); ++i) {
-                if (pair.tokens[i] != source_ids.first[offset + i] || pair.attention[i] != source_mask.first[offset + i]) {
+                if (pair.tokens[i] != source_ids.first[offset + i] ||
+                    pair.attention[i] != source_mask.first[offset + i]) {
                     throw std::runtime_error("Source token or mask mismatch " + labels[pending]);
                 }
             }
@@ -129,8 +132,8 @@ int run(int argc, char ** argv) {
     if (pending && !score_batch()) return 4;
     if (pairs == 0) throw std::runtime_error("No input pairs");
     const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
-    std::fprintf(stderr, "CANINE pairs=%zu threads=%d seconds=%.5f pairs_per_second=%.4f batch_size=%d\n",
-                 pairs, options.threads, seconds, pairs / seconds, options.batch_size);
+    std::fprintf(stderr, "CANINE pairs=%zu threads=%d seconds=%.5f pairs_per_second=%.4f batch_size=%d\n", pairs,
+                 options.threads, seconds, pairs / seconds, options.batch_size);
     if (!compare) return 0;
     if (source_joins.second != pairs || source_logits.second != pairs ||
         source_ids.second != pairs * salamanca_canine::sequence ||

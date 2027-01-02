@@ -179,9 +179,9 @@ std::unique_ptr<Graph> build(model & loaded, int batch, bool capture) {
         } else {
             auto * qkv = linear(x, name + ".qkv", 3 * hidden);
             auto split = [&](int part) {
-                return head_view(
-                    ggml_view_3d(g, qkv, hidden, count, batch, qkv->nb[1], qkv->nb[2],
-                                  part * hidden * ggml_element_size(qkv)), count);
+                return head_view(ggml_view_3d(g, qkv, hidden, count, batch, qkv->nb[1], qkv->nb[2],
+                                              part * hidden * ggml_element_size(qkv)),
+                                 count);
             };
             q = split(0);
             k = split(1);
@@ -234,8 +234,7 @@ std::unique_ptr<Graph> build(model & loaded, int batch, bool capture) {
     auto * gathered = ggml_get_rows(g, molecule_rows, graph->upsample);
     auto * joined = ggml_concat(g, initial, ggml_reshape_3d(g, gathered, hidden, sequence, batch), 0);
     auto * padded = ggml_pad_ext(g, joined, 0, 0, 1, 2, 0, 0, 0, 0);
-    auto * windows = ggml_view_3d(g, padded, 2 * hidden * downsample, sequence, batch,
-                                  padded->nb[1], padded->nb[2], 0);
+    auto * windows = ggml_view_3d(g, padded, 2 * hidden * downsample, sequence, batch, padded->nb[1], padded->nb[2], 0);
     auto * projected = ggml_gelu_erf(g, linear(windows, "projection.window", hidden));
     projected = stage("projection", norm(projected, "projection.norm"));
     auto * cls_output = block(projected, graph->char_mask, "final", true);

@@ -142,3 +142,42 @@ reproduced all 52 original threshold decisions and the preceding parity
 measurements on a fresh portable Colab CPU build. Both published files
 passed SHA-256 readback from a private stage and from the public revision.
 [Release and checksum receipts](../tests/results/salamanca-release/)
+
+## Fixed-shape native batches
+
+The standalone candidate accepts `--batch-size 1` through `4`. Every
+pair keeps its own 128-position context and attention mask. The graph
+shares projection multiplies across rows and keeps independent batch
+axes in attention and the two convolution windows. It returns one scalar
+per pair in TSV order. A final short group runs at its actual size. The
+existing single-pair C++ call and CLI batch size one use the same path.
+
+```sh
+build-canine/crispembed-salamanca-canine canine-salamanca-boundary-Q8_0.gguf pairs.tsv --batch-size 4
+```
+
+[The benchmark driver](../tools/salamanca_canine_batch_bench.py) replays
+the pinned upstream activations with each precision and compares the
+original and batched raw logits and threshold decisions. It checks row
+order, short final groups, and the same inputs placed in different batch
+positions. Timings use untapped native graphs and a separate warm-up.
+
+On portable two-thread Colab CPU, each batch size matched all 52 raw
+scalar logits at the printed FP32 precision and preserved all 52
+upstream decisions in both F16 and Q8_0. The closest Q8_0 join score
+was 0.0002010 above the threshold in both paths. Each of the seven-pair
+tail and reorder controls retained every score and decision.
+
+| Q8_0, 52 pairs | Median CLI time | Median peak RSS |
+| --- | ---: | ---: |
+| Released scalar graph | 22.014 s | 128.1 MiB |
+| Candidate batch 1 | 22.234 s | 128.0 MiB |
+| Candidate batch 2 | 20.748 s | 132.8 MiB |
+| Candidate batch 4 | 21.794 s | 141.6 MiB |
+
+Batch two took 5.7% less time by median and finished faster than the
+released scalar graph in each of the three rotating rounds. Batch four
+varied from 19.99 to 26.76 seconds. The candidate stays on its trial
+branch. The next graph comparison can reduce padding by length bucket
+after verifying the character context needed by the two convolution
+windows and the upsample projection. [Colab CPU receipt](../tests/results/salamanca-canine/batch/colab-cpu.json)
