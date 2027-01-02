@@ -4,6 +4,10 @@ For OCR, use the [22 December work lanes](../PLAN.md#ocr-work-lanes),
 [shared protocol](ocr-agent-protocol.md) and [evidence archive](../HISTORY.md#ocr-evidence-through-22-december-2026).
 Check the [claims](../PLAN.md#ocr-claims) before resuming an older task.
 
+## Arabic prose candidate — 1 January 2027
+
+The [opt-in recipe](validation/nlp/vowels/arabic-candidate.md) needs independently reviewed classical and modern MSA sources. Keep contributors together across roles and preserve the original controls, all four devotional works and the speech comparison. Verify rights, editorial credits and reference completeness before fitting. Compare PyTorch with native F32 on identical unpadded punctuation-bearing inputs before measuring F16 and Q8 changes. Keep Ichkil preferred. This recipe is separate from the [CrispNLP GRU experiments](https://github.com/CrispStrobe/CrispNLP/pull/18).
+
 ## Language models — 27 December 2026
 
 Keep Ichkil preferred for Arabic and treat [Crisp Tashkeel](validation/nlp/vowels/README.md) as experimental. The [POS report](validation/nlp/context/README.md) records rejected continuations and the remaining error counts. The new review passages need independent annotation before evaluation. Measure both POS and span agreement before proposing a default change.
