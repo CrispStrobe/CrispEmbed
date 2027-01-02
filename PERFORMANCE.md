@@ -1,3 +1,12 @@
+## Arabic native proper-name classifier training
+
+Both name fits retain 93.64% literal span and tag F1 on PADT and 74.83%
+on PUD. Their written POS scores are 22,307 on PADT and 16,425 and
+16,424 on PUD from IAHLT and MASSIVE supervision, respectively. The
+untrained classifier precision control scores 22,310 and 16,424. Both
+Q8 exports preserve all 988 F32 reference decisions.
+[Matched results and precision](docs/validation/nlp/arabic-native-name-head/README.md)
+
 ## Arabic adjacent-name guards
 
 At the fixed candidate threshold a singleton diagnostic fixes 44 PUD

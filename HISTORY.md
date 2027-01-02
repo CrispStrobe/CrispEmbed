@@ -81,6 +81,15 @@ and output. Its 136-byte input reduced median subsequent decode from
 benchmarking before changing the release graph.
 [Timing and model identity](tests/results/salamanca-release/byt5-graph-comparison.json)
 
+## Arabic native proper-name classifier training
+
+Trained the PROPN classifier row with matched IAHLT and MASSIVE name
+contexts and the frozen distilled splitter. The fits recovered two and
+one PUD written tags against the frozen head. Both lost one PADT tag and
+retained the literal clitic gains. Two Kaggle CPU runs reproduced the
+fit, selected Q8 model hashes and held-out scores exactly.
+[Training and native checks](docs/validation/nlp/arabic-native-name-head/README.md)
+
 ## Arabic adjacent-name guards and focused news review
 
 The singleton confidence probe gains 32 PUD tags and loses 190 PADT
