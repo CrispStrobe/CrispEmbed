@@ -281,7 +281,8 @@ measured norm CER 0.0190 (norm exact 45/80).
 - The cantillation router visual classifier and `samekh_in_words`/
   `round_letters` edge cases were tested against upstream on the fixture and
   synthetic strings, not on a large annotated run.
-- Hosted OCR consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers
-  `heocr-print` (F16) and `heocr-modern-q8_0`; the other four readers' aliases,
-  the remaining F16/q8_0 aliases and a WASM/browser build remain open. Engine 32
+- Hosted OCR consumer smoke (regression.yml dispatch run 53275545112 full-cpu,
+  step `OCR registry auto-download consumer smoke`) covers `heocr-print` (F16)
+  and `heocr-modern-q8_0`; the other four readers' aliases, the remaining
+  F16/q8_0 aliases and any CRNN WASM/browser decode remain open. Engine 32
   stays default-off behind `CRISPEMBED_HEOCR_CRNN_OCR`.

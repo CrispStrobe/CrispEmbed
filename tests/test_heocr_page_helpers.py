@@ -82,6 +82,7 @@ class PageHelpersWiring(unittest.TestCase):
         cli = text("examples/cli/main.cpp")
         for key in ("--flatten-page", "--table-detect", "CRISPEMBED_UVDOC", "CRISPEMBED_HEOCR_TABLE_DET",
                     "crispembed_uvdoc_flatten", "crispembed_heocr_table_det_detect",
+                    "resolve_model(flatten_page_model", "resolve_model(table_detect_model",
                     "error: --flatten-page needs CRISPEMBED_UVDOC=1",
                     "error: --table-detect needs CRISPEMBED_HEOCR_TABLE_DET=1"):
             self.assertIn(key, cli)

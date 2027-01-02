@@ -870,9 +870,18 @@ static int cli_main(int argc, char ** argv) {
             fprintf(stderr, "error: cannot load %s\n", flatten_page_path.c_str());
             return 1;
         }
-        void * uctx = crispembed_uvdoc_init(flatten_page_model.c_str(), n_threads);
+        // Registered registry names (e.g. heocr-flatten-uvdoc) auto-download
+        // and verify like -m; an existing path is returned unchanged.
+        const std::string flatten_model_path =
+            crispembed_mgr::resolve_model(flatten_page_model, true, accepted_license);
+        if (flatten_model_path.empty()) {
+            fprintf(stderr, "error: cannot resolve flatten model %s\n", flatten_page_model.c_str());
+            stbi_image_free(data);
+            return 1;
+        }
+        void * uctx = crispembed_uvdoc_init(flatten_model_path.c_str(), n_threads);
         if (!uctx) {
-            fprintf(stderr, "error: cannot load flatten model %s\n", flatten_page_model.c_str());
+            fprintf(stderr, "error: cannot load flatten model %s\n", flatten_model_path.c_str());
             stbi_image_free(data);
             return 1;
         }
@@ -909,9 +918,15 @@ static int cli_main(int argc, char ** argv) {
             fprintf(stderr, "error: cannot load %s\n", table_detect_path.c_str());
             return 1;
         }
-        void * tctx = crispembed_heocr_table_det_init(table_detect_model.c_str(), n_threads);
+        const std::string table_model_path = crispembed_mgr::resolve_model(table_detect_model, true, accepted_license);
+        if (table_model_path.empty()) {
+            fprintf(stderr, "error: cannot resolve table detector model %s\n", table_detect_model.c_str());
+            stbi_image_free(data);
+            return 1;
+        }
+        void * tctx = crispembed_heocr_table_det_init(table_model_path.c_str(), n_threads);
         if (!tctx) {
-            fprintf(stderr, "error: cannot load table detector model %s\n", table_detect_model.c_str());
+            fprintf(stderr, "error: cannot load table detector model %s\n", table_model_path.c_str());
             stbi_image_free(data);
             return 1;
         }

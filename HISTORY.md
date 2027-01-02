@@ -30,6 +30,29 @@ Kaggle CPU passed the native contracts and reproduced the archived
 raw span and tag scores.
 [Coverage and paired evaluation](docs/validation/nlp/arabic-split-reach/README.md)
 
+## OCR hosted gate closure — 2 January 2027
+
+Closed the hosted coverage gates for the Arabic/Hebrew OCR engines (PR
+[#484](https://github.com/CrispStrobe/CrispEmbed/pull/484)).
+
+- CLI helper flags `--flatten-page` and `--table-detect` now resolve registry
+  aliases through `crispembed_mgr::resolve_model` (pinned URL + SHA-256), so
+  the page-helper GGUFs are usable by alias like every other model flag.
+- Hosted OCR consumer smoke (`tests/test_ocr_consumer_download.py`, regression
+  workflow dispatch run 53275545112, full-cpu job, step `OCR registry
+  auto-download consumer smoke`, 2 tests OK in 19.1 s) now covers the default
+  and F16 aliases `waraqa-v1`, `waraqa-v1-f16`, `heocr-handwriting-v1.4`,
+  `-f16`, `heocr-handwriting-mobile`, `-f16`, `pylaia-home-alcar`, `-f16`,
+  `muharaf-arabic-ocr`, `-f16`, plus all four page-helper aliases with PNG /
+  JSON output checks. Manifest gained the matching 10 entries.
+- Headless WASM decode smoke (`tests/test_wasm_ocr_line_models.js` in
+  `.github/workflows/build-wasm.yml`, run 53274192655, step `Node line-model
+  decode smoke (Waraqa + HeOCR v1.4)`) loads pinned Q8_0 GGUFs through
+  `wasm_ocr_init` and decodes the committed line fixtures: Waraqa v1 emits
+  `أبجدية عربية`; HeOCR handwriting v1.4 emits `כמדומה לי, שרואה אני מרחוק
+  בהרת לבנה וגדולה ורועדת בצל הליל..`. F16 WASM loading and browser UI
+  demos remain open.
+
 ## Arabic clitic routing and error attribution — 2 January 2027
 
 A sealed rule retains released component tags on unchanged partitions and

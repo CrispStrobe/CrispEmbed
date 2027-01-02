@@ -141,6 +141,18 @@ jobs:
           node tests/test_wasm_ocr_live.js
           node tests/test_wasm_ocr_wrapper.js
 
+      - name: Node line-model decode smoke (Waraqa + HeOCR v1.4)
+        if: steps.select.outputs.wasm_ocr != 'false'
+        run: |
+          mkdir -p /tmp/wasm-models
+          curl -fsSL -o /tmp/wasm-models/waraqa-v1-q8_0.gguf \
+            "https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/4576dd702241ac12a2798625b6d1be7d503b165a/waraqa-v1-q8_0.gguf"
+          curl -fsSL -o /tmp/wasm-models/heocr-handwriting-v1.4-q8_0.gguf \
+            "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9/heocr-handwriting-v1.4-q8_0.gguf"
+          CRISPEMBED_WASM_WARAQA_GGUF=/tmp/wasm-models/waraqa-v1-q8_0.gguf \
+          CRISPEMBED_WASM_HEOCR_GGUF=/tmp/wasm-models/heocr-handwriting-v1.4-q8_0.gguf \
+          node tests/test_wasm_ocr_line_models.js
+
       - name: Browser end-to-end test (headless Chromium, real model)
         if: steps.select.outputs.wasm_ocr != 'false'
         run: |

@@ -1442,6 +1442,166 @@
       "match": {
         "max_cer": 0.25
       }
+    },
+    {
+      "name": "waraqa-v1",
+      "engine": "waraqa",
+      "_comment": "Waraqa v1 F16 default alias; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/waraqa-v1-GGUF",
+        "file": "waraqa-v1-f16.gguf",
+        "revision": "4576dd702241ac12a2798625b6d1be7d503b165a"
+      },
+      "sample": "tests/data/waraqa_arabic_line_crop.png",
+      "expected_text": "أبجدية عربية",
+      "expected_text_source": "docs/waraqa-ocr.md real Arabic line fixture; local CLI decode",
+      "match": {
+        "max_cer": 0.0
+      }
+    },
+    {
+      "name": "waraqa-v1-f16",
+      "engine": "waraqa",
+      "_comment": "Waraqa v1 F16 alias; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/waraqa-v1-GGUF",
+        "file": "waraqa-v1-f16.gguf",
+        "revision": "4576dd702241ac12a2798625b6d1be7d503b165a"
+      },
+      "sample": "tests/data/waraqa_arabic_line_crop.png",
+      "expected_text": "أبجدية عربية",
+      "expected_text_source": "docs/waraqa-ocr.md real Arabic line fixture; local CLI decode",
+      "match": {
+        "max_cer": 0.0
+      }
+    },
+    {
+      "name": "heocr-handwriting-v1.4",
+      "engine": "heocr",
+      "_comment": "HeOCR handwriting v1.4 F16 default alias; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/heocr-handwriting-v1.4-GGUF",
+        "file": "heocr-handwriting-v1.4-f16.gguf",
+        "revision": "b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9"
+      },
+      "sample": "tests/data/heocr/handwriting_line.png",
+      "expected_text": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה, ורועדת בצללי הליל…",
+      "expected_text_source": "tests/data/heocr/fixture.json (HeOCR/hebrew-handwriting-lines-v1 row 480, CC0-1.0; upstream read differs in punctuation)",
+      "match": {
+        "max_cer": 0.35
+      }
+    },
+    {
+      "name": "heocr-handwriting-v1.4-f16",
+      "engine": "heocr",
+      "_comment": "HeOCR handwriting v1.4 F16 alias; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/heocr-handwriting-v1.4-GGUF",
+        "file": "heocr-handwriting-v1.4-f16.gguf",
+        "revision": "b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9"
+      },
+      "sample": "tests/data/heocr/handwriting_line.png",
+      "expected_text": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה, ורועדת בצללי הליל…",
+      "expected_text_source": "tests/data/heocr/fixture.json (HeOCR/hebrew-handwriting-lines-v1 row 480, CC0-1.0; upstream read differs in punctuation)",
+      "match": {
+        "max_cer": 0.35
+      }
+    },
+    {
+      "name": "heocr-handwriting-mobile",
+      "engine": "heocr",
+      "_comment": "HeOCR handwriting mobile v1.0 F16 default alias; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/heocr-handwriting-mobile-v1.0-GGUF",
+        "file": "heocr-handwriting-mobile-v1.0-f16.gguf",
+        "revision": "5965a41fb7a418ec125d8bb69778b87dd764cd83"
+      },
+      "sample": "tests/data/heocr/handwriting_line.png",
+      "expected_text": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה, ורועדת בצללי הליל…",
+      "expected_text_source": "tests/data/heocr/fixture.json (HeOCR/hebrew-handwriting-lines-v1 row 480, CC0-1.0; upstream read differs in punctuation)",
+      "match": {
+        "max_cer": 0.35
+      }
+    },
+    {
+      "name": "heocr-handwriting-mobile-f16",
+      "engine": "heocr",
+      "_comment": "HeOCR handwriting mobile v1.0 F16 alias; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/heocr-handwriting-mobile-v1.0-GGUF",
+        "file": "heocr-handwriting-mobile-v1.0-f16.gguf",
+        "revision": "5965a41fb7a418ec125d8bb69778b87dd764cd83"
+      },
+      "sample": "tests/data/heocr/handwriting_line.png",
+      "expected_text": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה, ורועדת בצללי הליל…",
+      "expected_text_source": "tests/data/heocr/fixture.json (HeOCR/hebrew-handwriting-lines-v1 row 480, CC0-1.0; upstream read differs in punctuation)",
+      "match": {
+        "max_cer": 0.35
+      }
+    },
+    {
+      "name": "pylaia-home-alcar",
+      "engine": "pylaia",
+      "_comment": "PyLaia HOME-Alcar F16 default alias; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/pylaia-home-alcar-GGUF",
+        "file": "pylaia-home-alcar-f16.gguf",
+        "revision": "7d5bf46b4643ad32b74c01bd2395790d627f7a4b"
+      },
+      "sample": "tests/data/pylaia/line00.png",
+      "expected_text": "pud Regniacum, in Valle Vi¬",
+      "expected_text_source": "tests/data/pylaia/fixture.json (Teklia/HOME-Alcar-line row 0, MIT; greedy CTC without the upstream 6-gram LM)",
+      "match": {
+        "max_cer": 0.25
+      }
+    },
+    {
+      "name": "pylaia-home-alcar-f16",
+      "engine": "pylaia",
+      "_comment": "PyLaia HOME-Alcar F16 alias; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/pylaia-home-alcar-GGUF",
+        "file": "pylaia-home-alcar-f16.gguf",
+        "revision": "7d5bf46b4643ad32b74c01bd2395790d627f7a4b"
+      },
+      "sample": "tests/data/pylaia/line00.png",
+      "expected_text": "pud Regniacum, in Valle Vi¬",
+      "expected_text_source": "tests/data/pylaia/fixture.json (Teklia/HOME-Alcar-line row 0, MIT; greedy CTC without the upstream 6-gram LM)",
+      "match": {
+        "max_cer": 0.25
+      }
+    },
+    {
+      "name": "muharaf-arabic-ocr",
+      "engine": "muharaf",
+      "_comment": "Muharaf Arabic handwriting F16 default alias; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/muharaf-arabic-ocr-GGUF",
+        "file": "muharaf-arabic-ocr-f16.gguf",
+        "revision": "6f9554db6a931df8364c0d85fbfa941854638366"
+      },
+      "sample": "tests/data/muharaf/short_line.png",
+      "expected_text": "المنشيديق",
+      "expected_text_source": "docs/muharaf-ocr.md native short-line decode; fixture reference is المنشدين and the demo PNG is a small noisy crop",
+      "match": {
+        "max_cer": 0.25
+      }
+    },
+    {
+      "name": "muharaf-arabic-ocr-f16",
+      "engine": "muharaf",
+      "_comment": "Muharaf Arabic handwriting F16 alias; hosted consumer download/decode smoke.",
+      "gguf": {
+        "repo": "cstr/muharaf-arabic-ocr-GGUF",
+        "file": "muharaf-arabic-ocr-f16.gguf",
+        "revision": "6f9554db6a931df8364c0d85fbfa941854638366"
+      },
+      "sample": "tests/data/muharaf/short_line.png",
+      "expected_text": "المنشيديق",
+      "expected_text_source": "docs/muharaf-ocr.md native short-line decode; fixture reference is المنشدين and the demo PNG is a small noisy crop",
+      "match": {
+        "max_cer": 0.25
+      }
     }
   ]
 }

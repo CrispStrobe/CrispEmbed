@@ -424,17 +424,26 @@ in `examples/cli/model_hashes.h`.
 
 Mobile open gates: same CER-panel limits as v1.4 (no public held-out TEST
 split, 3 writers, 50 text_doubtful), no comparison against the published
-dynamic-int8 ONNX pipeline or Tesseract/`heocr`, the hosted OCR consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers
-`heocr-handwriting-mobile-q8_0` but not the F16 aliases, and there is no WASM
-decode run; the 48 px CRNN siblings (`print`, `modern`, `pointed`,
+dynamic-int8 ONNX pipeline or Tesseract/`heocr`. Hosted OCR consumer smoke
+(regression.yml dispatch run 53275545112 full-cpu, step `OCR registry
+auto-download consumer smoke`, 2 tests OK in 19.1 s) covers
+`heocr-handwriting-mobile`, `-f16` and `-q8_0` as well as
+`heocr-handwriting-v1.4`, `-f16` and `-q8_0`; WASM decode is verified headlessly
+for v1.4 Q8_0 by Build WASM run 53274192655 (`Node line-model decode smoke
+(Waraqa + HeOCR v1.4)`: decoded `כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה
+ורועדת בצל הליל..` contains `כמדומה`; F16 WASM loading and browser UI demos
+remain open). The 48 px CRNN siblings (`print`, `modern`, `pointed`,
 `literature`, `fullypointed`, `table`) are now ported on engine 32
 (`docs/heocr-crnn.md`).
 
 ## Open gates
 
-- Hosted OCR consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers
-  `heocr-handwriting-v1.4-q8_0`; the F16 aliases (`heocr-handwriting-v1.4`,
-  `-f16`) and a WASM/browser decode run remain open.
+- Hosted OCR consumer smoke (regression.yml dispatch run 53275545112 full-cpu,
+  step `OCR registry auto-download consumer smoke`) covers
+  `heocr-handwriting-v1.4`, `heocr-handwriting-v1.4-f16` and
+  `heocr-handwriting-v1.4-q8_0`. WASM headless decode is verified for v1.4
+  Q8_0 in Build WASM run 53274192655 (`Node line-model decode smoke (Waraqa +
+  HeOCR v1.4)`); the F16 WASM load and a browser UI demo run remain open.
 - Published `cstr/heocr-handwriting-v1.4-GGUF` revision
   `b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9` (F16 65,493,472 B, Q8_0
   41,203,488 B; uploaded private, read back and SHA-256 verified, then public);
