@@ -35,6 +35,15 @@ time for 52 Q8_0 pairs was 22.014 seconds for the released scalar and
 more variation and a larger working set. The candidate remains opt-in
 on its trial branch. [Full parity and timing receipt](https://github.com/CrispStrobe/CrispEmbed/blob/5654d94669dec2058e7a96933715bfdc62fab4fa/tests/results/salamanca-canine/batch/colab-cpu.json)
 
+## Dragoman raw word alignment — 2 January 2027
+
+[Reproduction and precision sweep](docs/word-alignment.md#dragoman).
+Colab CPU with the focused encoder build matched 18/18 SimAlign links
+and all IDs and token maps. Worst absolute error across 72 F32 hidden
+matrices was 0.00001144. Keep encoder matrices Q8_0, with optional Q4_K
+token embeddings. Both Q4_K encoder runs changed links. The GGUF now
+records the default matching mode independently of layer and method.
+
 ## Salamanca F16 and Q8_0 GGUF publication — 1 January 2027
 
 Published the [ByT5 abbreviation expander](https://huggingface.co/cstr/byt5-salamanca-abbr-GGUF/tree/bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573)

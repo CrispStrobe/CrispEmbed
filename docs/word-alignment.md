@@ -60,6 +60,58 @@ running their pickle.
 
 ### Ancient Greek
 
+#### Dragoman
+
+[open-greek/dragoman](https://huggingface.co/open-greek/dragoman/tree/d99cc149eb0ca45ab5f6fd7ab715acaa4efe816f)
+(CC BY 4.0) is an XLM-R aligner. It needs a sentence and an existing
+translation. The model card's raw SimAlign procedure uses layer 8 and
+mutual argmax over subwords. The author's extra filtering and lemma head
+are outside this procedure. The GGUF stores the matching policy so the
+C API, CLI and Python binding select it automatically. Explicit matching
+still takes priority. Older files default to itermax.
+
+Use a fresh download directory. For Transformers 4.57.6, rename the
+Transformers 5 list field in that copy, preserving both special tokens.
+Install simalign 0.4, gguf 0.19.0 and the converter dependencies first.
+
+```bash
+hf download open-greek/dragoman --revision d99cc149eb0ca45ab5f6fd7ab715acaa4efe816f \
+  --include model.safetensors config.json tokenizer.json tokenizer_config.json special_tokens_map.json \
+  --local-dir dragoman
+python - <<'PY'
+import json, pathlib
+p = pathlib.Path("dragoman/tokenizer_config.json")
+cfg = json.loads(p.read_text())
+if isinstance(cfg.get("extra_special_tokens"), list):
+    cfg["additional_special_tokens"] = cfg.pop("extra_special_tokens")
+    p.write_text(json.dumps(cfg))
+PY
+python tools/dump_dragoman.py dragoman refs.gguf
+python models/convert-bert-to-gguf.py --model dragoman --output dr-f32.gguf \
+  --word-align simalign --align-layer 8 --align-matching inter --dtype f32
+cmake --build build --target crispembed-diff-dragoman crispembed-quantize
+build/crispembed-diff-dragoman dr-f32.gguf refs.gguf
+build/crispembed-quantize dr-f32.gguf dr-table.gguf q8_0 --tensor-type token_embd.weight=q4_k
+build/crispembed-diff-dragoman dr-table.gguf refs.gguf --quantized
+crispembed -m dr-table.gguf --align "ὁ παῖς τὸ βιβλίον ἀναγιγνώσκει ||| The child reads the book"
+```
+
+The test checks IDs, word maps, embeddings and eight encoder outputs for
+both sides of four Greek–English and Greek–Modern Greek pairs. Quantized
+mode reports drift and still requires identical links. On Colab x86 CPU,
+only the Q8 encoder variants reproduced all 18 F32 links in this sample.
+This measures agreement with SimAlign, not alignment accuracy.
+
+| Encoder / token table | Bytes | Worst whole-matrix cosine at layer 8 | Missing / extra links |
+|---|---:|---:|---:|
+| F32 / F32 | 1001995552 | 1.000000 | 0 / 0 |
+| Q8_0 / Q8_0 | 270501184 | 0.999699 | 0 / 0 |
+| Q8_0 / Q4_K | 174500416 | 0.999055 | 0 / 0 |
+| Q4_K / Q8_0 | 242189632 | 0.979361 | 0 / 1 |
+| Q4_K / Q4_K | 146188864 | 0.979754 | 1 / 1 |
+
+#### Other aligners
+
 Two models trained for alignment work with `--word-align awesome` as well:
 
 | Model | For | Tokenizer | F32 | Q8_0 | Q4_K | compact |
@@ -207,7 +259,7 @@ for link in links {
 | `layer` | both | from the GGUF, else 8 or the last layer | Hidden state to align on; 0 is the embedding layer |
 | `extraction` | awesome-align | `softmax` | `softmax` or `entmax15` |
 | `softmax_threshold` | awesome-align, softmax | 0.001 | Minimum probability in both directions |
-| `matching` | SimAlign | `itermax` | See below |
+| `matching` | SimAlign | model or `itermax` | See below |
 | `average_words` | SimAlign | off | Match averaged word vectors instead of subwords |
 | `distortion` | SimAlign | 0 | Penalty for links far from the diagonal, 0 to 1 |
 | `window` | both | 0, off | Divide paragraphs, looking for sentence ends in windows of this many subwords; see [Paragraphs](#paragraphs) |

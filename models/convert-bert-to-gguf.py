@@ -127,7 +127,12 @@ def main():
                              "head, and this method as the default (implies --crisp). See docs/word-alignment.md")
     parser.add_argument("--align-layer", type=int, default=8,
                         help="Hidden state to align on (default: 8, as in both upstream projects)")
+    matchings = ["inter", "itermax", "mwmf", "fwd", "rev"]
+    parser.add_argument("--align-matching", choices=matchings,
+                        help="Default SimAlign link extraction stored in GGUF (Dragoman uses inter)")
     args = parser.parse_args()
+    if args.align_matching and args.word_align != "simalign":
+        parser.error("--align-matching requires --word-align simalign")
 
     ollama_mode = not args.crisp and not args.word_align
 
@@ -528,6 +533,8 @@ def main():
         if args.word_align:
             writer.add_string("crispembed.word_align.method", args.word_align)
             writer.add_uint32("crispembed.word_align.layer", args.align_layer)
+            if args.align_matching:
+                writer.add_uint32("crispembed.word_align.matching", matchings.index(args.align_matching))
         if has_colbert_head:
             colbert_out_dim = sd["colbert_linear.weight"].shape[0]
             writer.add_uint32("bert.colbert_dim", colbert_out_dim)

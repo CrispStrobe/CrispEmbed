@@ -466,6 +466,7 @@ enum {
 };
 enum { CRISPEMBED_WORD_ALIGN_SOFTMAX = 0, CRISPEMBED_WORD_ALIGN_ENTMAX15 = 1 };
 enum {
+    CRISPEMBED_WORD_ALIGN_MATCH_AUTO = -1, // GGUF matching, else itermax
     CRISPEMBED_WORD_ALIGN_INTER = 0,   // mutual argmax: highest precision
     CRISPEMBED_WORD_ALIGN_ITERMAX = 1, // mutual argmax plus one damped round: balanced
     CRISPEMBED_WORD_ALIGN_MWMF = 2,    // maximum-weight matching: highest recall
@@ -478,7 +479,7 @@ typedef struct crispembed_word_align_params {
     int layer;               // hidden state to align on; -1 = the GGUF's layer, else 8 or the last (0 = embeddings)
     int extraction;          // awesome: _SOFTMAX (default) or _ENTMAX15
     float softmax_threshold; // awesome + softmax: minimum probability in both directions, default 0.001
-    int matching;            // simalign: _INTER / _ITERMAX (default) / _MWMF / _FWD / _REV
+    int matching;            // simalign: _MATCH_AUTO (default) / _INTER / _ITERMAX / _MWMF / _FWD / _REV
     int average_words;       // simalign: 0 = match subwords (default), 1 = match averaged word vectors
     float distortion;        // simalign: penalty for links far from the diagonal, 0 (default) to 1
     int window;              // > 0: divide texts of several sentences, see below; 0 (default): only if too long

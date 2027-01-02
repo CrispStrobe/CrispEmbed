@@ -1015,6 +1015,9 @@ target_include_directories(test-bert-norm PRIVATE src)
 
 # Hermetic: awesome-align / SimAlign link extraction against outputs of the
 # original implementations (src/word_align.cpp).
+add_executable(crispembed-diff-dragoman EXCLUDE_FROM_ALL tests/dragoman_diff.cpp)
+target_link_libraries(crispembed-diff-dragoman PRIVATE crispembed)
+
 add_executable(test-word-align tests/test_word_align.cpp src/word_align.cpp)
 target_include_directories(test-word-align PRIVATE src tests)
 
