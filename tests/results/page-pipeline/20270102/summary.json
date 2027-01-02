@@ -1,0 +1,748 @@
+{
+  "label": "page-pipeline-eval-v1",
+  "manifest": "tests/results/page-pipeline/20270102/manifest.json",
+  "created": "2027-01-02",
+  "engines": {
+    "ar-waraqa-f16": {
+      "receipt": "tests/results/page-pipeline/20270102/page-cer-ar-waraqa-f16.json",
+      "predictions": "tests/results/page-pipeline/20270102/predictions-ar-waraqa-f16.json",
+      "label": "ar-waraqa-v1-f16",
+      "pages": 12,
+      "line_counts": {
+        "detected_regions": 923,
+        "predicted_lines": 923,
+        "gt_lines": 248,
+        "missing_lines_lower_bound": 0,
+        "extra_regions": 675,
+        "predicted_empty_lines": 0,
+        "empty_pages": 0,
+        "note": "detected_regions is the pipeline result count (regions with non-empty text); the orchestrator drops empty readings inside the engine stage, so raw DBNet box counts are not separately exposed by the CLI JSON/hOCR output"
+      },
+      "raw": {
+        "pages": 12,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "char_edits": 11462,
+        "ref_chars": 15836,
+        "cer_micro": 0.7237938873452893,
+        "cer_macro": 0.7032148353165946,
+        "word_edits": 2512,
+        "ref_words": 2760,
+        "wer_micro": 0.9101449275362319,
+        "wer_macro": 0.8982775526853151
+      },
+      "norm": {
+        "pages": 12,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "char_edits": 10524,
+        "ref_chars": 14744,
+        "cer_micro": 0.713781877373847,
+        "cer_macro": 0.6985997048302458,
+        "word_edits": 2445,
+        "ref_words": 2719,
+        "wer_micro": 0.8992276572269217,
+        "wer_macro": 0.8865884047361864
+      }
+    },
+    "he-heocr-crnn-print-f16": {
+      "receipt": "tests/results/page-pipeline/20270102/page-cer-he-heocr-crnn-print-f16.json",
+      "predictions": "tests/results/page-pipeline/20270102/predictions-he-heocr-crnn-print-f16.json",
+      "label": "he-heocr-crnn-print-f16",
+      "pages": 12,
+      "line_counts": {
+        "detected_regions": 3159,
+        "predicted_lines": 3159,
+        "gt_lines": 399,
+        "missing_lines_lower_bound": 0,
+        "extra_regions": 2760,
+        "predicted_empty_lines": 0,
+        "empty_pages": 0,
+        "note": "detected_regions is the pipeline result count (regions with non-empty text); the orchestrator drops empty readings inside the engine stage, so raw DBNet box counts are not separately exposed by the CLI JSON/hOCR output"
+      },
+      "raw": {
+        "pages": 12,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "char_edits": 17603,
+        "ref_chars": 25822,
+        "cer_micro": 0.6817055224227403,
+        "cer_macro": 0.6757026986331351,
+        "word_edits": 4444,
+        "ref_words": 4911,
+        "wer_micro": 0.9049073508450417,
+        "wer_macro": 0.9029955090054501
+      },
+      "norm": {
+        "pages": 12,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "char_edits": 16294,
+        "ref_chars": 24472,
+        "cer_micro": 0.665822164105917,
+        "cer_macro": 0.6614396023729942,
+        "word_edits": 4409,
+        "ref_words": 4905,
+        "wer_micro": 0.8988786952089705,
+        "wer_macro": 0.8969013587588325
+      }
+    },
+    "he-heocr-handwriting-v14-f16": {
+      "receipt": "tests/results/page-pipeline/20270102/page-cer-he-heocr-handwriting-v14-f16.json",
+      "predictions": "tests/results/page-pipeline/20270102/predictions-he-heocr-handwriting-v14-f16.json",
+      "label": "he-heocr-handwriting-v14-f16",
+      "pages": 3,
+      "line_counts": {
+        "detected_regions": 656,
+        "predicted_lines": 656,
+        "gt_lines": 80,
+        "missing_lines_lower_bound": 0,
+        "extra_regions": 576,
+        "predicted_empty_lines": 0,
+        "empty_pages": 0,
+        "note": "detected_regions is the pipeline result count (regions with non-empty text); the orchestrator drops empty readings inside the engine stage, so raw DBNet box counts are not separately exposed by the CLI JSON/hOCR output"
+      },
+      "raw": {
+        "pages": 3,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "char_edits": 3631,
+        "ref_chars": 4916,
+        "cer_micro": 0.7386086248982913,
+        "cer_macro": 0.7373497693927673,
+        "word_edits": 905,
+        "ref_words": 926,
+        "wer_micro": 0.9773218142548596,
+        "wer_macro": 0.975958731056426
+      },
+      "norm": {
+        "pages": 3,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "char_edits": 3495,
+        "ref_chars": 4772,
+        "cer_micro": 0.7323973176865046,
+        "cer_macro": 0.7307424423241246,
+        "word_edits": 904,
+        "ref_words": 926,
+        "wer_micro": 0.9762419006479481,
+        "wer_macro": 0.9751127073677628
+      }
+    }
+  },
+  "line_panel": {
+    "ar-waraqa-f16": {
+      "pages_compared": [
+        "ar-v1-araa-p101",
+        "ar-v1-riyad-p034",
+        "ar-v2-damaa-p021",
+        "ar-v2-damaa-p047",
+        "ar-v2-mudh-p015",
+        "ar-v2-mudh-p046",
+        "ar-v2-mudh-p056",
+        "ar-v2-rum-p071",
+        "ar-v2-rum-p077",
+        "ar-v2-rum-p085",
+        "ar-v2-tijan-p060",
+        "ar-v2-tijan-p069"
+      ],
+      "per_page": {
+        "ar-v2-rum-p071": {
+          "lines": 21,
+          "raw": {
+            "lines": 21,
+            "exact": 0,
+            "char_edits": 79,
+            "ref_chars": 1365,
+            "cer_micro": 0.05787545787545788,
+            "cer_macro": 0.05841088518845535,
+            "word_edits": 81,
+            "ref_words": 224,
+            "wer_micro": 0.36160714285714285,
+            "wer_macro": 0.36701459915745627
+          },
+          "norm": {
+            "lines": 21,
+            "exact": 0,
+            "char_edits": 51,
+            "ref_chars": 1331,
+            "cer_micro": 0.03831705484598046,
+            "cer_macro": 0.038692599557301366,
+            "word_edits": 49,
+            "ref_words": 223,
+            "wer_micro": 0.21973094170403587,
+            "wer_macro": 0.22186940044082903
+          }
+        },
+        "ar-v2-rum-p077": {
+          "lines": 24,
+          "raw": {
+            "lines": 24,
+            "exact": 2,
+            "char_edits": 100,
+            "ref_chars": 1468,
+            "cer_micro": 0.0681198910081744,
+            "cer_macro": 0.06957789658472642,
+            "word_edits": 97,
+            "ref_words": 265,
+            "wer_micro": 0.3660377358490566,
+            "wer_macro": 0.38964681152181146
+          },
+          "norm": {
+            "lines": 24,
+            "exact": 2,
+            "char_edits": 71,
+            "ref_chars": 1442,
+            "cer_micro": 0.049237170596393896,
+            "cer_macro": 0.04980227512790015,
+            "word_edits": 58,
+            "ref_words": 265,
+            "wer_micro": 0.2188679245283019,
+            "wer_macro": 0.23260420135420135
+          }
+        },
+        "ar-v2-rum-p085": {
+          "lines": 22,
+          "raw": {
+            "lines": 22,
+            "exact": 0,
+            "char_edits": 127,
+            "ref_chars": 1374,
+            "cer_micro": 0.09243085880640466,
+            "cer_macro": 0.09120140423742477,
+            "word_edits": 109,
+            "ref_words": 232,
+            "wer_micro": 0.4698275862068966,
+            "wer_macro": 0.48035474626383723
+          },
+          "norm": {
+            "lines": 22,
+            "exact": 2,
+            "char_edits": 66,
+            "ref_chars": 1316,
+            "cer_micro": 0.05015197568389058,
+            "cer_macro": 0.04927712989059197,
+            "word_edits": 63,
+            "ref_words": 232,
+            "wer_micro": 0.27155172413793105,
+            "wer_macro": 0.276701455110546
+          }
+        },
+        "ar-v2-mudh-p015": {
+          "lines": 23,
+          "raw": {
+            "lines": 23,
+            "exact": 5,
+            "char_edits": 88,
+            "ref_chars": 1382,
+            "cer_micro": 0.06367583212735166,
+            "cer_macro": 0.07058059926030585,
+            "word_edits": 57,
+            "ref_words": 256,
+            "wer_micro": 0.22265625,
+            "wer_macro": 0.23651445173184302
+          },
+          "norm": {
+            "lines": 23,
+            "exact": 6,
+            "char_edits": 72,
+            "ref_chars": 1354,
+            "cer_micro": 0.053175775480059084,
+            "cer_macro": 0.0594081912370116,
+            "word_edits": 39,
+            "ref_words": 249,
+            "wer_micro": 0.1566265060240964,
+            "wer_macro": 0.164975845410628
+          }
+        },
+        "ar-v2-mudh-p046": {
+          "lines": 22,
+          "raw": {
+            "lines": 22,
+            "exact": 2,
+            "char_edits": 63,
+            "ref_chars": 1358,
+            "cer_micro": 0.04639175257731959,
+            "cer_macro": 0.04710786463835697,
+            "word_edits": 61,
+            "ref_words": 243,
+            "wer_micro": 0.25102880658436216,
+            "wer_macro": 0.2508014712560167
+          },
+          "norm": {
+            "lines": 22,
+            "exact": 5,
+            "char_edits": 40,
+            "ref_chars": 1341,
+            "cer_micro": 0.02982848620432513,
+            "cer_macro": 0.0301573687878646,
+            "word_edits": 37,
+            "ref_words": 243,
+            "wer_micro": 0.1522633744855967,
+            "wer_macro": 0.15313676222767134
+          }
+        },
+        "ar-v2-mudh-p056": {
+          "lines": 21,
+          "raw": {
+            "lines": 21,
+            "exact": 1,
+            "char_edits": 48,
+            "ref_chars": 1195,
+            "cer_micro": 0.0401673640167364,
+            "cer_macro": 0.04069141963090227,
+            "word_edits": 49,
+            "ref_words": 221,
+            "wer_micro": 0.22171945701357465,
+            "wer_macro": 0.21984866984866983
+          },
+          "norm": {
+            "lines": 21,
+            "exact": 3,
+            "char_edits": 36,
+            "ref_chars": 1175,
+            "cer_micro": 0.030638297872340424,
+            "cer_macro": 0.03192909576136503,
+            "word_edits": 35,
+            "ref_words": 221,
+            "wer_micro": 0.1583710407239819,
+            "wer_macro": 0.15866540866540865
+          }
+        },
+        "ar-v2-damaa-p021": {
+          "lines": 11,
+          "raw": {
+            "lines": 11,
+            "exact": 4,
+            "char_edits": 15,
+            "ref_chars": 432,
+            "cer_micro": 0.034722222222222224,
+            "cer_macro": 0.06911698305991051,
+            "word_edits": 16,
+            "ref_words": 75,
+            "wer_micro": 0.21333333333333335,
+            "wer_macro": 0.3919191919191919
+          },
+          "norm": {
+            "lines": 11,
+            "exact": 7,
+            "char_edits": 8,
+            "ref_chars": 416,
+            "cer_micro": 0.019230769230769232,
+            "cer_macro": 0.04108913252135759,
+            "word_edits": 6,
+            "ref_words": 73,
+            "wer_micro": 0.0821917808219178,
+            "wer_macro": 0.1414141414141414
+          }
+        },
+        "ar-v2-damaa-p047": {
+          "lines": 12,
+          "raw": {
+            "lines": 12,
+            "exact": 6,
+            "char_edits": 9,
+            "ref_chars": 557,
+            "cer_micro": 0.01615798922800718,
+            "cer_macro": 0.014656782763269066,
+            "word_edits": 12,
+            "ref_words": 103,
+            "wer_micro": 0.11650485436893204,
+            "wer_macro": 0.10542929292929293
+          },
+          "norm": {
+            "lines": 12,
+            "exact": 11,
+            "char_edits": 1,
+            "ref_chars": 537,
+            "cer_micro": 0.00186219739292365,
+            "cer_macro": 0.0020325203252032522,
+            "word_edits": 2,
+            "ref_words": 97,
+            "wer_micro": 0.020618556701030927,
+            "wer_macro": 0.020833333333333332
+          }
+        },
+        "ar-v2-tijan-p060": {
+          "lines": 23,
+          "raw": {
+            "lines": 23,
+            "exact": 0,
+            "char_edits": 119,
+            "ref_chars": 1271,
+            "cer_micro": 0.0936270653029111,
+            "cer_macro": 0.10852665682181425,
+            "word_edits": 121,
+            "ref_words": 262,
+            "wer_micro": 0.4618320610687023,
+            "wer_macro": 0.49906669417538985
+          },
+          "norm": {
+            "lines": 23,
+            "exact": 0,
+            "char_edits": 110,
+            "ref_chars": 1266,
+            "cer_micro": 0.08688783570300158,
+            "cer_macro": 0.0976186368058482,
+            "word_edits": 117,
+            "ref_words": 261,
+            "wer_micro": 0.4482758620689655,
+            "wer_macro": 0.47739343989344
+          }
+        },
+        "ar-v2-tijan-p069": {
+          "lines": 22,
+          "raw": {
+            "lines": 22,
+            "exact": 0,
+            "char_edits": 128,
+            "ref_chars": 1366,
+            "cer_micro": 0.09370424597364568,
+            "cer_macro": 0.09978692072279706,
+            "word_edits": 118,
+            "ref_words": 278,
+            "wer_micro": 0.4244604316546763,
+            "wer_macro": 0.4270195713377532
+          },
+          "norm": {
+            "lines": 22,
+            "exact": 0,
+            "char_edits": 112,
+            "ref_chars": 1350,
+            "cer_micro": 0.08296296296296296,
+            "cer_macro": 0.08955095958485787,
+            "word_edits": 111,
+            "ref_words": 278,
+            "wer_micro": 0.39928057553956836,
+            "wer_macro": 0.40362421669239856
+          }
+        },
+        "ar-v1-riyad-p034": {
+          "lines": 22,
+          "raw": {
+            "lines": 22,
+            "exact": 0,
+            "char_edits": 130,
+            "ref_chars": 2123,
+            "cer_micro": 0.06123410268487989,
+            "cer_macro": 0.06525200085579541,
+            "word_edits": 92,
+            "ref_words": 266,
+            "wer_micro": 0.3458646616541353,
+            "wer_macro": 0.37148128164170946
+          },
+          "norm": {
+            "lines": 22,
+            "exact": 16,
+            "char_edits": 32,
+            "ref_chars": 1329,
+            "cer_micro": 0.024078254326561323,
+            "cer_macro": 0.024053672615134056,
+            "word_edits": 12,
+            "ref_words": 263,
+            "wer_micro": 0.045627376425855515,
+            "wer_macro": 0.048563557654466745
+          }
+        },
+        "ar-v1-araa-p101": {
+          "lines": 25,
+          "raw": {
+            "lines": 25,
+            "exact": 3,
+            "char_edits": 64,
+            "ref_chars": 1709,
+            "cer_micro": 0.037448800468110006,
+            "cer_macro": 0.04184653379063324,
+            "word_edits": 64,
+            "ref_words": 335,
+            "wer_micro": 0.191044776119403,
+            "wer_macro": 0.20551052215758098
+          },
+          "norm": {
+            "lines": 25,
+            "exact": 5,
+            "char_edits": 48,
+            "ref_chars": 1651,
+            "cer_micro": 0.029073288915808602,
+            "cer_macro": 0.03374281408377118,
+            "word_edits": 44,
+            "ref_words": 314,
+            "wer_micro": 0.14012738853503184,
+            "wer_macro": 0.1563166833166833
+          }
+        }
+      },
+      "all_lines": {
+        "raw": {
+          "lines": 248,
+          "exact": 23,
+          "char_edits": 970,
+          "ref_chars": 15600,
+          "cer_micro": 0.06217948717948718,
+          "cer_macro": 0.0666390183496331,
+          "word_edits": 877,
+          "ref_words": 2760,
+          "wer_micro": 0.3177536231884058,
+          "wer_macro": 0.33451814400284513
+        },
+        "norm": {
+          "lines": 248,
+          "exact": 57,
+          "char_edits": 647,
+          "ref_chars": 14508,
+          "cer_micro": 0.04459608491866556,
+          "cer_macro": 0.04780939186614875,
+          "word_edits": 573,
+          "ref_words": 2719,
+          "wer_micro": 0.21073924236851785,
+          "wer_macro": 0.21558979774705606
+        }
+      },
+      "note": "line-panel metrics are computed from the frozen line receipts on the same pages' line crops (same GT texts and normalizers); pages without line crops (extra Hebrew pages) have no line-panel row"
+    },
+    "he-heocr-crnn-print-f16": {
+      "pages_compared": [
+        "he-agadat-p001",
+        "he-agadat-p004",
+        "he-seligman-p005"
+      ],
+      "per_page": {
+        "he-seligman-p005": {
+          "lines": 20,
+          "raw": {
+            "lines": 20,
+            "exact": 4,
+            "char_edits": 34,
+            "ref_chars": 1379,
+            "cer_micro": 0.024655547498187092,
+            "cer_macro": 0.026569941812401687,
+            "word_edits": 32,
+            "ref_words": 256,
+            "wer_micro": 0.125,
+            "wer_macro": 0.13990259740259742
+          },
+          "norm": {
+            "lines": 20,
+            "exact": 12,
+            "char_edits": 12,
+            "ref_chars": 1295,
+            "cer_micro": 0.009266409266409266,
+            "cer_macro": 0.008763596638994509,
+            "word_edits": 12,
+            "ref_words": 256,
+            "wer_micro": 0.046875,
+            "wer_macro": 0.045241425241425236
+          }
+        },
+        "he-agadat-p001": {
+          "lines": 24,
+          "raw": {
+            "lines": 24,
+            "exact": 3,
+            "char_edits": 80,
+            "ref_chars": 1453,
+            "cer_micro": 0.05505849965588438,
+            "cer_macro": 0.05006547286885634,
+            "word_edits": 48,
+            "ref_words": 276,
+            "wer_micro": 0.17391304347826086,
+            "wer_macro": 0.16749222999223
+          },
+          "norm": {
+            "lines": 24,
+            "exact": 10,
+            "char_edits": 55,
+            "ref_chars": 1426,
+            "cer_micro": 0.038569424964936885,
+            "cer_macro": 0.03321695702831811,
+            "word_edits": 28,
+            "ref_words": 276,
+            "wer_micro": 0.10144927536231885,
+            "wer_macro": 0.09365773115773114
+          }
+        },
+        "he-agadat-p004": {
+          "lines": 36,
+          "raw": {
+            "lines": 36,
+            "exact": 13,
+            "char_edits": 45,
+            "ref_chars": 2007,
+            "cer_micro": 0.02242152466367713,
+            "cer_macro": 0.02392163755342923,
+            "word_edits": 35,
+            "ref_words": 394,
+            "wer_micro": 0.08883248730964467,
+            "wer_macro": 0.09373358123358125
+          },
+          "norm": {
+            "lines": 36,
+            "exact": 25,
+            "char_edits": 16,
+            "ref_chars": 1974,
+            "cer_micro": 0.008105369807497468,
+            "cer_macro": 0.008428757416448858,
+            "word_edits": 13,
+            "ref_words": 394,
+            "wer_micro": 0.03299492385786802,
+            "wer_macro": 0.035938752605419275
+          }
+        }
+      },
+      "all_lines": {
+        "raw": {
+          "lines": 80,
+          "exact": 20,
+          "char_edits": 159,
+          "ref_chars": 4839,
+          "cer_micro": 0.0328580285182889,
+          "cer_macro": 0.03242686421280046,
+          "word_edits": 115,
+          "ref_words": 926,
+          "wer_micro": 0.12419006479481641,
+          "wer_macro": 0.12740342990342987
+        },
+        "norm": {
+          "lines": 80,
+          "exact": 47,
+          "char_edits": 83,
+          "ref_chars": 4695,
+          "cer_micro": 0.017678381256656016,
+          "cer_macro": 0.015948927105646046,
+          "word_edits": 53,
+          "ref_words": 926,
+          "wer_micro": 0.05723542116630669,
+          "wer_macro": 0.05558011433011432
+        }
+      },
+      "note": "line-panel metrics are computed from the frozen line receipts on the same pages' line crops (same GT texts and normalizers); pages without line crops (extra Hebrew pages) have no line-panel row"
+    },
+    "he-heocr-handwriting-v14-f16": {
+      "pages_compared": [
+        "he-agadat-p001",
+        "he-agadat-p004",
+        "he-seligman-p005"
+      ],
+      "per_page": {
+        "he-seligman-p005": {
+          "lines": 20,
+          "raw": {
+            "lines": 20,
+            "exact": 4,
+            "char_edits": 34,
+            "ref_chars": 1379,
+            "cer_micro": 0.024655547498187092,
+            "cer_macro": 0.026569941812401687,
+            "word_edits": 32,
+            "ref_words": 256,
+            "wer_micro": 0.125,
+            "wer_macro": 0.13990259740259742
+          },
+          "norm": {
+            "lines": 20,
+            "exact": 12,
+            "char_edits": 12,
+            "ref_chars": 1295,
+            "cer_micro": 0.009266409266409266,
+            "cer_macro": 0.008763596638994509,
+            "word_edits": 12,
+            "ref_words": 256,
+            "wer_micro": 0.046875,
+            "wer_macro": 0.045241425241425236
+          }
+        },
+        "he-agadat-p001": {
+          "lines": 24,
+          "raw": {
+            "lines": 24,
+            "exact": 3,
+            "char_edits": 80,
+            "ref_chars": 1453,
+            "cer_micro": 0.05505849965588438,
+            "cer_macro": 0.05006547286885634,
+            "word_edits": 48,
+            "ref_words": 276,
+            "wer_micro": 0.17391304347826086,
+            "wer_macro": 0.16749222999223
+          },
+          "norm": {
+            "lines": 24,
+            "exact": 10,
+            "char_edits": 55,
+            "ref_chars": 1426,
+            "cer_micro": 0.038569424964936885,
+            "cer_macro": 0.03321695702831811,
+            "word_edits": 28,
+            "ref_words": 276,
+            "wer_micro": 0.10144927536231885,
+            "wer_macro": 0.09365773115773114
+          }
+        },
+        "he-agadat-p004": {
+          "lines": 36,
+          "raw": {
+            "lines": 36,
+            "exact": 13,
+            "char_edits": 45,
+            "ref_chars": 2007,
+            "cer_micro": 0.02242152466367713,
+            "cer_macro": 0.02392163755342923,
+            "word_edits": 35,
+            "ref_words": 394,
+            "wer_micro": 0.08883248730964467,
+            "wer_macro": 0.09373358123358125
+          },
+          "norm": {
+            "lines": 36,
+            "exact": 25,
+            "char_edits": 16,
+            "ref_chars": 1974,
+            "cer_micro": 0.008105369807497468,
+            "cer_macro": 0.008428757416448858,
+            "word_edits": 13,
+            "ref_words": 394,
+            "wer_micro": 0.03299492385786802,
+            "wer_macro": 0.035938752605419275
+          }
+        }
+      },
+      "all_lines": {
+        "raw": {
+          "lines": 80,
+          "exact": 20,
+          "char_edits": 159,
+          "ref_chars": 4839,
+          "cer_micro": 0.0328580285182889,
+          "cer_macro": 0.03242686421280046,
+          "word_edits": 115,
+          "ref_words": 926,
+          "wer_micro": 0.12419006479481641,
+          "wer_macro": 0.12740342990342987
+        },
+        "norm": {
+          "lines": 80,
+          "exact": 47,
+          "char_edits": 83,
+          "ref_chars": 4695,
+          "cer_micro": 0.017678381256656016,
+          "cer_macro": 0.015948927105646046,
+          "word_edits": 53,
+          "ref_words": 926,
+          "wer_micro": 0.05723542116630669,
+          "wer_macro": 0.05558011433011432
+        }
+      },
+      "note": "line-panel metrics are computed from the frozen line receipts on the same pages' line crops (same GT texts and normalizers); pages without line crops (extra Hebrew pages) have no line-panel row"
+    }
+  },
+  "uvdoc_ablation": {
+    "receipt": "tests/results/page-pipeline/20270102/uvdoc-flatten-ablation.json",
+    "pages": 2,
+    "page_ids": [
+      "ar-v2-rum-p071",
+      "ar-v1-riyad-p034"
+    ],
+    "binary_sha256": "b12f12ef5582f0d39ae391927ee8353efbcd0c18cef689a1db2d765769a6ec17"
+  },
+  "headline": "Full-page detector+recognizer pipelines on the frozen 24-page set are far below the same pages' line-panel CER: DBNet detects many extra sub-line/word regions (923 regions for 248 Arabic GT lines; 3159 for 399 Hebrew GT lines), and page-level sequential matching yields norm CER micro 0.71 (Arabic Waraqa), 0.67 (Hebrew CRNN print), 0.73 (3-page HeOCR v1.4 subset) vs 0.045/0.018 line-panel CER. Bounded UVDoc flatten chaining ran on 2 pages with unchanged region counts; not scored for CER."
+}

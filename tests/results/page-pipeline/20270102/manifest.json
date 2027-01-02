@@ -113,6 +113,7 @@
   "hebrew_heocr_crnn_json": "CRISPEMBED_HEOCR_CRNN_OCR=1 build/crispembed --ocr-pipeline <page.png> --ocr-det <dbnet-det.gguf> --ocr-rec <heocr-print-v1.1-f16.gguf> --ocr-engine heocr-crnn --json",
   "hebrew_heocr_crnn_hocr": "CRISPEMBED_HEOCR_CRNN_OCR=1 build/crispembed --ocr-pipeline <page.png> --ocr-det <dbnet-det.gguf> --ocr-rec <heocr-print-v1.1-f16.gguf> --ocr-engine heocr-crnn --output-format hocr",
   "hebrew_heocr_v14_json": "CRISPEMBED_HEOCR_OCR=1 build/crispembed --ocr-pipeline <page.png> --ocr-det <dbnet-det.gguf> --ocr-rec <heocr-handwriting-v1.4-f16.gguf> --ocr-engine heocr --json",
+  "hebrew_heocr_v14_hocr": "CRISPEMBED_HEOCR_OCR=1 build/crispembed --ocr-pipeline <page.png> --ocr-det <dbnet-det.gguf> --ocr-rec <heocr-handwriting-v1.4-f16.gguf> --ocr-engine heocr --output-format hocr",
   "uvdoc_flatten": "CRISPEMBED_UVDOC=1 build/crispembed --flatten-page <uvdoc-f16.gguf> <page.png> > <page-flat.png>; then run the same OCR pipeline on <page-flat.png>"
  },
  "page_set": {

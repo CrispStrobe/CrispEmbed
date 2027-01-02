@@ -150,6 +150,9 @@ PIPELINE_COMMANDS = {
     "hebrew_heocr_v14_json": ("CRISPEMBED_HEOCR_OCR=1 build/crispembed --ocr-pipeline <page.png> "
                               "--ocr-det <dbnet-det.gguf> --ocr-rec <heocr-handwriting-v1.4-f16.gguf> "
                               "--ocr-engine heocr --json"),
+    "hebrew_heocr_v14_hocr": ("CRISPEMBED_HEOCR_OCR=1 build/crispembed --ocr-pipeline <page.png> "
+                              "--ocr-det <dbnet-det.gguf> --ocr-rec <heocr-handwriting-v1.4-f16.gguf> "
+                              "--ocr-engine heocr --output-format hocr"),
     "uvdoc_flatten": ("CRISPEMBED_UVDOC=1 build/crispembed --flatten-page <uvdoc-f16.gguf> <page.png> "
                       "> <page-flat.png>; then run the same OCR pipeline on <page-flat.png>"),
 }

@@ -263,6 +263,7 @@ measured norm CER 0.0190 (norm exact 45/80).
 
 ## Open gates
 
+- Page-level evaluation with DBNet is measured in [docs/page-pipeline-eval.md](page-pipeline-eval.md): 12 Hebrew pages / 399 GT lines produced 3159 regions and page norm CER 0.6658 vs 0.0177 on the 80-line line-crop subset; detector over-segmentation and reading-order reconstruction remain open.
 - The table v1.2 CBS panel is a bounded development-distribution sample
   (150 rows from 5 of 6 capture kinds; the sampled rows-API windows contained
   no `phone photo, at an angle` rows) on a TRAIN-only dataset HeOCR trains on,
