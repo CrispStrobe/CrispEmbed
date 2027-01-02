@@ -1,4 +1,5 @@
 // SimAlign reference comparison for open-greek/dragoman, see docs/word-alignment.md.
+#include "core/clean_exit.h"
 #include "crispembed.h"
 #include "crispembed_diff.h"
 
@@ -22,7 +23,7 @@ static bool exact(const crispembed_diff::Ref & ref, const string & key, const in
     return true;
 }
 
-int main(int argc, char ** argv) {
+static int crispembed_test_main(int argc, char ** argv) {
     bool quantized = argc == 4 && string(argv[3]) == "--quantized";
     if (argc != 3 && !quantized) {
         fprintf(stderr, "usage: %s model.gguf refs.gguf [--quantized]\n", argv[0]);
@@ -65,15 +66,24 @@ int main(int argc, char ** argv) {
         int n = crispembed_word_align(ctx.get(), ptrs[0].data(), int(ptrs[0].size()), ptrs[1].data(),
                                      int(ptrs[1].size()), &params, &links);
         auto expected = ref.get_f32(to_string(i) + ".links");
-        if (n < 0 || !expected.first || expected.second == 0 || expected.second % 2) return 1;
+        if (n < 0 || !links || !expected.first || expected.second == 0 || expected.second % 2) return 1;
+        vector<bool> seen(expected.second / 2);
         int matched = 0;
         for (int j = 0; j < n; ++j) {
             for (size_t k = 0; k < expected.second; k += 2) {
-                if (links[j].src == expected.first[k] && links[j].tgt == expected.first[k+1]) ++matched;
+                if (!seen[k / 2] && links[j].src == expected.first[k] && links[j].tgt == expected.first[k+1]) {
+                    seen[k / 2] = true;
+                    ++matched;
+                    break;
+                }
             }
         }
         printf("%d links: matched=%d actual=%d expected=%zu\n", i, matched, n, expected.second / 2);
         if (matched != n || size_t(n) != expected.second / 2) pass = false;
     }
     return pass ? 0 : 1;
+}
+
+int main(int argc, char ** argv) {
+    core_util::clean_exit(crispembed_test_main(argc, argv));
 }
