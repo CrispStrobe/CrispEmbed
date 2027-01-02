@@ -1,3 +1,27 @@
+## Historical OCR GGML replay — 2 January 2027
+
+[Reproduce the CPU run](models/historical_ocr.md) at `24e413301`
+on base `ee1f8466f`. Colab dumped ONNX Runtime activations from
+cruziii/ppocr-historical-ocr-onnx and loay/pg-ocr-greek-v1 before
+native replay. At the default 0.999 minimum row cosine gate, each
+PP-OCRv6 export passed 13 reference checkpoints and PG passed 16.
+The two precision runs decoded the same bytes as ONNX Runtime.
+
+| Model | Baseline | Baseline logit cosine minimum | Q8_0 minimum | Greedy output |
+|---|---|---:|---:|---|
+| Greek | F32 | 0.999989 | 0.999983 | Τίς οὗτος; |
+| Fraktur | F32 | 0.999965 | 0.999907 | Mein Vater. |
+| Antiqua | F32 | 0.999973 | 0.999970 | Mein Vater. |
+| PG Greek | F16 | 1.000000 | 0.999884 | Τίς οὗτος; |
+
+The alternative PP F16 backbone failed five Greek, six Fraktur and
+five Antiqua intermediate checks despite correct text. Greek first
+diverged at stem2b (minimum 0.994124, global 0.999999), so keep the
+backbone in F32. Only two PP neck matrices were quantized. The PG
+encoder quantized 36 matrices, reducing 36,345,504 bytes to 23,904,000.
+These are synthetic line checks using DejaVu Serif. Historical scan
+accuracy, application routing and distribution remain unverified.
+
 ## Salamanca F16 and Q8_0 GGUF publication — 1 January 2027
 
 Published the [ByT5 abbreviation expander](https://huggingface.co/cstr/byt5-salamanca-abbr-GGUF/tree/bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573)
