@@ -1,0 +1,86 @@
+{
+  "packet_sha256": "709c27e1e535cc16ff6d5e28ca58fa41e9e2e8e186afebc5226285aecbdc3303",
+  "source": "https://nlp.ilsp.gr/pgv/archives/ara.zip",
+  "archive_sha256": "b142369dc7169d370fc6a889978e1a65eea93b7a6326a1668d3fddae949c2744",
+  "previous_sha256": "09b4e2081015905caf70716829a37d00520407176701ec7ee81f114de86d86a8",
+  "name_phrase_index": "5d62c3cdc9f8e2b9872b266e1a67f979ff70079160d6a5f9e2ba3b93fa84bd46",
+  "name_sources": {
+    "iahlt": 9177,
+    "massive": 388,
+    "shared": 49,
+    "combined": 9516
+  },
+  "screened_pool": 254,
+  "prior_inventory": {
+    "passages": 128,
+    "authors": 95,
+    "tokens": 2503,
+    "phrase_passages": 10,
+    "distinct_phrases": 10
+  },
+  "reserved_names": {
+    "dev": 7,
+    "train": 64
+  },
+  "screens": {
+    "replay": {
+      "sentence": 0,
+      "phrase": 4
+    },
+    "first_packet": {
+      "sentence": 0,
+      "phrase": 1
+    },
+    "padt": {
+      "sentence": 0,
+      "phrase": 0
+    },
+    "ar_pud": {
+      "sentence": 0,
+      "phrase": 2
+    }
+  },
+  "splits": {
+    "train": {
+      "passages": 64,
+      "authors": 54,
+      "tokens": 1531,
+      "phrase_passages": 64,
+      "distinct_phrases": 48
+    },
+    "dev": {
+      "passages": 16,
+      "authors": 14,
+      "tokens": 381,
+      "phrase_passages": 16,
+      "distinct_phrases": 18
+    },
+    "test": {
+      "passages": 16,
+      "authors": 12,
+      "tokens": 384,
+      "phrase_passages": 16,
+      "distinct_phrases": 17
+    }
+  },
+  "tool_hashes": {
+    "arabic_massive_names.py": "f5b5b87874b8689e6a6a3736bf9d6f93d87f7775af08078c77ae425eebed198e",
+    "arabic_name_phrase_guard.py": "31289ab367773d736378d59b8654fe8329154f1f701dc30b90c8ac9aae06627e",
+    "arabic_press_conllu.py": "7aa2a5cf49d3805937cd17011195b32b941a32376c6d38dab77464f57cc6a275",
+    "arabic_press_name_review.py": "7b376c1f3fb91073aef7c91fb7cdadf894a2211674b9dc9e12e4d5f1bed3c2af",
+    "arabic_press_review.py": "f81a56dee8c6f2501227429deaba1165a5b8eebf7245f80d0990b6a1fbe56113"
+  },
+  "checks": {
+    "author_disjoint": true,
+    "article_disjoint": true,
+    "matched_name_disjoint": true,
+    "blank_conllu_aligned": true,
+    "source_review_required": true
+  },
+  "artifacts": {
+    "arabic-press-name-review.json": "709c27e1e535cc16ff6d5e28ca58fa41e9e2e8e186afebc5226285aecbdc3303",
+    "blind-train.zip": "d7fc7a4dc96152c7e5d32c0a791f52d30a20164cf5111ac884d24bb0c80598d6",
+    "blind-dev.zip": "1bc6859f1b055b1ec20b93ac66e733fc9a8e0d1ec1a784577e97a9664b7d3e0e",
+    "blind-test.zip": "4cbe13f14437db5cc221807fb43a6f6f529f2f503be3ae3538c9faa92b9cdd9c"
+  }
+}
