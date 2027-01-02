@@ -491,6 +491,7 @@ unified `crispembed_ocr_model_*` C API. Available through CLI (`--ocr`), server
 | **HeOCR handwriting v1.4** | Conv blocks + 8L Transformer + CTC, 3-scale beam + 6-gram LM | 31.2M (63 MB F16, 41 MB Q8_0) | Hebrew handwritten/printed lines, logical reading order, CPU-friendly; published `heocr-handwriting-v1.4-{f16,q8_0}` aliases (`cstr/heocr-handwriting-v1.4-GGUF`), `--ocr-engine heocr` ([doc](docs/heocr-ocr.md)) | Apache-2.0 |
 | **HeOCR handwriting mobile v1.0** | Conv blocks + 4L Transformer + CTC, 3-scale beam + 6-gram LM | 7.32M (16 MB F16, 13 MB Q8_0) | Distilled Hebrew handwriting line reader; published `heocr-handwriting-mobile-{f16,q8_0}` aliases (`cstr/heocr-handwriting-mobile-v1.0-GGUF`), `--ocr-engine heocr`; 100-line CER panel norm 0.187 vs v1.4 0.269 ([doc](docs/heocr-ocr.md)) | Apache-2.0 |
 | **HeOCR CRNN 48 px family** | Conv stem (32/64/128/128/192/192) + 6/8L Transformer + raw CTC logits; greedy CTC + softmax confidence, pointed/fullypointed convention correction head | print/literature 15.28M (31 MB F16, 17 MB Q8_0), modern/table 8.43M (17 MB F16, 10 MB Q8_0), pointed/fullypointed 15.70M (32 MB F16, 19 MB Q8_0) | Hebrew printed lines: old print, modern, literature, pointed (modern/biblical/liturgical conventions) and tables; `--ocr-engine heocr-crnn` (engine 32, `CRISPEMBED_HEOCR_CRNN_OCR`), aliases `heocr-{print,modern,literature,pointed,fullypointed,table}`; 100-line Rivok dev panel modern norm CER 0.0201 (raw 0.0538) ([doc](docs/heocr-crnn.md)) | Apache-2.0 |
+| **HeOCR page helpers** | UVDocnet (32 filter, 5x5) grid unwarping; 9-conv table detector + 68->240->1 link head | 7.89M (16 MB F16, 8.6 MB Q8_0); 0.22M (0.4 MB F16, 0.34 MB Q8_0) | Page-level helpers, no text: `--flatten-page` (`CRISPEMBED_UVDOC`), `--table-detect` (`CRISPEMBED_HEOCR_TABLE_DET`); published `heocr-flatten-uvdoc-v1.0-GGUF`, `heocr-scan-table-detector-v1.3-GGUF` ([doc](docs/heocr-page-helpers.md)) | MIT / Apache-2.0 |
 | **PyLaia HOME-Alcar** | 4x conv + 3x BiLSTM + CTC, greedy | 5.36M (10.7 MB F16, 5.8 MB Q8_0) | Medieval Latin handwritten lines (Himanis + HOME-Alcar); PyTorch stage parity, published `pylaia-home-alcar-{f16,q8_0}` aliases (`cstr/pylaia-home-alcar-GGUF`), `--ocr-engine pylaia` ([doc](docs/pylaia-ocr.md)) | MIT |
 | **Muharaf Arabic handwriting** | CNN + attention height pooling + 4L Transformer + CTC | 4.25M (10.5 MB F16, 7.4 MB Q8_0) | Arabic handwritten manuscript lines, greedy CTC, CPU-friendly; published `muharaf-arabic-ocr-{f16,q8_0}` aliases (`cstr/muharaf-arabic-ocr-GGUF`), `--ocr-engine muharaf` ([doc](docs/muharaf-ocr.md)) | MIT |
 | **TrOCR medieval** | ViT-B encoder + 12L TrOCR decoder (encoder-decoder) | 334M (669 MB F16, 418 MB Q8_0) | Medieval Latin/French/Spanish handwritten lines (base, print, textualis fine-tunes of `medieval-data/trocr-medieval-*`, CATMuS/medieval test CER 0.18/0.085/0.13 on 60-line subsets); published `trocr-medieval-{base,print,textualis}-{f16,q8_0}` aliases (`cstr/trocr-medieval-*-GGUF`) ([doc](docs/trocr-medieval.md)) | MIT |
@@ -794,6 +795,13 @@ Three permissively-licensed engines, all auto-detected via `--ocr`:
   thresholded pixels (`CRISPEMBED_INPAINT_TEXT_MASK_SCORE_UNDILATED=0` restores the old
   scoring). Representative subtitle/video quality is not yet qualified; LaMa is not
   implemented.
+- **HeOCR page helpers** — UVDoc page flattening (HeOCR flatten-uvdoc v1.0,
+  MIT, `--flatten-page`, `CRISPEMBED_UVDOC=1`) and the HeOCR scan-table
+  detector v1.3 + continuation link head (Apache-2.0, `--table-detect`,
+  `CRISPEMBED_HEOCR_TABLE_DET=1`). No text output, no engine enum; C ABI,
+  CLI, server endpoints (`/preprocess/flatten-page`, `/table/detect`) and
+  published `cstr/heocr-{scan-table-detector-v1.3,flatten-uvdoc-v1.0}-GGUF`
+  F16/Q8_0 ([doc](docs/heocr-page-helpers.md)).
 - **PDF DPI profiling** — zero-dependency PDF parser computes effective page DPI
   to auto-select OCR resolution (downsample high-DPI, super-resolve low-DPI).
 - **Output formats** — plain text, hOCR, ALTO 3.1 XML, searchable PDF, with

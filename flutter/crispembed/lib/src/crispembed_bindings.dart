@@ -538,6 +538,102 @@ typedef CrispembedTpsAutoDewarpNative = Int32 Function(Pointer<Uint8> gray,
 typedef CrispembedTpsAutoDewarpDart = int Function(Pointer<Uint8> gray, int w,
     int h, Pointer<Utf8> modelPath, Pointer<Uint8> out);
 
+final class CrispembedHeocrTableBoxFFI extends Struct {
+  @Float()
+  external double score;
+  @Float()
+  external double x0;
+  @Float()
+  external double y0;
+  @Float()
+  external double x1;
+  @Float()
+  external double y1;
+}
+
+typedef CrispembedUvdocInitNative = Pointer<Void> Function(
+    Pointer<Utf8> modelPath, Int32 nThreads);
+typedef CrispembedUvdocInitDart = Pointer<Void> Function(
+    Pointer<Utf8> modelPath, int nThreads);
+typedef CrispembedUvdocFreeNative = Void Function(Pointer<Void> ctx);
+typedef CrispembedUvdocFreeDart = void Function(Pointer<Void> ctx);
+typedef CrispembedUvdocFreeImageNative = Void Function(Pointer<Void> pixels);
+typedef CrispembedUvdocFreeImageDart = void Function(Pointer<Void> pixels);
+typedef CrispembedUvdocGridNative = Int32 Function(
+    Pointer<Void> ctx,
+    Pointer<Uint8> pixels,
+    Int32 w,
+    Int32 h,
+    Int32 channels,
+    Pointer<Float> outXy,
+    Int32 capacity,
+    Pointer<Int32> outRows,
+    Pointer<Int32> outCols);
+typedef CrispembedUvdocGridDart = int Function(
+    Pointer<Void> ctx,
+    Pointer<Uint8> pixels,
+    int w,
+    int h,
+    int channels,
+    Pointer<Float> outXy,
+    int capacity,
+    Pointer<Int32> outRows,
+    Pointer<Int32> outCols);
+typedef CrispembedUvdocFlattenNative = Int32 Function(
+    Pointer<Void> ctx,
+    Pointer<Uint8> pixels,
+    Int32 w,
+    Int32 h,
+    Int32 channels,
+    Pointer<Pointer<Uint8>> outPixels,
+    Pointer<Int32> outW,
+    Pointer<Int32> outH,
+    Pointer<Int32> outCh,
+    Pointer<Float> outBend);
+typedef CrispembedUvdocFlattenDart = int Function(
+    Pointer<Void> ctx,
+    Pointer<Uint8> pixels,
+    int w,
+    int h,
+    int channels,
+    Pointer<Pointer<Uint8>> outPixels,
+    Pointer<Int32> outW,
+    Pointer<Int32> outH,
+    Pointer<Int32> outCh,
+    Pointer<Float> outBend);
+typedef CrispembedHeocrTableDetInitNative = Pointer<Void> Function(
+    Pointer<Utf8> modelPath, Int32 nThreads);
+typedef CrispembedHeocrTableDetInitDart = Pointer<Void> Function(
+    Pointer<Utf8> modelPath, int nThreads);
+typedef CrispembedHeocrTableDetFreeNative = Void Function(Pointer<Void> ctx);
+typedef CrispembedHeocrTableDetFreeDart = void Function(Pointer<Void> ctx);
+typedef CrispembedHeocrTableDetDetectNative = Int32 Function(
+    Pointer<Void> ctx,
+    Pointer<Uint8> pixels,
+    Int32 w,
+    Int32 h,
+    Int32 channels,
+    Pointer<CrispembedHeocrTableBoxFFI> outBoxes,
+    Int32 capacity);
+typedef CrispembedHeocrTableDetDetectDart = int Function(
+    Pointer<Void> ctx,
+    Pointer<Uint8> pixels,
+    int w,
+    int h,
+    int channels,
+    Pointer<CrispembedHeocrTableBoxFFI> outBoxes,
+    int capacity);
+typedef CrispembedHeocrTableDetContinuationNative = Int32 Function(
+    Pointer<Void> ctx,
+    Pointer<Float> pairFeatures,
+    Int32 pairs,
+    Pointer<Float> outLogits);
+typedef CrispembedHeocrTableDetContinuationDart = int Function(
+    Pointer<Void> ctx,
+    Pointer<Float> pairFeatures,
+    int pairs,
+    Pointer<Float> outLogits);
+
 typedef CrispembedFindSkewNative = Int32 Function(Pointer<Uint8> gray, Int32 w,
     Int32 h, Pointer<Float> angle, Pointer<Float> confidence);
 typedef CrispembedFindSkewDart = int Function(Pointer<Uint8> gray, int w, int h,

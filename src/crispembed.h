@@ -1949,6 +1949,46 @@ CRISPEMBED_API int crispembed_tps_dewarp(const uint8_t * gray, int w, int h, con
 CRISPEMBED_API int crispembed_tps_auto_dewarp(const uint8_t * gray, int w, int h, const char * model_path,
                                               uint8_t * out);
 
+/// HeOCR page-level helper models (no text output).  Both are additive,
+/// default-off helper runtimes: a page flattening model (UVDoc / HeOCR
+/// flatten-uvdoc v1.0, MIT) and a scan-table detector + continuation head
+/// (HeOCR scan-table-detector v1.3, Apache-2.0).  See docs/heocr-page-helpers.md.
+
+/// One table box detected on a page (pixels).
+typedef struct crispembed_heocr_table_box {
+    float score;
+    float x0, y0, x1, y1;
+} crispembed_heocr_table_box;
+
+/// Load a UVDoc flatten-uvdoc GGUF (arch `uvdoc`).  Returns NULL on failure.
+CRISPEMBED_API void * crispembed_uvdoc_init(const char * model_path, int n_threads);
+CRISPEMBED_API void crispembed_uvdoc_free(void * ctx);
+/// Run the grid head on packed uint8 pixels (1, 3 or 4 channels).  Writes
+/// rows*cols*2 floats (x,y interleaved, [-1,1]) into out_xy (capacity >= rows*cols*2).
+/// Returns 0 on success.
+CRISPEMBED_API int crispembed_uvdoc_grid(void * ctx, const uint8_t * pixels, int w, int h, int channels, float * out_xy,
+                                         int capacity, int * out_rows, int * out_cols);
+/// Full upstream flattening pipeline.  Returns 1 when flattened (*out_pixels is
+/// malloc'd, free with crispembed_uvdoc_free_image), 0 when the sheet is already
+/// flat (bend < threshold; *out_w = *out_h = 0), -1 on error.
+CRISPEMBED_API int crispembed_uvdoc_flatten(void * ctx, const uint8_t * pixels, int w, int h, int channels,
+                                            uint8_t ** out_pixels, int * out_w, int * out_h, int * out_ch,
+                                            float * out_bend_deg);
+CRISPEMBED_API void crispembed_uvdoc_free_image(void * pixels);
+
+/// Load a HeOCR scan-table-detector GGUF (arch `heocr_table_det`).  Returns NULL on failure.
+CRISPEMBED_API void * crispembed_heocr_table_det_init(const char * model_path, int n_threads);
+CRISPEMBED_API void crispembed_heocr_table_det_free(void * ctx);
+/// Detect tables on an upright page (packed uint8 pixels, 1/3/4 channels).
+/// Writes up to capacity boxes (surest first) and returns the table count (0..12), -1 on error.
+CRISPEMBED_API int crispembed_heocr_table_det_detect(void * ctx, const uint8_t * pixels, int w, int h, int channels,
+                                                     crispembed_heocr_table_box * out_boxes, int capacity);
+/// Link head over [pairs][68] pair features (heocr.pdf.scanlinks.link_features,
+/// clipped to [-1,1] by the caller) -> pairs continuation logits.
+/// Returns 0 on success.
+CRISPEMBED_API int crispembed_heocr_table_det_continuation(void * ctx, const float * pair_features, int pairs,
+                                                           float * out_logits);
+
 /// Detect text line regions using connected components (model-free).
 /// Returns array of {x,y,w,h} regions, caller frees with crispembed_cc_detect_free().
 /// Returns NULL and sets *out_n to zero for no regions or allocation failure.

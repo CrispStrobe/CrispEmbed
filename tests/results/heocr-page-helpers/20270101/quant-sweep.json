@@ -1,0 +1,389 @@
+{
+ "date": "2027-01-01",
+ "source": "F16 GGUF produced by discover_models/convert-*-to-gguf.py",
+ "recipes": [
+  "F16",
+  "q8_0",
+  "q6_k",
+  "q5_k",
+  "q4_k",
+  "q4_0",
+  "iq4_nl",
+  "q5_0"
+ ],
+ "models": {
+  "uvdoc": {
+   "F16": {
+    "bytes": 15798400,
+    "sha256": "8c7afdb37d94befa3cddbc474451aef7cc5e7816e697189b5f183d78ffe8d979",
+    "tensor_types": {
+     "F32": 46,
+     "F16": 45
+    },
+    "stages": 61,
+    "stages_below_0.999": 5,
+    "min_cos_global": 0.9999995,
+    "min_cos_min": 0.9960511,
+    "grid_cos_min": 0.9999995,
+    "grid_cos_global": 1.0,
+    "grid_max_abs": 0.0001319,
+    "grid_pixels_max_abs": 0.0527,
+    "bend_deg": {
+     "mine": 4.642529,
+     "ref": 4.628091,
+     "pass": true
+    }
+   },
+   "q8_0": {
+    "bytes": 8645952,
+    "sha256": "a301ae0ca567703e804f957accb0f2d02e8e9355d9f9ae42f7c4cf80bca20ce0",
+    "tensor_types": {
+     "F32": 46,
+     "Q8_0": 42,
+     "F16": 3
+    },
+    "stages": 61,
+    "stages_below_0.999": 45,
+    "min_cos_global": 0.9999174,
+    "min_cos_min": 0.0,
+    "grid_cos_min": 0.9999118,
+    "grid_cos_global": 0.9999992,
+    "grid_max_abs": 0.002382,
+    "grid_pixels_max_abs": 1.324,
+    "bend_deg": {
+     "mine": 4.495244,
+     "ref": 4.628091,
+     "pass": false
+    }
+   },
+   "q6_k": {
+    "bytes": 8622144,
+    "sha256": "854ad95be52adf20acef40a94896261e4e182d8838681b9c55e3c6bdc46e21e5",
+    "tensor_types": {
+     "F32": 46,
+     "Q8_0": 41,
+     "Q6_K": 1,
+     "F16": 3
+    },
+    "stages": 61,
+    "stages_below_0.999": 46,
+    "min_cos_global": 0.9999174,
+    "min_cos_min": 0.0,
+    "grid_cos_min": 0.9995784,
+    "grid_cos_global": 0.9999977,
+    "grid_max_abs": 0.003285,
+    "grid_pixels_max_abs": 1.827,
+    "bend_deg": {
+     "mine": 4.486629,
+     "ref": 4.628091,
+     "pass": false
+    }
+   },
+   "q5_k": {
+    "bytes": 5784928,
+    "sha256": "7d817cb457f663ea9167a8ee09ec8dc5bc0d1ea0d31c14b92e94036b21e33e91",
+    "tensor_types": {
+     "F32": 46,
+     "Q5_0": 41,
+     "Q5_K": 1,
+     "F16": 3
+    },
+    "stages": 61,
+    "stages_below_0.999": 58,
+    "min_cos_global": 0.9956839,
+    "min_cos_min": 0.0,
+    "grid_cos_min": 0.9212496,
+    "grid_cos_global": 0.9999461,
+    "grid_max_abs": 0.02512,
+    "grid_pixels_max_abs": 10.04,
+    "bend_deg": {
+     "mine": 8.011027,
+     "ref": 4.628091,
+     "pass": false
+    }
+   },
+   "q4_k": {
+    "bytes": 4831264,
+    "sha256": "52f9be1f943a45f1a2ae88859cbf60b41f5da92aefd908eb6bca86bac3214200",
+    "tensor_types": {
+     "F32": 46,
+     "Q4_0": 41,
+     "Q4_K": 1,
+     "F16": 3
+    },
+    "stages": 61,
+    "stages_below_0.999": 59,
+    "min_cos_global": 0.9823297,
+    "min_cos_min": 0.0,
+    "grid_cos_min": 0.6411015,
+    "grid_cos_global": 0.9996362,
+    "grid_max_abs": 0.05522,
+    "grid_pixels_max_abs": 30.7,
+    "bend_deg": {
+     "mine": 12.10195,
+     "ref": 4.628091,
+     "pass": false
+    }
+   },
+   "q4_0": {
+    "bytes": 4831264,
+    "sha256": "143623cd3565a34c4cfabf64d24154a89fb8ada709b5c4b6b6ec156b68e8370d",
+    "tensor_types": {
+     "F32": 46,
+     "Q4_0": 42,
+     "F16": 3
+    },
+    "stages": 61,
+    "stages_below_0.999": 59,
+    "min_cos_global": 0.9823297,
+    "min_cos_min": 0.0,
+    "grid_cos_min": 0.6787626,
+    "grid_cos_global": 0.9996549,
+    "grid_max_abs": 0.0538,
+    "grid_pixels_max_abs": 29.91,
+    "bend_deg": {
+     "mine": 12.213612,
+     "ref": 4.628091,
+     "pass": false
+    }
+   },
+   "iq4_nl": {
+    "bytes": 4831264,
+    "sha256": "eaf063a3887d2c989ce18ddc9a6def93066f31fe9adaebae7a7a63718fdf8d9a",
+    "tensor_types": {
+     "F32": 46,
+     "IQ4_NL": 42,
+     "F16": 3
+    },
+    "stages": 61,
+    "stages_below_0.999": 58,
+    "min_cos_global": 0.9797506,
+    "min_cos_min": -0.5893409,
+    "grid_cos_min": -0.5893409,
+    "grid_cos_global": 0.9994711,
+    "grid_max_abs": 0.04034,
+    "grid_pixels_max_abs": 16.79,
+    "bend_deg": {
+     "mine": 7.003955,
+     "ref": 4.628091,
+     "pass": false
+    }
+   },
+   "q5_0": {
+    "bytes": 5784928,
+    "sha256": "a3069f2eb979fefa41d0efcd4546c0a7bd7aac6293dcf2fb00d6e908c8788ea6",
+    "tensor_types": {
+     "F32": 46,
+     "Q5_0": 42,
+     "F16": 3
+    },
+    "stages": 61,
+    "stages_below_0.999": 58,
+    "min_cos_global": 0.9956839,
+    "min_cos_min": 0.0,
+    "grid_cos_min": 0.9297494,
+    "grid_cos_global": 0.9999494,
+    "grid_max_abs": 0.02489,
+    "grid_pixels_max_abs": 9.943,
+    "bend_deg": {
+     "mine": 7.803518,
+     "ref": 4.628091,
+     "pass": false
+    }
+   }
+  },
+  "heocr_table_det": {
+   "F16": {
+    "bytes": 435616,
+    "sha256": "1a0ea75eb279354a7dc26281134d7fb3f25cfac6fa7430d03256c0ec73290660",
+    "tensor_types": {
+     "F32": 16,
+     "F16": 10
+    },
+    "stages": 19,
+    "stages_below_0.999": 0,
+    "min_cos_global": 0.9999999,
+    "min_cos_min": 0.9999036,
+    "boxes": {
+     "count": 1,
+     "ref_count": 1,
+     "max_abs": 0.05353,
+     "pass": true
+    },
+    "link_logits": {
+     "n": 2,
+     "max_abs": 2.766e-05,
+     "pass": true
+    }
+   },
+   "q8_0": {
+    "bytes": 344736,
+    "sha256": "f91bf2205cf53d43512df7013563e587f36e863f3d42329cad86cb06d81541fc",
+    "tensor_types": {
+     "F32": 16,
+     "Q8_0": 4,
+     "F16": 6
+    },
+    "stages": 19,
+    "stages_below_0.999": 4,
+    "min_cos_global": 0.9999907,
+    "min_cos_min": 0.0,
+    "boxes": {
+     "count": 1,
+     "ref_count": 1,
+     "max_abs": 1.101,
+     "pass": false
+    },
+    "link_logits": {
+     "n": 2,
+     "max_abs": 2.766e-05,
+     "pass": true
+    }
+   },
+   "q6_k": {
+    "bytes": 344736,
+    "sha256": "c312b7439b6c4c85c97e1d8df8f487d647cf11881d7e4a6c2066a6e9f04ad652",
+    "tensor_types": {
+     "F32": 16,
+     "Q8_0": 4,
+     "F16": 6
+    },
+    "stages": 19,
+    "stages_below_0.999": 4,
+    "min_cos_global": 0.9999907,
+    "min_cos_min": 0.0,
+    "boxes": {
+     "count": 1,
+     "ref_count": 1,
+     "max_abs": 1.101,
+     "pass": false
+    },
+    "link_logits": {
+     "n": 2,
+     "max_abs": 2.766e-05,
+     "pass": true
+    }
+   },
+   "q5_k": {
+    "bytes": 308352,
+    "sha256": "34b927a128a2a8c6539a64075851d4d0b0b9d68e1a44306195c3ac300126ad8e",
+    "tensor_types": {
+     "F32": 16,
+     "Q5_0": 4,
+     "F16": 6
+    },
+    "stages": 19,
+    "stages_below_0.999": 6,
+    "min_cos_global": 0.9991508,
+    "min_cos_min": 0.0,
+    "boxes": {
+     "count": 1,
+     "ref_count": 1,
+     "max_abs": 13.6,
+     "pass": false
+    },
+    "link_logits": {
+     "n": 2,
+     "max_abs": 2.766e-05,
+     "pass": true
+    }
+   },
+   "q4_k": {
+    "bytes": 296224,
+    "sha256": "8b8a062a4b0b7a6aad6b1f525f7ecbb8e194287f461e7b8f72effd538b22c37f",
+    "tensor_types": {
+     "F32": 16,
+     "Q4_0": 4,
+     "F16": 6
+    },
+    "stages": 19,
+    "stages_below_0.999": 7,
+    "min_cos_global": 0.9968533,
+    "min_cos_min": 0.0,
+    "boxes": {
+     "count": 1,
+     "ref_count": 1,
+     "max_abs": 31.04,
+     "pass": false
+    },
+    "link_logits": {
+     "n": 2,
+     "max_abs": 2.766e-05,
+     "pass": true
+    }
+   },
+   "q4_0": {
+    "bytes": 296224,
+    "sha256": "9d8981458fc7d5ef51908386ffbdbf84490d05b067eb72d6a6345d20daa185e3",
+    "tensor_types": {
+     "F32": 16,
+     "Q4_0": 4,
+     "F16": 6
+    },
+    "stages": 19,
+    "stages_below_0.999": 7,
+    "min_cos_global": 0.9968533,
+    "min_cos_min": 0.0,
+    "boxes": {
+     "count": 1,
+     "ref_count": 1,
+     "max_abs": 31.04,
+     "pass": false
+    },
+    "link_logits": {
+     "n": 2,
+     "max_abs": 2.766e-05,
+     "pass": true
+    }
+   },
+   "iq4_nl": {
+    "bytes": 296224,
+    "sha256": "4d2f073b208782d458bf487c9954d5c3ff3311077d4041978b518f614c840b09",
+    "tensor_types": {
+     "F32": 16,
+     "IQ4_NL": 4,
+     "F16": 6
+    },
+    "stages": 19,
+    "stages_below_0.999": 7,
+    "min_cos_global": 0.9975656,
+    "min_cos_min": 0.0,
+    "boxes": {
+     "count": 1,
+     "ref_count": 1,
+     "max_abs": 19.33,
+     "pass": false
+    },
+    "link_logits": {
+     "n": 2,
+     "max_abs": 2.766e-05,
+     "pass": true
+    }
+   },
+   "q5_0": {
+    "bytes": 308352,
+    "sha256": "c4b9e05e69beba0ff5bd125ece0651f3dec59b8b2eaeeb5379b390c553a2491e",
+    "tensor_types": {
+     "F32": 16,
+     "Q5_0": 4,
+     "F16": 6
+    },
+    "stages": 19,
+    "stages_below_0.999": 6,
+    "min_cos_global": 0.9991508,
+    "min_cos_min": 0.0,
+    "boxes": {
+     "count": 1,
+     "ref_count": 1,
+     "max_abs": 13.6,
+     "pass": false
+    },
+    "link_logits": {
+     "n": 2,
+     "max_abs": 2.766e-05,
+     "pass": true
+    }
+   }
+  }
+ }
+}

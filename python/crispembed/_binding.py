@@ -121,6 +121,12 @@ def accept_biometric_use(lib_path: Optional[str] = None) -> None:
     lib.crispembed_accept_biometric_use()
 
 
+class _HeocrTableBox(ctypes.Structure):
+    _fields_ = [("score", ctypes.c_float),
+                ("x0", ctypes.c_float), ("y0", ctypes.c_float),
+                ("x1", ctypes.c_float), ("y1", ctypes.c_float)]
+
+
 class _CrispEmbedHparams(ctypes.Structure):
     _fields_ = [
         ("n_vocab", ctypes.c_int32),
@@ -4751,6 +4757,42 @@ def _setup_preproc_signatures(lib):
         ctypes.c_char_p, ctypes.POINTER(ctypes.c_uint8)]
     lib.crispembed_tps_auto_dewarp.restype = ctypes.c_int
 
+    # HeOCR page-level helper models (UVDoc flattening + scan-table detector).
+    # Bind only when the loaded library exports them (older libraries/tests lack them).
+    try:
+        # HeOCR page-level helper models (UVDoc flattening + scan-table detector).
+        lib.crispembed_uvdoc_init.argtypes = [ctypes.c_char_p, ctypes.c_int]
+        lib.crispembed_uvdoc_init.restype = ctypes.c_void_p
+        lib.crispembed_uvdoc_free.argtypes = [ctypes.c_void_p]
+        lib.crispembed_uvdoc_free.restype = None
+        lib.crispembed_uvdoc_grid.argtypes = [
+            ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint8), ctypes.c_int, ctypes.c_int,
+            ctypes.c_int, ctypes.POINTER(ctypes.c_float), ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int)]
+        lib.crispembed_uvdoc_grid.restype = ctypes.c_int
+        lib.crispembed_uvdoc_flatten.argtypes = [
+            ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint8), ctypes.c_int, ctypes.c_int,
+            ctypes.c_int, ctypes.POINTER(ctypes.POINTER(ctypes.c_uint8)),
+            ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_float)]
+        lib.crispembed_uvdoc_flatten.restype = ctypes.c_int
+        lib.crispembed_uvdoc_free_image.argtypes = [ctypes.c_void_p]
+        lib.crispembed_uvdoc_free_image.restype = None
+        lib.crispembed_heocr_table_det_init.argtypes = [ctypes.c_char_p, ctypes.c_int]
+        lib.crispembed_heocr_table_det_init.restype = ctypes.c_void_p
+        lib.crispembed_heocr_table_det_free.argtypes = [ctypes.c_void_p]
+        lib.crispembed_heocr_table_det_free.restype = None
+        lib.crispembed_heocr_table_det_detect.argtypes = [
+            ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint8), ctypes.c_int, ctypes.c_int,
+            ctypes.c_int, ctypes.POINTER(_HeocrTableBox), ctypes.c_int]
+        lib.crispembed_heocr_table_det_detect.restype = ctypes.c_int
+        lib.crispembed_heocr_table_det_continuation.argtypes = [
+            ctypes.c_void_p, ctypes.POINTER(ctypes.c_float), ctypes.c_int,
+            ctypes.POINTER(ctypes.c_float)]
+        lib.crispembed_heocr_table_det_continuation.restype = ctypes.c_int
+    except AttributeError:
+        pass
+
     lib.crispembed_find_skew.argtypes = [
         ctypes.POINTER(ctypes.c_uint8), ctypes.c_int, ctypes.c_int,
         ctypes.POINTER(ctypes.c_float), ctypes.POINTER(ctypes.c_float)]
@@ -4856,6 +4898,101 @@ class CrispPreprocess:
         if ret != 0:
             return gray.copy()
         return out.reshape(h, w)
+
+    @staticmethod
+    def _packed_u8(pixels, w: int, h: int, channels: int):
+        arr = np.ascontiguousarray(pixels, dtype=np.uint8).reshape(-1)
+        if channels < 1 or channels > 4 or arr.size < int(w) * int(h) * int(channels):
+            raise ValueError("pixels must hold w*h*channels uint8 values")
+        return arr
+
+    def uvdoc_grid(self, pixels, w: int, h: int, channels: int, model_path: str) -> np.ndarray:
+        """UVDoc grid for a page image, shape (45, 31, 2) in [-1, 1]."""
+        arr = self._packed_u8(pixels, w, h, channels)
+        ctx = self._lib.crispembed_uvdoc_init(model_path.encode("utf-8"), 4)
+        if not ctx:
+            raise RuntimeError("cannot load UVDoc model")
+        try:
+            rows = ctypes.c_int(0)
+            cols = ctypes.c_int(0)
+            buf = (ctypes.c_float * (45 * 31 * 2))()
+            ret = self._lib.crispembed_uvdoc_grid(
+                ctx, arr.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), w, h, channels,
+                buf, 45 * 31 * 2, ctypes.byref(rows), ctypes.byref(cols))
+            if ret != 0:
+                raise RuntimeError("uvdoc_grid failed")
+            n = rows.value * cols.value * 2
+            out = np.ctypeslib.as_array(buf)[:n].copy().reshape(rows.value, cols.value, 2)
+            return out
+        finally:
+            self._lib.crispembed_uvdoc_free(ctx)
+
+    def flatten_page(self, pixels, w: int, h: int, channels: int, model_path: str):
+        """UVDoc flatten: returns (flattened_image_or_None, bend_deg).
+
+        flattened_image has shape (h_out, w_out, channels_out); None means the
+        sheet was already flat (bend below the upstream 7.5 degree threshold).
+        """
+        arr = self._packed_u8(pixels, w, h, channels)
+        ctx = self._lib.crispembed_uvdoc_init(model_path.encode("utf-8"), 4)
+        if not ctx:
+            raise RuntimeError("cannot load UVDoc model")
+        try:
+            out_ptr = ctypes.POINTER(ctypes.c_uint8)()
+            ow, oh, och = ctypes.c_int(0), ctypes.c_int(0), ctypes.c_int(0)
+            bend = ctypes.c_float(0.0)
+            ret = self._lib.crispembed_uvdoc_flatten(
+                ctx, arr.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), w, h, channels,
+                ctypes.byref(out_ptr), ctypes.byref(ow), ctypes.byref(oh),
+                ctypes.byref(och), ctypes.byref(bend))
+            if ret < 0:
+                raise RuntimeError("uvdoc_flatten failed")
+            if ret == 0:
+                return None, bend.value
+            n = ow.value * oh.value * och.value
+            raw = ctypes.string_at(out_ptr, n)
+            self._lib.crispembed_uvdoc_free_image(ctypes.cast(out_ptr, ctypes.c_void_p))
+            img = np.frombuffer(raw, dtype=np.uint8).copy()
+            if och.value == 1:
+                return img.reshape(oh.value, ow.value), bend.value
+            return img.reshape(oh.value, ow.value, och.value), bend.value
+        finally:
+            self._lib.crispembed_uvdoc_free(ctx)
+
+    def table_detect(self, pixels, w: int, h: int, channels: int, model_path: str) -> List[dict]:
+        """HeOCR scan-table detector: list of {score, box:[x0,y0,x1,y1]}."""
+        arr = self._packed_u8(pixels, w, h, channels)
+        ctx = self._lib.crispembed_heocr_table_det_init(model_path.encode("utf-8"), 4)
+        if not ctx:
+            raise RuntimeError("cannot load table detector model")
+        try:
+            boxes = (_HeocrTableBox * 12)()
+            n = self._lib.crispembed_heocr_table_det_detect(
+                ctx, arr.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), w, h, channels, boxes, 12)
+            if n < 0:
+                raise RuntimeError("table_detect failed")
+            return [{"score": float(boxes[i].score),
+                     "box": [float(boxes[i].x0), float(boxes[i].y0),
+                             float(boxes[i].x1), float(boxes[i].y1)]} for i in range(n)]
+        finally:
+            self._lib.crispembed_heocr_table_det_free(ctx)
+
+    def table_continuation(self, pair_features: np.ndarray, model_path: str) -> List[float]:
+        """HeOCR scan-table detector link head: continuation logits per pair."""
+        feats = np.ascontiguousarray(pair_features, dtype=np.float32).reshape(-1, 68)
+        ctx = self._lib.crispembed_heocr_table_det_init(model_path.encode("utf-8"), 4)
+        if not ctx:
+            raise RuntimeError("cannot load table detector model")
+        try:
+            pairs = feats.shape[0]
+            out = (ctypes.c_float * pairs)()
+            ret = self._lib.crispembed_heocr_table_det_continuation(
+                ctx, feats.ctypes.data_as(ctypes.POINTER(ctypes.c_float)), pairs, out)
+            if ret != 0:
+                raise RuntimeError("table_continuation failed")
+            return [float(out[i]) for i in range(pairs)]
+        finally:
+            self._lib.crispembed_heocr_table_det_free(ctx)
 
     def find_skew(self, gray: np.ndarray, w: int, h: int) -> tuple:
         """Find skew angle in degrees. Returns (angle, confidence)."""

@@ -3829,6 +3829,151 @@ pub fn tps_auto_dewarp(
     Ok(out)
 }
 
+/// One table box detected by the HeOCR scan-table detector (page pixels).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct HeocrTableBox {
+    pub score: f32,
+    pub x0: f32,
+    pub y0: f32,
+    pub x1: f32,
+    pub y1: f32,
+}
+
+/// UVDoc page flattening helper (`CRISPEMBED_UVDOC=1`, model arch `uvdoc`).
+/// Returns `Ok(None)` when the sheet is already flat (bend below threshold),
+/// or the flattened packed uint8 image plus (w, h, channels, bend_deg).
+pub fn uvdoc_flatten_page(
+    pixels: &[u8],
+    width: i32,
+    height: i32,
+    channels: i32,
+    model_path: &str,
+) -> Result<Option<(Vec<u8>, i32, i32, i32, f32)>, String> {
+    if width <= 0 || height <= 0 || !(1..=4).contains(&channels) {
+        return Err("invalid image dimensions".into());
+    }
+    let need = (width as usize)
+        .checked_mul(height as usize)
+        .and_then(|n| n.checked_mul(channels as usize))
+        .ok_or_else(|| "image size overflow".to_string())?;
+    if pixels.len() < need {
+        return Err("pixel buffer is too short".into());
+    }
+    let c_path = CString::new(model_path).map_err(|e| e.to_string())?;
+    let ctx = unsafe { crispembed_sys::crispembed_uvdoc_init(c_path.as_ptr(), 4) };
+    if ctx.is_null() {
+        return Err("cannot load UVDoc model".into());
+    }
+    let mut out_ptr: *mut u8 = std::ptr::null_mut();
+    let mut ow = 0i32;
+    let mut oh = 0i32;
+    let mut och = 0i32;
+    let mut bend = 0f32;
+    let ret = unsafe {
+        crispembed_sys::crispembed_uvdoc_flatten(
+            ctx,
+            pixels.as_ptr(),
+            width,
+            height,
+            channels,
+            &mut out_ptr,
+            &mut ow,
+            &mut oh,
+            &mut och,
+            &mut bend,
+        )
+    };
+    unsafe { crispembed_sys::crispembed_uvdoc_free(ctx) };
+    if ret < 0 {
+        return Err("uvdoc flatten failed".into());
+    }
+    if ret == 0 || out_ptr.is_null() {
+        return Ok(None);
+    }
+    let n = (ow as usize) * (oh as usize) * (och as usize);
+    let bytes = unsafe { std::slice::from_raw_parts(out_ptr, n) }.to_vec();
+    unsafe { crispembed_sys::crispembed_uvdoc_free_image(out_ptr.cast()) };
+    Ok(Some((bytes, ow, oh, och, bend)))
+}
+
+/// HeOCR scan-table detector v1.3 (`CRISPEMBED_HEOCR_TABLE_DET=1`).
+pub fn heocr_table_detect(
+    pixels: &[u8],
+    width: i32,
+    height: i32,
+    channels: i32,
+    model_path: &str,
+) -> Result<Vec<HeocrTableBox>, String> {
+    if width <= 0 || height <= 0 || !(1..=4).contains(&channels) {
+        return Err("invalid image dimensions".into());
+    }
+    let need = (width as usize)
+        .checked_mul(height as usize)
+        .and_then(|n| n.checked_mul(channels as usize))
+        .ok_or_else(|| "image size overflow".to_string())?;
+    if pixels.len() < need {
+        return Err("pixel buffer is too short".into());
+    }
+    let c_path = CString::new(model_path).map_err(|e| e.to_string())?;
+    let ctx = unsafe { crispembed_sys::crispembed_heocr_table_det_init(c_path.as_ptr(), 4) };
+    if ctx.is_null() {
+        return Err("cannot load table detector model".into());
+    }
+    let mut boxes = [crispembed_sys::CrispembedHeocrTableBox::default(); 12];
+    let n = unsafe {
+        crispembed_sys::crispembed_heocr_table_det_detect(
+            ctx,
+            pixels.as_ptr(),
+            width,
+            height,
+            channels,
+            boxes.as_mut_ptr(),
+            12,
+        )
+    };
+    unsafe { crispembed_sys::crispembed_heocr_table_det_free(ctx) };
+    if n < 0 {
+        return Err("table detect failed".into());
+    }
+    Ok(boxes[..n as usize]
+        .iter()
+        .map(|b| HeocrTableBox {
+            score: b.score,
+            x0: b.x0,
+            y0: b.y0,
+            x1: b.x1,
+            y1: b.y1,
+        })
+        .collect())
+}
+
+/// HeOCR scan-table detector link head over `[pairs][68]` features.
+pub fn heocr_table_continuation(features: &[f32], model_path: &str) -> Result<Vec<f32>, String> {
+    if features.len() % 68 != 0 {
+        return Err("pair features must be a multiple of 68 floats".into());
+    }
+    let pairs = features.len() / 68;
+    let c_path = CString::new(model_path).map_err(|e| e.to_string())?;
+    let ctx = unsafe { crispembed_sys::crispembed_heocr_table_det_init(c_path.as_ptr(), 4) };
+    if ctx.is_null() {
+        return Err("cannot load table detector model".into());
+    }
+    let mut out = vec![0f32; pairs];
+    let ret = unsafe {
+        crispembed_sys::crispembed_heocr_table_det_continuation(
+            ctx,
+            features.as_ptr(),
+            pairs as i32,
+            out.as_mut_ptr(),
+        )
+    };
+    unsafe { crispembed_sys::crispembed_heocr_table_det_free(ctx) };
+    if ret != 0 {
+        return Err("table continuation failed".into());
+    }
+    Ok(out)
+}
+
 /// Detect text line regions using connected components (model-free, GPU-free).
 /// Uses the first width*height grayscale bytes, ignoring extras. Invalid dimensions
 /// or a short buffer return an empty list without calling the native detector.
