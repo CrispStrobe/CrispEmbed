@@ -1,3 +1,12 @@
+## Arabic clitic routing and error attribution — 2 January 2027
+
+A sealed rule retains released component tags on unchanged partitions and
+uses distilled partitions for the rest. The paired native traces preserve
+released written tags and improve literal clitic F1 on both treebanks over
+the previous composition. The evaluation counts missing spans separately
+from tag errors and checks WikiNews and NoorGhateh.
+[Results and error counts](docs/validation/nlp/arabic-span-budget/README.md)
+
 ## Paired Arabic POS and clitic traces — 2 January 2027
 
 The native evaluator now compares compatible released and distilled Q8

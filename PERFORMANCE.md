@@ -8,6 +8,15 @@ Both F16 and Q8_0 were measured; Q8_0 shrinks UVDoc from 16 MB to 8.6 MB and
 the table detector from 0.44 MB to 0.34 MB.
 [Page helpers](docs/heocr-page-helpers.md)
 
+## Arabic clitic routing and error attribution
+
+Retaining the released component tags on unchanged partitions brings
+literal clitic F1 to 93.587% on PADT and 74.780% on PUD, with the
+released written predictions preserved. PUD still has 3,943 incorrect
+tags on exact component spans and 1,448 missing gold component spans.
+At these boundaries its maximum span and tag F1 is 93.981%.
+[Full and screened results](docs/validation/nlp/arabic-span-budget/README.md)
+
 ## Paired Arabic POS and clitic traces
 
 On 180 WikiNews windows, native routing preserves both exhaustive traces
