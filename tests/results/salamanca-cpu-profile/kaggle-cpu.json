@@ -1,0 +1,784 @@
+{
+  "build_revision": "87f41403e",
+  "ggml_revision": "1954f130d2ba20a40cd026b321edb61603b67906",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "threads": 2,
+  "geometries": {
+    "compact-2": {
+      "old": {
+        "runs": [
+          {
+            "seconds": 7.615979938999999,
+            "max_rss_kib": 137692
+          },
+          {
+            "seconds": 7.577856976999897,
+            "max_rss_kib": 137676
+          },
+          {
+            "seconds": 7.572200982000027,
+            "max_rss_kib": 137744
+          }
+        ],
+        "median": {
+          "seconds": 7.577856976999897,
+          "max_rss_kib": 137692
+        },
+        "parity": {
+          "join_mismatches": [],
+          "max_logit_error": 0.0,
+          "logit_cosine": 1.0
+        },
+        "diagnostics": [
+          "CANINE pairs=52 threads=2 seconds=7.55994 pairs_per_second=6.8784 batch_size=2 padding=compact"
+        ]
+      },
+      "llamafile": {
+        "runs": [
+          {
+            "seconds": 5.267291675999957,
+            "max_rss_kib": 137784
+          },
+          {
+            "seconds": 5.429620762999946,
+            "max_rss_kib": 137964
+          },
+          {
+            "seconds": 5.35958262500003,
+            "max_rss_kib": 137860
+          }
+        ],
+        "median": {
+          "seconds": 5.35958262500003,
+          "max_rss_kib": 137860
+        },
+        "parity": {
+          "join_mismatches": [],
+          "max_logit_error": 0.21869135000000028,
+          "logit_cosine": 0.9999876999370275
+        },
+        "diagnostics": [
+          "CANINE pairs=52 threads=2 seconds=5.34698 pairs_per_second=9.7251 batch_size=2 padding=compact"
+        ]
+      },
+      "release": {
+        "runs": [
+          {
+            "seconds": 5.3471993699999985,
+            "max_rss_kib": 137680
+          },
+          {
+            "seconds": 5.270064955999942,
+            "max_rss_kib": 137716
+          },
+          {
+            "seconds": 5.300511832999973,
+            "max_rss_kib": 137596
+          }
+        ],
+        "median": {
+          "seconds": 5.300511832999973,
+          "max_rss_kib": 137680
+        },
+        "parity": {
+          "join_mismatches": [],
+          "max_logit_error": 0.21869135000000028,
+          "logit_cosine": 0.9999876999370275
+        },
+        "diagnostics": [
+          "CANINE pairs=52 threads=2 seconds=5.28718 pairs_per_second=9.8351 batch_size=2 padding=compact"
+        ]
+      },
+      "repacked": {
+        "runs": [
+          {
+            "seconds": 3.8403447350000306,
+            "max_rss_kib": 143328
+          },
+          {
+            "seconds": 3.863253018000023,
+            "max_rss_kib": 143460
+          },
+          {
+            "seconds": 3.845179755999993,
+            "max_rss_kib": 143516
+          }
+        ],
+        "median": {
+          "seconds": 3.845179755999993,
+          "max_rss_kib": 143460
+        },
+        "parity": {
+          "join_mismatches": [],
+          "max_logit_error": 0.17666172999999974,
+          "logit_cosine": 0.9999866744661535
+        },
+        "diagnostics": [
+          "CANINE repacked=60 bytes=112803840 layout=CPU_REPACK",
+          "CANINE pairs=52 threads=2 seconds=3.62149 pairs_per_second=14.3587 batch_size=2 padding=compact"
+        ]
+      }
+    },
+    "fixed-4": {
+      "old": {
+        "runs": [
+          {
+            "seconds": 10.12261602000001,
+            "max_rss_kib": 145212
+          },
+          {
+            "seconds": 10.166718726999989,
+            "max_rss_kib": 145240
+          },
+          {
+            "seconds": 10.132781593999994,
+            "max_rss_kib": 144904
+          }
+        ],
+        "median": {
+          "seconds": 10.132781593999994,
+          "max_rss_kib": 145212
+        },
+        "parity": {
+          "join_mismatches": [],
+          "max_logit_error": 0.0,
+          "logit_cosine": 1.0
+        },
+        "diagnostics": [
+          "CANINE pairs=52 threads=2 seconds=10.11970 pairs_per_second=5.1385 batch_size=4 padding=full"
+        ]
+      },
+      "llamafile": {
+        "runs": [
+          {
+            "seconds": 7.163515378000056,
+            "max_rss_kib": 144996
+          },
+          {
+            "seconds": 7.156409107999934,
+            "max_rss_kib": 144980
+          },
+          {
+            "seconds": 7.387273900999958,
+            "max_rss_kib": 145092
+          }
+        ],
+        "median": {
+          "seconds": 7.163515378000056,
+          "max_rss_kib": 144996
+        },
+        "parity": {
+          "join_mismatches": [],
+          "max_logit_error": 0.21869135000000028,
+          "logit_cosine": 0.9999876999370275
+        },
+        "diagnostics": [
+          "CANINE pairs=52 threads=2 seconds=7.37476 pairs_per_second=7.0511 batch_size=4 padding=full"
+        ]
+      },
+      "release": {
+        "runs": [
+          {
+            "seconds": 7.1315842129999965,
+            "max_rss_kib": 145012
+          },
+          {
+            "seconds": 7.180337796999993,
+            "max_rss_kib": 144952
+          },
+          {
+            "seconds": 7.130689671000027,
+            "max_rss_kib": 144948
+          }
+        ],
+        "median": {
+          "seconds": 7.1315842129999965,
+          "max_rss_kib": 144952
+        },
+        "parity": {
+          "join_mismatches": [],
+          "max_logit_error": 0.21869135000000028,
+          "logit_cosine": 0.9999876999370275
+        },
+        "diagnostics": [
+          "CANINE pairs=52 threads=2 seconds=7.11763 pairs_per_second=7.3058 batch_size=4 padding=full"
+        ]
+      },
+      "repacked": {
+        "runs": [
+          {
+            "seconds": 5.172993147999932,
+            "max_rss_kib": 150152
+          },
+          {
+            "seconds": 5.20139768599995,
+            "max_rss_kib": 149992
+          },
+          {
+            "seconds": 5.179575941000053,
+            "max_rss_kib": 149860
+          }
+        ],
+        "median": {
+          "seconds": 5.179575941000053,
+          "max_rss_kib": 149992
+        },
+        "parity": {
+          "join_mismatches": [],
+          "max_logit_error": 0.17666197000000006,
+          "logit_cosine": 0.9999866744505292
+        },
+        "diagnostics": [
+          "CANINE repacked=60 bytes=112803840 layout=CPU_REPACK",
+          "CANINE pairs=52 threads=2 seconds=4.95861 pairs_per_second=10.4868 batch_size=4 padding=full"
+        ]
+      }
+    }
+  },
+  "profile": {
+    "compact-2": {
+      "by_op_microseconds": {
+        "MUL_MAT": 724699,
+        "CONT": 11154,
+        "UNARY": 10382,
+        "NORM": 7635,
+        "ADD": 5641,
+        "SOFT_MAX": 4070,
+        "PAD": 2650,
+        "CONCAT": 1643,
+        "GET_ROWS": 1104,
+        "MUL": 868,
+        "SCALE": 358
+      },
+      "matmul_microseconds": {
+        "projection.window": 90197,
+        "initial.ffn_in": 47107,
+        "initial.ffn_out": 46517,
+        "initial.qkv": 40956,
+        "final.value": 15197,
+        "final.key": 13246,
+        "molecule.4.qkv": 12263,
+        "molecule.5.ffn_out": 12243,
+        "molecule.1.ffn_in": 12086,
+        "molecule.3.ffn_out": 11979,
+        "initial.attn_out": 11868,
+        "molecule.2.ffn_in": 11817,
+        "molecule.11.ffn_in": 11804,
+        "molecule.10.ffn_in": 11801,
+        "molecule.4.ffn_in": 11762,
+        "molecule.9.ffn_out": 11761,
+        "molecule.6.ffn_in": 11758,
+        "molecule.9.ffn_in": 11722,
+        "molecule.5.ffn_in": 11710,
+        "molecule.8.ffn_in": 11698,
+        "molecule.3.ffn_in": 11686,
+        "molecule.7.ffn_in": 11680,
+        "molecule.0.ffn_in": 11665,
+        "down.window": 11165,
+        "molecule.11.ffn_out": 11127,
+        "molecule.2.ffn_out": 11107,
+        "molecule.1.ffn_out": 11055,
+        "molecule.7.ffn_out": 11024,
+        "molecule.10.ffn_out": 11008,
+        "molecule.0.ffn_out": 11005,
+        "molecule.8.ffn_out": 10984,
+        "molecule.4.ffn_out": 10981,
+        "molecule.6.ffn_out": 10951,
+        "molecule.6.qkv": 10533,
+        "molecule.7.qkv": 10189,
+        "molecule.10.qkv": 10015,
+        "molecule.9.qkv": 9268,
+        "molecule.3.qkv": 8829,
+        "molecule.1.qkv": 8828,
+        "molecule.5.qkv": 8823,
+        "molecule.11.qkv": 8791,
+        "molecule.8.qkv": 8785,
+        "molecule.0.qkv": 8780,
+        "molecule.2.qkv": 8740,
+        "node_39": 5383,
+        "molecule.10.attn_out": 3613,
+        "molecule.4.attn_out": 3296,
+        "molecule.8.attn_out": 3123,
+        "molecule.9.attn_out": 3030,
+        "molecule.6.attn_out": 2988,
+        "molecule.3.attn_out": 2985,
+        "molecule.2.attn_out": 2968,
+        "molecule.7.attn_out": 2968,
+        "molecule.11.attn_out": 2967,
+        "molecule.5.attn_out": 2959,
+        "molecule.0.attn_out": 2949,
+        "molecule.1.attn_out": 2942,
+        "node_44": 2202,
+        "final.ffn_in": 956,
+        "final.ffn_out": 780,
+        "node_406": 553,
+        "node_601": 545,
+        "node_501": 494,
+        "node_101": 489,
+        "node_551": 487,
+        "node_506": 484,
+        "node_651": 484,
+        "node_606": 483,
+        "node_301": 479,
+        "node_401": 479,
+        "node_201": 477,
+        "node_451": 470,
+        "node_151": 466,
+        "node_306": 465,
+        "node_251": 464,
+        "node_351": 463,
+        "node_556": 450,
+        "node_456": 448,
+        "node_256": 447,
+        "node_206": 445,
+        "node_656": 442,
+        "node_356": 440,
+        "node_156": 439,
+        "node_106": 436,
+        "final.attn_out": 268,
+        "final.query": 259,
+        "node_725": 109,
+        "node_720": 101,
+        "classifier": 13
+      }
+    },
+    "fixed-4": {
+      "by_op_microseconds": {
+        "MUL_MAT": 1089433,
+        "CONT": 16974,
+        "UNARY": 15974,
+        "NORM": 11486,
+        "ADD": 8991,
+        "SOFT_MAX": 8068,
+        "CONCAT": 3233,
+        "GET_ROWS": 1272,
+        "MUL": 1260,
+        "SCALE": 720,
+        "PAD": 452
+      },
+      "matmul_microseconds": {
+        "projection.window": 134580,
+        "initial.ffn_in": 72489,
+        "initial.ffn_out": 66861,
+        "initial.qkv": 54138,
+        "molecule.10.ffn_in": 21523,
+        "molecule.11.ffn_in": 21042,
+        "molecule.10.ffn_out": 20724,
+        "molecule.9.ffn_out": 20099,
+        "molecule.3.ffn_out": 19353,
+        "molecule.11.ffn_out": 19338,
+        "molecule.2.ffn_in": 19142,
+        "initial.attn_out": 18751,
+        "molecule.5.ffn_in": 18468,
+        "molecule.1.ffn_in": 18219,
+        "final.key": 18072,
+        "molecule.9.ffn_in": 17979,
+        "molecule.1.ffn_out": 17764,
+        "molecule.5.ffn_out": 17586,
+        "molecule.4.ffn_in": 17391,
+        "molecule.6.ffn_in": 17228,
+        "molecule.8.ffn_in": 17154,
+        "molecule.0.ffn_in": 17138,
+        "final.value": 17130,
+        "molecule.3.ffn_in": 17042,
+        "molecule.7.ffn_in": 17005,
+        "molecule.10.qkv": 16940,
+        "molecule.4.qkv": 16828,
+        "molecule.4.ffn_out": 16759,
+        "molecule.6.ffn_out": 16532,
+        "molecule.7.ffn_out": 16316,
+        "molecule.11.qkv": 16288,
+        "down.window": 16233,
+        "molecule.8.ffn_out": 16163,
+        "molecule.2.ffn_out": 16142,
+        "molecule.0.ffn_out": 16028,
+        "molecule.5.qkv": 13758,
+        "molecule.6.qkv": 13077,
+        "molecule.1.qkv": 13075,
+        "molecule.7.qkv": 13002,
+        "molecule.8.qkv": 12962,
+        "molecule.2.qkv": 12923,
+        "molecule.0.qkv": 12899,
+        "molecule.9.qkv": 12779,
+        "molecule.3.qkv": 12715,
+        "node_39": 10141,
+        "molecule.10.attn_out": 5489,
+        "molecule.5.attn_out": 5435,
+        "molecule.3.attn_out": 5117,
+        "molecule.11.attn_out": 5075,
+        "molecule.2.attn_out": 4723,
+        "molecule.4.attn_out": 4431,
+        "node_44": 4352,
+        "molecule.0.attn_out": 4317,
+        "molecule.1.attn_out": 4265,
+        "molecule.6.attn_out": 4251,
+        "molecule.9.attn_out": 4244,
+        "molecule.7.attn_out": 4243,
+        "molecule.8.attn_out": 4215,
+        "node_615": 1677,
+        "node_620": 1028,
+        "node_568": 981,
+        "final.ffn_out": 949,
+        "node_286": 892,
+        "node_291": 875,
+        "node_573": 836,
+        "node_192": 825,
+        "node_98": 822,
+        "node_103": 815,
+        "final.ffn_in": 798,
+        "node_474": 772,
+        "node_197": 765,
+        "node_338": 727,
+        "node_427": 704,
+        "node_244": 701,
+        "node_521": 698,
+        "node_239": 693,
+        "node_333": 681,
+        "node_385": 674,
+        "node_145": 672,
+        "node_380": 671,
+        "node_432": 638,
+        "node_526": 625,
+        "node_150": 623,
+        "node_479": 571,
+        "final.query": 250,
+        "final.attn_out": 240,
+        "node_689": 150,
+        "node_684": 138,
+        "classifier": 9
+      }
+    }
+  },
+  "crispembed_diff": {
+    "llamafile": {
+      "down": {
+        "elements": 886272,
+        "max_abs": 0.00775706768,
+        "rms": 0.00011676953,
+        "cosine": 1.0
+      },
+      "embedding": {
+        "elements": 3385344,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "cosine": 1.0
+      },
+      "final": {
+        "elements": 39936,
+        "max_abs": 0.128495693,
+        "rms": 0.0196422748,
+        "cosine": 0.999939024
+      },
+      "initial": {
+        "elements": 3385344,
+        "max_abs": 0.00193993747,
+        "rms": 1.84950022e-05,
+        "cosine": 1.0
+      },
+      "logits": {
+        "elements": 52,
+        "max_abs": 0.218691349,
+        "rms": 0.0523822941,
+        "cosine": 0.999987721
+      },
+      "molecule.0": {
+        "elements": 886272,
+        "max_abs": 0.0278328657,
+        "rms": 0.00191526359,
+        "cosine": 0.999997437
+      },
+      "molecule.1": {
+        "elements": 886272,
+        "max_abs": 0.0342508554,
+        "rms": 0.00414709095,
+        "cosine": 0.999988139
+      },
+      "molecule.10": {
+        "elements": 886272,
+        "max_abs": 0.307956696,
+        "rms": 0.0130754653,
+        "cosine": 0.999903679
+      },
+      "molecule.11": {
+        "elements": 886272,
+        "max_abs": 0.0189348459,
+        "rms": 0.00165665057,
+        "cosine": 0.999851108
+      },
+      "molecule.2": {
+        "elements": 886272,
+        "max_abs": 0.0552415848,
+        "rms": 0.00594450999,
+        "cosine": 0.999975622
+      },
+      "molecule.3": {
+        "elements": 886272,
+        "max_abs": 0.0541329086,
+        "rms": 0.00730978418,
+        "cosine": 0.99995923
+      },
+      "molecule.4": {
+        "elements": 886272,
+        "max_abs": 0.0616843998,
+        "rms": 0.00796968117,
+        "cosine": 0.999947906
+      },
+      "molecule.5": {
+        "elements": 886272,
+        "max_abs": 0.0863864422,
+        "rms": 0.00876806118,
+        "cosine": 0.999936104
+      },
+      "molecule.6": {
+        "elements": 886272,
+        "max_abs": 0.0803797245,
+        "rms": 0.00917247031,
+        "cosine": 0.999914646
+      },
+      "molecule.7": {
+        "elements": 886272,
+        "max_abs": 0.0967686772,
+        "rms": 0.0109807635,
+        "cosine": 0.999883711
+      },
+      "molecule.8": {
+        "elements": 886272,
+        "max_abs": 0.0950841904,
+        "rms": 0.0117517402,
+        "cosine": 0.999867678
+      },
+      "molecule.9": {
+        "elements": 886272,
+        "max_abs": 0.128376007,
+        "rms": 0.0119756749,
+        "cosine": 0.999856889
+      },
+      "projection": {
+        "elements": 3188736,
+        "max_abs": 0.120486021,
+        "rms": 0.00615931489,
+        "cosine": 0.999954343
+      }
+    },
+    "release": {
+      "down": {
+        "elements": 886272,
+        "max_abs": 0.00775706768,
+        "rms": 0.00011676953,
+        "cosine": 1.0
+      },
+      "embedding": {
+        "elements": 3385344,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "cosine": 1.0
+      },
+      "final": {
+        "elements": 39936,
+        "max_abs": 0.128495693,
+        "rms": 0.0196422748,
+        "cosine": 0.999939024
+      },
+      "initial": {
+        "elements": 3385344,
+        "max_abs": 0.00193993747,
+        "rms": 1.84950022e-05,
+        "cosine": 1.0
+      },
+      "logits": {
+        "elements": 52,
+        "max_abs": 0.218691349,
+        "rms": 0.0523822941,
+        "cosine": 0.999987721
+      },
+      "molecule.0": {
+        "elements": 886272,
+        "max_abs": 0.0278328657,
+        "rms": 0.00191526359,
+        "cosine": 0.999997437
+      },
+      "molecule.1": {
+        "elements": 886272,
+        "max_abs": 0.0342508554,
+        "rms": 0.00414709095,
+        "cosine": 0.999988139
+      },
+      "molecule.10": {
+        "elements": 886272,
+        "max_abs": 0.307956696,
+        "rms": 0.0130754653,
+        "cosine": 0.999903679
+      },
+      "molecule.11": {
+        "elements": 886272,
+        "max_abs": 0.0189348459,
+        "rms": 0.00165665057,
+        "cosine": 0.999851108
+      },
+      "molecule.2": {
+        "elements": 886272,
+        "max_abs": 0.0552415848,
+        "rms": 0.00594450999,
+        "cosine": 0.999975622
+      },
+      "molecule.3": {
+        "elements": 886272,
+        "max_abs": 0.0541329086,
+        "rms": 0.00730978418,
+        "cosine": 0.99995923
+      },
+      "molecule.4": {
+        "elements": 886272,
+        "max_abs": 0.0616843998,
+        "rms": 0.00796968117,
+        "cosine": 0.999947906
+      },
+      "molecule.5": {
+        "elements": 886272,
+        "max_abs": 0.0863864422,
+        "rms": 0.00876806118,
+        "cosine": 0.999936104
+      },
+      "molecule.6": {
+        "elements": 886272,
+        "max_abs": 0.0803797245,
+        "rms": 0.00917247031,
+        "cosine": 0.999914646
+      },
+      "molecule.7": {
+        "elements": 886272,
+        "max_abs": 0.0967686772,
+        "rms": 0.0109807635,
+        "cosine": 0.999883711
+      },
+      "molecule.8": {
+        "elements": 886272,
+        "max_abs": 0.0950841904,
+        "rms": 0.0117517402,
+        "cosine": 0.999867678
+      },
+      "molecule.9": {
+        "elements": 886272,
+        "max_abs": 0.128376007,
+        "rms": 0.0119756749,
+        "cosine": 0.999856889
+      },
+      "projection": {
+        "elements": 3188736,
+        "max_abs": 0.120486021,
+        "rms": 0.00615931489,
+        "cosine": 0.999954343
+      }
+    },
+    "repacked": {
+      "down": {
+        "elements": 886272,
+        "max_abs": 0.0133724511,
+        "rms": 0.000216186716,
+        "cosine": 0.99999994
+      },
+      "embedding": {
+        "elements": 3385344,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "cosine": 1.0
+      },
+      "final": {
+        "elements": 39936,
+        "max_abs": 0.132038355,
+        "rms": 0.0234952793,
+        "cosine": 0.999912739
+      },
+      "initial": {
+        "elements": 3385344,
+        "max_abs": 0.00233240426,
+        "rms": 3.29352624e-05,
+        "cosine": 1.0
+      },
+      "logits": {
+        "elements": 52,
+        "max_abs": 0.17666173,
+        "rms": 0.0536395162,
+        "cosine": 0.999986649
+      },
+      "molecule.0": {
+        "elements": 886272,
+        "max_abs": 0.0241633952,
+        "rms": 0.00352805667,
+        "cosine": 0.999991238
+      },
+      "molecule.1": {
+        "elements": 886272,
+        "max_abs": 0.0411850214,
+        "rms": 0.00704916287,
+        "cosine": 0.999965727
+      },
+      "molecule.10": {
+        "elements": 886272,
+        "max_abs": 0.200284958,
+        "rms": 0.0175028127,
+        "cosine": 0.999827385
+      },
+      "molecule.11": {
+        "elements": 886272,
+        "max_abs": 0.0180861056,
+        "rms": 0.00213753409,
+        "cosine": 0.999752104
+      },
+      "molecule.2": {
+        "elements": 886272,
+        "max_abs": 0.0549433231,
+        "rms": 0.00956027862,
+        "cosine": 0.999936938
+      },
+      "molecule.3": {
+        "elements": 886272,
+        "max_abs": 0.0586694926,
+        "rms": 0.0112663154,
+        "cosine": 0.999903202
+      },
+      "molecule.4": {
+        "elements": 886272,
+        "max_abs": 0.0692701936,
+        "rms": 0.0119941859,
+        "cosine": 0.999881983
+      },
+      "molecule.5": {
+        "elements": 886272,
+        "max_abs": 0.0811281204,
+        "rms": 0.0129322298,
+        "cosine": 0.999860942
+      },
+      "molecule.6": {
+        "elements": 886272,
+        "max_abs": 0.0788900852,
+        "rms": 0.01321691,
+        "cosine": 0.999822855
+      },
+      "molecule.7": {
+        "elements": 886272,
+        "max_abs": 0.0870850682,
+        "rms": 0.0154318186,
+        "cosine": 0.999770343
+      },
+      "molecule.8": {
+        "elements": 886272,
+        "max_abs": 0.100238502,
+        "rms": 0.0162724722,
+        "cosine": 0.999746263
+      },
+      "molecule.9": {
+        "elements": 886272,
+        "max_abs": 0.101036549,
+        "rms": 0.0163398888,
+        "cosine": 0.999733567
+      },
+      "projection": {
+        "elements": 3188736,
+        "max_abs": 0.142711163,
+        "rms": 0.00790953822,
+        "cosine": 0.999924719
+      }
+    }
+  }
+}

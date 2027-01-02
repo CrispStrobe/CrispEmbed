@@ -1,0 +1,134 @@
+{
+  "worker": "Colab CPU",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "threads": 2,
+  "batch_size": 4,
+  "padded_positions": 128,
+  "pairs": 52,
+  "panel_sha256": "3a8caa6331f32ef82cc6fcbb6a6be649bd827de5c2b203835d4a3e1262386f96",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "arms": {
+    "ggml-f32": {
+      "bytes": 475999840,
+      "sha256": "50a69740043b4e019737d06da61cb09c90d524a0f6402c32eb3d57dc21fbf9b1",
+      "runs": [
+        {
+          "seconds": 11.352018808999958,
+          "max_rss_kib": 455680,
+          "inference_seconds": 11.33119
+        },
+        {
+          "seconds": 12.678218008000044,
+          "max_rss_kib": 455296,
+          "inference_seconds": 12.66217
+        },
+        {
+          "seconds": 12.552395092999973,
+          "max_rss_kib": 455168,
+          "inference_seconds": 12.53458
+        }
+      ],
+      "median": {
+        "seconds": 12.552395092999973,
+        "max_rss_kib": 455296,
+        "inference_seconds": 12.53458
+      },
+      "parity": {
+        "max_logit_error": 1.764276000937315e-05,
+        "max_logit_error_id": "bamberg214-44-45",
+        "logit_rms": 5.222941175013781e-06,
+        "final_logit_cosine": 0.9999999999998747,
+        "decision_mismatches": [],
+        "nearest_margin_id": "window",
+        "nearest_probability_margin": 0.00022463685807893046
+      }
+    },
+    "ort-f32": {
+      "bytes": 526161627,
+      "sha256": "3a8a31b031e011daa800398474d4ff4a1d80d0734df28cb4f1d4d4e5ebafe5df",
+      "runs": [
+        {
+          "seconds": 12.084931627000003,
+          "max_rss_kib": 716868,
+          "session_seconds": 1.6284162439999932,
+          "inference_seconds": 10.16326596600004
+        },
+        {
+          "seconds": 12.65799471400004,
+          "max_rss_kib": 719148,
+          "session_seconds": 1.3326242519999596,
+          "inference_seconds": 11.023990980000008
+        },
+        {
+          "seconds": 12.610748255999965,
+          "max_rss_kib": 714628,
+          "session_seconds": 1.2781822309999598,
+          "inference_seconds": 11.012652955000021
+        }
+      ],
+      "median": {
+        "seconds": 12.610748255999965,
+        "max_rss_kib": 716868,
+        "session_seconds": 1.3326242519999596,
+        "inference_seconds": 11.012652955000021
+      },
+      "parity": {
+        "max_logit_error": 5.149370727552949e-05,
+        "max_logit_error_id": "bamberg214-30-31",
+        "logit_rms": 1.2070378366319703e-05,
+        "final_logit_cosine": 0.9999999999993116,
+        "decision_mismatches": [],
+        "nearest_margin_id": "window",
+        "nearest_probability_margin": 0.00022464665807893033
+      }
+    }
+  },
+  "ort_profile_eight_pairs": {
+    "calls": {
+      "Add": 34,
+      "Mul": 24,
+      "Mod": 16,
+      "Gather": 20,
+      "Concat": 8,
+      "LayerNormalization": 6,
+      "Slice": 10,
+      "Reshape": 444,
+      "Gemm": 170,
+      "Transpose": 120,
+      "FusedMatMul": 28,
+      "Cast": 4,
+      "Unsqueeze": 8,
+      "Sub": 6,
+      "Softmax": 28,
+      "MatMul": 28,
+      "SkipLayerNormalization": 56,
+      "Gelu": 32,
+      "Conv": 4,
+      "MaxPool": 2,
+      "Squeeze": 2
+    },
+    "duration_us": {
+      "Gemm": 1129979,
+      "Conv": 177710,
+      "Gelu": 31948,
+      "Transpose": 21467,
+      "SkipLayerNormalization": 12510,
+      "FusedMatMul": 12342,
+      "MatMul": 11508,
+      "Add": 7267,
+      "Reshape": 6970,
+      "Softmax": 4305,
+      "Concat": 3188,
+      "LayerNormalization": 2448,
+      "Gather": 2157,
+      "Slice": 1306,
+      "Mul": 591,
+      "Mod": 328,
+      "Sub": 132,
+      "Unsqueeze": 114,
+      "Cast": 59,
+      "MaxPool": 43,
+      "Squeeze": 34
+    }
+  }
+}

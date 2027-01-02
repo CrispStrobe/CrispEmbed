@@ -42,7 +42,6 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
-| Salamanca CANINE CPU profile | Active | `audit/salamanca-canine-cpu-profile` from `b6b2e964b` | `src/salamanca_canine.cpp`, `tests/results/salamanca-cpu-profile/` | Colab CPU, released Q8_0 and pinned GGML | 2027-01-02 UTC. Match ONNX shape and batches, identify time spent by CPU operation, and qualify a native optimization with raw-logit and stage parity. |
 | GRC-X1 | Further validation | `feat/greek-engine-ports` at `34c1660b1` | [Compact Greek C API](models/greek_compact.md) | 2027-01-02 UTC, Colab `folio-jan2-port`. F32 and protected Q8 matched 160/160 checkpoints and 24/24 shared-library reads. Require independent scans and license review before distribution. |
 | HGR-01 | Active | `feat/greek-ocr-20270101` at `ee1f8466f` | `models/*historical_ocr*`, `src/ppocrv6_ocr.cpp` historical recognizers, `historical-ocr/20270101/` | ONNX tensor replay | 2027-01-01 UTC. Verify Greek, Fraktur and Antiqua recognizers and PG-OCR, stop before distribution if native outputs diverge. |
 | TESS-01 HE/FA | Further validation | `1d874411b` | [Tesseract line evidence](tests/results/ocr-portfolio/tesseract/languages/README.md) | Hebrew and Persian weights withheld | 2027-01-01 UTC. Verify punctuation and mixed scripts on independent lines before any release or changes to automatic routing. |

@@ -1,3 +1,14 @@
+## Salamanca CANINE CPU attribution and packing — 2 January 2027
+
+With matching float32 precision, shapes and CPU worker, Linux release
+GGML and ONNX Runtime took 12.55 s and 12.61 s end to end on 52 pairs.
+A separate Q8_0 Kaggle profile attributed 94% of operator time to matrix
+multiplication. Packing 60 Q8_0 matrices via the existing CPU backend cut
+elapsed time by a further 27% under both tested geometries. The opt-in
+kept every join decision with small logit changes. Use
+`CRISPEMBED_ENCODER_REPACK=1` to exercise this path.
+[Benchmark protocol and receipts](tests/results/salamanca-cpu-profile/README.md)
+
 ## Arabic clitic routing and error attribution — 2 January 2027
 
 A sealed rule retains released component tags on unchanged partitions and
