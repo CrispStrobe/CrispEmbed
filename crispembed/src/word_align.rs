@@ -27,10 +27,12 @@ pub enum WordAlignExtraction {
 /// SimAlign's matching method.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum WordAlignMatching {
+    /// Use the model's policy, falling back to itermax.
+    #[default]
+    Auto = -1,
     /// Mutual argmax: highest precision.
     Inter,
     /// Mutual argmax plus one damped round: balanced.
-    #[default]
     Itermax,
     /// Maximum-weight matching: highest recall.
     Mwmf,
@@ -40,7 +42,7 @@ pub enum WordAlignMatching {
     Rev,
 }
 
-/// Defaults match upstream: layer 8, softmax threshold 0.001, itermax on subwords.
+/// Defaults follow the model's layer and matching policy, with softmax threshold 0.001.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct WordAlignOptions {
     pub method: WordAlignMethod,
@@ -86,7 +88,13 @@ impl WordAlignOptions {
             layer: layer_to_c(self.layer)?,
             extraction: self.extraction as c_int,
             softmax_threshold: self.softmax_threshold,
-            matching: self.matching as c_int,
+            matching: match self.matching {
+                // Older linked libraries return Itermax instead of Auto.
+                WordAlignMatching::Auto => unsafe {
+                    crispembed_sys::crispembed_word_align_default_params().matching
+                },
+                matching => matching as c_int,
+            },
             average_words: self.average_words as c_int,
             distortion: self.distortion,
             window: c_int::try_from(self.window.unwrap_or(0)).map_err(|_| "window is too large")?,
@@ -129,5 +137,21 @@ impl CStringArray {
 
     pub fn len(&self) -> Result<c_int, String> {
         c_int::try_from(self.ptrs.len()).map_err(|e| e.to_string())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn matching_abi() {
+        let options = WordAlignOptions::default();
+        assert_eq!(options.matching, WordAlignMatching::Auto);
+        let native = unsafe { crispembed_sys::crispembed_word_align_default_params() };
+        assert_eq!(options.to_c().unwrap().matching, native.matching);
+        assert_eq!(WordAlignMatching::Inter as c_int, 0);
+        assert_eq!(WordAlignMatching::Itermax as c_int, 1);
+        assert_eq!(WordAlignMatching::Rev as c_int, 4);
     }
 }
