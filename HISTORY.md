@@ -6,7 +6,7 @@ splitter inventory. Existing rules can individually produce 1,382 of the
 from permitted replay add 12 reachable PUD spans. Restricting decoding to
 compatible rules has little held-out effect and loses written PADT tags.
 Kaggle CPU passed the native contracts and reproduced the archived
-traces and scores.
+raw span and tag scores.
 [Coverage and paired evaluation](docs/validation/nlp/arabic-split-reach/README.md)
 
 ## Arabic clitic routing and error attribution — 2 January 2027
