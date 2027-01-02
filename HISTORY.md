@@ -1,3 +1,26 @@
+## Compact Greek OCR x1 — 2 January 2027
+
+[Run the Colab CPU replay](models/greek_compact.md) from `f86a67956`
+on base `ee1f8466f`. The pinned PyTorch model produced 20 checkpoints
+per fixture. GGML passed 80/80 at F32 and 80/80 at Q8_0. Both the
+reference-input path and grayscale CLI matched all four greedy NFC
+decodes at both precisions. The initial NCHW stem comparison reported a
+zero cosine on a horizontal slice with a whole-tensor maximum absolute
+difference of 7.15e-6. Spatial taps now compare complete channel vectors
+per pixel at the original 0.999 threshold.
+
+| Fixture width | Greedy output | F32 log probability max absolute error | Q8_0 log probability minimum cosine |
+|---:|---|---:|---:|
+| 173 | Τίς οὗτος; | 0.0000610 | 0.9999961 |
+| 320 | ΕΥΘ. Ὁ ἐμὸς πατήρ. | 0.0000801 | 0.9999923 |
+| 252 | λόγος · verbum | 0.0000992 | 0.9999979 |
+| 171 | ἄνθρωπος | 0.0000763 | 0.9999975 |
+
+Protecting all convolution weights and the CTC classifier retained
+90 tensors and quantized 30. Size fell from 15,121,376 to 5,591,904
+bytes. The lowest Q8_0 intermediate cosine was 0.9995249 at stage3.2.
+Only synthetic DejaVu Serif lines were tested. No model was published.
+
 ## Salamanca F16 and Q8_0 GGUF publication — 1 January 2027
 
 Published the [ByT5 abbreviation expander](https://huggingface.co/cstr/byt5-salamanca-abbr-GGUF/tree/bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573)
