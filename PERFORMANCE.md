@@ -1,3 +1,11 @@
+## Arabic adjacent-name guards
+
+At the fixed candidate threshold a singleton diagnostic fixes 44 PUD
+tags and breaks 12. It fixes three PADT tags and breaks 193. Requiring an
+adjacent decoded proper name exposes no PUD decisions. All calibrated
+rules abstain and retain the released written POS and clitic scores.
+[Full and screened results](docs/validation/nlp/arabic-name-phrase-guard/README.md)
+
 ## Arabic name transfer from MASSIVE
 
 Adding 857 MASSIVE name examples raises PUD candidate coverage from
