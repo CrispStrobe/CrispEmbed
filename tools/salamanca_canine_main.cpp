@@ -16,6 +16,7 @@ struct Options {
     std::string reference;
     int threads = 2;
     int batch_size = 1;
+    bool compact = false;
     float final_cosine = 0.99f;
     float max_logit_error = 2e-4f;
 };
@@ -24,6 +25,10 @@ Options parse(int argc, char ** argv) {
     Options result;
     for (int i = 3; i < argc; ++i) {
         std::string option = argv[i];
+        if (option == "--compact-padding") {
+            result.compact = true;
+            continue;
+        }
         if (++i == argc) throw std::runtime_error("Missing option value");
         const std::string value = argv[i];
         if (option == "--reference")
@@ -50,8 +55,8 @@ Options parse(int argc, char ** argv) {
 int run(int argc, char ** argv) {
     if (argc < 3) {
         std::fprintf(stderr,
-                     "usage: %s <model.gguf> <pairs.tsv> [--threads N] [--batch-size N] [--reference ref.gguf] "
-                     "[--final-cosine X] [--max-logit-error X]\n",
+                     "usage: %s <model.gguf> <pairs.tsv> [--threads N] [--batch-size N] [--compact-padding] "
+                     "[--reference ref.gguf] [--final-cosine X] [--max-logit-error X]\n",
                      argv[0]);
         return 2;
     }
@@ -59,11 +64,14 @@ int run(int argc, char ** argv) {
     std::ifstream input(argv[2]);
     if (!input) throw std::runtime_error("Unable to read input pairs");
     std::unique_ptr<salamanca_canine::model, decltype(&salamanca_canine::free)> model(
-        salamanca_canine::load(argv[1], options.threads), salamanca_canine::free);
+        salamanca_canine::load(argv[1], options.threads, options.compact), salamanca_canine::free);
     if (!model) return 3;
     const bool compare = !options.reference.empty();
     crispembed_diff::Ref reference;
     if (compare && !reference.load(options.reference)) throw std::runtime_error("Unable to read source reference");
+    if (compare && reference.meta("salamanca_canine.trace") != (options.compact ? "dependency-prefix-v1" : "")) {
+        throw std::runtime_error("Reference trace layout does not match the requested padding");
+    }
     const auto source_ids = reference.get_f32("input_ids");
     const auto source_mask = reference.get_f32("attention_mask");
     const auto source_joins = reference.get_f32("joins");
@@ -132,8 +140,9 @@ int run(int argc, char ** argv) {
     if (pending && !score_batch()) return 4;
     if (pairs == 0) throw std::runtime_error("No input pairs");
     const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
-    std::fprintf(stderr, "CANINE pairs=%zu threads=%d seconds=%.5f pairs_per_second=%.4f batch_size=%d\n", pairs,
-                 options.threads, seconds, pairs / seconds, options.batch_size);
+    std::fprintf(stderr, "CANINE pairs=%zu threads=%d seconds=%.5f pairs_per_second=%.4f batch_size=%d padding=%s\n",
+                 pairs, options.threads, seconds, pairs / seconds, options.batch_size,
+                 options.compact ? "compact" : "full");
     if (!compare) return 0;
     if (source_joins.second != pairs || source_logits.second != pairs ||
         source_ids.second != pairs * salamanca_canine::sequence ||
@@ -142,6 +151,9 @@ int run(int argc, char ** argv) {
     }
     float minimum_stage = 1.0f;
     for (const auto & [stage, values] : trace) {
+        if (reference.get_f32(stage).second != values.size()) {
+            throw std::runtime_error("Reference tensor size differs for " + stage);
+        }
         const int row = stage == "logits" ? int(values.size()) : 768;
         const auto metrics = reference.compare(stage, values.data(), values.size(), row);
         if (!metrics.found || !std::isfinite(metrics.cos_min) || !std::isfinite(metrics.max_abs)) {

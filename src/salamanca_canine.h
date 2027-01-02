@@ -20,11 +20,11 @@ struct frame {
 };
 
 struct model;
-model * load(const char * path, int threads);
+model * load(const char * path, int threads, bool compact = false);
 void free(model * context);
 bool encode(const std::string & left, const std::string & right, ids & tokens, ids & attention);
 bool infer(model * context, const ids & tokens, const ids & attention, float & logit, activations * trace = nullptr);
-// Each frame retains the same padding and attention mask as single-pair inference.
+// Each frame retains its original attention mask and independent convolution context.
 bool infer_batch(model * context, const frame * frames, size_t count, float * logits, activations * trace = nullptr);
 double probability(float logit);
 } // namespace salamanca_canine

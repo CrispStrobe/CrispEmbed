@@ -22,10 +22,23 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def run(binary, weight, pairs, batch=None, reference=None, cosine=None, absolute=None):
+def run(
+    binary,
+    weight,
+    pairs,
+    batch=None,
+    reference=None,
+    cosine=None,
+    absolute=None,
+    *,
+    compact=False,
+    dump=None,
+):
     cmd = [binary.resolve(), weight, pairs, "--threads", "2"]
     if batch is not None:
         cmd.extend(["--batch-size", str(batch)])
+    if compact:
+        cmd.append("--compact-padding")
     if reference is not None:
         cmd.extend(
             [
@@ -39,7 +52,12 @@ def run(binary, weight, pairs, batch=None, reference=None, cosine=None, absolute
         )
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
         started = time.monotonic()
-        with subprocess.Popen(cmd, stdout=output, stderr=errors) as process:
+        env = (
+            os.environ | {"CRISPEMBED_DIFF_DUMP_DIR": str(dump)}
+            if dump is not None
+            else None
+        )
+        with subprocess.Popen(cmd, stdout=output, stderr=errors, env=env) as process:
             _, status, usage = os.wait4(process.pid, 0)
             process.returncode = os.waitstatus_to_exitcode(status)
         elapsed = time.monotonic() - started
