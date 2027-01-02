@@ -26,6 +26,15 @@ cmake --build build --target crispembed-byt5
 printf '%s' 'videt homo aīam ſuã cupidam' | build/crispembed-byt5 salamanca-f32.gguf -
 ```
 
+For multiple windows, start one process and keep stdin open. The model loads on the first valid request and stays loaded. Each request gets fresh encoder and decoder state. Send one JSON object with a nonempty string `id` and string `text` per line. Each response is flushed before the next request and echoes the ID with its generated text. The input text keeps its original Unicode form, including embedded newlines passed as JSON escapes. Text is limited to 511 UTF-8 bytes after decoding and the serialized request to 8,192 bytes.
+
+```sh
+printf '%s\n' '{"id":"I.30-2a","text":"videt homo aīam ſuã cupidam"}' |
+  build/crispembed-byt5 salamanca-f32.gguf --jsonl
+```
+
+On invalid input or inference failure the process exits nonzero and reports the 1-based line number on stderr. Previously flushed responses remain valid. The failed request and later requests produce no replies. EOF after the final request closes the stream normally.
+
 ## Validation and release gate
 
 Three asymmetric synthetic inputs qualified the initial F32 CPU scalar and graph decoders against Transformers. Before correction, matching greedy IDs concealed encoder and first-logit errors. The bidirectional relative bucket now retains its sign group when clamping distant positions. The ByT5 path also uses F32 tanh GELU instead of the CPU GELU lookup indexed with F16. These tests cover accented and decomposed Latin forms, brevigraphs, and boundary markers. [Initial numerical receipts](validation/byt5-salamanca/synthetic.json)
