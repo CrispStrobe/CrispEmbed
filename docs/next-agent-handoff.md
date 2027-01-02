@@ -4,6 +4,14 @@ For OCR, use the [22 December work lanes](../PLAN.md#ocr-work-lanes),
 [shared protocol](ocr-agent-protocol.md) and [evidence archive](../HISTORY.md#ocr-evidence-through-22-december-2026).
 Check the [claims](../PLAN.md#ocr-claims) before resuming an older task.
 
+## Ancient language probes — 2 January 2027
+
+Validate [Dragoman](word-alignment.md#dragoman) on held-out gold links
+before choosing an app download. Compare Q8_0 with Q4_K token embeddings
+against all-Q8_0, including long and ambiguous sentences. The
+[Greco-Roman worker](greco-roman.md) still needs independent six-direction
+generation comparisons and human review. Keep it outside automatic workflows.
+
 ## Language models — 27 December 2026
 
 Keep Ichkil preferred for Arabic and treat [Crisp Tashkeel](validation/nlp/vowels/README.md) as experimental. The [POS report](validation/nlp/context/README.md) records rejected continuations and the remaining error counts. The new review passages need independent annotation before evaluation. Measure both POS and span agreement before proposing a default change.

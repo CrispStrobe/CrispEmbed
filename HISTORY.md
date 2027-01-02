@@ -1,3 +1,11 @@
+## Greco-Roman MiniCPM5 2B isolated CPU worker — 2 January 2027
+
+[Reproduction and precision measurements](docs/greco-roman.md).
+The llama.cpp b13729 F16 graph matched prompt IDs, four layer inputs,
+normalized state, first logits and greedy token against Transformers.
+Q8_0 and Q8_0 with F16 attention reproduced the single native decoded
+sentence but missed the F16 row threshold. This remains research-only.
+
 ## Dragoman raw word alignment — 2 January 2027
 
 [Reproduction and precision sweep](docs/word-alignment.md#dragoman).

@@ -392,9 +392,13 @@ Gate details: [environment variables](docs/environment-variables.md).
 
 `crispembed -m awesome-align-co --align "der Hund schläft ||| the dog sleeps"` or
 `model.align_words(words_a, words_b)` links the words of two sentences with
-awesome-align, SimAlign, PhilBerta-WordAlignment or Ugarit's Greek model. Names and
+awesome-align, SimAlign, PhilBerta-WordAlignment, Ugarit's Greek model or
+[Dragoman](docs/word-alignment.md#dragoman). Names and
 conversion are described in [word alignment](docs/word-alignment.md); on CPU they give
 the links of the original PyTorch models.
+
+For experimental Ancient Greek, Latin and English translation see the
+[standalone Greco-Roman research worker](docs/greco-roman.md).
 
 ### Sparse, ColBERT & reranking (BGE-M3)
 
