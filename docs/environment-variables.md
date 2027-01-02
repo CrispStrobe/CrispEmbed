@@ -275,7 +275,9 @@ compare with the upstream PyTorch model). The stage is opt-in:
 engine 31 with a line GGUF in `--ocr-rec`; the line recognizer also loads
 through the unified `-m muharaf-arabic-ocr` OCR model path by its GGUF
 architecture `muharaf`. `CRISPEMBED_MUHARAF_BENCH=1` prints
-preprocess/graph/decode timings to stderr. See
+preprocess/graph/decode timings to stderr. `CRISPEMBED_MUHARAF_LM=/path/to/char_lm.json`
+(and the CLI `--muharaf-lm FILE`) opts into the reconstructed calibrated CTC
+beam + character 5-gram LM decoder; greedy CTC remains the default. See
 [docs/muharaf-ocr.md](muharaf-ocr.md).
 
 ### MiniCPM-OCR (`minicpm-ocr`, `minicpm-ocr-q8`; orchestrator engine 23)
@@ -645,7 +647,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-626 `CRISPEMBED_*` variables and 228 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+627 `CRISPEMBED_*` variables and 228 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1478,6 +1480,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_MUHARAF_BENCH` | on | off | bool | debug | `src/muharaf_ocr.cpp` |  |
+| `CRISPEMBED_MUHARAF_LM` | set/value | unset | value | tuning / config | `examples/cli/main.cpp`, `src/muharaf_ocr.cpp` | else |
 
 ### nafnet_denoise
 

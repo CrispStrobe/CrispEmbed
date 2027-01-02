@@ -967,6 +967,15 @@ CRISPEMBED_API int crispembed_ocr_model_get_max_tokens(const void * ctx);
 /// call has no effect. Applies to subsequent crispembed_ocr_model_recognize calls.
 CRISPEMBED_API int crispembed_ocr_model_set_prompt(void * ctx, const char * prompt);
 
+/// Enable the opt-in calibrated CTC beam + character 5-gram LM decoder on a
+/// Muharaf Arabic handwriting line model (architecture `muharaf`, engine 31).
+/// `char_lm_json_path` is the upstream models/char_ngram_lm/char_lm.json file;
+/// NULL or "" restores the default greedy CTC decoder. Returns 1 on success,
+/// 0 for other engines, a missing/invalid LM file, or an alphabet mismatch.
+/// Default-off: nothing changes unless this is called (or
+/// CRISPEMBED_MUHARAF_LM is set for the process).
+CRISPEMBED_API int crispembed_ocr_model_set_muharaf_lm(void * ctx, const char * char_lm_json_path);
+
 /// TeleOCR generation penalties. Returns 1 on success, 0 for other engines or
 /// invalid arguments. Repetition applies to prompt + generated IDs; presence
 /// and frequency apply to generated IDs only. no_repeat_ngram=0 disables it.

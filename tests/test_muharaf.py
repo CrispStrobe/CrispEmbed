@@ -1,7 +1,15 @@
 """Offline wiring checks for the Muharaf Arabic handwriting line OCR engine."""
 from pathlib import Path
+import hashlib
+import importlib.util
 import json
+import math
+import os
 import re
+import struct
+import subprocess
+import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -167,8 +175,164 @@ class MuharafWiring(unittest.TestCase):
 
     def test_env_docs(self):
         env = text("docs/environment-variables.md")
-        for name in ("CRISPEMBED_MUHARAF_OCR", "CRISPEMBED_MUHARAF_BENCH"):
+        for name in ("CRISPEMBED_MUHARAF_OCR", "CRISPEMBED_MUHARAF_BENCH", "CRISPEMBED_MUHARAF_LM"):
             self.assertIn(name, env)
+
+
+def load_reference():
+    path = ROOT / "tools" / "muharaf_beam_lm_reference.py"
+    spec = importlib.util.spec_from_file_location("muharaf_beam_lm_reference", path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["muharaf_beam_lm_reference"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+class MuharafLmDecoder(unittest.TestCase):
+    TINY_LM = {
+        "order": 3,
+        "smoothing": 0.1,
+        "vocabulary": ["a", "b", "c", " "],
+        "context_counts": {"": 8, "\x02": 2, "a": 2, "b": 1, "c": 1, " ": 2, "ab": 1, "a ": 1},
+        "ngram_counts": {"a": 3, "b": 2, "c": 1, " ": 2, "\x02a": 2, "ab": 1, "a ": 1, "bc": 1, "c ": 1, " b": 1},
+    }
+    TINY_LOGITS = [
+        [0.1, 1.5, -0.5, 0.2, 0.0],
+        [-0.2, 0.4, 0.9, 0.1, 0.3],
+        [0.3, -0.1, 1.2, 0.6, 0.0],
+    ]
+    TINY_ALPHABET = ["a", "b", "c", " "]
+
+    def test_reference_lm_formula(self):
+        ref = load_reference()
+        lm = ref.CharNgramLM(self.TINY_LM)
+        self.assertAlmostEqual(lm.logprob("", "a"), math.log(3.1 / 8.4), places=12)
+        self.assertAlmostEqual(lm.logprob("\x02", "a"), math.log(2.1 / 2.4), places=12)
+        # Unseen context "zz" backs off twice to "".
+        self.assertAlmostEqual(lm.logprob("zz", "a"), lm.logprob("", "a"), places=12)
+        self.assertEqual(lm.next_context("\x02\x02", "a"), "\x02a")
+
+    def test_reference_synthetic_decode(self):
+        ref = load_reference()
+        lm = ref.CharNgramLM(self.TINY_LM)
+        defaults = ref.LmConfig()
+        self.assertEqual((defaults.lm_weight, defaults.length_bonus, defaults.blank_penalty,
+                          defaults.score_mode, defaults.word_boundary_bonus, defaults.beam_width, defaults.top_k),
+                         (0.2, 0.1, 0.6, "sum", 0.0, 25, 40))
+        cfg = ref.LmConfig(lm_weight=0.2, length_bonus=0.1, blank_penalty=0.6, beam_width=4, top_k=3)
+        result = ref.decode(self.TINY_LOGITS, self.TINY_ALPHABET, lm, cfg, nbest=3)
+        self.assertEqual(result.text, "ab")
+        self.assertAlmostEqual(result.score, -1.8788878298046494, places=12)
+        self.assertEqual([row["text"] for row in result.nbest][0], "ab")
+        self.assertEqual(len(result.nbest), 3)
+        # mask float32 input the way the C++ decoder sees raw logits
+        mat32 = [[struct.unpack("f", struct.pack("f", value))[0] for value in row] for row in self.TINY_LOGITS]
+        cfg2 = ref.LmConfig(lm_weight=25.0, length_bonus=0.0, blank_penalty=0.0, beam_width=4, top_k=4)
+        r2 = ref.decode(mat32, self.TINY_ALPHABET, lm, cfg2)
+        self.assertEqual(r2.text, "")
+        self.assertAlmostEqual(r2.score, -6.0354309770548538, places=12)
+
+    def test_reference_config_summary(self):
+        ref = load_reference()
+        summary = {
+            "selected_config": {"lm_weight": 0.2, "length_bonus": 0.1, "blank_penalty": 0.6,
+                                "score_mode": "sum", "word_boundary_bonus": 0.0},
+            "wide_validation_best": {"wide_beam_width": 25, "wide_beam_top_k": 40},
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "summary.json"
+            path.write_text(json.dumps(summary))
+            cfg = ref.load_config(path)
+        self.assertEqual((cfg.lm_weight, cfg.length_bonus, cfg.blank_penalty, cfg.beam_width, cfg.top_k),
+                         (0.2, 0.1, 0.6, 25, 40))
+        bad = json.loads(json.dumps(summary))
+        bad["selected_config"]["score_mode"] = "mean"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "bad.json"
+            path.write_text(json.dumps(bad))
+            with self.assertRaises(ValueError):
+                ref.load_config(path)
+
+    def test_real_logits_fixture_parity(self):
+        ref = load_reference()
+        fixture = json.loads(text("tests/data/muharaf/lm/expected_short_line.json"))
+        logits_path = ROOT / fixture["fixture"]
+        alphabet_path = ROOT / fixture["alphabet_file"]
+        min_lm_path = ROOT / fixture["min_lm"]["file"]
+        raw = logits_path.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), fixture["logits_sha256"])
+        self.assertEqual(hashlib.sha256(alphabet_path.read_bytes()).hexdigest(), fixture["alphabet_sha256"])
+        self.assertEqual(hashlib.sha256(min_lm_path.read_bytes()).hexdigest(), fixture["min_lm"]["sha256"])
+        steps, classes = fixture["steps"], fixture["classes"]
+        self.assertEqual(len(raw), steps * classes * 4)
+        values = struct.unpack("<%df" % (steps * classes), raw)
+        matrix = [values[t * classes:(t + 1) * classes] for t in range(steps)]
+        alphabet = text(fixture["alphabet_file"]).splitlines()
+        self.assertEqual(len(alphabet), classes - 1)
+        lm = ref.CharNgramLM.load(min_lm_path)
+        cfg = ref.LmConfig.from_dict({**fixture["config"]})
+        result = ref.decode(matrix, alphabet, lm, cfg)
+        self.assertEqual(result.text, fixture["min_lm"]["text"])
+        self.assertAlmostEqual(result.score, fixture["min_lm"]["score"], places=9)
+        # Full upstream LM parity when the 10 MB JSON is available locally
+        # (never committed; see docs/muharaf-ocr.md for its pinned URL/hash).
+        full_path = Path(os.environ.get("MUHARAF_CHAR_LM", "")) if os.environ.get("MUHARAF_CHAR_LM") else None
+        if full_path and full_path.is_file():
+            self.assertEqual(hashlib.sha256(full_path.read_bytes()).hexdigest(), fixture["full_lm"]["sha256"])
+            full_lm = ref.CharNgramLM.load(full_path)
+            full_result = ref.decode(matrix, alphabet, full_lm, cfg)
+            self.assertEqual(full_result.text, fixture["full_lm"]["text"])
+            self.assertAlmostEqual(full_result.score, fixture["full_lm"]["score"], places=8)
+
+    def test_cpp_reference_synthetic_and_real_parity(self):
+        binary = ROOT / "build" / "test-muharaf-lm"
+        if not binary.exists():
+            self.skipTest("build/test-muharaf-lm not built")
+        # C++ self-test includes the synthetic hand-computed cases.
+        proc = subprocess.run([str(binary)], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        self.assertIn("all synthetic checks passed", proc.stdout)
+        fixture = json.loads(text("tests/data/muharaf/lm/expected_short_line.json"))
+        proc = subprocess.run([
+            str(binary), "decode", "--lm", str(ROOT / fixture["min_lm"]["file"]), "--alphabet",
+            str(ROOT / fixture["alphabet_file"]), "--logits", str(ROOT / fixture["fixture"]), "--format", "f32",
+            "--steps", str(fixture["steps"]), "--classes", str(fixture["classes"]),
+        ], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        row = json.loads(proc.stdout.strip().splitlines()[-1])
+        self.assertEqual(row["text"], fixture["min_lm"]["text"])
+        self.assertAlmostEqual(row["score"], fixture["min_lm"]["score"], places=9)
+        full_path = Path(os.environ.get("MUHARAF_CHAR_LM", "")) if os.environ.get("MUHARAF_CHAR_LM") else None
+        if full_path and full_path.is_file():
+            proc = subprocess.run([
+                str(binary), "decode", "--lm", str(full_path), "--alphabet",
+                str(ROOT / fixture["alphabet_file"]), "--logits", str(ROOT / fixture["fixture"]), "--format", "f32",
+                "--steps", str(fixture["steps"]), "--classes", str(fixture["classes"]),
+            ], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            row = json.loads(proc.stdout.strip().splitlines()[-1])
+            self.assertEqual(row["text"], fixture["full_lm"]["text"])
+            self.assertAlmostEqual(row["score"], fixture["full_lm"]["score"], places=8)
+
+    def test_lm_wiring(self):
+        header = text("src/muharaf_ocr.h")
+        for key in ("muharaf_lm_config", "muharaf_lm_decoder_init", "muharaf_lm_decoder_decode",
+                    "muharaf_ocr_set_lm", "muharaf_ocr_clear_lm", "muharaf_ocr_last_score"):
+            self.assertIn(key, header)
+        runtime = text("src/muharaf_ocr.cpp")
+        for key in ("muharaf_lm_decoder_decode", "CRISPEMBED_MUHARAF_LM", "muharaf_ocr_set_lm"):
+            self.assertIn(key, runtime)
+        lm_src = text("src/muharaf_lm.cpp")
+        for key in ("char_lm.json", "context_counts", "ngram_counts", "blank_penalty", "logprob"):
+            self.assertIn(key, lm_src)
+        cli = text("examples/cli/main.cpp")
+        self.assertIn("--muharaf-lm", cli)
+        self.assertIn("crispembed_ocr_model_set_muharaf_lm", cli)
+        self.assertIn("crispembed_ocr_model_set_muharaf_lm", text("src/crispembed.h"))
+        self.assertIn("crispembed_ocr_model_set_muharaf_lm", text("src/crispembed.cpp"))
+        self.assertIn("add_executable(test-muharaf-lm tests/test_muharaf_lm.cpp)", text("CMakeLists.txt"))
+        self.assertIn("muharaf_beam_lm_reference.py", text("docs/muharaf-ocr.md"))
+        self.assertIn("CRISPEMBED_MUHARAF_LM", text("docs/environment-variables.md"))
 
 
 if __name__ == "__main__":

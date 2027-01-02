@@ -23,6 +23,7 @@
 #include "crispembed_diff.h"
 
 #include "core/env_gate.h"
+#include "core/env_value.h"
 #include "core/gguf_loader.h"
 #include "ggml-alloc.h"
 #include "ggml-backend.h"
@@ -174,6 +175,8 @@ struct muharaf_ocr_context {
     std::vector<float> last_logits;
     int last_steps = 0;
     float last_confidence = 0.0f;
+    double last_score = 0.0;
+    muharaf_lm_decoder * lm = nullptr;
     muharaf_ocr_timing last_timing = {};
 
     std::vector<uint8_t> last_gray;
@@ -410,6 +413,24 @@ void decode_logits(muharaf_ocr_context * c, int T) {
     int L = c->last_steps;
     if (L < 0) L = 0;
     if (L > T) L = T;
+    c->last_score = 0.0;
+    if (c->lm) {
+        std::vector<const char *> alpha;
+        alpha.reserve(c->alphabet.size());
+        for (const auto & ch : c->alphabet) alpha.push_back(ch.c_str());
+        double score = 0.0;
+        int len = 0;
+        const char * decoded = muharaf_lm_decoder_decode(c->lm, c->last_logits.data(), L, C, alpha.data(),
+                                                         (int)alpha.size(), &score, &len);
+        if (decoded) {
+            c->result.assign(decoded, (size_t)len);
+            c->last_score = score;
+            c->last_confidence = 0.0f;
+            c->last_confidences.clear();
+            return;
+        }
+        fprintf(stderr, "muharaf: beam+LM decode failed, falling back to greedy CTC\n");
+    }
     std::string text;
     std::vector<float> confidences;
     int previous = 0;
@@ -689,16 +710,65 @@ extern "C" muharaf_ocr_context * muharaf_ocr_init(const char * model_path, int n
         muharaf_ocr_free(c);
         return nullptr;
     }
+    if (const char * lm_path = core_env::value("CRISPEMBED_MUHARAF_LM")) {
+        // CRISPEMBED_MUHARAF_LM: optional path to upstream char_lm.json that enables the opt-in calibrated CTC beam + 5-gram LM decoder (default-off greedy CTC).
+        if (!muharaf_ocr_set_lm(c, lm_path)) {
+            fprintf(stderr, "muharaf: CRISPEMBED_MUHARAF_LM load failed: %s\n", lm_path);
+            muharaf_ocr_free(c);
+            return nullptr;
+        }
+    }
     return c;
 }
 
 extern "C" void muharaf_ocr_free(muharaf_ocr_context * c) {
     if (!c) return;
+    if (c->lm) muharaf_lm_decoder_free(c->lm);
     if (c->alloc) ggml_gallocr_free(c->alloc);
     if (c->graph_ctx) ggml_free(c->graph_ctx);
     core_gguf::free_weights(c->wl);
     if (c->backend) ggml_backend_free(c->backend);
     delete c;
+}
+
+extern "C" int muharaf_ocr_set_lm(muharaf_ocr_context * c, const char * char_lm_json_path) {
+    if (!c) return 0;
+    if (!char_lm_json_path || !*char_lm_json_path) {
+        muharaf_ocr_clear_lm(c);
+        return 1;
+    }
+    muharaf_lm_decoder * dec = muharaf_lm_decoder_init(char_lm_json_path, nullptr);
+    if (!dec) return 0;
+    for (const auto & ch : c->alphabet) {
+        if (!muharaf_lm_decoder_has_char(dec, ch.c_str())) {
+            fprintf(stderr, "muharaf: char LM vocabulary is missing alphabet character '%s'\n", ch.c_str());
+            muharaf_lm_decoder_free(dec);
+            return 0;
+        }
+    }
+    if (c->lm) muharaf_lm_decoder_free(c->lm);
+    c->lm = dec;
+    return 1;
+}
+
+extern "C" void muharaf_ocr_clear_lm(muharaf_ocr_context * c) {
+    if (!c || !c->lm) return;
+    muharaf_lm_decoder_free(c->lm);
+    c->lm = nullptr;
+}
+
+extern "C" int muharaf_ocr_set_lm_config(muharaf_ocr_context * c, const muharaf_lm_config * config) {
+    if (!c || !c->lm || !config) return 0;
+    muharaf_lm_decoder_set_config(c->lm, config);
+    return 1;
+}
+
+extern "C" bool muharaf_ocr_lm_enabled(const muharaf_ocr_context * c) {
+    return c && c->lm != nullptr;
+}
+
+extern "C" double muharaf_ocr_last_score(const muharaf_ocr_context * c) {
+    return c ? c->last_score : 0.0;
 }
 
 extern "C" const char * muharaf_ocr_recognize_gray(muharaf_ocr_context * c, const uint8_t * gray, int width, int height,

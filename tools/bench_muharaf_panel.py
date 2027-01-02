@@ -95,6 +95,7 @@ def main():
     ap.add_argument("--label", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--lm", default="", help="optional upstream char_lm.json: enable beam+5-gram LM decoding")
     args = ap.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text())
@@ -104,7 +105,10 @@ def main():
     failures = []
     for row in rows:
         image = lines_dir / row["image_file"]
-        proc = subprocess.run([args.bin, args.gguf, str(image)], capture_output=True, text=True)
+        cmd = [args.bin, args.gguf, str(image)]
+        if args.lm:
+            cmd += ["--lm", args.lm]
+        proc = subprocess.run(cmd, capture_output=True, text=True)
         pred = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""
         if proc.returncode != 0 or not pred:
             failures.append(row["index"])
@@ -121,6 +125,7 @@ def main():
     result = {
         "label": args.label,
         "model": args.gguf,
+        "lm": args.lm or None,
         "dataset": manifest["dataset"],
         "dataset_revision": manifest["dataset_revision"],
         "dataset_license": manifest["dataset_license"],

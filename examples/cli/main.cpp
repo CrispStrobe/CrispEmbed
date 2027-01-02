@@ -157,6 +157,8 @@ static void print_usage(const char * prog) {
             "                      minicpm-ocr task prompt e.g. \"Table Recognition:\"),\n");
     fprintf(stderr,
             "                      --ocr and --ocr-pipeline alike. Other engines ignore it (with a warning).\n");
+    fprintf(stderr, "  --muharaf-lm FILE   opt-in calibrated CTC beam + character 5-gram LM decoder for the\n"
+                    "                      Muharaf line model (upstream char_lm.json; default-off greedy CTC)\n");
     fprintf(stderr, "  --pix2struct FILE  Pix2Struct document understanding → text (needs -m pix2struct.gguf)\n");
     fprintf(stderr, "  --hmer FILE      handwritten math OCR → LaTeX (HMER model)\n");
     fprintf(stderr, "  --bttr FILE      handwritten math OCR → LaTeX (BTTR model)\n");
@@ -392,6 +394,7 @@ static int cli_main(int argc, char ** argv) {
     int pix2struct_max_tokens = 256; // --pix2struct-max-tokens N
     int ocr_max_tokens = 0;          // --ocr-max-tokens N (0 = engine default)
     std::string ocr_prompt;          // --ocr-prompt TEXT ("" = engine default)
+    std::string muharaf_lm_path;     // --muharaf-lm FILE (opt-in char 5-gram LM decoder)
     std::string pipeline_vlm_model;  // --vlm-model NAME: VLM escalation engine GGUF
     int pipeline_vlm_engine = 0;     // --vlm-engine: 0=got 1=glm 2=qwen2vl 3=internvl2
     int pipeline_min_chars = -1;     // --ocr-min-chars: accept-gate override (-1 = default)
@@ -517,6 +520,8 @@ static int cli_main(int argc, char ** argv) {
             ocr_prompt = argv[++i];
         } else if (strcmp(argv[i], "--ocr-max-tokens") == 0 && i + 1 < argc) {
             ocr_max_tokens = atoi(argv[++i]);
+        } else if (strcmp(argv[i], "--muharaf-lm") == 0 && i + 1 < argc) {
+            muharaf_lm_path = argv[++i];
         } else if (strcmp(argv[i], "--hmer") == 0 && i + 1 < argc) {
             hmer_path = argv[++i];
         } else if (strcmp(argv[i], "--bttr") == 0 && i + 1 < argc) {
@@ -1940,6 +1945,15 @@ static int cli_main(int argc, char ** argv) {
             st.page_segmentation = tesseract_pageseg ? 1 : 0;
             st.min_chars = min_chars;
             st.min_confidence = min_conf;
+            // The orchestrator has no stage field for decoder options; the
+            // process-level opt-in (read by muharaf_ocr_init) carries it.
+            if (!muharaf_lm_path.empty() && eid == 31) {
+#ifdef _WIN32
+                _putenv_s("CRISPEMBED_MUHARAF_LM", muharaf_lm_path.c_str());
+#else
+                setenv("CRISPEMBED_MUHARAF_LM", muharaf_lm_path.c_str(), 1);
+#endif
+            }
             pctx = crispembed_ocr_pipeline_init_stages(
                 /*router=*/0, nafnet.empty() ? nullptr : nafnet.c_str(), sr_model.empty() ? nullptr : sr_model.c_str(),
                 punct.empty() ? nullptr : punct.c_str(), lid_model.empty() ? nullptr : lid_model.c_str(),
@@ -2660,6 +2674,13 @@ static int cli_main(int argc, char ** argv) {
             return 1;
         }
         if (ocr_max_tokens > 0) crispembed_ocr_model_set_max_tokens(octx, ocr_max_tokens);
+        if (!muharaf_lm_path.empty() && !crispembed_ocr_model_set_muharaf_lm(octx, muharaf_lm_path.c_str())) {
+            fprintf(stderr,
+                    "error: --muharaf-lm failed to load '%s' (needs a Muharaf model and upstream char_lm.json)\n",
+                    muharaf_lm_path.c_str());
+            crispembed_ocr_model_free(octx);
+            return 1;
+        }
         if (!ocr_prompt.empty() && !crispembed_ocr_model_set_prompt(octx, ocr_prompt.c_str())) {
             fprintf(stderr, "warning: --ocr-prompt ignored: this OCR model runs a fixed task prompt "
                             "(custom prompts: qwen2vl/qwen3vl/teleocr, internvl2, lfm2-vl, granite-vision)\n");

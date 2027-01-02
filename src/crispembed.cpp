@@ -6083,6 +6083,13 @@ extern "C" int crispembed_ocr_model_set_prompt(void * ctx, const char * prompt) 
     }
 }
 
+extern "C" int crispembed_ocr_model_set_muharaf_lm(void * ctx, const char * char_lm_json_path) {
+    if (!ctx) return 0;
+    auto * u = (ocr_model *)ctx;
+    if (u->type != OCR_MODEL_MUHARAF) return 0;
+    return muharaf_ocr_set_lm((muharaf_ocr_context *)u->ctx, char_lm_json_path);
+}
+
 // --- Deprecated aliases -----------------------------------------------------
 // The dispatcher was originally named crispembed_math_ocr_* but now handles
 // general text/document OCR as well as math. The crispembed_ocr_model_* names
