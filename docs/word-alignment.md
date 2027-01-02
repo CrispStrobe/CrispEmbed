@@ -91,6 +91,8 @@ python models/convert-bert-to-gguf.py --model dragoman --output dr-f32.gguf \
   --word-align simalign --align-layer 8 --align-matching inter --dtype f32
 cmake --build build --target crispembed-diff-dragoman crispembed-quantize
 build/crispembed-diff-dragoman dr-f32.gguf refs.gguf
+build/crispembed-quantize dr-f32.gguf dr-q8.gguf q8_0
+build/crispembed-diff-dragoman dr-q8.gguf refs.gguf --quantized
 build/crispembed-quantize dr-f32.gguf dr-table.gguf q8_0 --tensor-type token_embd.weight=q4_k
 build/crispembed-diff-dragoman dr-table.gguf refs.gguf --quantized
 crispembed -m dr-table.gguf --align "ὁ παῖς τὸ βιβλίον ἀναγιγνώσκει ||| The child reads the book"

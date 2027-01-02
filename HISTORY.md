@@ -1,3 +1,17 @@
+## Dragoman CPU parity — 2 January 2027
+
+Colab run `folio-jan2-port` replayed the [four SimAlign pairs](docs/word-alignment.md#dragoman)
+at `39f83caff` with ggml `1954f130d`. The F32 run preceded
+`crispembed-quantize`. The native comparison matched 18/18 links
+in all three runs. CrispFolio's Dart matcher also matched all 18
+at F32 and Q8_0. Use the all-Q8_0 variant for the Dart reader.
+The smaller Q4_K token table requires the native library.
+
+| File | SHA-256 |
+|---|---|
+| dr-q8.gguf | `71a2699b4e617430e9c535f31526fc86d68fdef9ef1f7b021b40f22389b1af6b` |
+| dr-table.gguf | `f79ddc9d37f888b907681aca74d2a4e0a510723093cf57c703aa4c501a5bcbe5` |
+
 ## Compact Greek line recognizer C API — 2 January 2027
 
 Colab CPU run `folio-jan2-port` tested `34c1660b1` on the
