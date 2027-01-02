@@ -82,6 +82,26 @@ changed one decision despite retaining the float classifier head. The
 ByT5 Q8_0 lifetime probe reduced four-window median elapsed time by 11%
 with byte-identical decoded output. Reproduction commands and measurements
 are in the [benchmark receipt](tests/results/salamanca-backends/README.md).
+## Page-level OCR pipeline evaluation — 2 January 2027
+
+First full-page end-to-end measurement for the Waraqa and HeOCR engines. A
+frozen 24-page Wikisource set (12 Arabic pages / 248 GT lines from 6 books; 12
+Hebrew pages / 399 GT lines from 2 books; all render URLs SHA-256 verified)
+was run through real DBNet detection plus `--ocr-pipeline` recognition on
+hosted Colab CPU, with machine-readable receipts in
+`tests/results/page-pipeline/20270102/` and the report in
+[docs/page-pipeline-eval.md](docs/page-pipeline-eval.md).
+
+Results: Arabic Waraqa detected 923 regions for 248 GT lines and scored page
+norm CER micro/macro 0.7138/0.6986 vs 0.0446/0.0478 on the same pages' frozen
+line crops; Hebrew HeOCR CRNN print detected 3159 regions for 399 GT lines and
+scored 0.6658/0.6614 vs 0.0177/0.0159 line-panel; the 3-page HeOCR v1.4
+handwriting subset detected 656 regions for 80 lines and scored 0.7324/0.7307
+(no line receipt on those pages). The gap is detector over-segmentation and
+missing line-merging/reading-order reconstruction, not a recognition
+contradiction. A bounded 2-page UVDoc `--flatten-page` chaining ablation
+succeeded with unchanged region counts but was not CER-scored. This lane also
+restored the lost `engine::waraqa` branch in `src/ocr_orchestrator.cpp`.
 
 ## HeOCR page helpers: UVDoc flattening and scan-table detector — 1 January 2027
 
