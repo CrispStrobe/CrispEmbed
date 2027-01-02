@@ -6,6 +6,7 @@
 #include <unordered_map>
 #include <numeric>
 #include <algorithm>
+#include <cstring>
 
 namespace crispnlp {
 // CPU inference for character and sentence LSTMs. Recurrent state is per call.
@@ -221,11 +222,40 @@ public:
         affine("upos_hid", width, width);
         affine("upos_clf", width, int(tags.size()));
     }
-    void run(const crisparabic::Doc & doc, crisparabic::Sentence s, crisparabic::Scores & out,
-             std::vector<crisparabic::PosSpan> * spans = nullptr, std::vector<crisparabic::PosTrace> * trace = nullptr,
-             crisparabic::PosActivations * activations = nullptr) const {
+    struct Expansion {
         Words surface, expanded;
         std::vector<size_t> indices;
+        std::vector<Words> segments;
+
+        bool operator==(const Expansion & other) const {
+            return surface == other.surface && expanded == other.expanded && indices == other.indices &&
+                   segments == other.segments;
+        }
+    };
+    using Embeddings = std::unordered_map<std::string, Vec>;
+
+    bool same_pos_parameters(const Tagger & other) const {
+        if (compact != other.compact || strip_hebrew_accents != other.strip_hebrew_accents ||
+            restore_hebrew_accents != other.restore_hebrew_accents ||
+            strip_hebrew_vowels != other.strip_hebrew_vowels || expose_component_pos != other.expose_component_pos ||
+            tags != other.tags || lower != other.lower || chars != other.chars || words != other.words ||
+            pre != other.pre || hebrew_names != other.hebrew_names || hebrew_name_margin != other.hebrew_name_margin ||
+            propn_index != other.propn_index || tensors.size() != other.tensors.size())
+            return false;
+        for (const auto & [name, tensor] : tensors) {
+            const auto found = other.tensors.find(name);
+            if (found == other.tensors.end()) return false;
+            const auto * match = found->second;
+            if (tensor->type != match->type || !ggml_are_same_shape(tensor, match) ||
+                std::memcmp(tensor->data, match->data, ggml_nbytes(tensor)) != 0)
+                return false;
+        }
+        return true;
+    }
+
+    Expansion prepare(const crisparabic::Doc & doc, crisparabic::Sentence s) const {
+        Expansion result;
+        auto & surface = result.surface;
         for (size_t i = s.begin; i < s.end; ++i) {
             surface.push_back(doc.tokens[i].text);
             if (!strip_hebrew_accents && !strip_hebrew_vowels) continue;
@@ -238,7 +268,24 @@ public:
                 surface.back() = py_str::to_utf8(u);
             }
         }
-        splitter.expand(surface, expanded, indices, &out.segments);
+        splitter.expand(surface, result.expanded, result.indices, &result.segments);
+        return result;
+    }
+
+    void run(const crisparabic::Doc & doc, crisparabic::Sentence s, crisparabic::Scores & out,
+             std::vector<crisparabic::PosSpan> * spans = nullptr, std::vector<crisparabic::PosTrace> * trace = nullptr,
+             crisparabic::PosActivations * activations = nullptr) const {
+        run_expanded(doc, s, prepare(doc, s), out, spans, trace, activations);
+    }
+
+    void run_expanded(const crisparabic::Doc & doc, crisparabic::Sentence s, Expansion expansion,
+                      crisparabic::Scores & out, std::vector<crisparabic::PosSpan> * spans,
+                      std::vector<crisparabic::PosTrace> * trace, crisparabic::PosActivations * activations,
+                      Embeddings * shared_embeddings = nullptr) const {
+        const auto & surface = expansion.surface;
+        const auto & expanded = expansion.expanded;
+        auto & indices = expansion.indices;
+        out.segments = std::move(expansion.segments);
         if (restore_hebrew_accents || strip_hebrew_vowels) {
             for (size_t j = 0; j < out.segments.size(); ++j) {
                 const auto & original = doc.tokens.at(s.begin + j).text;
@@ -251,10 +298,18 @@ public:
             }
         }
         std::vector<Vec> x;
-        std::unordered_map<std::string, size_t> cache;
-        for (auto & word : expanded) {
-            auto hit = cache.emplace(word, x.size());
-            x.push_back(hit.second ? embed(word) : x[hit.first->second]);
+        if (shared_embeddings) {
+            for (const auto & word : expanded) {
+                auto found = shared_embeddings->find(word);
+                if (found == shared_embeddings->end()) found = shared_embeddings->emplace(word, embed(word)).first;
+                x.push_back(found->second);
+            }
+        } else {
+            std::unordered_map<std::string, size_t> cache;
+            for (const auto & word : expanded) {
+                auto hit = cache.emplace(word, x.size());
+                x.push_back(hit.second ? embed(word) : x[hit.first->second]);
+            }
         }
         for (int layer = 0; layer < 2; ++layer) {
             auto l = std::to_string(layer);
