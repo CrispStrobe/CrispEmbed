@@ -4,6 +4,58 @@ import 'package:crisp_language/crispnlp.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test(
+    'classical stem classes preserve the neural tag and require matching evidence',
+    () {
+      const text = 'أوحي';
+      final token = decodeCrispNlp(
+        text,
+        jsonEncode({
+          'text': text,
+          'entities': <Object?>[],
+          'tokens': [
+            {
+              'text': text,
+              'start': 0,
+              'end': utf8.encode(text).length,
+              'pos': 'ADJ',
+              'segments': <String>[],
+              'head': 0,
+              'dep': 'root',
+              'classical_rule': 'passive-revelation',
+              'selected': 0,
+              'analyses': [
+                {'lex': 'أَوْحَى', 'diac': 'أُوْحِيَ', 'pos': 'verb'},
+              ],
+            },
+          ],
+        }),
+      ).tokens.single;
+      expect(crispNlpStemPos(token), 'VERB');
+      expect(token.pos, 'ADJ');
+      expect(
+        classicalStemPos('مسكنه', 'relative-residence', 'noun', 'مَسْكَنُهُ'),
+        'NOUN',
+      );
+      expect(
+        classicalStemPos('منعمة', 'opposed-participles', 'adj', 'مُنَعَّمَةٌ'),
+        'ADJ',
+      );
+      expect(
+        classicalStemPos('منعمة', 'opposed-participles', 'noun', 'مُنَعَّمَةٌ'),
+        isNull,
+      );
+      expect(
+        classicalStemPos('منعمة', 'unknown', 'adj', 'مُنَعَّمَةٌ'),
+        isNull,
+      );
+      expect(
+        classicalStemPos('منعم', 'opposed-participles', 'adj', 'مُنَعَّمَةٌ'),
+        isNull,
+      );
+    },
+  );
+
   test('Ichkil is optional and applies only to classical Arabic', () async {
     final env = {
       'CRISPNLP_CLASSICAL': '1',

@@ -229,6 +229,20 @@ typedef ClassicalReading = ({
   String rule,
 });
 
+/// Return lexical UPOS only for explicit, compatible classical selections.
+/// Never change the neural token tag, segment tags or dependency tree.
+String? classicalStemPos(String text, String rule, String pos, String form) {
+  if (text.isEmpty || form.replaceAll(_arabicMarks, '') != text) return null;
+  return switch ((rule, pos)) {
+    ('passive-revelation', 'verb') => 'VERB',
+    ('relative-residence', 'noun') => 'NOUN',
+    ('opposed-participles', 'adj') => 'ADJ',
+    _ => null,
+  };
+}
+
+final _arabicMarks = RegExp('[ً-ْٰ]');
+
 ClassicalReading? _classicalReading(Map<String, Object?> token) {
   final rule = token['classical_rule'];
   if (rule == null) return null;
@@ -270,6 +284,13 @@ typedef CrispNlpToken = ({
   List<String> segments,
   List<String> segmentPos,
 });
+
+/// The raw token tag remains available for linguistic comparisons.
+String? crispNlpStemPos(CrispNlpToken token) {
+  final reading = token.classical;
+  if (reading == null) return null;
+  return classicalStemPos(token.text, reading.rule, reading.pos, reading.diac);
+}
 
 typedef CrispNlpResult = ({List<CrispNlpToken> tokens, List<String> entities});
 
