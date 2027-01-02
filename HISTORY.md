@@ -1,3 +1,17 @@
+## Salamanca CANINE compact padding — 2 January 2027
+
+The standalone CANINE CLI has opt-in batching and compact padding.
+It uses 64- or 96-position graphs for supported short windows and
+retains a 128-position fallback. The first Q8_0 trial exposed
+0.070856 maximum logit drift. Restoring the original molecule
+attention reduction width preserved all 18 retained stages across
+71 F16 and Q8_0 cases. All decisions matched the pinned upstream.
+On the portable CPU Q8_0 panel, median batch-two time fell from
+17.866 to 13.363 seconds. The nine direct frame checks and reordered
+tail controls passed.
+[Usage](docs/salamanca-canine-boundaries.md#compact-padding-trial) ·
+[Receipt](tests/results/salamanca-canine/buckets/colab-cpu.json)
+
 ## Salamanca CANINE fixed-shape batch trial — 2 January 2027
 
 The [native batch candidate](https://github.com/CrispStrobe/CrispEmbed/tree/5654d94669dec2058e7a96933715bfdc62fab4fa)

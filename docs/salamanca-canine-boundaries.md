@@ -145,7 +145,7 @@ passed SHA-256 readback from a private stage and from the public revision.
 
 ## Fixed-shape native batches
 
-The standalone candidate accepts `--batch-size 1` through `4`. Every
+The standalone CLI accepts `--batch-size 1` through `4`. Every
 pair keeps its own 128-position context and attention mask. The graph
 shares projection multiplies across rows and keeps independent batch
 axes in attention and the two convolution windows. It returns one scalar
@@ -177,7 +177,60 @@ tail and reorder controls retained every score and decision.
 
 Batch two took 5.7% less time by median and finished faster than the
 released scalar graph in each of the three rotating rounds. Batch four
-varied from 19.99 to 26.76 seconds. The candidate stays on its trial
-branch. The next graph comparison can reduce padding by length bucket
-after verifying the character context needed by the two convolution
-windows and the upsample projection. [Colab CPU receipt](../tests/results/salamanca-canine/batch/colab-cpu.json)
+varied from 19.99 to 26.76 seconds. The compact-padding trial below
+measures the effect of shortening those batches. [Colab CPU receipt](../tests/results/salamanca-canine/batch/colab-cpu.json)
+
+## Compact padding trial
+
+The standalone CLI accepts `--compact-padding` alongside the batch
+option. It keeps the token IDs and their original attention masks. Each
+batch uses the smallest graph that covers its longest input and the
+right-hand convolution context. With up to 58 visible positions the
+graph uses 64 positions. With 59 through 90 it uses 96. Larger frames
+use 128. The CLI's two 40-codepoint windows and framing tokens give at
+most 83 visible positions.
+
+The character projection sees two positions to the right of each output.
+At its last visible row it still needs the character at `visible + 1`
+and the molecule gathered there. The upsampler gathers
+`floor((visible + 1) / 4) + 1`, clamped to the last original molecule.
+The resulting bucket retains that molecule and its complete stride-four
+convolution input. Padded keys remain masked at every attention layer.
+
+Molecule attention keeps the original 32-key reduction. The shortened
+graph zero-pads its key and value tensors for that operation and masks
+the added positions. The earlier smaller reduction preserved the join
+decisions on the 71-pair panel and shifted Q8_0 logits by up to 0.070856.
+A four-pair trace isolated the first visible difference to
+`molecule.7` and the restored reduction width removed it on that probe.
+
+```sh
+build-canine/crispembed-salamanca-canine canine-salamanca-boundary-Q8_0.gguf pairs.tsv --batch-size 2 --compact-padding
+```
+
+[The benchmark driver](../tools/salamanca_canine_bucket_bench.py) reads
+the original 128-position reference and extracts the rows used to reach
+the classifier. It compares all 18 retained stages with
+`crispembed-diff` and independently checks the same rows against the
+untouched 128-position native graph. It times both configurations with
+the same binary, GGUF, inputs, and thread count.
+
+The corrected compact graph matched all 18 retained stages, 71 logits,
+and 71 join decisions byte-for-byte against fixed padding for both public
+precisions. The same 71 upstream decisions passed. The direct frame
+probe covered nine visible lengths from 5 through 128 and preserved all
+logits. Reordered input and short batches of sizes one and three passed.
+
+| Q8_0 on two Colab CPU threads, 52 pairs | Median CLI time |
+| --- | ---: |
+| Fixed padding, batch 1 | 17.705 s |
+| Fixed padding, batch 2 | 17.866 s |
+| Compact padding, batch 2 | 13.363 s |
+
+The compact configuration took 25.2% less time than fixed batch two.
+It was faster in each of three rotating rounds. The separate peak-RSS
+spot check measured 132.4 MiB fixed and 134.8 MiB compact. The upstream
+float32 reference used T4 with TF32 disabled. All native inference and
+timing used the portable CPU build.
+[Full receipt](../tests/results/salamanca-canine/buckets/colab-cpu.json) ·
+[First Q8_0 trial](../tests/results/salamanca-canine/buckets/q8-shortened-reduction.json)

@@ -178,6 +178,9 @@ def benchmark(binary, weight, path, original, directory):
             size, compact = arms[name]
             rows, stats = run(binary, weight, path, size, compact=compact)
             agreement(expected, rows)
+            # Peak RSS can include the parity driver's pre-exec address space.
+            # Measure memory from a separate process that never loads the taps.
+            stats.pop("max_rss_kib")
             repetitions[name].append(stats)
             print(f"timing {name} round {round_index + 1} {stats}", flush=True)
     return {
