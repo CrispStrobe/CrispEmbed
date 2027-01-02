@@ -1,9 +1,11 @@
 import json
 import os
 from pathlib import Path
+from queue import Queue
 import runpy
 import subprocess
 import tempfile
+from threading import Thread
 import unittest
 from unittest.mock import patch
 
@@ -140,6 +142,60 @@ class ByT5ConverterTest(unittest.TestCase):
                 run("test-byt5-diff", model, input_path, path / model.stem, "2")
             for tap in ("inputs.i32", "encoder.f32", "step0.f32", "generated.i32", "output.txt"):
                 self.assertEqual((path / canonical.stem / tap).read_bytes(), (path / legacy.stem / tap).read_bytes(), tap)
+
+            self.check_streaming_cli(build / "crispembed-byt5", quantized)
+
+    def check_streaming_cli(self, cli, model):
+        cases = [
+            {"id": "NFC", "text": "videt homo aīam ſuã cupidam"},
+            {"id": "NFD", "text": "videt homo ai\u0304am ſua\u0303 cupidam"},
+            {"id": 'quotes "\\\r\n\t\x00', "text": "line one\r\nline two\t\x00🍂"},
+            {"id": "max", "text": "a" * 511},
+            {"id": "empty", "text": ""},
+        ]
+        requests = [json.dumps(case, ensure_ascii=bool(index % 2)).encode("utf-8")
+                    for index, case in enumerate(cases)]
+        individual = [
+            subprocess.run([cli, model, "-"], input=case["text"].encode("utf-8"), capture_output=True,
+                           check=True, timeout=30).stdout
+            for case in cases
+        ]
+        expected = [{"id": case["id"], "text": raw.decode("utf-8")} for case, raw in zip(cases, individual)]
+        command = [cli, model, "--jsonl"]
+        records = subprocess.run(command, input=b"\r\n".join(requests), capture_output=True, check=True, timeout=30)
+        self.assertEqual([json.loads(line) for line in records.stdout.splitlines()], expected)
+
+        with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as pipe:
+            try:
+                reply = Queue()
+                Thread(target=lambda: reply.put(pipe.stdout.readline()), daemon=True).start()
+                pipe.stdin.write(requests[0] + b"\n")
+                pipe.stdin.flush()
+                self.assertEqual(json.loads(reply.get(timeout=15)), expected[0])
+                pipe.stdin.close()
+                self.assertEqual(pipe.wait(timeout=15), 0)
+                self.assertEqual(pipe.stdout.read(), b"")
+            finally:
+                if pipe.poll() is None:
+                    pipe.kill()
+
+        bad_requests = {
+            "blank": b"",
+            "malformed JSON": b'{"id":"bad","text":',
+            "duplicate key": b'{"id":"bad","text":"ok","text":"again"}',
+            "wrong id": b'{"id":7,"text":"ok"}',
+            "surrogate escape": rb'{"id":"bad","text":"\ud800"}',
+            "malformed UTF-8": b'{"id":"bad","text":"\xff"}',
+            "oversized text": b'{"id":"bad","text":"' + b"a" * 512 + b'"}',
+            "oversized record": b" " * 8193,
+        }
+        for case, bad in bad_requests.items():
+            with self.subTest(case=case):
+                failed = subprocess.run(command, input=b"\n".join((requests[0], bad, requests[1])),
+                                        capture_output=True, timeout=30)
+                self.assertEqual(failed.returncode, 1, failed.stderr)
+                self.assertIn(b"line 2:", failed.stderr)
+                self.assertEqual([json.loads(line) for line in failed.stdout.splitlines()], expected[:1])
 
 
 if __name__ == "__main__":
