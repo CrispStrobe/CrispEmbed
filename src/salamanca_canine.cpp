@@ -221,8 +221,15 @@ std::unique_ptr<Graph> build(model & loaded, int batch, int length, bool capture
         q = ggml_permute(g, q, 0, 2, 1, 3); // [depth, query positions, heads, batch]
         k = ggml_permute(g, k, 0, 2, 1, 3);
         v = ggml_cont(g, ggml_permute(g, v, 1, 2, 0, 3)); // [key positions, depth, heads]
+        const int keys = int(mask->ne[0]) / batch;
+        if (keys > count) {
+            // Keep the original molecule attention reduction width. The
+            // newly padded keys are masked and their values contribute zero.
+            k = ggml_pad_ext(g, ggml_cont(g, k), 0, 0, 0, keys - count, 0, 0, 0, 0);
+            v = ggml_pad_ext(g, v, 0, keys - count, 0, 0, 0, 0, 0, 0);
+        }
         auto * score = ggml_scale(g, ggml_mul_mat(g, k, q), 1.0f / std::sqrt(float(depth)));
-        auto * key_mask = ggml_reshape_4d(g, mask, count, 1, 1, batch);
+        auto * key_mask = ggml_reshape_4d(g, mask, keys, 1, 1, batch);
         auto * attended = ggml_mul_mat(g, v, ggml_soft_max(g, ggml_add(g, score, key_mask)));
         attended = ggml_cont(g, ggml_permute(g, attended, 0, 2, 1, 3));
         attended = ggml_reshape_3d(g, attended, hidden, residual->ne[1], batch);
@@ -243,7 +250,7 @@ std::unique_ptr<Graph> build(model & loaded, int batch, int length, bool capture
         }
     }
     graph->char_mask = input(GGML_TYPE_F32, length);
-    graph->molecule_mask = input(GGML_TYPE_F32, molecule_length);
+    graph->molecule_mask = input(GGML_TYPE_F32, molecule_count);
     graph->upsample = input(GGML_TYPE_I32, length);
     graph->positions = input(GGML_TYPE_I32, length);
     auto * embedded = ggml_add(g, shards[0], loaded.weight("embedding.type", hidden));
@@ -357,11 +364,12 @@ struct BatchInputs {
         const int molecule_length = length / downsample;
         const size_t offset = batch * length;
         const size_t molecule_offset = batch * molecule_length;
-        std::fill_n(molecule_mask.begin() + molecule_offset, molecule_length, blocked);
+        const size_t mask_offset = batch * molecule_count;
+        std::fill_n(molecule_mask.begin() + mask_offset, molecule_count, blocked);
         for (int i = 0; i < length; ++i) {
             const bool keep = i < count;
             char_mask[offset + i] = keep ? 0.0f : blocked;
-            if (keep) molecule_mask[molecule_offset + i / downsample] = 0.0f;
+            if (keep) molecule_mask[mask_offset + i / downsample] = 0.0f;
             upsample[offset + i] = int32_t(molecule_offset) + std::min(i / downsample + 1, molecule_length - 1);
             positions[offset + i] = i;
         }
