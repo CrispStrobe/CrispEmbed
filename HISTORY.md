@@ -32,6 +32,20 @@
   real-scan provenance. Docs `docs/waraqa-ocr.md` marks section, PLAN
   WARAQA-06 Done, `tests/test_waraqa.py` `WaraqaMarksPanel`.
 
+## Salamanca CANINE compact padding — 2 January 2027
+
+The standalone CANINE CLI has opt-in batching and compact padding.
+It uses 64- or 96-position graphs for supported short windows and
+retains a 128-position fallback. The first Q8_0 trial exposed
+0.070856 maximum logit drift. Restoring the original molecule
+attention reduction width preserved all 18 retained stages across
+71 F16 and Q8_0 cases. All decisions matched the pinned upstream.
+On the portable CPU Q8_0 panel, median batch-two time fell from
+17.866 to 13.363 seconds. The nine direct frame checks and reordered
+tail controls passed.
+[Usage](docs/salamanca-canine-boundaries.md#compact-padding-trial) ·
+[Receipt](tests/results/salamanca-canine/buckets/colab-cpu.json)
+
 ## Salamanca CANINE fixed-shape batch trial — 2 January 2027
 
 The [native batch candidate](https://github.com/CrispStrobe/CrispEmbed/tree/5654d94669dec2058e7a96933715bfdc62fab4fa)
@@ -66,6 +80,15 @@ and output. Its 136-byte input reduced median subsequent decode from
 0.571 seconds. End-to-end times had enough spread to warrant further
 benchmarking before changing the release graph.
 [Timing and model identity](tests/results/salamanca-release/byt5-graph-comparison.json)
+
+## Arabic adjacent-name guards and focused news review
+
+The singleton confidence probe gains 32 PUD tags and loses 190 PADT
+tags. The two adjacent-name profiles recover no held-out tags. All
+three profiles abstain after calibration and the literal component
+scores tie the release. A separate blind news packet supplies 96
+passages with attested name phrases for independent annotation.
+[Native results and source review packet](docs/validation/nlp/arabic-name-phrase-guard/README.md)
 
 ## Arabic name transfer from MASSIVE
 
