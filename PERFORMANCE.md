@@ -8,6 +8,16 @@ Both F16 and Q8_0 were measured; Q8_0 shrinks UVDoc from 16 MB to 8.6 MB and
 the table detector from 0.44 MB to 0.34 MB.
 [Page helpers](docs/heocr-page-helpers.md)
 
+## Arabic splitter coverage and compatible decoding
+
+The current 255-rule inventory can produce 698 of 719 missing PADT
+component spans and 1,382 of 1,448 missing PUD component spans individually.
+Sixty-four extra patterns from permitted training replay add 7 and 12
+reachable spans. Filtering incompatible rules changes distilled clitic
+F1 by under 0.006 percentage points on each full treebank. It loses two
+PADT written tags and ties on PUD against the ordinary distilled decoder.
+[Coverage and compatible decoding](docs/validation/nlp/arabic-split-reach/README.md)
+
 ## Arabic clitic routing and error attribution
 
 Retaining the released component tags on unchanged partitions brings

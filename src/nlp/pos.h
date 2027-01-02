@@ -253,7 +253,7 @@ public:
         return true;
     }
 
-    Expansion prepare(const crisparabic::Doc & doc, crisparabic::Sentence s) const {
+    Expansion prepare(const crisparabic::Doc & doc, crisparabic::Sentence s, bool compatible_only = false) const {
         Expansion result;
         auto & surface = result.surface;
         for (size_t i = s.begin; i < s.end; ++i) {
@@ -268,7 +268,7 @@ public:
                 surface.back() = py_str::to_utf8(u);
             }
         }
-        splitter.expand(surface, result.expanded, result.indices, &result.segments);
+        splitter.expand(surface, result.expanded, result.indices, &result.segments, compatible_only);
         return result;
     }
 

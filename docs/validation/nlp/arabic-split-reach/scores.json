@@ -1,0 +1,1668 @@
+{
+  "seal": "576f3f27ac90d587784aea6edc7eb198a320e63b02df8e4b775aee58bea8db8b",
+  "rules": 255,
+  "extension": {
+    "available": 238,
+    "selected": 64,
+    "training_instances": 850
+  },
+  "selected": "distilled_compatible",
+  "treebanks": {
+    "padt": {
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "supplied": {
+        "all": {
+          "released": {
+            "sentences": 680,
+            "correct": 22310,
+            "tokens": 23537,
+            "pos": 0.9478693121468327,
+            "nonpunct_tokens": 21485,
+            "nonpunct_correct": 20258,
+            "nonpunct_pos": 0.9428903886432395,
+            "largest_errors": [
+              [
+                287,
+                "X",
+                "NOUN"
+              ],
+              [
+                133,
+                "NOUN",
+                "X"
+              ],
+              [
+                117,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                114,
+                "ADJ",
+                "NOUN"
+              ],
+              [
+                95,
+                "X",
+                "ADJ"
+              ],
+              [
+                47,
+                "VERB",
+                "NOUN"
+              ],
+              [
+                46,
+                "X",
+                "VERB"
+              ],
+              [
+                35,
+                "ADP",
+                "NOUN"
+              ]
+            ]
+          },
+          "distilled": {
+            "sentences": 680,
+            "correct": 22308,
+            "tokens": 23537,
+            "pos": 0.947784339550495,
+            "nonpunct_tokens": 21485,
+            "nonpunct_correct": 20256,
+            "nonpunct_pos": 0.9427973004421689,
+            "largest_errors": [
+              [
+                289,
+                "X",
+                "NOUN"
+              ],
+              [
+                134,
+                "NOUN",
+                "X"
+              ],
+              [
+                117,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                113,
+                "ADJ",
+                "NOUN"
+              ],
+              [
+                93,
+                "X",
+                "ADJ"
+              ],
+              [
+                47,
+                "X",
+                "VERB"
+              ],
+              [
+                46,
+                "VERB",
+                "NOUN"
+              ],
+              [
+                36,
+                "ADP",
+                "NOUN"
+              ]
+            ]
+          },
+          "released_compatible": {
+            "sentences": 680,
+            "correct": 22309,
+            "tokens": 23537,
+            "pos": 0.9478268258486638,
+            "nonpunct_tokens": 21485,
+            "nonpunct_correct": 20257,
+            "nonpunct_pos": 0.9428438445427042,
+            "largest_errors": [
+              [
+                287,
+                "X",
+                "NOUN"
+              ],
+              [
+                133,
+                "NOUN",
+                "X"
+              ],
+              [
+                117,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                114,
+                "ADJ",
+                "NOUN"
+              ],
+              [
+                95,
+                "X",
+                "ADJ"
+              ],
+              [
+                48,
+                "VERB",
+                "NOUN"
+              ],
+              [
+                46,
+                "X",
+                "VERB"
+              ],
+              [
+                35,
+                "ADP",
+                "NOUN"
+              ]
+            ]
+          },
+          "distilled_compatible": {
+            "sentences": 680,
+            "correct": 22306,
+            "tokens": 23537,
+            "pos": 0.9476993669541572,
+            "nonpunct_tokens": 21485,
+            "nonpunct_correct": 20254,
+            "nonpunct_pos": 0.9427042122410985,
+            "largest_errors": [
+              [
+                289,
+                "X",
+                "NOUN"
+              ],
+              [
+                134,
+                "NOUN",
+                "X"
+              ],
+              [
+                118,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                113,
+                "ADJ",
+                "NOUN"
+              ],
+              [
+                93,
+                "X",
+                "ADJ"
+              ],
+              [
+                47,
+                "X",
+                "VERB"
+              ],
+              [
+                47,
+                "VERB",
+                "NOUN"
+              ],
+              [
+                36,
+                "ADP",
+                "NOUN"
+              ]
+            ]
+          }
+        },
+        "screened": {
+          "released": {
+            "sentences": 669,
+            "correct": 21834,
+            "tokens": 23046,
+            "pos": 0.9474095287685499,
+            "nonpunct_tokens": 21036,
+            "nonpunct_correct": 19824,
+            "nonpunct_pos": 0.9423844837421563,
+            "largest_errors": [
+              [
+                284,
+                "X",
+                "NOUN"
+              ],
+              [
+                129,
+                "NOUN",
+                "X"
+              ],
+              [
+                117,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                113,
+                "ADJ",
+                "NOUN"
+              ],
+              [
+                93,
+                "X",
+                "ADJ"
+              ],
+              [
+                47,
+                "VERB",
+                "NOUN"
+              ],
+              [
+                46,
+                "X",
+                "VERB"
+              ],
+              [
+                35,
+                "ADP",
+                "NOUN"
+              ]
+            ]
+          },
+          "distilled": {
+            "sentences": 669,
+            "correct": 21833,
+            "tokens": 23046,
+            "pos": 0.9473661372906361,
+            "nonpunct_tokens": 21036,
+            "nonpunct_correct": 19823,
+            "nonpunct_pos": 0.9423369461874881,
+            "largest_errors": [
+              [
+                286,
+                "X",
+                "NOUN"
+              ],
+              [
+                130,
+                "NOUN",
+                "X"
+              ],
+              [
+                117,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                112,
+                "ADJ",
+                "NOUN"
+              ],
+              [
+                91,
+                "X",
+                "ADJ"
+              ],
+              [
+                47,
+                "X",
+                "VERB"
+              ],
+              [
+                46,
+                "VERB",
+                "NOUN"
+              ],
+              [
+                36,
+                "ADP",
+                "NOUN"
+              ]
+            ]
+          },
+          "released_compatible": {
+            "sentences": 669,
+            "correct": 21833,
+            "tokens": 23046,
+            "pos": 0.9473661372906361,
+            "nonpunct_tokens": 21036,
+            "nonpunct_correct": 19823,
+            "nonpunct_pos": 0.9423369461874881,
+            "largest_errors": [
+              [
+                284,
+                "X",
+                "NOUN"
+              ],
+              [
+                129,
+                "NOUN",
+                "X"
+              ],
+              [
+                117,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                113,
+                "ADJ",
+                "NOUN"
+              ],
+              [
+                93,
+                "X",
+                "ADJ"
+              ],
+              [
+                48,
+                "VERB",
+                "NOUN"
+              ],
+              [
+                46,
+                "X",
+                "VERB"
+              ],
+              [
+                35,
+                "ADP",
+                "NOUN"
+              ]
+            ]
+          },
+          "distilled_compatible": {
+            "sentences": 669,
+            "correct": 21831,
+            "tokens": 23046,
+            "pos": 0.9472793543348087,
+            "nonpunct_tokens": 21036,
+            "nonpunct_correct": 19821,
+            "nonpunct_pos": 0.9422418710781517,
+            "largest_errors": [
+              [
+                286,
+                "X",
+                "NOUN"
+              ],
+              [
+                130,
+                "NOUN",
+                "X"
+              ],
+              [
+                118,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                112,
+                "ADJ",
+                "NOUN"
+              ],
+              [
+                91,
+                "X",
+                "ADJ"
+              ],
+              [
+                47,
+                "X",
+                "VERB"
+              ],
+              [
+                47,
+                "VERB",
+                "NOUN"
+              ],
+              [
+                36,
+                "ADP",
+                "NOUN"
+              ]
+            ]
+          }
+        }
+      },
+      "raw": {
+        "raw": {
+          "coverage": {
+            "counts": {
+              "gold": 26775,
+              "emitted": 26056,
+              "reachable_by_rule_but_absent": 698,
+              "requires_new_literal_rule": 18,
+              "cannot_fit_one_native_surface": 3,
+              "maximum_individually_reachable": 26754
+            },
+            "unreachable_shapes": {
+              "prefix": 4,
+              "suffix": 7,
+              "inside": 7
+            }
+          },
+          "extended_coverage": {
+            "counts": {
+              "gold": 26775,
+              "emitted": 26056,
+              "reachable_by_rule_but_absent": 705,
+              "requires_new_literal_rule": 11,
+              "cannot_fit_one_native_surface": 3,
+              "maximum_individually_reachable": 26761
+            },
+            "unreachable_shapes": {
+              "prefix": 3,
+              "suffix": 5,
+              "inside": 3
+            }
+          },
+          "additional_reachable": 7,
+          "scores": {
+            "released": {
+              "surface": {
+                "gold": 23537,
+                "predicted": 23543,
+                "correct": 22303,
+                "boundaries": 23534,
+                "ignored": 664,
+                "boundary_f1": 0.9997451146983857,
+                "joint_f1": 0.9474511469838572
+              },
+              "piece": {
+                "gold": 26775,
+                "predicted": 26603,
+                "correct": 24767,
+                "boundaries": 25766,
+                "ignored": 934,
+                "boundary_f1": 0.9654164637116415,
+                "joint_f1": 0.9279853123009479
+              }
+            },
+            "distilled": {
+              "surface": {
+                "gold": 23537,
+                "predicted": 23543,
+                "correct": 22301,
+                "boundaries": 23534,
+                "ignored": 664,
+                "boundary_f1": 0.9997451146983857,
+                "joint_f1": 0.9473661852166525
+              },
+              "piece": {
+                "gold": 26775,
+                "predicted": 26745,
+                "correct": 25058,
+                "boundaries": 26056,
+                "ignored": 919,
+                "boundary_f1": 0.9736920777279522,
+                "joint_f1": 0.9363976083707025
+              }
+            },
+            "released_compatible": {
+              "surface": {
+                "gold": 23537,
+                "predicted": 23543,
+                "correct": 22302,
+                "boundaries": 23534,
+                "ignored": 664,
+                "boundary_f1": 0.9997451146983857,
+                "joint_f1": 0.9474086661002549
+              },
+              "piece": {
+                "gold": 26775,
+                "predicted": 26605,
+                "correct": 24771,
+                "boundaries": 25770,
+                "ignored": 936,
+                "boundary_f1": 0.9655301611090296,
+                "joint_f1": 0.928100412139378
+              }
+            },
+            "distilled_compatible": {
+              "surface": {
+                "gold": 23537,
+                "predicted": 23543,
+                "correct": 22300,
+                "boundaries": 23534,
+                "ignored": 664,
+                "boundary_f1": 0.9997451146983857,
+                "joint_f1": 0.9473237043330501
+              },
+              "piece": {
+                "gold": 26775,
+                "predicted": 26746,
+                "correct": 25060,
+                "boundaries": 26058,
+                "ignored": 921,
+                "boundary_f1": 0.97374862203621,
+                "joint_f1": 0.9364548494983278
+              }
+            },
+            "routed": {
+              "surface": {
+                "gold": 23537,
+                "predicted": 23543,
+                "correct": 22303,
+                "boundaries": 23534,
+                "ignored": 664,
+                "boundary_f1": 0.9997451146983857,
+                "joint_f1": 0.9474511469838572
+              },
+              "piece": {
+                "gold": 26775,
+                "predicted": 26745,
+                "correct": 25044,
+                "boundaries": 26056,
+                "ignored": 919,
+                "boundary_f1": 0.9736920777279522,
+                "joint_f1": 0.9358744394618834
+              }
+            }
+          }
+        },
+        "raw_screened": {
+          "coverage": {
+            "counts": {
+              "gold": 26237,
+              "emitted": 25538,
+              "reachable_by_rule_but_absent": 678,
+              "requires_new_literal_rule": 18,
+              "cannot_fit_one_native_surface": 3,
+              "maximum_individually_reachable": 26216
+            },
+            "unreachable_shapes": {
+              "prefix": 4,
+              "suffix": 7,
+              "inside": 7
+            }
+          },
+          "extended_coverage": {
+            "counts": {
+              "gold": 26237,
+              "emitted": 25538,
+              "reachable_by_rule_but_absent": 685,
+              "requires_new_literal_rule": 11,
+              "cannot_fit_one_native_surface": 3,
+              "maximum_individually_reachable": 26223
+            },
+            "unreachable_shapes": {
+              "prefix": 3,
+              "suffix": 5,
+              "inside": 3
+            }
+          },
+          "additional_reachable": 7,
+          "scores": {
+            "released": {
+              "surface": {
+                "gold": 23046,
+                "predicted": 23052,
+                "correct": 21827,
+                "boundaries": 23043,
+                "ignored": 653,
+                "boundary_f1": 0.9997396850188728,
+                "joint_f1": 0.9469825155104343
+              },
+              "piece": {
+                "gold": 26237,
+                "predicted": 26063,
+                "correct": 24266,
+                "boundaries": 25254,
+                "ignored": 916,
+                "boundary_f1": 0.965736137667304,
+                "joint_f1": 0.9279541108986615
+              }
+            },
+            "distilled": {
+              "surface": {
+                "gold": 23046,
+                "predicted": 23052,
+                "correct": 21826,
+                "boundaries": 23043,
+                "ignored": 653,
+                "boundary_f1": 0.9997396850188728,
+                "joint_f1": 0.9469391296802464
+              },
+              "piece": {
+                "gold": 26237,
+                "predicted": 26202,
+                "correct": 24551,
+                "boundaries": 25538,
+                "ignored": 902,
+                "boundary_f1": 0.9740078948873929,
+                "joint_f1": 0.9363641564484448
+              }
+            },
+            "released_compatible": {
+              "surface": {
+                "gold": 23046,
+                "predicted": 23052,
+                "correct": 21826,
+                "boundaries": 23043,
+                "ignored": 653,
+                "boundary_f1": 0.9997396850188728,
+                "joint_f1": 0.9469391296802464
+              },
+              "piece": {
+                "gold": 26237,
+                "predicted": 26065,
+                "correct": 24270,
+                "boundaries": 25258,
+                "ignored": 918,
+                "boundary_f1": 0.9658521662651524,
+                "joint_f1": 0.9280715842606402
+              }
+            },
+            "distilled_compatible": {
+              "surface": {
+                "gold": 23046,
+                "predicted": 23052,
+                "correct": 21825,
+                "boundaries": 23043,
+                "ignored": 653,
+                "boundary_f1": 0.9997396850188728,
+                "joint_f1": 0.9468957438500586
+              },
+              "piece": {
+                "gold": 26237,
+                "predicted": 26203,
+                "correct": 24553,
+                "boundaries": 25540,
+                "ignored": 904,
+                "boundary_f1": 0.9740655987795576,
+                "joint_f1": 0.936422578184592
+              }
+            },
+            "routed": {
+              "surface": {
+                "gold": 23046,
+                "predicted": 23052,
+                "correct": 21827,
+                "boundaries": 23043,
+                "ignored": 653,
+                "boundary_f1": 0.9997396850188728,
+                "joint_f1": 0.9469825155104343
+              },
+              "piece": {
+                "gold": 26237,
+                "predicted": 26202,
+                "correct": 24537,
+                "boundaries": 25538,
+                "ignored": 902,
+                "boundary_f1": 0.9740078948873929,
+                "joint_f1": 0.9358302027117222
+              }
+            }
+          }
+        }
+      }
+    },
+    "ar_pud": {
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "supplied": {
+        "all": {
+          "released": {
+            "sentences": 1000,
+            "correct": 16430,
+            "tokens": 20747,
+            "pos": 0.7919217236226924,
+            "nonpunct_tokens": 18521,
+            "nonpunct_correct": 14208,
+            "nonpunct_pos": 0.767129204686572,
+            "largest_errors": [
+              [
+                1131,
+                "PROPN",
+                "X"
+              ],
+              [
+                521,
+                "PROPN",
+                "NOUN"
+              ],
+              [
+                441,
+                "PRON",
+                "DET"
+              ],
+              [
+                330,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                192,
+                "ADV",
+                "NOUN"
+              ],
+              [
+                188,
+                "ADP",
+                "CCONJ"
+              ],
+              [
+                161,
+                "NOUN",
+                "X"
+              ],
+              [
+                134,
+                "AUX",
+                "VERB"
+              ]
+            ]
+          },
+          "distilled": {
+            "sentences": 1000,
+            "correct": 16423,
+            "tokens": 20747,
+            "pos": 0.7915843254446426,
+            "nonpunct_tokens": 18521,
+            "nonpunct_correct": 14201,
+            "nonpunct_pos": 0.7667512553317856,
+            "largest_errors": [
+              [
+                1124,
+                "PROPN",
+                "X"
+              ],
+              [
+                522,
+                "PROPN",
+                "NOUN"
+              ],
+              [
+                441,
+                "PRON",
+                "DET"
+              ],
+              [
+                335,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                192,
+                "ADV",
+                "NOUN"
+              ],
+              [
+                189,
+                "ADP",
+                "CCONJ"
+              ],
+              [
+                159,
+                "NOUN",
+                "X"
+              ],
+              [
+                134,
+                "AUX",
+                "VERB"
+              ]
+            ]
+          },
+          "released_compatible": {
+            "sentences": 1000,
+            "correct": 16430,
+            "tokens": 20747,
+            "pos": 0.7919217236226924,
+            "nonpunct_tokens": 18521,
+            "nonpunct_correct": 14208,
+            "nonpunct_pos": 0.767129204686572,
+            "largest_errors": [
+              [
+                1129,
+                "PROPN",
+                "X"
+              ],
+              [
+                522,
+                "PROPN",
+                "NOUN"
+              ],
+              [
+                441,
+                "PRON",
+                "DET"
+              ],
+              [
+                329,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                192,
+                "ADV",
+                "NOUN"
+              ],
+              [
+                188,
+                "ADP",
+                "CCONJ"
+              ],
+              [
+                162,
+                "NOUN",
+                "X"
+              ],
+              [
+                134,
+                "AUX",
+                "VERB"
+              ]
+            ]
+          },
+          "distilled_compatible": {
+            "sentences": 1000,
+            "correct": 16423,
+            "tokens": 20747,
+            "pos": 0.7915843254446426,
+            "nonpunct_tokens": 18521,
+            "nonpunct_correct": 14201,
+            "nonpunct_pos": 0.7667512553317856,
+            "largest_errors": [
+              [
+                1122,
+                "PROPN",
+                "X"
+              ],
+              [
+                523,
+                "PROPN",
+                "NOUN"
+              ],
+              [
+                441,
+                "PRON",
+                "DET"
+              ],
+              [
+                335,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                192,
+                "ADV",
+                "NOUN"
+              ],
+              [
+                189,
+                "ADP",
+                "CCONJ"
+              ],
+              [
+                159,
+                "NOUN",
+                "X"
+              ],
+              [
+                134,
+                "AUX",
+                "VERB"
+              ]
+            ]
+          }
+        },
+        "screened": {
+          "released": {
+            "sentences": 989,
+            "correct": 16221,
+            "tokens": 20485,
+            "pos": 0.7918476934342201,
+            "nonpunct_tokens": 18283,
+            "nonpunct_correct": 14023,
+            "nonpunct_pos": 0.7669966635672483,
+            "largest_errors": [
+              [
+                1120,
+                "PROPN",
+                "X"
+              ],
+              [
+                510,
+                "PROPN",
+                "NOUN"
+              ],
+              [
+                436,
+                "PRON",
+                "DET"
+              ],
+              [
+                329,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                190,
+                "ADV",
+                "NOUN"
+              ],
+              [
+                186,
+                "ADP",
+                "CCONJ"
+              ],
+              [
+                159,
+                "NOUN",
+                "X"
+              ],
+              [
+                133,
+                "AUX",
+                "VERB"
+              ]
+            ]
+          },
+          "distilled": {
+            "sentences": 989,
+            "correct": 16214,
+            "tokens": 20485,
+            "pos": 0.7915059799853551,
+            "nonpunct_tokens": 18283,
+            "nonpunct_correct": 14016,
+            "nonpunct_pos": 0.7666137942350818,
+            "largest_errors": [
+              [
+                1114,
+                "PROPN",
+                "X"
+              ],
+              [
+                510,
+                "PROPN",
+                "NOUN"
+              ],
+              [
+                436,
+                "PRON",
+                "DET"
+              ],
+              [
+                334,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                190,
+                "ADV",
+                "NOUN"
+              ],
+              [
+                187,
+                "ADP",
+                "CCONJ"
+              ],
+              [
+                157,
+                "NOUN",
+                "X"
+              ],
+              [
+                133,
+                "AUX",
+                "VERB"
+              ]
+            ]
+          },
+          "released_compatible": {
+            "sentences": 989,
+            "correct": 16221,
+            "tokens": 20485,
+            "pos": 0.7918476934342201,
+            "nonpunct_tokens": 18283,
+            "nonpunct_correct": 14023,
+            "nonpunct_pos": 0.7669966635672483,
+            "largest_errors": [
+              [
+                1118,
+                "PROPN",
+                "X"
+              ],
+              [
+                511,
+                "PROPN",
+                "NOUN"
+              ],
+              [
+                436,
+                "PRON",
+                "DET"
+              ],
+              [
+                328,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                190,
+                "ADV",
+                "NOUN"
+              ],
+              [
+                186,
+                "ADP",
+                "CCONJ"
+              ],
+              [
+                160,
+                "NOUN",
+                "X"
+              ],
+              [
+                133,
+                "AUX",
+                "VERB"
+              ]
+            ]
+          },
+          "distilled_compatible": {
+            "sentences": 989,
+            "correct": 16214,
+            "tokens": 20485,
+            "pos": 0.7915059799853551,
+            "nonpunct_tokens": 18283,
+            "nonpunct_correct": 14016,
+            "nonpunct_pos": 0.7666137942350818,
+            "largest_errors": [
+              [
+                1112,
+                "PROPN",
+                "X"
+              ],
+              [
+                511,
+                "PROPN",
+                "NOUN"
+              ],
+              [
+                436,
+                "PRON",
+                "DET"
+              ],
+              [
+                334,
+                "NOUN",
+                "ADJ"
+              ],
+              [
+                190,
+                "ADV",
+                "NOUN"
+              ],
+              [
+                187,
+                "ADP",
+                "CCONJ"
+              ],
+              [
+                157,
+                "NOUN",
+                "X"
+              ],
+              [
+                133,
+                "AUX",
+                "VERB"
+              ]
+            ]
+          }
+        }
+      },
+      "raw": {
+        "raw": {
+          "coverage": {
+            "counts": {
+              "gold": 20747,
+              "emitted": 19299,
+              "reachable_by_rule_but_absent": 1382,
+              "cannot_fit_one_native_surface": 15,
+              "requires_new_literal_rule": 51,
+              "maximum_individually_reachable": 20681
+            },
+            "unreachable_shapes": {
+              "prefix": 16,
+              "suffix": 21,
+              "inside": 14
+            }
+          },
+          "extended_coverage": {
+            "counts": {
+              "gold": 20747,
+              "emitted": 19299,
+              "reachable_by_rule_but_absent": 1394,
+              "cannot_fit_one_native_surface": 15,
+              "requires_new_literal_rule": 39,
+              "maximum_individually_reachable": 20693
+            },
+            "unreachable_shapes": {
+              "prefix": 10,
+              "suffix": 18,
+              "inside": 11
+            }
+          },
+          "additional_reachable": 12,
+          "scores": {
+            "released": {
+              "surface": {
+                "gold": 20747,
+                "predicted": 18222,
+                "correct": 12125,
+                "boundaries": 15763,
+                "ignored": 0,
+                "boundary_f1": 0.8090020272524314,
+                "joint_f1": 0.6222895121763453
+              },
+              "piece": {
+                "gold": 20747,
+                "predicted": 20210,
+                "correct": 15209,
+                "boundaries": 19125,
+                "ignored": 0,
+                "boundary_f1": 0.9339062919647435,
+                "joint_f1": 0.7426813487315965
+              }
+            },
+            "distilled": {
+              "surface": {
+                "gold": 20747,
+                "predicted": 18222,
+                "correct": 12126,
+                "boundaries": 15763,
+                "ignored": 0,
+                "boundary_f1": 0.8090020272524314,
+                "joint_f1": 0.6223408350227103
+              },
+              "piece": {
+                "gold": 20747,
+                "predicted": 20323,
+                "correct": 15365,
+                "boundaries": 19299,
+                "ignored": 0,
+                "boundary_f1": 0.9398100803506209,
+                "joint_f1": 0.7482347212076942
+              }
+            },
+            "released_compatible": {
+              "surface": {
+                "gold": 20747,
+                "predicted": 18222,
+                "correct": 12125,
+                "boundaries": 15763,
+                "ignored": 0,
+                "boundary_f1": 0.8090020272524314,
+                "joint_f1": 0.6222895121763453
+              },
+              "piece": {
+                "gold": 20747,
+                "predicted": 20213,
+                "correct": 15211,
+                "boundaries": 19128,
+                "ignored": 0,
+                "boundary_f1": 0.933984375,
+                "joint_f1": 0.742724609375
+              }
+            },
+            "distilled_compatible": {
+              "surface": {
+                "gold": 20747,
+                "predicted": 18222,
+                "correct": 12126,
+                "boundaries": 15763,
+                "ignored": 0,
+                "boundary_f1": 0.8090020272524314,
+                "joint_f1": 0.6223408350227103
+              },
+              "piece": {
+                "gold": 20747,
+                "predicted": 20327,
+                "correct": 15367,
+                "boundaries": 19301,
+                "ignored": 0,
+                "boundary_f1": 0.9398159419584166,
+                "joint_f1": 0.7482592394215318
+              }
+            },
+            "routed": {
+              "surface": {
+                "gold": 20747,
+                "predicted": 18222,
+                "correct": 12125,
+                "boundaries": 15763,
+                "ignored": 0,
+                "boundary_f1": 0.8090020272524314,
+                "joint_f1": 0.6222895121763453
+              },
+              "piece": {
+                "gold": 20747,
+                "predicted": 20323,
+                "correct": 15356,
+                "boundaries": 19299,
+                "ignored": 0,
+                "boundary_f1": 0.9398100803506209,
+                "joint_f1": 0.7477964450937424
+              }
+            }
+          }
+        },
+        "raw_screened": {
+          "coverage": {
+            "counts": {
+              "gold": 20485,
+              "emitted": 19047,
+              "reachable_by_rule_but_absent": 1373,
+              "cannot_fit_one_native_surface": 14,
+              "requires_new_literal_rule": 51,
+              "maximum_individually_reachable": 20420
+            },
+            "unreachable_shapes": {
+              "prefix": 16,
+              "suffix": 21,
+              "inside": 14
+            }
+          },
+          "extended_coverage": {
+            "counts": {
+              "gold": 20485,
+              "emitted": 19047,
+              "reachable_by_rule_but_absent": 1385,
+              "cannot_fit_one_native_surface": 14,
+              "requires_new_literal_rule": 39,
+              "maximum_individually_reachable": 20432
+            },
+            "unreachable_shapes": {
+              "prefix": 10,
+              "suffix": 18,
+              "inside": 11
+            }
+          },
+          "additional_reachable": 12,
+          "scores": {
+            "released": {
+              "surface": {
+                "gold": 20485,
+                "predicted": 17976,
+                "correct": 11948,
+                "boundaries": 15538,
+                "ignored": 0,
+                "boundary_f1": 0.8079873118223655,
+                "joint_f1": 0.6213046982657757
+              },
+              "piece": {
+                "gold": 20485,
+                "predicted": 19944,
+                "correct": 15008,
+                "boundaries": 18872,
+                "ignored": 0,
+                "boundary_f1": 0.9335872764599669,
+                "joint_f1": 0.7424373593212793
+              }
+            },
+            "distilled": {
+              "surface": {
+                "gold": 20485,
+                "predicted": 17976,
+                "correct": 11949,
+                "boundaries": 15538,
+                "ignored": 0,
+                "boundary_f1": 0.8079873118223655,
+                "joint_f1": 0.6213566989937859
+              },
+              "piece": {
+                "gold": 20485,
+                "predicted": 20056,
+                "correct": 15164,
+                "boundaries": 19047,
+                "ignored": 0,
+                "boundary_f1": 0.9396413507313583,
+                "joint_f1": 0.7480821884018648
+              }
+            },
+            "released_compatible": {
+              "surface": {
+                "gold": 20485,
+                "predicted": 17976,
+                "correct": 11948,
+                "boundaries": 15538,
+                "ignored": 0,
+                "boundary_f1": 0.8079873118223655,
+                "joint_f1": 0.6213046982657757
+              },
+              "piece": {
+                "gold": 20485,
+                "predicted": 19947,
+                "correct": 15010,
+                "boundaries": 18875,
+                "ignored": 0,
+                "boundary_f1": 0.9336664028492283,
+                "joint_f1": 0.7424812030075187
+              }
+            },
+            "distilled_compatible": {
+              "surface": {
+                "gold": 20485,
+                "predicted": 17976,
+                "correct": 11949,
+                "boundaries": 15538,
+                "ignored": 0,
+                "boundary_f1": 0.8079873118223655,
+                "joint_f1": 0.6213566989937859
+              },
+              "piece": {
+                "gold": 20485,
+                "predicted": 20060,
+                "correct": 15166,
+                "boundaries": 19049,
+                "ignored": 0,
+                "boundary_f1": 0.9396473054630657,
+                "joint_f1": 0.7481070415587618
+              }
+            },
+            "routed": {
+              "surface": {
+                "gold": 20485,
+                "predicted": 17976,
+                "correct": 11948,
+                "boundaries": 15538,
+                "ignored": 0,
+                "boundary_f1": 0.8079873118223655,
+                "joint_f1": 0.6213046982657757
+              },
+              "piece": {
+                "gold": 20485,
+                "predicted": 20056,
+                "correct": 15155,
+                "boundaries": 19047,
+                "ignored": 0,
+                "boundary_f1": 0.9396413507313583,
+                "joint_f1": 0.7476381934338078
+              }
+            }
+          }
+        },
+        "news_screened": {
+          "coverage": {
+            "counts": {
+              "gold": 9844,
+              "emitted": 9062,
+              "reachable_by_rule_but_absent": 728,
+              "cannot_fit_one_native_surface": 11,
+              "requires_new_literal_rule": 43,
+              "maximum_individually_reachable": 9790
+            },
+            "unreachable_shapes": {
+              "prefix": 15,
+              "suffix": 18,
+              "inside": 10
+            }
+          },
+          "extended_coverage": {
+            "counts": {
+              "gold": 9844,
+              "emitted": 9062,
+              "reachable_by_rule_but_absent": 738,
+              "cannot_fit_one_native_surface": 11,
+              "requires_new_literal_rule": 33,
+              "maximum_individually_reachable": 9800
+            },
+            "unreachable_shapes": {
+              "prefix": 9,
+              "suffix": 15,
+              "inside": 9
+            }
+          },
+          "additional_reachable": 10,
+          "scores": {
+            "released": {
+              "surface": {
+                "gold": 9844,
+                "predicted": 8591,
+                "correct": 5743,
+                "boundaries": 7357,
+                "ignored": 0,
+                "boundary_f1": 0.79815568212639,
+                "joint_f1": 0.6230539734201248
+              },
+              "piece": {
+                "gold": 9844,
+                "predicted": 9541,
+                "correct": 7208,
+                "boundaries": 8967,
+                "ignored": 0,
+                "boundary_f1": 0.9251483105493938,
+                "joint_f1": 0.7436677843693578
+              }
+            },
+            "distilled": {
+              "surface": {
+                "gold": 9844,
+                "predicted": 8591,
+                "correct": 5747,
+                "boundaries": 7357,
+                "ignored": 0,
+                "boundary_f1": 0.79815568212639,
+                "joint_f1": 0.6234879305668565
+              },
+              "piece": {
+                "gold": 9844,
+                "predicted": 9594,
+                "correct": 7291,
+                "boundaries": 9062,
+                "ignored": 0,
+                "boundary_f1": 0.9324004527214734,
+                "joint_f1": 0.7501800596769215
+              }
+            },
+            "released_compatible": {
+              "surface": {
+                "gold": 9844,
+                "predicted": 8591,
+                "correct": 5743,
+                "boundaries": 7357,
+                "ignored": 0,
+                "boundary_f1": 0.79815568212639,
+                "joint_f1": 0.6230539734201248
+              },
+              "piece": {
+                "gold": 9844,
+                "predicted": 9542,
+                "correct": 7209,
+                "boundaries": 8969,
+                "ignored": 0,
+                "boundary_f1": 0.9253069225214072,
+                "joint_f1": 0.7437325905292479
+              }
+            },
+            "distilled_compatible": {
+              "surface": {
+                "gold": 9844,
+                "predicted": 8591,
+                "correct": 5747,
+                "boundaries": 7357,
+                "ignored": 0,
+                "boundary_f1": 0.79815568212639,
+                "joint_f1": 0.6234879305668565
+              },
+              "piece": {
+                "gold": 9844,
+                "predicted": 9595,
+                "correct": 7292,
+                "boundaries": 9064,
+                "ignored": 0,
+                "boundary_f1": 0.9325582591697104,
+                "joint_f1": 0.750244354133443
+              }
+            },
+            "routed": {
+              "surface": {
+                "gold": 9844,
+                "predicted": 8591,
+                "correct": 5743,
+                "boundaries": 7357,
+                "ignored": 0,
+                "boundary_f1": 0.79815568212639,
+                "joint_f1": 0.6230539734201248
+              },
+              "piece": {
+                "gold": 9844,
+                "predicted": 9594,
+                "correct": 7282,
+                "boundaries": 9062,
+                "ignored": 0,
+                "boundary_f1": 0.9324004527214734,
+                "joint_f1": 0.7492540384813252
+              }
+            }
+          }
+        },
+        "wiki_screened": {
+          "coverage": {
+            "counts": {
+              "gold": 10641,
+              "emitted": 9985,
+              "reachable_by_rule_but_absent": 645,
+              "requires_new_literal_rule": 8,
+              "cannot_fit_one_native_surface": 3,
+              "maximum_individually_reachable": 10630
+            },
+            "unreachable_shapes": {
+              "inside": 4,
+              "suffix": 3,
+              "prefix": 1
+            }
+          },
+          "extended_coverage": {
+            "counts": {
+              "gold": 10641,
+              "emitted": 9985,
+              "reachable_by_rule_but_absent": 647,
+              "requires_new_literal_rule": 6,
+              "cannot_fit_one_native_surface": 3,
+              "maximum_individually_reachable": 10632
+            },
+            "unreachable_shapes": {
+              "inside": 2,
+              "suffix": 3,
+              "prefix": 1
+            }
+          },
+          "additional_reachable": 2,
+          "scores": {
+            "released": {
+              "surface": {
+                "gold": 10641,
+                "predicted": 9385,
+                "correct": 6205,
+                "boundaries": 8181,
+                "ignored": 0,
+                "boundary_f1": 0.8170378507939678,
+                "joint_f1": 0.6196943972835314
+              },
+              "piece": {
+                "gold": 10641,
+                "predicted": 10403,
+                "correct": 7800,
+                "boundaries": 9905,
+                "ignored": 0,
+                "boundary_f1": 0.9413609579927771,
+                "joint_f1": 0.7413039346131914
+              }
+            },
+            "distilled": {
+              "surface": {
+                "gold": 10641,
+                "predicted": 9385,
+                "correct": 6202,
+                "boundaries": 8181,
+                "ignored": 0,
+                "boundary_f1": 0.8170378507939678,
+                "joint_f1": 0.6193947867771896
+              },
+              "piece": {
+                "gold": 10641,
+                "predicted": 10462,
+                "correct": 7873,
+                "boundaries": 9985,
+                "ignored": 0,
+                "boundary_f1": 0.9463109510496138,
+                "joint_f1": 0.7461498365161352
+              }
+            },
+            "released_compatible": {
+              "surface": {
+                "gold": 10641,
+                "predicted": 9385,
+                "correct": 6205,
+                "boundaries": 8181,
+                "ignored": 0,
+                "boundary_f1": 0.8170378507939678,
+                "joint_f1": 0.6196943972835314
+              },
+              "piece": {
+                "gold": 10641,
+                "predicted": 10405,
+                "correct": 7801,
+                "boundaries": 9906,
+                "ignored": 0,
+                "boundary_f1": 0.941366530457094,
+                "joint_f1": 0.7413285184833223
+              }
+            },
+            "distilled_compatible": {
+              "surface": {
+                "gold": 10641,
+                "predicted": 9385,
+                "correct": 6202,
+                "boundaries": 8181,
+                "ignored": 0,
+                "boundary_f1": 0.8170378507939678,
+                "joint_f1": 0.6193947867771896
+              },
+              "piece": {
+                "gold": 10641,
+                "predicted": 10465,
+                "correct": 7874,
+                "boundaries": 9985,
+                "ignored": 0,
+                "boundary_f1": 0.9461764427177106,
+                "joint_f1": 0.7461385388041315
+              }
+            },
+            "routed": {
+              "surface": {
+                "gold": 10641,
+                "predicted": 9385,
+                "correct": 6205,
+                "boundaries": 8181,
+                "ignored": 0,
+                "boundary_f1": 0.8170378507939678,
+                "joint_f1": 0.6196943972835314
+              },
+              "piece": {
+                "gold": 10641,
+                "predicted": 10462,
+                "correct": 7873,
+                "boundaries": 9985,
+                "ignored": 0,
+                "boundary_f1": 0.9463109510496138,
+                "joint_f1": 0.7461498365161352
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
