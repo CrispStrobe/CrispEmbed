@@ -172,3 +172,15 @@ Quant sweep summary:
   decode 0.02 ms (0.92 s wall including model load).
 - UVDoc grid on the 800x1113 fixture: 6.4 s wall including load; bent-page
   `--flatten` 14.1 s wall (grid + mesh bicubic in scalar C++).
+
+## Hosted gate coverage
+
+- The hosted OCR consumer smoke (regression.yml dispatch run 53275545112,
+  full-cpu, step `OCR registry auto-download consumer smoke`, 2 tests OK in
+  19.1 s) downloads and runs all four helper aliases through the CLI:
+  `heocr-flatten-uvdoc` and `uvdoc` (`--flatten-page`, PNG output checked)
+  and `heocr-table-det` / `heocr-table-det-q8_0` (`--table-detect --json`).
+  `--flatten-page` / `--table-detect` resolve registry aliases with the same
+  pinned URL + SHA-256 verification as `-m` (PR #484).
+- The WASM node smoke (run 53274192655) covers Waraqa and HeOCR line readers,
+  not these page helpers; a browser/WASM helper demo remains open.

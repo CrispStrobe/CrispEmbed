@@ -697,12 +697,15 @@ Observations and limits:
 
 ## Open gates
 
-- No WASM/browser build yet. The F16/Q6_K/Q8_0 GGUFs are published with pinned
-  digests (plus `q4_k` at the later revision `396c5268` above). Hosted OCR
-  consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers `waraqa-v1-q4_k`,
-  `waraqa-v1-q6_k` and `waraqa-v1-q8_0`; the default `waraqa-v1` F16 alias was
-  verified by the earlier local online smoke and Hub readback but is not yet in
-  the hosted consumer step.
+- WASM decode is now verified headlessly: Build WASM run 53274192655 (step
+  `Node line-model decode smoke (Waraqa + HeOCR v1.4)`) loads Waraqa v1 Q8_0
+  through `wasm_ocr_init` and decodes `tests/data/waraqa_arabic_line_crop.png`
+  as `أبجدية عربية` (no browser UI demo test yet). Hosted OCR consumer smoke
+  (regression.yml dispatch run 53275545112 full-cpu, step `OCR registry
+  auto-download consumer smoke`, 2 tests OK in 19.1 s) covers `waraqa-v1` (F16
+  default), `waraqa-v1-f16`, `waraqa-v1-q4_k`, `waraqa-v1-q6_k` and
+  `waraqa-v1-q8_0`. The F16/Q6_K/Q8_0 GGUFs are published with pinned digests
+  (plus `q4_k` at the later revision `396c5268` above).
 - The 185-line real-scan panel above measures Waraqa F16/`q6_k`/`q8_0` against
   Tesseract-LSTM `ara` and Qari-OCR 0.2.2.1 / v0.3 VL-2B; it is small. The
   4-bit gate measured `q4_k`/`q4_0`/`iq4_nl` on those lines (see above; `q4_k`
