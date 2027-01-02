@@ -33,7 +33,7 @@ class Context {
 public:
     explicit Context(const std::string & path, const std::string & language = "ar");
     std::vector<PosSpan> component_spans(const Doc & doc, Sentence sentence) const;
-    std::vector<PosTrace> component_trace(const Doc & doc, Sentence sentence) const;
+    std::vector<PosTrace> component_trace(const Doc & doc, Sentence sentence, bool compatible_only = false) const;
     PosActivations pos_activations(const Doc & doc, Sentence sentence) const;
     Scores predict(const Doc & doc, Sentence sentence, int threads) const;
     void decode(Doc & doc, Sentence sentence, const Scores & scores, bool entities) const;

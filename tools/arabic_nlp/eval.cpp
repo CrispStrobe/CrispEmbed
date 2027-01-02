@@ -18,8 +18,8 @@ void print_trace(const std::vector<PosTrace> & trace) {
     }
 }
 
-void print_trace(const Context & model, const Doc & doc, Sentence s) {
-    print_trace(model.component_trace(doc, s));
+void print_trace(const Context & model, const Doc & doc, Sentence s, bool compatible_only) {
+    print_trace(model.component_trace(doc, s, compatible_only));
 }
 
 void print_paired(const PairedPosContext & pair, const Doc & doc, const std::vector<Sentence> & sentences) {
@@ -63,8 +63,11 @@ int main(int argc, char ** argv) {
     const bool sentence_logits = argc == 4 && std::string(argv[3]) == "--sentence-logits";
     const bool span_logits = sentence_logits || (argc == 4 && std::string(argv[3]) == "--span-logits");
     const bool components = argc == 4 && std::string(argv[3]) == "--component-spans";
-    const bool trace = argc == 4 && std::string(argv[3]) == "--component-trace";
-    const bool supplied_trace = argc == 4 && std::string(argv[3]) == "--supplied-component-trace";
+    const bool compatible_raw = argc == 4 && std::string(argv[3]) == "--compatible-component-trace";
+    const bool compatible_supplied = argc == 4 && std::string(argv[3]) == "--compatible-supplied-component-trace";
+    const bool trace = compatible_raw || (argc == 4 && std::string(argv[3]) == "--component-trace");
+    const bool supplied_trace =
+        compatible_supplied || (argc == 4 && std::string(argv[3]) == "--supplied-component-trace");
     const bool activations = argc == 4 && std::string(argv[3]) == "--pos-activations";
     const bool audit = argc == 4 && std::string(argv[3]) == "--audit";
     const bool names = argc == 4 && std::string(argv[3]) == "--name-evidence";
@@ -76,7 +79,7 @@ int main(int argc, char ** argv) {
         !span_names && !activations && !paired_raw && !paired_supplied && argc != 2 && argc != 3)
         return 2;
     const std::string language = argc >= 3 ? argv[2] : "ar";
-    if ((paired_raw || paired_supplied) && language != "ar") return 2;
+    if ((paired_raw || paired_supplied || compatible_raw || compatible_supplied) && language != "ar") return 2;
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
     size_t number = 0;
@@ -96,7 +99,7 @@ int main(int argc, char ** argv) {
                 Doc raw = tokenize(line, language);
                 for (auto s : raw.sentences) {
                     if (trace)
-                        print_trace(model, raw, s);
+                        print_trace(model, raw, s, compatible_raw);
                     else
                         for (const auto & t : model.component_spans(raw, s))
                             std::cout << t.start << ':' << t.end << ':' << t.pos << ' ';
@@ -153,7 +156,7 @@ int main(int argc, char ** argv) {
                 continue;
             }
             if (supplied_trace) {
-                print_trace(model, doc, sentence);
+                print_trace(model, doc, sentence, compatible_supplied);
                 std::cout << '\n';
                 continue;
             }

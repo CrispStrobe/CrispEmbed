@@ -1,0 +1,143 @@
+{
+  "pins": {
+    "models": {
+      "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+      "distilled": "7dde0bd35d73c20e45bdbff25095e7016f93bb9a43d4e003662c2a6b38c2ee98"
+    },
+    "native": "ca6f7614841971aad1c6a054c2412fe4318a2e97e288782705d6805614eb6fb5",
+    "replay": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "scorer": "33ad0739fe8490ea40d1e8ddc4454d611175e001f764ae36f24284ebd234c695",
+    "coverage_scorer": "0f073b0ff23995bbbd1ff2d0b05df03ce500d8ec9c435a8a69f1a5af56c2582b",
+    "previous_scores": "e3b3a9ad1af524724bb10f4842700076541c3db24bad996dae3ba3a0de5c1f33",
+    "previous_fit": "c8b5a1a5b373eaa329fa10e7f1448b54c6ae42e290d7662e95bfc551d404c5b0",
+    "router": "fbde69ad990b407c8eef92e3f353018726a64d73b02848da68bab9e0baf53bcf"
+  },
+  "deltas": {
+    "released_compatible": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "distilled_compatible": [
+      [
+        8,
+        10
+      ],
+      [
+        21,
+        25
+      ],
+      [
+        14,
+        72
+      ]
+    ]
+  },
+  "calibration": {
+    "hindawi-hallberg-38039429": {
+      "scores": {
+        "released": {
+          "pos_gold": 8980,
+          "pos_correct": 8150,
+          "boundary_gold": 8695,
+          "boundary_correct": 8448
+        },
+        "distilled": {
+          "pos_gold": 8980,
+          "pos_correct": 8157,
+          "boundary_gold": 8695,
+          "boundary_correct": 8456
+        },
+        "released_compatible": {
+          "pos_gold": 8980,
+          "pos_correct": 8150,
+          "boundary_gold": 8695,
+          "boundary_correct": 8447
+        },
+        "distilled_compatible": {
+          "pos_gold": 8980,
+          "pos_correct": 8158,
+          "boundary_gold": 8695,
+          "boundary_correct": 8458
+        }
+      },
+      "overlap": {
+        "excluded": 1,
+        "sentence": 0,
+        "phrase": 1
+      }
+    },
+    "hindawi-hallberg-97086179": {
+      "scores": {
+        "released": {
+          "pos_gold": 8965,
+          "pos_correct": 7789,
+          "boundary_gold": 8400,
+          "boundary_correct": 8080
+        },
+        "distilled": {
+          "pos_gold": 8965,
+          "pos_correct": 7811,
+          "boundary_gold": 8400,
+          "boundary_correct": 8104
+        },
+        "released_compatible": {
+          "pos_gold": 8965,
+          "pos_correct": 7790,
+          "boundary_gold": 8400,
+          "boundary_correct": 8081
+        },
+        "distilled_compatible": {
+          "pos_gold": 8965,
+          "pos_correct": 7810,
+          "boundary_gold": 8400,
+          "boundary_correct": 8105
+        }
+      },
+      "overlap": {
+        "excluded": 1,
+        "sentence": 0,
+        "phrase": 1
+      }
+    },
+    "modern-replay": {
+      "scores": {
+        "released": {
+          "pos_gold": 8997,
+          "pos_correct": 8661,
+          "boundary_gold": 8660,
+          "boundary_correct": 8426
+        },
+        "distilled": {
+          "pos_gold": 8997,
+          "pos_correct": 8675,
+          "boundary_gold": 8660,
+          "boundary_correct": 8498
+        },
+        "released_compatible": {
+          "pos_gold": 8997,
+          "pos_correct": 8661,
+          "boundary_gold": 8660,
+          "boundary_correct": 8426
+        },
+        "distilled_compatible": {
+          "pos_gold": 8997,
+          "pos_correct": 8675,
+          "boundary_gold": 8660,
+          "boundary_correct": 8498
+        }
+      },
+      "overlap": {}
+    }
+  },
+  "selected": "distilled_compatible"
+}
