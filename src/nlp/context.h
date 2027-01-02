@@ -26,6 +26,7 @@ struct Scores {
     std::vector<std::vector<std::string>> segment_pos;
 };
 class Context {
+    friend class PairedPosContext;
     struct State;
     std::shared_ptr<State> state;
 
@@ -38,5 +39,19 @@ public:
     void decode(Doc & doc, Sentence sentence, const Scores & scores, bool entities) const;
     // Keep the original decisions available for paired decoder evaluation.
     void decode(Doc & doc, Sentence sentence, const Scores & scores, bool entities, bool legacy) const;
+};
+struct PairedPosTrace {
+    std::vector<PosTrace> primary, alternate;
+    size_t passes;
+};
+
+// Standalone evaluator diagnostic for two taggers that differ only at the splitter.
+class PairedPosContext {
+    Context primary, alternate;
+    bool reuse;
+
+public:
+    PairedPosContext(Context primary, Context alternate, bool reuse);
+    PairedPosTrace trace(const Doc & doc, Sentence sentence) const;
 };
 } // namespace crisparabic

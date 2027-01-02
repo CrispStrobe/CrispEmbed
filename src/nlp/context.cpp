@@ -172,6 +172,35 @@ PosActivations Context::pos_activations(const Doc & doc, Sentence s) const {
     state->pos->run(doc, s, scratch, nullptr, nullptr, &result);
     return result;
 }
+PairedPosContext::PairedPosContext(Context base, Context second, bool reuse)
+    : primary(std::move(base)), alternate(std::move(second)), reuse(reuse) {
+    if (!primary.state->pos || !alternate.state->pos || !primary.state->pos->same_pos_parameters(*alternate.state->pos))
+        throw std::invalid_argument("paired POS requires identical tagger tensors and metadata");
+}
+
+PairedPosTrace PairedPosContext::trace(const Doc & doc, Sentence s) const {
+    if (s.begin >= s.end || s.end > doc.tokens.size() || s.end - s.begin > 512)
+        throw std::length_error("expected 1..512 tokens per sentence");
+    const auto & base = *primary.state->pos;
+    const auto & second = *alternate.state->pos;
+    auto first = base.prepare(doc, s);
+    auto next = second.prepare(doc, s);
+    ggml_cpu_init();
+    Scores scratch;
+    PairedPosTrace result;
+    if (reuse && first == next) {
+        base.run_expanded(doc, s, std::move(first), scratch, nullptr, &result.primary, nullptr);
+        result.alternate = result.primary;
+        result.passes = 1;
+    } else {
+        crispnlp::Tagger::Embeddings embeddings;
+        auto * shared = reuse ? &embeddings : nullptr;
+        base.run_expanded(doc, s, std::move(first), scratch, nullptr, &result.primary, nullptr, shared);
+        second.run_expanded(doc, s, std::move(next), scratch, nullptr, &result.alternate, nullptr, shared);
+        result.passes = 2;
+    }
+    return result;
+}
 Scores Context::predict(const Doc & doc, Sentence s, int threads) const {
     if (s.begin >= s.end || s.end > doc.tokens.size() || s.end - s.begin > 512)
         throw std::length_error("expected 1..512 tokens per sentence");

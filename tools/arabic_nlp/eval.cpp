@@ -3,18 +3,37 @@
 #include "nlp/arborescence.h"
 #include <iomanip>
 #include <iostream>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
 
 using namespace crisparabic;
 
-void print_trace(const Context & model, const Doc & doc, Sentence s) {
-    for (const auto & row : model.component_trace(doc, s)) {
+void print_trace(const std::vector<PosTrace> & trace) {
+    for (const auto & row : trace) {
         std::cout << row.surface.start << ':' << row.surface.end << ':' << row.surface.pos << ':' << row.literal << ':'
                   << row.representative << ':' << row.forms.size() << ' ';
         for (size_t k = 0; k < row.forms.size(); ++k)
             std::cout << std::quoted(row.forms[k]) << ' ' << row.tags[k] << ' ';
     }
+}
+
+void print_trace(const Context & model, const Doc & doc, Sentence s) {
+    print_trace(model.component_trace(doc, s));
+}
+
+void print_paired(const PairedPosContext & pair, const Doc & doc, const std::vector<Sentence> & sentences) {
+    std::vector<PairedPosTrace> traces;
+    size_t passes = 0;
+    for (auto sentence : sentences) {
+        traces.push_back(pair.trace(doc, sentence));
+        passes += traces.back().passes;
+    }
+    std::cout << sentences.size() << ':' << passes << '\t';
+    for (const auto & row : traces) print_trace(row.primary);
+    std::cout << '\t';
+    for (const auto & row : traces) print_trace(row.alternate);
+    std::cout << '\n';
 }
 
 void print_name_evidence(const Scores & scores, const Doc & doc, Sentence s) {
@@ -50,18 +69,29 @@ int main(int argc, char ** argv) {
     const bool audit = argc == 4 && std::string(argv[3]) == "--audit";
     const bool names = argc == 4 && std::string(argv[3]) == "--name-evidence";
     const bool span_names = argc == 4 && std::string(argv[3]) == "--span-name-evidence";
+    const bool paired_args = argc == 5 || (argc == 6 && std::string(argv[5]) == "--force-two-passes");
+    const bool paired_raw = paired_args && std::string(argv[3]) == "--paired-component-trace";
+    const bool paired_supplied = paired_args && std::string(argv[3]) == "--paired-supplied-component-trace";
     if (!logits && !spans && !span_logits && !components && !trace && !supplied_trace && !audit && !names &&
-        !span_names && !activations && argc != 2 && argc != 3)
+        !span_names && !activations && !paired_raw && !paired_supplied && argc != 2 && argc != 3)
         return 2;
     const std::string language = argc >= 3 ? argv[2] : "ar";
+    if ((paired_raw || paired_supplied) && language != "ar") return 2;
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
     size_t number = 0;
     try {
         Context model(argv[1], language);
+        std::optional<PairedPosContext> pair;
+        if (paired_raw || paired_supplied) pair.emplace(model, Context(argv[4], language), argc == 5);
         std::string line;
         while (std::getline(std::cin, line)) {
             ++number;
+            if (paired_raw) {
+                auto raw = tokenize(line, language);
+                print_paired(*pair, raw, raw.sentences);
+                continue;
+            }
             if (components || trace) {
                 Doc raw = tokenize(line, language);
                 for (auto s : raw.sentences) {
@@ -118,6 +148,10 @@ int main(int argc, char ** argv) {
                 t.end = offset = t.start + word.size();
             }
             Sentence sentence{ 0, doc.tokens.size() };
+            if (paired_supplied) {
+                print_paired(*pair, doc, { sentence });
+                continue;
+            }
             if (supplied_trace) {
                 print_trace(model, doc, sentence);
                 std::cout << '\n';

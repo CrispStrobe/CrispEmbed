@@ -1,0 +1,308 @@
+{
+  "pins": {
+    "models": {
+      "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+      "distilled": "7dde0bd35d73c20e45bdbff25095e7016f93bb9a43d4e003662c2a6b38c2ee98"
+    },
+    "native": "082e738826832ad7d96edf87ed0d1212586e5156cf7cf52d4f4b96967ea7d420",
+    "replay": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "scorer": "33ad0739fe8490ea40d1e8ddc4454d611175e001f764ae36f24284ebd234c695"
+  },
+  "parity": {
+    "hindawi-hallberg-38039429": {
+      "lines": 20,
+      "sentences": 20,
+      "contextual_passes": 22,
+      "reused": 18,
+      "exhaustive_passes": 40
+    },
+    "hindawi-hallberg-97086179": {
+      "lines": 20,
+      "sentences": 20,
+      "contextual_passes": 21,
+      "reused": 19,
+      "exhaustive_passes": 40
+    },
+    "modern-replay": {
+      "lines": 20,
+      "sentences": 20,
+      "contextual_passes": 26,
+      "reused": 14,
+      "exhaustive_passes": 40
+    }
+  },
+  "trials": [
+    {
+      "mode": "any",
+      "category": "all"
+    },
+    {
+      "mode": "any",
+      "category": "content"
+    },
+    {
+      "mode": "any",
+      "category": "function"
+    },
+    {
+      "mode": "same",
+      "category": "all"
+    },
+    {
+      "mode": "same",
+      "category": "content"
+    },
+    {
+      "mode": "same",
+      "category": "function"
+    },
+    {
+      "mode": "add",
+      "category": "all"
+    },
+    {
+      "mode": "add",
+      "category": "content"
+    },
+    {
+      "mode": "add",
+      "category": "function"
+    },
+    {
+      "mode": "remove",
+      "category": "all"
+    },
+    {
+      "mode": "remove",
+      "category": "content"
+    },
+    {
+      "mode": "remove",
+      "category": "function"
+    },
+    {
+      "mode": "different",
+      "category": "all"
+    },
+    {
+      "mode": "different",
+      "category": "content"
+    },
+    {
+      "mode": "different",
+      "category": "function"
+    }
+  ],
+  "calibration": {
+    "hindawi-hallberg-38039429": {
+      "released": 8150,
+      "scores": [
+        {
+          "correct": 8160,
+          "delta": 10
+        },
+        {
+          "correct": 8154,
+          "delta": 4
+        },
+        {
+          "correct": 8156,
+          "delta": 6
+        },
+        {
+          "correct": 8164,
+          "delta": 14
+        },
+        {
+          "correct": 8154,
+          "delta": 4
+        },
+        {
+          "correct": 8160,
+          "delta": 10
+        },
+        {
+          "correct": 8148,
+          "delta": -2
+        },
+        {
+          "correct": 8149,
+          "delta": -1
+        },
+        {
+          "correct": 8149,
+          "delta": -1
+        },
+        {
+          "correct": 8148,
+          "delta": -2
+        },
+        {
+          "correct": 8151,
+          "delta": 1
+        },
+        {
+          "correct": 8147,
+          "delta": -3
+        },
+        {
+          "correct": 8146,
+          "delta": -4
+        },
+        {
+          "correct": 8150,
+          "delta": 0
+        },
+        {
+          "correct": 8146,
+          "delta": -4
+        }
+      ],
+      "overlap": {
+        "excluded": 1,
+        "sentence": 0,
+        "phrase": 1
+      }
+    },
+    "hindawi-hallberg-97086179": {
+      "released": 7789,
+      "scores": [
+        {
+          "correct": 7797,
+          "delta": 8
+        },
+        {
+          "correct": 7794,
+          "delta": 5
+        },
+        {
+          "correct": 7792,
+          "delta": 3
+        },
+        {
+          "correct": 7795,
+          "delta": 6
+        },
+        {
+          "correct": 7790,
+          "delta": 1
+        },
+        {
+          "correct": 7794,
+          "delta": 5
+        },
+        {
+          "correct": 7793,
+          "delta": 4
+        },
+        {
+          "correct": 7795,
+          "delta": 6
+        },
+        {
+          "correct": 7787,
+          "delta": -2
+        },
+        {
+          "correct": 7786,
+          "delta": -3
+        },
+        {
+          "correct": 7786,
+          "delta": -3
+        },
+        {
+          "correct": 7789,
+          "delta": 0
+        },
+        {
+          "correct": 7791,
+          "delta": 2
+        },
+        {
+          "correct": 7793,
+          "delta": 4
+        },
+        {
+          "correct": 7787,
+          "delta": -2
+        }
+      ],
+      "overlap": {
+        "excluded": 1,
+        "sentence": 0,
+        "phrase": 1
+      }
+    },
+    "modern-replay": {
+      "released": 8661,
+      "scores": [
+        {
+          "correct": 8668,
+          "delta": 7
+        },
+        {
+          "correct": 8663,
+          "delta": 2
+        },
+        {
+          "correct": 8666,
+          "delta": 5
+        },
+        {
+          "correct": 8666,
+          "delta": 5
+        },
+        {
+          "correct": 8662,
+          "delta": 1
+        },
+        {
+          "correct": 8665,
+          "delta": 4
+        },
+        {
+          "correct": 8663,
+          "delta": 2
+        },
+        {
+          "correct": 8662,
+          "delta": 1
+        },
+        {
+          "correct": 8662,
+          "delta": 1
+        },
+        {
+          "correct": 8661,
+          "delta": 0
+        },
+        {
+          "correct": 8661,
+          "delta": 0
+        },
+        {
+          "correct": 8661,
+          "delta": 0
+        },
+        {
+          "correct": 8663,
+          "delta": 2
+        },
+        {
+          "correct": 8662,
+          "delta": 1
+        },
+        {
+          "correct": 8662,
+          "delta": 1
+        }
+      ],
+      "overlap": {}
+    }
+  },
+  "gate": {
+    "mode": "any",
+    "category": "all"
+  }
+}

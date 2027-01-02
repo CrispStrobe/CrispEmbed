@@ -1,3 +1,15 @@
+## Paired Arabic POS and clitic traces — 2 January 2027
+
+The native evaluator now compares compatible released and distilled Q8
+models and reuses a contextual pass when their full expansion plans agree.
+Kaggle CPU verification passed all three native contracts and reproduced
+exhaustive traces and published model scores. Combining released written
+tags with distilled clitic spans recovers two PADT and seven PUD written
+tags over distilled Q8. Literal span and tag F1 improves on both treebanks
+relative to the release. A separate calibrated written rule fails the
+joint held-out gate.
+[Paired evaluation and receipts](docs/validation/nlp/arabic-paired-pos/README.md)
+
 ## HeOCR page helpers: UVDoc flattening and scan-table detector — 1 January 2027
 
 The two page-level HeOCR helper models are now native CrispEmbed runtimes: UVDoc

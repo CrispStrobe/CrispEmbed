@@ -8,6 +8,16 @@ Both F16 and Q8_0 were measured; Q8_0 shrinks UVDoc from 16 MB to 8.6 MB and
 the table detector from 0.44 MB to 0.34 MB.
 [Page helpers](docs/heocr-page-helpers.md)
 
+## Paired Arabic POS and clitic traces
+
+On 180 WikiNews windows, native routing preserves both exhaustive traces
+and cuts median wall time from 3.035 to 2.106 seconds. Single distilled
+inference takes 1.527 seconds. Keeping the released written tags raises
+literal span and tag F1 from 92.799% to 93.516% on PADT and from 74.268%
+to 74.692% on PUD. The independently tested tag rule gains three PADT
+tags and loses 14 PUD tags.
+[Paired quality and timing](docs/validation/nlp/arabic-paired-pos/README.md)
+
 ## Arabic native proper-name classifier training
 
 Both name fits retain 93.64% literal span and tag F1 on PADT and 74.83%
