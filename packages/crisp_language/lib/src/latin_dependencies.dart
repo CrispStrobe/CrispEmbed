@@ -23,7 +23,15 @@ List<LatinLink?> latinDependencies(List<Reading?> forms, List<String> after) {
     for (var i = start; i < end; i++) {
       final r = forms[i];
       if (r == null || r.source == 'spelling') continue;
-      if (r.pos == 'verb' && r.feature('VerbForm') == 'Fin') verbs.add(i);
+      // A host may encode person and mood without an explicit VerbForm.
+      final form = r.feature('VerbForm');
+      if (r.pos == 'verb' &&
+          (form == 'Fin' ||
+              form == null &&
+                  r.feature('Person') != null &&
+                  r.feature('Mood') != null)) {
+        verbs.add(i);
+      }
       if (!nominal(r)) continue;
       final c = r.feature('Case');
       if (i > start && forms[i - 1]?.pos == 'prep') {
