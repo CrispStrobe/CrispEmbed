@@ -108,6 +108,11 @@ with the same corpus for every arm. CANINE's upsampling projection reads
 a neighborhood of activations, so shortening padding needs a separate parity
 test over the projection and logits.
 
+The hosted [CANINE batch trial](https://github.com/CrispStrobe/CrispEmbed/blob/5654d94669dec2058e7a96933715bfdc62fab4fa/docs/salamanca-canine-boundaries.md#fixed-shape-native-batches)
+retained every scalar logit and join decision for the F16 and Q8_0
+development panels. Batch two reduced median Q8_0 CPU CLI time by 5.7%.
+Batch four had a smaller median gain and greater variation.
+
 The [TeleOCR and MinerU quantizer sweeps](qwen2vl-q4k-recipes.md) first audited
 the actual stored types and then lowered one tensor group at a time from a
 passing base. This is directly applicable to Salamanca. In ByT5 a 3,968-wide

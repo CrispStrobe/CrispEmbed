@@ -1,3 +1,16 @@
+## Salamanca CANINE fixed-shape batch trial — 2 January 2027
+
+The [native batch candidate](https://github.com/CrispStrobe/CrispEmbed/tree/5654d94669dec2058e7a96933715bfdc62fab4fa)
+accepts one through four independent 128-position inputs per GGML graph.
+On the released F16 and Q8_0 models, sizes one, two, and four matched
+all 52 scalar logits at the printed FP32 precision and preserved every
+upstream join decision. Reordered input and short final groups retained
+all seven control scores. On portable two-thread Colab CPU, median elapsed
+time for 52 Q8_0 pairs was 22.014 seconds for the released scalar and
+20.748 seconds for batch two. Batch four reached 21.794 seconds with
+more variation and a larger working set. The candidate remains opt-in
+on its trial branch. [Full parity and timing receipt](https://github.com/CrispStrobe/CrispEmbed/blob/5654d94669dec2058e7a96933715bfdc62fab4fa/tests/results/salamanca-canine/batch/colab-cpu.json)
+
 ## Salamanca F16 and Q8_0 GGUF publication — 1 January 2027
 
 Published the [ByT5 abbreviation expander](https://huggingface.co/cstr/byt5-salamanca-abbr-GGUF/tree/bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573)
