@@ -1,0 +1,644 @@
+{
+  "pins": {
+    "models": {
+      "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+      "distilled": "7dde0bd35d73c20e45bdbff25095e7016f93bb9a43d4e003662c2a6b38c2ee98"
+    },
+    "native": "17c4284e189fee98d2714654419418e3f7c5b03129d15f035f700c96b623208d",
+    "replay": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "scorer": "33ad0739fe8490ea40d1e8ddc4454d611175e001f764ae36f24284ebd234c695",
+    "trainer": "59fd69eb3f5c157cefd027bea51d89911acd318c03bd6aeed5089440cb060db0",
+    "parent": "0ab0192e29de9fefbb7e331a17f79f4c6a9ef27e947583649a09ae304355c1db",
+    "reach_scorer": "0f073b0ff23995bbbd1ff2d0b05df03ce500d8ec9c435a8a69f1a5af56c2582b",
+    "sampler": "4ee52a91b3ccf7c18e8e6cccfd04ce8a863ca57a4d88e3d58f67dc9314ff6592",
+    "previous_scores": "e3a9c5b9bacc66eb98a6204c296f5cb79a41376e50c92845eb1ee86660cd1559"
+  },
+  "seeds": [
+    270104,
+    270105
+  ],
+  "epochs": 3,
+  "learning_rate": 0.0007,
+  "retention": 0.25,
+  "split_weight": 2.0,
+  "sample": {
+    "literary": {
+      "words": 49999,
+      "sentences": 3488,
+      "overlapping_sentences_excluded": 0
+    },
+    "modern": {
+      "words": 49998,
+      "sentences": 2153,
+      "overlapping_sentences_excluded": 775
+    }
+  },
+  "supervision": {
+    "equivalent_targets": 1444,
+    "split": 18125,
+    "whole": 80409,
+    "unrepresented": 1463
+  },
+  "released_calibration": {
+    "hindawi-hallberg-38039429": {
+      "pos_gold": 8980,
+      "pos_correct": 8150,
+      "boundary_gold": 8695,
+      "boundary_correct": 8448
+    },
+    "hindawi-hallberg-97086179": {
+      "pos_gold": 8965,
+      "pos_correct": 7789,
+      "boundary_gold": 8400,
+      "boundary_correct": 8080
+    },
+    "modern-replay": {
+      "pos_gold": 8997,
+      "pos_correct": 8661,
+      "boundary_gold": 8660,
+      "boundary_correct": 8426
+    }
+  },
+  "parent_compatible_calibration": {
+    "hindawi-hallberg-38039429": {
+      "pos_gold": 8980,
+      "pos_correct": 8158,
+      "boundary_gold": 8695,
+      "boundary_correct": 8458
+    },
+    "hindawi-hallberg-97086179": {
+      "pos_gold": 8965,
+      "pos_correct": 7810,
+      "boundary_gold": 8400,
+      "boundary_correct": 8105
+    },
+    "modern-replay": {
+      "pos_gold": 8997,
+      "pos_correct": 8675,
+      "boundary_gold": 8660,
+      "boundary_correct": 8498
+    }
+  },
+  "runs": {
+    "dense-270104": {
+      "chosen": 1,
+      "epochs": {
+        "1": {
+          "checkpoint": "dense-270104-1.pt",
+          "gguf": "dense-270104-1.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "94598f94dd783f1784de19aff1ce0ba6fb0ad72bad50f7b5c5f56863fe039031",
+            "sha256": "28e54b11e3a47380833369cbfd2e9e518c2bdfa65eeb9f15402ffeaf97c76610",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8138,
+              "boundary_gold": 8695,
+              "boundary_correct": 8446
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7809,
+              "boundary_gold": 8400,
+              "boundary_correct": 8098
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8671,
+              "boundary_gold": 8660,
+              "boundary_correct": 8502
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -12,
+              "boundaries": -2
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 20,
+              "boundaries": 18
+            },
+            "modern-replay": {
+              "pos": 10,
+              "boundaries": 76
+            }
+          },
+          "qualifies": false
+        },
+        "2": {
+          "checkpoint": "dense-270104-2.pt",
+          "gguf": "dense-270104-2.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "4096ba5487c937de69c099187c6499e95001c5c20b58f8419e353cef59a1b85d",
+            "sha256": "32b8f92896b1a8ab143a1b425b5a6d603e9575f3176dca7a0fc6f31e0555d261",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8136,
+              "boundary_gold": 8695,
+              "boundary_correct": 8447
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7807,
+              "boundary_gold": 8400,
+              "boundary_correct": 8098
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8673,
+              "boundary_gold": 8660,
+              "boundary_correct": 8506
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -14,
+              "boundaries": -1
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 18,
+              "boundaries": 18
+            },
+            "modern-replay": {
+              "pos": 12,
+              "boundaries": 80
+            }
+          },
+          "qualifies": false
+        },
+        "3": {
+          "checkpoint": "dense-270104-3.pt",
+          "gguf": "dense-270104-3.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "458b3d18defc6fcf6ed9b1acec5cc0c3e7dfc21e9e2bb69e624a2b75001a51cc",
+            "sha256": "11c1729c9b1e3b28f75886405702e8ec0beed2df6905633e7fcce1fa5e288ade",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8136,
+              "boundary_gold": 8695,
+              "boundary_correct": 8447
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7813,
+              "boundary_gold": 8400,
+              "boundary_correct": 8103
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8668,
+              "boundary_gold": 8660,
+              "boundary_correct": 8504
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -14,
+              "boundaries": -1
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 24,
+              "boundaries": 23
+            },
+            "modern-replay": {
+              "pos": 7,
+              "boundaries": 78
+            }
+          },
+          "qualifies": false
+        }
+      }
+    },
+    "compatible-270104": {
+      "chosen": 1,
+      "epochs": {
+        "1": {
+          "checkpoint": "compatible-270104-1.pt",
+          "gguf": "compatible-270104-1.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "7acb7912494c21410ac2c74d8dff98e7d237c15ec01a39961b63a24232cd2860",
+            "sha256": "f17db544947c0f5ed606894c2f39fb565b8e8f07f0dacdb38f21fb2286221a81",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8138,
+              "boundary_gold": 8695,
+              "boundary_correct": 8442
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7814,
+              "boundary_gold": 8400,
+              "boundary_correct": 8112
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8664,
+              "boundary_gold": 8660,
+              "boundary_correct": 8504
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -12,
+              "boundaries": -6
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 25,
+              "boundaries": 32
+            },
+            "modern-replay": {
+              "pos": 3,
+              "boundaries": 78
+            }
+          },
+          "qualifies": false
+        },
+        "2": {
+          "checkpoint": "compatible-270104-2.pt",
+          "gguf": "compatible-270104-2.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "308d4309bd1beac9531c9e64ec41390fca04b060d6e5cac9ad32308c9fae7c27",
+            "sha256": "5ec1d86a7dc7ce6fa4928494699b814390482eec607a1c1da27e62f6651419f0",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8133,
+              "boundary_gold": 8695,
+              "boundary_correct": 8444
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7817,
+              "boundary_gold": 8400,
+              "boundary_correct": 8111
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8666,
+              "boundary_gold": 8660,
+              "boundary_correct": 8506
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -17,
+              "boundaries": -4
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 28,
+              "boundaries": 31
+            },
+            "modern-replay": {
+              "pos": 5,
+              "boundaries": 80
+            }
+          },
+          "qualifies": false
+        },
+        "3": {
+          "checkpoint": "compatible-270104-3.pt",
+          "gguf": "compatible-270104-3.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "2f22a5f5fad3922c0c34542a0826d4eeb56719d299a3da384c3b92df4d3b70ca",
+            "sha256": "77ce147ab7e09816d69b9d7d1474348970731920d8a582d8c470db4d75eb2f38",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8133,
+              "boundary_gold": 8695,
+              "boundary_correct": 8448
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7822,
+              "boundary_gold": 8400,
+              "boundary_correct": 8121
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8669,
+              "boundary_gold": 8660,
+              "boundary_correct": 8510
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -17,
+              "boundaries": 0
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 33,
+              "boundaries": 41
+            },
+            "modern-replay": {
+              "pos": 8,
+              "boundaries": 84
+            }
+          },
+          "qualifies": false
+        }
+      }
+    },
+    "dense-270105": {
+      "chosen": 2,
+      "epochs": {
+        "1": {
+          "checkpoint": "dense-270105-1.pt",
+          "gguf": "dense-270105-1.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "2dc73c6354e5a8221da01a2cc0eb9903333781fee6415260620f33fbbe6af2d9",
+            "sha256": "80cba9d4da8f22f825d15d6fa5d5a8fbce7480fa4b3b343a742c5e02fe3b8023",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8136,
+              "boundary_gold": 8695,
+              "boundary_correct": 8443
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7812,
+              "boundary_gold": 8400,
+              "boundary_correct": 8106
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8671,
+              "boundary_gold": 8660,
+              "boundary_correct": 8505
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -14,
+              "boundaries": -5
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 23,
+              "boundaries": 26
+            },
+            "modern-replay": {
+              "pos": 10,
+              "boundaries": 79
+            }
+          },
+          "qualifies": false
+        },
+        "2": {
+          "checkpoint": "dense-270105-2.pt",
+          "gguf": "dense-270105-2.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "2a4eab3e35584e6723b729730597db34d0b6b23d56da20d333502154d5bf3643",
+            "sha256": "b2da48cc024632769278ad70fe28ef4b60b1aaf4289075aa398f8a36e87fbefe",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8138,
+              "boundary_gold": 8695,
+              "boundary_correct": 8450
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7813,
+              "boundary_gold": 8400,
+              "boundary_correct": 8101
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8668,
+              "boundary_gold": 8660,
+              "boundary_correct": 8504
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -12,
+              "boundaries": 2
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 24,
+              "boundaries": 21
+            },
+            "modern-replay": {
+              "pos": 7,
+              "boundaries": 78
+            }
+          },
+          "qualifies": false
+        },
+        "3": {
+          "checkpoint": "dense-270105-3.pt",
+          "gguf": "dense-270105-3.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "ddfc8a9320f159ecd2f0b8952c608676ae5a832b80310d979907059a2b042dac",
+            "sha256": "7decfd0b0eb6cc9dfb17861d07f2c9d25a0d96d6916b7f1a3cdf9621a9f88a5f",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8137,
+              "boundary_gold": 8695,
+              "boundary_correct": 8451
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7817,
+              "boundary_gold": 8400,
+              "boundary_correct": 8108
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8668,
+              "boundary_gold": 8660,
+              "boundary_correct": 8506
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -13,
+              "boundaries": 3
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 28,
+              "boundaries": 28
+            },
+            "modern-replay": {
+              "pos": 7,
+              "boundaries": 80
+            }
+          },
+          "qualifies": false
+        }
+      }
+    },
+    "compatible-270105": {
+      "chosen": 3,
+      "epochs": {
+        "1": {
+          "checkpoint": "compatible-270105-1.pt",
+          "gguf": "compatible-270105-1.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "e0eee096c759108f346bc43a85d57a4989e42ca84eb406ec4f3417e4e818a440",
+            "sha256": "24e3b35be74819af6202f90ff3eea5ff8782743ea16b6dd55ee33a599a9e4867",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8132,
+              "boundary_gold": 8695,
+              "boundary_correct": 8439
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7816,
+              "boundary_gold": 8400,
+              "boundary_correct": 8112
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8665,
+              "boundary_gold": 8660,
+              "boundary_correct": 8504
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -18,
+              "boundaries": -9
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 27,
+              "boundaries": 32
+            },
+            "modern-replay": {
+              "pos": 4,
+              "boundaries": 78
+            }
+          },
+          "qualifies": false
+        },
+        "2": {
+          "checkpoint": "compatible-270105-2.pt",
+          "gguf": "compatible-270105-2.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "c001ef859bd95c491e0f92e635f2d8e78f1746ed18579010df6a34cf1b719d0e",
+            "sha256": "bfd275cf24588aacea3cf6d0cafa9e48561b0aaa8c079b9b21269c15e84d0fde",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8133,
+              "boundary_gold": 8695,
+              "boundary_correct": 8447
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7816,
+              "boundary_gold": 8400,
+              "boundary_correct": 8114
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8666,
+              "boundary_gold": 8660,
+              "boundary_correct": 8500
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -17,
+              "boundaries": -1
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 27,
+              "boundaries": 34
+            },
+            "modern-replay": {
+              "pos": 5,
+              "boundaries": 74
+            }
+          },
+          "qualifies": false
+        },
+        "3": {
+          "checkpoint": "compatible-270105-3.pt",
+          "gguf": "compatible-270105-3.gguf",
+          "export": {
+            "base": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+            "splitter": "aea918619f4cea61c06e82a6c9b747d9e89e135b5f62d92fac62f852ee27162e",
+            "sha256": "8f2a0f24d8da4a1f24b93bf0a9feda3fccb80dac9f2db2bb1b2e816a27dad1bd",
+            "preserved_tensors": 42
+          },
+          "compatible_calibration": {
+            "hindawi-hallberg-38039429": {
+              "pos_gold": 8980,
+              "pos_correct": 8135,
+              "boundary_gold": 8695,
+              "boundary_correct": 8446
+            },
+            "hindawi-hallberg-97086179": {
+              "pos_gold": 8965,
+              "pos_correct": 7821,
+              "boundary_gold": 8400,
+              "boundary_correct": 8119
+            },
+            "modern-replay": {
+              "pos_gold": 8997,
+              "pos_correct": 8672,
+              "boundary_gold": 8660,
+              "boundary_correct": 8509
+            }
+          },
+          "delta_vs_release": {
+            "hindawi-hallberg-38039429": {
+              "pos": -15,
+              "boundaries": -2
+            },
+            "hindawi-hallberg-97086179": {
+              "pos": 32,
+              "boundaries": 39
+            },
+            "modern-replay": {
+              "pos": 11,
+              "boundaries": 83
+            }
+          },
+          "qualifies": false
+        }
+      }
+    }
+  }
+}

@@ -8,6 +8,17 @@ Both F16 and Q8_0 were measured; Q8_0 shrinks UVDoc from 16 MB to 8.6 MB and
 the table detector from 0.44 MB to 0.34 MB.
 [Page helpers](docs/heocr-page-helpers.md)
 
+## Matched Arabic splitter training with applicable rules
+
+The compatible objective improves full PUD clitic F1 over the dense
+objective on both seeds and loses two and three written tags. Both
+objectives improve clitic F1 over distilled Q8 on both treebanks and
+lose written POS. Composing with the released written tags recovers
+every raw written decision. The strongest observed composition reaches
+93.738% clitic F1 on PADT and 74.858% on PUD, up from 93.587% and
+74.780% with the previous routed traces.
+[Matched runs, Q8 and composition checks](docs/validation/nlp/arabic-compatible-training/README.md)
+
 ## Arabic splitter coverage and compatible decoding
 
 The current 255-rule inventory can produce 698 of 719 missing PADT
