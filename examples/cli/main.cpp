@@ -123,7 +123,7 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "  --align          word-align \"source ||| target\" pairs of space-separated words;\n"
                     "                   prints i-j links (Pharaoh format), or scored links with --json\n");
     fprintf(stderr, "  --align-method M awesome or simalign (default: what the model was converted for)\n");
-    fprintf(stderr, "  --align-matching M  simalign: inter, itermax (default), mwmf, fwd or rev\n");
+    fprintf(stderr, "  --align-matching M  simalign: inter, itermax, mwmf, fwd or rev (default: model or itermax)\n");
     fprintf(stderr, "  --align-layer N  hidden state to align on (default: the model's, else 8 or the last)\n");
     fprintf(stderr, "  --align-window N for paragraphs: divide them at sentence ends, looked for in windows\n"
                     "                   of N subwords, and align the parts (128 is good; default: 0, as a whole)\n");

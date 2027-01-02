@@ -335,6 +335,7 @@ struct crispembed_context {
     // Word alignment: GGUF defaults (empty / -1 = not declared) and last result.
     std::string align_method;
     int align_layer = -1;
+    int align_matching = CRISPEMBED_WORD_ALIGN_ITERMAX;
     int word_bos = -1, word_eos = -1; // ids that wrap a sentence, -1 = none
     std::vector<crispembed_word_link> last_word_links;
     std::string last_word_align_error;
@@ -516,6 +517,7 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
     ctx->colbert_similarity_fn = strv("colbert.similarity_fn_name");
     // Written by convert-bert-to-gguf.py --word-align
     ctx->align_method = strv("crispembed.word_align.method");
+    ctx->align_matching = (int)u32("crispembed.word_align.matching", CRISPEMBED_WORD_ALIGN_ITERMAX);
     ctx->align_layer = (int)u32("crispembed.word_align.layer", (uint32_t)-1);
     ctx->colbert_query_length = u32("colbert.query_length", 0);
     // RoPE and pre-LN flags — MUST be read before gguf_free(g)
@@ -3962,7 +3964,7 @@ extern "C" crispembed_word_align_params crispembed_word_align_default_params(voi
     p.layer = -1;
     p.extraction = CRISPEMBED_WORD_ALIGN_SOFTMAX;
     p.softmax_threshold = 0.001f;
-    p.matching = CRISPEMBED_WORD_ALIGN_ITERMAX;
+    p.matching = CRISPEMBED_WORD_ALIGN_MATCH_AUTO;
     p.average_words = 0;
     p.distortion = 0.0f;
     p.window = 0;
@@ -3982,6 +3984,7 @@ extern "C" int crispembed_word_align(crispembed_context * ctx, const char * cons
         return -1;
     }
     crispembed_word_align_params p = params ? *params : crispembed_word_align_default_params();
+    if (p.matching == CRISPEMBED_WORD_ALIGN_MATCH_AUTO) p.matching = ctx->align_matching;
     if (p.method == CRISPEMBED_WORD_ALIGN_AUTO)
         p.method = ctx->align_method == "awesome" ? CRISPEMBED_WORD_ALIGN_AWESOME : CRISPEMBED_WORD_ALIGN_SIMALIGN;
     if ((p.method != CRISPEMBED_WORD_ALIGN_AWESOME && p.method != CRISPEMBED_WORD_ALIGN_SIMALIGN) ||

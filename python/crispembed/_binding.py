@@ -567,7 +567,7 @@ class CrispEmbed:
 
     def align_words(self, src_words: Sequence[str], tgt_words: Sequence[str], *, method: str = "auto",
                     layer: Optional[int] = None, extraction: str = "softmax",
-                    softmax_threshold: Optional[float] = None, matching: str = "itermax",
+                    softmax_threshold: Optional[float] = None, matching: str = "auto",
                     average_words: bool = False, distortion: float = 0.0, window: int = 0) -> List[WordLink]:
         """Link the words of a sentence to the words of its translation.
 
@@ -575,7 +575,7 @@ class CrispEmbed:
         indices refer to them. method is "awesome" (awesome-align; uses
         extraction and softmax_threshold), "simalign" (uses matching,
         average_words and distortion) or "auto" (what the GGUF was converted
-        for, else SimAlign). matching is "inter", "itermax", "mwmf", "fwd" or
+        for, else SimAlign). matching is "auto" (model or itermax), "inter", "itermax", "mwmf", "fwd" or
         "rev". Needs an encoder that knows both languages.
 
         For paragraphs set window=128: they are divided at sentence ends that
@@ -588,7 +588,8 @@ class CrispEmbed:
         try:
             params.method = _WORD_ALIGN_METHODS[method]
             params.extraction = _WORD_ALIGN_EXTRACTIONS[extraction]
-            params.matching = _WORD_ALIGN_MATCHINGS[matching]
+            if matching != "auto":
+                params.matching = _WORD_ALIGN_MATCHINGS[matching]
         except KeyError as exc:
             raise ValueError(f"Unknown word alignment option {exc}") from None
         params.layer = -1 if layer is None else layer
