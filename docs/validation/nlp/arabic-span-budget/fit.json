@@ -1,0 +1,419 @@
+{
+  "pins": {
+    "models": {
+      "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+      "distilled": "7dde0bd35d73c20e45bdbff25095e7016f93bb9a43d4e003662c2a6b38c2ee98"
+    },
+    "native": "1b5cdb454e693e6642f34995d255f0b212aa31218265ccacc6ea440023ddc344",
+    "replay": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "scorer": "33ad0739fe8490ea40d1e8ddc4454d611175e001f764ae36f24284ebd234c695",
+    "span_scorer": "fbde69ad990b407c8eef92e3f353018726a64d73b02848da68bab9e0baf53bcf",
+    "previous_scores": "7c15cc2da140f66c34b673b331e5798322885fabc28bbd8212a437a375f62b81"
+  },
+  "candidates": [
+    {
+      "direction": "any",
+      "agree": false,
+      "affixes": false
+    },
+    {
+      "direction": "any",
+      "agree": false,
+      "affixes": true
+    },
+    {
+      "direction": "any",
+      "agree": true,
+      "affixes": false
+    },
+    {
+      "direction": "any",
+      "agree": true,
+      "affixes": true
+    },
+    {
+      "direction": "add",
+      "agree": false,
+      "affixes": false
+    },
+    {
+      "direction": "add",
+      "agree": false,
+      "affixes": true
+    },
+    {
+      "direction": "add",
+      "agree": true,
+      "affixes": false
+    },
+    {
+      "direction": "add",
+      "agree": true,
+      "affixes": true
+    },
+    {
+      "direction": "remove",
+      "agree": false,
+      "affixes": false
+    },
+    {
+      "direction": "remove",
+      "agree": false,
+      "affixes": true
+    },
+    {
+      "direction": "remove",
+      "agree": true,
+      "affixes": false
+    },
+    {
+      "direction": "remove",
+      "agree": true,
+      "affixes": true
+    }
+  ],
+  "calibration": {
+    "hindawi-hallberg-38039429": {
+      "base": {
+        "eligible": 8695,
+        "whole_correct": 8448,
+        "split_gold": 1867,
+        "split_correct": 1719
+      },
+      "distilled": {
+        "eligible": 8695,
+        "whole_correct": 8456,
+        "split_gold": 1867,
+        "split_correct": 1730
+      },
+      "candidates": [
+        {
+          "eligible": 8695,
+          "whole_correct": 8456,
+          "split_gold": 1867,
+          "split_correct": 1730
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8449,
+          "split_gold": 1867,
+          "split_correct": 1736
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8459,
+          "split_gold": 1867,
+          "split_correct": 1728
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8455,
+          "split_gold": 1867,
+          "split_correct": 1729
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8451,
+          "split_gold": 1867,
+          "split_correct": 1738
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8448,
+          "split_gold": 1867,
+          "split_correct": 1735
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8457,
+          "split_gold": 1867,
+          "split_correct": 1731
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8454,
+          "split_gold": 1867,
+          "split_correct": 1728
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8453,
+          "split_gold": 1867,
+          "split_correct": 1711
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8449,
+          "split_gold": 1867,
+          "split_correct": 1720
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8450,
+          "split_gold": 1867,
+          "split_correct": 1716
+        },
+        {
+          "eligible": 8695,
+          "whole_correct": 8449,
+          "split_gold": 1867,
+          "split_correct": 1720
+        }
+      ],
+      "overlap": {
+        "excluded": 1,
+        "sentence": 0,
+        "phrase": 1
+      }
+    },
+    "hindawi-hallberg-97086179": {
+      "base": {
+        "eligible": 8400,
+        "whole_correct": 8080,
+        "split_gold": 1704,
+        "split_correct": 1441
+      },
+      "distilled": {
+        "eligible": 8400,
+        "whole_correct": 8104,
+        "split_gold": 1704,
+        "split_correct": 1459
+      },
+      "candidates": [
+        {
+          "eligible": 8400,
+          "whole_correct": 8104,
+          "split_gold": 1704,
+          "split_correct": 1459
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8107,
+          "split_gold": 1704,
+          "split_correct": 1472
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8090,
+          "split_gold": 1704,
+          "split_correct": 1447
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8092,
+          "split_gold": 1704,
+          "split_correct": 1455
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8110,
+          "split_gold": 1704,
+          "split_correct": 1475
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8109,
+          "split_gold": 1704,
+          "split_correct": 1474
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8093,
+          "split_gold": 1704,
+          "split_correct": 1456
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8093,
+          "split_gold": 1704,
+          "split_correct": 1456
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8074,
+          "split_gold": 1704,
+          "split_correct": 1425
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8078,
+          "split_gold": 1704,
+          "split_correct": 1439
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8077,
+          "split_gold": 1704,
+          "split_correct": 1432
+        },
+        {
+          "eligible": 8400,
+          "whole_correct": 8079,
+          "split_gold": 1704,
+          "split_correct": 1440
+        }
+      ],
+      "overlap": {
+        "excluded": 1,
+        "sentence": 0,
+        "phrase": 1
+      }
+    },
+    "modern-replay": {
+      "base": {
+        "eligible": 8660,
+        "whole_correct": 8426,
+        "split_gold": 1079,
+        "split_correct": 892
+      },
+      "distilled": {
+        "eligible": 8660,
+        "whole_correct": 8498,
+        "split_gold": 1079,
+        "split_correct": 959
+      },
+      "candidates": [
+        {
+          "eligible": 8660,
+          "whole_correct": 8498,
+          "split_gold": 1079,
+          "split_correct": 959
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8483,
+          "split_gold": 1079,
+          "split_correct": 956
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8487,
+          "split_gold": 1079,
+          "split_correct": 949
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8474,
+          "split_gold": 1079,
+          "split_correct": 946
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8488,
+          "split_gold": 1079,
+          "split_correct": 961
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8483,
+          "split_gold": 1079,
+          "split_correct": 956
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8477,
+          "split_gold": 1079,
+          "split_correct": 949
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8474,
+          "split_gold": 1079,
+          "split_correct": 946
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8436,
+          "split_gold": 1079,
+          "split_correct": 890
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8426,
+          "split_gold": 1079,
+          "split_correct": 892
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8436,
+          "split_gold": 1079,
+          "split_correct": 892
+        },
+        {
+          "eligible": 8660,
+          "whole_correct": 8426,
+          "split_gold": 1079,
+          "split_correct": 892
+        }
+      ],
+      "overlap": {}
+    }
+  },
+  "deltas": [
+    [
+      8,
+      24,
+      72
+    ],
+    [
+      1,
+      27,
+      57
+    ],
+    [
+      11,
+      10,
+      61
+    ],
+    [
+      7,
+      12,
+      48
+    ],
+    [
+      3,
+      30,
+      62
+    ],
+    [
+      0,
+      29,
+      57
+    ],
+    [
+      9,
+      13,
+      51
+    ],
+    [
+      6,
+      13,
+      48
+    ],
+    [
+      5,
+      -6,
+      10
+    ],
+    [
+      1,
+      -2,
+      0
+    ],
+    [
+      2,
+      -3,
+      10
+    ],
+    [
+      1,
+      -1,
+      0
+    ]
+  ],
+  "selected": {
+    "direction": "any",
+    "agree": false,
+    "affixes": false
+  }
+}
