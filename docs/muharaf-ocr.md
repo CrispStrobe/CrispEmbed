@@ -15,7 +15,7 @@ ggml port: converter, runtime, wiring and the measured evidence.
 | Width | aspect-preserving `max(1, round(width * 96 / height))`; no padding; runtime guard `max_width` 4096 px |
 | Classes | 166 (class 0 = CTC blank, classes 1..165 = upstream charset: Arabic letters, digits and punctuation, ASCII subset, `ºÁÃÈÉÊÑÓÚàáãçèéêï`) |
 | Backbone | 4 conv blocks (1→64→128→256→256, 3×3 pad 1, eval BN folded, exact GELU, two 2×2 max-pools), `HeightAttentionPool` (Conv1x1 256→64 + GELU + Conv1x1 64→1, softmax over height, weighted sum), Linear 256→256, sinusoidal positional encoding (max_len 8192), 4 pre-norm Transformer encoder layers (256d, 8 heads, head_dim 32, FFN 1024, exact GELU), final LayerNorm, 166-class head |
-| Decode | greedy CTC over raw logits (`greedy_ctc_decode`: blank 0 skipped, repeats collapsed, `alphabet[id-1]`); the model emits logical order so there is no bidi conversion |
+| Decode | default greedy CTC over raw logits (`greedy_ctc_decode`: blank 0 skipped, repeats collapsed, `alphabet[id-1]`); the model emits logical order so there is no bidi conversion. Opt-in calibrated prefix-beam CTC + character 5-gram LM (`--muharaf-lm FILE` / `CRISPEMBED_MUHARAF_LM`, default-off) uses the upstream `char_lm.json` with `lm_weight 0.2, length_bonus 0.1, blank_penalty 0.6, score_mode sum, word_boundary_bonus 0.0, beam_width 25, top_k 40`; see the decoder section below |
 | GGUF sizes | F32 16,983,744 B, F16 10,528,448 B (conv kernels + head F32, 1-D F32, other matrices F16) |
 | Licence | MIT (model card `license: mit`); training dataset Muharaf is CC-BY-NC-SA-4.0 and is not redistributed |
 
@@ -32,8 +32,112 @@ reproduces the formula from the metadata.
 The upstream repository also ships a calibrated beam decoder with a character
 5-gram LM (`models/char_ngram_lm/char_lm.json`, CER ~0.1416) plus a neural
 character LM and risk-aware reranker (CER ~0.1331). Their driver code lives in
-the unpublished original project scripts (README note), so this port covers
-the published backbone with greedy CTC only; see Open gates.
+the unpublished original project scripts (README note). This port keeps greedy
+CTC as the default and adds the calibrated beam + character 5-gram LM as a
+reconstructed, opt-in decoder (below); the neural-LM and risk-reranker stages
+remain open gates because their feature extraction and N-best driver code is not
+shipped and is not guessed.
+
+## Calibrated CTC beam + character 5-gram LM (opt-in)
+
+The upstream `models/char_ngram_lm/char_lm.json` ships the LM counts and
+`models/decode_config/v5_antideletion_summary.json` the selected hyperparameters,
+but the decode driver is not published. `tools/muharaf_beam_lm_reference.py` is
+the frozen reference implementation and `src/muharaf_lm.{h,cpp}` mirrors it in
+the runtime with the same double-precision operation order.
+
+**Upstream asset (not committed).** Download the 10,089,873-byte JSON from
+`sdkv2/muharaf-arabic-ocr` revision `e75d511257d6a0c0ffdede92308e8e022c79e1c5`
+and verify its SHA-256:
+
+```sh
+curl -L -o char_lm.json \
+  https://huggingface.co/sdkv2/muharaf-arabic-ocr/resolve/e75d511257d6a0c0ffdede92308e8e022c79e1c5/models/char_ngram_lm/char_lm.json
+shasum -a 256 char_lm.json   # 267ff28a50136e78557367106d4d26b49c3a56d366b957acd8dadf5c67189020
+```
+
+`v5_antideletion_summary.json` has SHA-256
+`f8f55082bb2e2f279bd6420598ac35af1dcbfa803dc66342024324793b656cad`.
+The runtime loads that upstream JSON directly (no conversion step and no 10 MB
+file in this repository). `tests/data/muharaf/lm/char_lm_min.json` is a small
+derived fixture (exact vocabulary + unigram counts only) for offline parity
+tests.
+
+**Frozen reconstruction (documented ambiguities).** The upstream files do not
+state the exact formulas, so this port fixes them explicitly:
+
+- `order=5`, `smoothing=0.1`, `vocabulary` of 165 UTF-8 characters,
+  `context_counts` / `ngram_counts` are **linear integer counts**. Totals are
+  consistent: every `context_counts[c]` equals the sum of its child n-gram
+  counts and `context_counts[""] = 1,049,918` equals the unigram total. There is
+  no line-end (`</s>`) padding; a line start is padded with `order-1 = 4`
+  copies of `U+0002`.
+- Character LM conditional probability: at the current context (padded to 4
+  characters at the start, then slid to the last 4 characters), if
+  `context_counts[ctx] > 0` use Lidstone/additive smoothing
+  `P(ch|ctx) = (count(ctx+ch) + 0.1) / (context_count(ctx) + 0.1 * 165)`;
+  otherwise drop the leftmost context character and retry (backoff to `""`,
+  whose total always exists). Probabilities are natural logs. This chooses
+  additive smoothing with longest-context backoff over an alternative
+  interpolated-Dirichlet reading; both use only the published fields, and this
+  one is what the reference and C++ runtime freeze.
+- Frame acoustic: raw logits are converted with a per-frame log-softmax in
+  double precision. `blank_penalty 0.6` is subtracted from the blank
+  log-probability on every frame (anti-deletion). `score_mode` is the documented
+  `"sum"` only; any other value is rejected. `length_bonus 0.1` is added once per
+  emitted character; `word_boundary_bonus` (0.0 upstream) would be added per
+  emitted space.
+- Candidates per frame: blank is always included plus the `top_k` highest
+  non-blank classes (lower class id wins ties). CTC prefix beam search merges
+  alignments by prefix (`p_blank` / `p_nonblank`), ranks states by
+  `acoustic + lm_weight*LM(text) + length_bonus*chars + word_boundary_bonus*spaces`
+  (sum mode, no length normalisation), and keeps `beam_width` states.
+  Defaults follow the upstream wide-validation config: beam 25 / top-k 40.
+- `blank_penalty` placement (on each frame's blank log-probability rather than
+  only final states), `top_k` including blank, and the LM smoothing/backoff
+  formula are the main unverifiable choices from the upstream documentation;
+  they are recorded here and in `HISTORY.md`. No claim of byte parity with the
+  unpublished upstream driver is made. The neural Transformer char LM and
+  81-feature risk reranker are not reconstructed.
+
+**Wiring (default-off).** Greedy CTC is unchanged unless the LM decoder is
+enabled:
+
+```sh
+# single-model line path; prints the same text as greedy on short_line.png
+CRISPEMBED_MUHARAF_OCR=1 build/crispembed -m muharaf-arabic-ocr-f16.gguf \
+  --ocr line.png --muharaf-lm char_lm.json
+# process-level opt-in: also reaches --ocr-pipeline / server / bindings
+CRISPEMBED_MUHARAF_LM=char_lm.json ...
+# test/bench driver
+build/test-muharaf muharaf-arabic-ocr-f16.gguf line.png --lm char_lm.json --bench
+```
+
+C API: `muharaf_ocr_set_lm` / `muharaf_ocr_clear_lm` /
+`muharaf_ocr_set_lm_config` / `muharaf_ocr_lm_enabled` /
+`muharaf_ocr_last_score` (`src/muharaf_ocr.h`) and the unified
+`crispembed_ocr_model_set_muharaf_lm(ctx, path)` (`src/crispembed.h`). The
+standalone `muharaf_lm_decoder_*` API decodes a raw logits matrix directly.
+`CRISPEMBED_MUHARAF_LM` is read at `muharaf_ocr_init`; a bad path or an
+alphabet/LM mismatch is a load error rather than a silent fallback. On the beam
+path per-character `last_confidences` are empty and `last_confidence` is 0.0;
+`muharaf_ocr_last_score` returns the combined score. `--muharaf-lm` is accepted
+on the unified `--ocr` lane and the `--ocr-engine muharaf` pipeline (the
+pipeline carries it through `CRISPEMBED_MUHARAF_LM`).
+
+**Reference CLI.** The reference accepts a raw logits or log-probability JSON
+matrix plus the LM/config and reports text, score and optional N-best:
+
+```sh
+python3 tools/muharaf_beam_lm_reference.py --char-lm char_lm.json \
+  --config models/decode_config/v5_antideletion_summary.json \
+  --logits logits.json --nbest 5
+```
+
+```python
+from muharaf_beam_lm_reference import CharNgramLM, LmConfig, decode
+result = decode(logits, alphabet, CharNgramLM.load("char_lm.json"), LmConfig())
+```
 
 ## Convert
 
@@ -201,6 +305,53 @@ matches the upstream reported greedy backbone CER (~0.170 on the full 1,334
 lines). It is a bounded 100-line panel, not the full split, and not a
 comparison against Tesseract/Qari.
 
+### Calibrated beam + 5-gram LM decoder evidence (2 January 2027)
+
+Receipts: `tests/results/muharaf/20270102/lm-parity.json` and
+`tests/results/muharaf/20270102/cer-panel-lm.json`.
+
+Reference parity (`build/test-muharaf-lm` versus
+`tools/muharaf_beam_lm_reference.py`, default config 0.2/0.1/0.6 sum, beam 25,
+top-k 40):
+
+- Deterministic 3×5 synthetic logits + order-3 tiny LM, five configurations
+  (acoustic-only, calibrated, LM-dominant, length-bonus, one-frame): the C++
+  self-test and Python reference agree bit-for-bit on text and score, including
+  `ab / -1.8788878197397063` at the calibrated config.
+- Committed real native F16 logits for `short_line.png` (72×166,
+  `tests/data/muharaf/lm/short_line_logits.f32`, SHA-256 `5eb5e68e…`):
+  greedy text `المنشيديق`; Python and C++ both give `المنشيديق` with the full
+  upstream LM score `-42.52377428200346` and the derived min-LM score
+  `-41.394295644112731` (text/score match at printed double precision).
+- Scratch native long-line logits (384×166, `long_line.png`): Python and C++
+  both give `في السنوات الجمس الاخيرة. ولهذا يجب ان نون المساحة المنصوص عليه`
+  with score `-202.58069592945102`; greedy differs (`في:` and `الجمسى`).
+- Decode timings on 4 threads (`test-muharaf --bench --lm`): short line T=72
+  20.8 ms; long line T=384 168.6 ms. The panel CLI runner spawns one process per
+  line and therefore also pays the JSON load per line; the in-process C API does
+  not.
+
+Bounded 100-line test panel (same rows/hashes as the 20261231 panel, F16 GGUF
+`ee5e1530…`, upstream `char_lm.json` `267ff28a…`; greedy values from the
+20261231 result, beam values from this run; reference/prediction text is not
+stored in the committed receipt):
+
+| Decoder (F16) | raw CER | raw WER | norm CER | norm WER | norm_np CER | exact |
+|---|---:|---:|---:|---:|---:|---:|
+| greedy CTC | 0.1710 | 0.5585 | 0.1707 | 0.5585 | 0.1702 | 5/100 |
+| beam + char 5-gram LM | 0.1491 | 0.4824 | 0.1488 | 0.4824 | 0.1478 | 7/100 |
+
+Char edits on raw text fall from 789 to 688 (58 lines improved, 11 worsened, 31
+unchanged by raw edit count). This is a bounded 100-line panel with the
+reconstructed decoder; the upstream headline 0.1416 is on the full 1,334-line
+test split with the unpublished driver, so this is not a parity claim against
+it. The neural char-LM rerank and risk reranker are not included.
+
+`tests/test_muharaf.py` adds Python reference synthetic/formula/config checks,
+the committed min-LM real-logit parity check, and conditional C++ parity checks
+(`build/test-muharaf-lm`, plus `MUHARAF_CHAR_LM` for the full 10 MB JSON).
+`test-muharaf-lm` runs the C++ synthetic cases model-free.
+
 ### Other checks
 
 - Synthetic GGUF contract cases in `tests/test_paddle_sequence.cpp`
@@ -219,14 +370,16 @@ comparison against Tesseract/Qari.
 - Hosted OCR consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers
   `muharaf-arabic-ocr-q8_0`; the F16 aliases (`muharaf-arabic-ocr`,
   `muharaf-arabic-ocr-f16`) and a WASM/browser build remain open.
-- The calibrated beam + character 5-gram LM (~0.1416) and neural-LM + risk
-  reranker (~0.1331) pipeline is not ported: the upstream repository ships the
-  weights and selected configs but not the N-best decode/rerank driver code
-  (README note). Porting it would need a reconstructed, clearly-labelled
-  decoder, not a parity claim against the original.
-- The CER panel is the first 100 test lines (7.5% of 1,334) with greedy CTC;
-  no full-split CER, no independent modern-scan panel, no comparison against
-  Tesseract-LSTM `ara` or Qari 2B.
+- The calibrated beam + character 5-gram LM (~0.1416 upstream) is ported as an
+  opt-in reconstructed decoder (reference + native, parity-tested); the exact
+  unpublished upstream driver is not available, so its byte parity and its full
+  1,334-line test-split CER are not claimed. The neural char Transformer LM
+  (`char_transformer_lm.pt`) N-best reranking and the 81-feature risk-aware
+  reranker (~0.1331) remain open gates: their N-best/feature-extraction driver
+  code is not shipped and was not guessed.
+- The CER panel is the first 100 test lines (7.5% of 1,334); the new beam+LM
+  comparison uses that bounded panel only, not the full split. No independent
+  modern-scan panel, no comparison against Tesseract-LSTM `ara` or Qari 2B.
 - The 4-bit/q6_k recipes were measured and are not recommended/published;
   any future 4-bit publication needs its own real-scan CER gate.
 - Widths above 4096 px are rejected rather than resized (upstream has no clamp

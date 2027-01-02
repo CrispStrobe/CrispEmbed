@@ -49,6 +49,52 @@ const char * muharaf_ocr_recognize(muharaf_ocr_context * ctx, const uint8_t * pi
 const char * muharaf_ocr_recognize_gray(muharaf_ocr_context * ctx, const uint8_t * gray, int width, int height,
                                         int * out_len);
 
+// Standalone calibrated CTC beam + character 5-gram LM decoder (reconstructed
+// upstream v5_antideletion config).  Default runtime path stays greedy CTC; the
+// LM decoder is opt-in through muharaf_ocr_set_lm / CRISPEMBED_MUHARAF_LM.
+typedef struct muharaf_lm_config {
+    double lm_weight;
+    double length_bonus;
+    double blank_penalty;
+    double word_boundary_bonus;
+    int beam_width;
+    int top_k;
+} muharaf_lm_config;
+
+// Upstream wide-validation defaults: lm_weight 0.2, length_bonus 0.1,
+// blank_penalty 0.6, score_mode sum, word_boundary_bonus 0.0, beam_width 25,
+// top_k 40.
+muharaf_lm_config muharaf_lm_default_config(void);
+
+typedef struct muharaf_lm_decoder muharaf_lm_decoder;
+
+// Load upstream models/char_ngram_lm/char_lm.json. config == NULL selects the
+// defaults above.
+muharaf_lm_decoder * muharaf_lm_decoder_init(const char * char_lm_json_path, const muharaf_lm_config * config);
+void muharaf_lm_decoder_free(muharaf_lm_decoder * dec);
+void muharaf_lm_decoder_set_config(muharaf_lm_decoder * dec, const muharaf_lm_config * config);
+int muharaf_lm_decoder_has_char(const muharaf_lm_decoder * dec, const char * ch);
+double muharaf_lm_decoder_char_logprob(const muharaf_lm_decoder * dec, const char * context, const char * ch);
+
+// Decode raw logits [time_steps][num_classes] (class 0 = blank, classes 1..N
+// map to alphabet[0..N-1]). Returns the decoded text owned by `dec` (valid
+// until the next decode/free) and writes the combined score and UTF-8 byte
+// length when the out pointers are non-NULL.
+const char * muharaf_lm_decoder_decode(muharaf_lm_decoder * dec, const float * logits, int time_steps, int num_classes,
+                                       const char * const * alphabet, int alphabet_size, double * out_score,
+                                       int * out_len);
+
+// Enable the calibrated beam + LM decoder on this recognizer context. Returns
+// 1 on success, 0 on bad path / LM format / alphabet mismatch. Passing "" or
+// NULL clears the LM (restores greedy CTC). The CRISPEMBED_MUHARAF_LM
+// environment variable is also honored at init time.
+int muharaf_ocr_set_lm(muharaf_ocr_context * ctx, const char * char_lm_json_path);
+void muharaf_ocr_clear_lm(muharaf_ocr_context * ctx);
+int muharaf_ocr_set_lm_config(muharaf_ocr_context * ctx, const muharaf_lm_config * config);
+bool muharaf_ocr_lm_enabled(const muharaf_ocr_context * ctx);
+// Combined beam score of the last recognition (0 when greedy CTC was used).
+double muharaf_ocr_last_score(const muharaf_ocr_context * ctx);
+
 // Model metadata helpers.
 int muharaf_ocr_line_height(const muharaf_ocr_context * ctx);
 int muharaf_ocr_max_width(const muharaf_ocr_context * ctx);

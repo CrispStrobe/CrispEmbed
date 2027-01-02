@@ -1,0 +1,128 @@
+{
+  "date": "2027-01-02",
+  "upstream": {
+    "repo": "sdkv2/muharaf-arabic-ocr",
+    "revision": "e75d511257d6a0c0ffdede92308e8e022c79e1c5",
+    "license": "mit"
+  },
+  "assets": {
+    "char_lm.json": {
+      "path": "models/char_ngram_lm/char_lm.json",
+      "bytes": 10089873,
+      "sha256": "267ff28a50136e78557367106d4d26b49c3a56d366b957acd8dadf5c67189020"
+    },
+    "v5_antideletion_summary.json": {
+      "path": "models/decode_config/v5_antideletion_summary.json",
+      "bytes": 4520,
+      "sha256": "f8f55082bb2e2f279bd6420598ac35af1dcbfa803dc66342024324793b656cad"
+    }
+  },
+  "decoder_config": {
+    "lm_weight": 0.2,
+    "length_bonus": 0.1,
+    "blank_penalty": 0.6,
+    "score_mode": "sum",
+    "word_boundary_bonus": 0.0,
+    "beam_width": 25,
+    "top_k": 40
+  },
+  "frozen_algorithm": {
+    "input": "raw logits -> per-frame double log-softmax",
+    "blank_penalty": "subtracted from blank log-probability at every frame",
+    "candidates": "blank always plus top_k non-blank classes (lower class id wins ties)",
+    "beam": "CTC prefix beam (p_blank / p_nonblank merging), ranked by acoustic + lm_weight*LM + length_bonus*chars + word_boundary_bonus*spaces, width 25",
+    "lm": "character 5-gram, linear integer counts, left-padded with U+0002 to order-1, additive/Lidstone smoothing at the longest context with context_count>0, dropping the leftmost context character to back off; natural log"
+  },
+  "synthetic_parity": {
+    "cpp_selftest": "build/test-muharaf-lm: all synthetic checks passed",
+    "python_reference": "tests/test_muharaf.py::MuharafLmDecoder::test_reference_synthetic_decode",
+    "cases": [
+      {
+        "config": "lm_weight=0,length_bonus=0,blank_penalty=0,beam_width=4,top_k=4",
+        "text": "ab",
+        "score": -1.7209258099521756
+      },
+      {
+        "config": "lm_weight=0.2,length_bonus=0.1,blank_penalty=0.6,beam_width=4,top_k=3",
+        "text": "ab",
+        "score": -1.8788878197397063
+      },
+      {
+        "config": "lm_weight=25,length_bonus=0,blank_penalty=0,beam_width=4,top_k=4",
+        "text": "",
+        "score": -6.035430977054854
+      },
+      {
+        "config": "lm_weight=0,length_bonus=1,blank_penalty=0,beam_width=4,top_k=4",
+        "text": "ab",
+        "score": 0.2172686013604226
+      },
+      {
+        "config": "one frame, beam_width=3,top_k=2,rest 0",
+        "text": "a",
+        "score": -0.6299912773204279
+      }
+    ],
+    "note": "C++ and Python scores match bit-for-bit (same double operation order) on the deterministic 3x5 matrix and tiny order-3 LM."
+  },
+  "real_logits_parity": {
+    "model_gguf": {
+      "name": "muharaf-arabic-ocr-f16.gguf",
+      "hub": "cstr/muharaf-arabic-ocr-GGUF",
+      "hub_revision": "6f9554db6a931df8364c0d85fbfa941854638366",
+      "sha256": "ee5e1530c63ae26ea16665ec8dd9d8cafadf283b9cd6a62760d6f41125defb9d"
+    },
+    "short_line": {
+      "image": "tests/data/muharaf/short_line.png",
+      "steps": 72,
+      "classes": 166,
+      "logits_fixture": "tests/data/muharaf/lm/short_line_logits.f32",
+      "logits_sha256": "5eb5e68e293e63f6a61324bf969b2e3bb1b2022ecb26169f2fb16546275530da",
+      "greedy_text": "المنشيديق",
+      "min_lm": {
+        "python_text": "المنشيديق",
+        "cpp_text": "المنشيديق",
+        "python_score": -41.39429564411273,
+        "cpp_score": -41.39429564411273
+      },
+      "full_lm": {
+        "python_text": "المنشيديق",
+        "cpp_text": "المنشيديق",
+        "python_score": -42.52377428200346,
+        "cpp_score": -42.52377428200346
+      },
+      "decode_ms": {
+        "full_lm_beam_width25_top_k40": 20.788
+      }
+    },
+    "long_line": {
+      "image": "tests/data/muharaf/long_line.png",
+      "steps": 384,
+      "classes": 166,
+      "logits_sha256": "d21917b3c5fb1c1e65a30365ce9bfd1a01ad2ccb24d4d2f61ea8342f83740771",
+      "greedy_text": "في: السنوات الجمسى الاخيرة. ولهذا يجب ان نون المساحة المنصوص عليه",
+      "full_lm_text": "في السنوات الجمس الاخيرة. ولهذا يجب ان نون المساحة المنصوص عليه",
+      "python_score": -202.58069592945102,
+      "cpp_score": -202.58069592945102,
+      "decode_ms": {
+        "full_lm_beam_width25_top_k40": 168.562
+      }
+    },
+    "comparison": "text identical and score identical to printed double precision; C++ versus Python uses identical double operation order."
+  },
+  "panel": {
+    "results": "tests/results/muharaf/20270102/cer-panel-lm.json",
+    "manifest": "tests/results/muharaf/20261231/cer-panel-manifest.json",
+    "command": "python3 tools/bench_muharaf_panel.py --manifest <scratch manifest> --lines <scratch lines> --bin build/test-muharaf --gguf <muharaf-arabic-ocr-f16.gguf> --lm <char_lm.json> --label f16-lm --out <scratch>/cer-panel-lm.json",
+    "note": "100-line bounded test panel; reference/prediction text removed from committed results (CC-BY-NC-SA-4.0)."
+  },
+  "cli_checks": {
+    "crispembed": "CRISPEMBED_MUHARAF_OCR=1 build/crispembed -m <f16.gguf> --ocr tests/data/muharaf/short_line.png --muharaf-lm <char_lm.json> -> المنشيديق (rc 0)",
+    "env": "CRISPEMBED_MUHARAF_OCR=1 CRISPEMBED_MUHARAF_LM=<char_lm.json> build/crispembed -m <f16.gguf> --ocr tests/data/muharaf/short_line.png -> المنشيديق (rc 0)"
+  },
+  "not_run": [
+    "neural char Transformer LM N-best reranking and 81-feature risk reranker features (upstream driver/feature extraction not shipped; out of scope, not guessed)",
+    "full 1,334-line test split CER panel",
+    "hosted CI / WASM / bindings consumer run"
+  ]
+}

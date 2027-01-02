@@ -43,6 +43,56 @@ The four standalone CTest cases passed after restoring the standard CLI.
 Emscripten 6.0.2 with exceptions and SIMD built `crispnlp-wasm` and
 `node tools/arabic_nlp/test_classical_wasm.mjs wasm` passed. No runtime
 artifact was published by the comparison.
+## Muharaf calibrated CTC beam + character 5-gram LM decoder — 2 January 2027
+
+Reconstructed the upstream selected CTC decoder (`sdkv2/muharaf-arabic-ocr`
+revision `e75d511257d6a0c0ffdede92308e8e022c79e1c5`) from its published
+`models/char_ngram_lm/char_lm.json` (10,089,873 B, SHA-256
+`267ff28a50136e78557367106d4d26b49c3a56d366b957acd8dadf5c67189020`) and
+`models/decode_config/v5_antideletion_summary.json` (SHA-256
+`f8f55082bb2e2f279bd6420598ac35af1dcbfa803dc66342024324793b656cad`, selected
+`lm_weight 0.2, length_bonus 0.1, blank_penalty 0.6, score_mode sum,
+word_boundary_bonus 0.0`, wide beam 25 / top-k 40). The upstream driver is not
+shipped, so `tools/muharaf_beam_lm_reference.py` freezes a clearly-labelled
+reference and `src/muharaf_lm.{h,cpp}` mirrors it in the native runtime.
+
+Frozen ambiguities: counts are linear integers; start context is four `U+0002`
+symbols; LM uses natural-log Lidstone smoothing
+`(count(ctx+ch)+0.1)/(context_count(ctx)+0.1*165)` at the longest context with
+`context_count>0`, dropping the leftmost context character to back off;
+per-frame log-softmax is double precision and `blank_penalty` is subtracted from
+the blank log-probability every frame; blank is always a candidate plus the
+top-k non-blank classes; CTC prefix beam merges `p_blank`/`p_nonblank` and ranks
+by `acoustic + lm_weight*LM + length_bonus*chars + word_boundary_bonus*spaces`
+(sum mode only), width 25. No neural Transformer char LM or 81-feature risk
+reranker is guessed; those remain open.
+
+Wiring is default-off: greedy CTC is unchanged unless `--muharaf-lm FILE`,
+`CRISPEMBED_MUHARAF_LM`, `muharaf_ocr_set_lm`, or
+`crispembed_ocr_model_set_muharaf_lm` is used. `--muharaf-lm` reaches the unified
+`--ocr` path and the `muharaf` pipeline stage (through the env gate);
+`build/test-muharaf --lm` exercises the runtime; `build/test-muharaf-lm` runs the
+model-free C++ synthetic cases and a logits-decoding CLI.
+
+Parity (receipts under `tests/results/muharaf/20270102/`): C++ and Python agree
+bit-for-bit on text/score for deterministic 3×5 synthetic logits with a tiny
+order-3 LM (five configurations); on committed native F16 logits for
+`short_line.png` (72×166, SHA-256 `5eb5e68e…`) both give `المنشيديق`, score
+`-42.52377428200346` with the full LM and `-41.394295644112731` with the derived
+min LM; on scratch `long_line.png` logits (384×166) both give
+`في السنوات الجمس الاخيرة. ولهذا يجب ان نون المساحة المنصوص عليه` score
+`-202.58069592945102` (greedy differs). Decode timings on 4 threads at default
+config: short T=72 20.8 ms, long T=384 168.6 ms.
+
+Bounded 100-line test panel (same rows/hashes as the 20261231 panel, F16 GGUF
+`ee5e1530…`; reference/prediction text not committed): greedy raw CER 0.1710 /
+WER 0.5585 / norm CER 0.1707 / 5 exact → beam+5-gram LM raw CER 0.1491 / WER
+0.4824 / norm CER 0.1488 / 7 exact; raw char edits 789 → 688 (58 lines improved,
+11 worsened, 31 equal). The upstream 0.1416 is the full 1,334-line test split
+with the unpublished driver, so this is a bounded reconstructed-decoder
+comparison, not upstream parity. Open gates: neural char-LM/risk reranker, full
+test split, hosted CI/WASM/bindings consumer run. `test-muharaf-lm` synthetic
+checks, `pytest tests/test_muharaf.py` and the C++/Python real-logit parity pass.
 
 ## Salamanca CANINE CPU attribution and packing — 2 January 2027
 

@@ -1,0 +1,40 @@
+{
+ "fixture": "tests/data/muharaf/lm/short_line_logits.f32",
+ "description": "Native F16 GGUF logits for tests/data/muharaf/short_line.png (72 x 166, row-major little-endian float32). Used for C++ vs Python reference decoder parity; no image or model weights are duplicated here.",
+ "steps": 72,
+ "classes": 166,
+ "alphabet_file": "tests/data/muharaf/lm/alphabet_165.txt",
+ "logits_sha256": "5eb5e68e293e63f6a61324bf969b2e3bb1b2022ecb26169f2fb16546275530da",
+ "alphabet_sha256": "9870806a4ef2c662716dea0dfac58bc3c259871285716e0625dc858bb9cb0e45",
+ "source_model": {
+  "gguf": "cstr/muharaf-arabic-ocr-GGUF muharaf-arabic-ocr-f16.gguf",
+  "gguf_sha256": "ee5e1530c63ae26ea16665ec8dd9d8cafadf283b9cd6a62760d6f41125defb9d",
+  "upstream": "sdkv2/muharaf-arabic-ocr",
+  "upstream_revision": "e75d511257d6a0c0ffdede92308e8e022c79e1c5"
+ },
+ "greedy_text": "المنشيديق",
+ "config": {
+  "lm_weight": 0.2,
+  "length_bonus": 0.1,
+  "blank_penalty": 0.6,
+  "score_mode": "sum",
+  "word_boundary_bonus": 0.0,
+  "beam_width": 25,
+  "top_k": 40
+ },
+ "min_lm": {
+  "file": "tests/data/muharaf/lm/char_lm_min.json",
+  "sha256": "7e986f066fa3156a371e91fce3016b04615480faf16188a92f24e8e86f333a24",
+  "description": "Derived compact fixture: exact upstream vocabulary and unigram counts only (order 5, smoothing 0.1, empty-context total 1049918). All higher-order contexts back off to unigrams; keeps offline parity tests free of the 10 MB upstream JSON.",
+  "text": "المنشيديق",
+  "score": -41.394295644112731
+ },
+ "full_lm": {
+  "file": "models/char_ngram_lm/char_lm.json",
+  "upstream_url": "https://huggingface.co/sdkv2/muharaf-arabic-ocr/resolve/e75d511257d6a0c0ffdede92308e8e022c79e1c5/models/char_ngram_lm/char_lm.json",
+  "sha256": "267ff28a50136e78557367106d4d26b49c3a56d366b957acd8dadf5c67189020",
+  "bytes": 10089873,
+  "text": "المنشيديق",
+  "score": -42.52377428200346
+ }
+}
