@@ -1,3 +1,14 @@
+## Arabic splitter coverage and compatible decoding — 2 January 2027
+
+Enumerated the literal byte spans reachable by the released and distilled
+splitter inventory. Existing rules can individually produce 1,382 of the
+1,448 missing PUD component spans. Sixty-four additional patterns mined
+from permitted replay add 12 reachable PUD spans. Restricting decoding to
+compatible rules has little held-out effect and loses written PADT tags.
+Kaggle CPU passed the native contracts and reproduced the archived
+raw span and tag scores.
+[Coverage and paired evaluation](docs/validation/nlp/arabic-split-reach/README.md)
+
 ## Arabic clitic routing and error attribution — 2 January 2027
 
 A sealed rule retains released component tags on unchanged partitions and

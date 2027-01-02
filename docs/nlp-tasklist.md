@@ -58,6 +58,7 @@
 - [x] [Fit the Arabic PROPN row on matched native name contexts](validation/nlp/arabic-native-name-head/README.md). Verify frozen clitics, F32, F16 and Q8 calibration, and independent written POS.
 - [x] [Verify native paired Arabic POS and clitic traces](validation/nlp/arabic-paired-pos/README.md). Preserve released written tags with stronger clitic F1 on both treebanks and measure exact routing parity and CPU timing. The calibrated written rule fails the joint gate.
 - [x] [Calibrate Arabic clitic routing at fixed written POS](validation/nlp/arabic-span-budget/README.md). Verify both treebanks and count the tag and boundary errors that remain on PUD.
+- [x] [Measure Arabic splitter rule coverage](validation/nlp/arabic-split-reach/README.md). Compare compatible native decoding and extra patterns mined from permitted training replay on both treebanks.
 - [ ] Obtain human source review and adjudication for the Arabic news partitions before fitting a new POS or clitic selector.
 - [x] [Compare high-precision chooser agreement](validation/nlp/arabic-precision-compose/README.md) after the earlier lexical and decimal repairs.
 - [x] Offer the contextual encoder in the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-5) Linux previews. Verify each picker, packaged startup and live-model CLI output against native inference.

@@ -49,7 +49,13 @@ class Splitter {
         return { fields[0], fields[1], fields[2], fields[3], size_t(encoded[begin] - '0') };
     }
 
-    size_t classify(const std::vector<std::string> & words, size_t i) const {
+    static bool applies(const std::string & word, const Rule & rule) {
+        return rule.left.size() + rule.right.size() < word.size() &&
+               word.compare(0, rule.left.size(), rule.left) == 0 &&
+               word.compare(word.size() - rule.right.size(), rule.right.size(), rule.right) == 0;
+    }
+
+    size_t classify(const std::vector<std::string> & words, size_t i, bool compatible_only) const {
         const auto & w = words[i];
         if (w.empty() || w.size() > 256) return 0;
         auto u = py_str::from_utf8(w);
@@ -83,6 +89,7 @@ class Splitter {
         float best = -std::numeric_limits<float>::infinity(), second = best;
         size_t label = 0;
         for (size_t k = 0; k <= rules.size(); ++k) {
+            if (compatible_only && k && !applies(w, rules[k - 1])) continue;
             float score = bias[k];
             for (size_t j = 0; j < width; ++j) score += x[j] * head[k * width + j];
             if (!std::isfinite(score)) throw std::runtime_error("nonfinite split score");
@@ -128,7 +135,8 @@ public:
     }
 
     void expand(const std::vector<std::string> & words, std::vector<std::string> & expanded,
-                std::vector<size_t> & indices, std::vector<std::vector<std::string>> * segments = nullptr) const {
+                std::vector<size_t> & indices, std::vector<std::vector<std::string>> * segments = nullptr,
+                bool compatible_only = false) const {
         if (words.size() > limit) throw std::length_error("too many surface tokens");
         expanded.clear();
         indices.clear();
@@ -138,12 +146,11 @@ public:
         }
         for (size_t i = 0; i < words.size(); ++i) {
             const auto & w = words[i];
-            const size_t label = rules.empty() ? 0 : classify(words, i);
+            const size_t label = rules.empty() ? 0 : classify(words, i, compatible_only);
             if (label) {
                 const auto & r = rules[label - 1];
                 const size_t trim = r.left.size() + r.right.size();
-                if (trim < w.size() && w.compare(0, r.left.size(), r.left) == 0 &&
-                    w.compare(w.size() - r.right.size(), r.right.size(), r.right) == 0) {
+                if (applies(w, r)) {
                     const std::string text = r.before + w.substr(r.left.size(), w.size() - trim) + r.after;
                     // Reserve one slot for each remaining surface before accepting a split.
                     const size_t extra = std::count(text.begin(), text.end(), ' ');
