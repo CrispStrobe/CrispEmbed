@@ -787,7 +787,6 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_ENCODER_NO_SWA` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_ENCODER_PACKED` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_ENCODER_PACK_MAXTOK` | value | unset | int | tuning / config | `src/crispembed.cpp` |  |
-| `CRISPEMBED_ENCODER_REPACK` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/crispembed.cpp` | else |
 | `CRISPEMBED_ENFORCE_LICENSE_GATE` | on | off | bool | default-off experimental / opt-in | `src/core/license_gate.h` |  |
 | `CRISPEMBED_FOO_REF` | value | unset | path | tuning / config | `src/core/env_value.h` | if (const char * ref = core_env::value("CRISPEMBED_FOO_REF")) { ... } |
 | `CRISPEMBED_GGUF_REPARSE` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
@@ -1840,6 +1839,12 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_SAFMN_SR_BENCH` | on | off | bool | debug | `src/safmn_sr.cpp` |  |
 | `CRISPEMBED_SAFMN_TILE` | value | unset | int | tuning / config | `src/safmn_sr.cpp` |  |
+
+### salamanca_canine
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_ENCODER_REPACK` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/crispembed.cpp`, `src/salamanca_canine.cpp` | else |
 
 ### sam2
 
