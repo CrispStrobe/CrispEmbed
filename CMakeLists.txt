@@ -370,6 +370,8 @@ list(APPEND CRISPEMBED_SOURCES src/easyocr_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/waraqa_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/heocr_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/heocr_crnn_ocr.cpp)
+list(APPEND CRISPEMBED_SOURCES src/uvdoc.cpp)
+list(APPEND CRISPEMBED_SOURCES src/heocr_table_det.cpp)
 list(APPEND CRISPEMBED_SOURCES src/pylaia_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/muharaf_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/easyocr_layout.cpp)
@@ -421,7 +423,7 @@ if(NOT MSVC)
     # Waraqa embeds the same OpenCV uint8 cubic/area resize arithmetic.
     set_source_files_properties(src/waraqa_ocr.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
     # HeOCR embeds Pillow bilinear resize fixed-point arithmetic and torch-style floats.
-    set_source_files_properties(src/heocr_ocr.cpp src/heocr_crnn_ocr.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+    set_source_files_properties(src/heocr_ocr.cpp src/heocr_crnn_ocr.cpp src/uvdoc.cpp src/heocr_table_det.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
     # PyLaia embeds Pillow LANCZOS fixed-point resize and PyTorch-ordered LSTM gates.
     set_source_files_properties(src/pylaia_ocr.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
     # Muharaf embeds the same Pillow bilinear resize and sinusoidal/torch float math.
@@ -753,6 +755,22 @@ target_link_libraries(test-heocr-crnn PRIVATE crispembed)
 add_executable(test-heocr-crnn-diff tests/test_heocr_crnn_diff.cpp)
 target_include_directories(test-heocr-crnn-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-heocr-crnn-diff PRIVATE crispembed)
+
+add_executable(test-uvdoc tests/test_uvdoc.cpp)
+target_include_directories(test-uvdoc PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-uvdoc PRIVATE crispembed)
+
+add_executable(test-uvdoc-diff tests/test_uvdoc_diff.cpp)
+target_include_directories(test-uvdoc-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-uvdoc-diff PRIVATE crispembed)
+
+add_executable(test-heocr-table-det tests/test_heocr_table_det.cpp)
+target_include_directories(test-heocr-table-det PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-heocr-table-det PRIVATE crispembed)
+
+add_executable(test-heocr-table-det-diff tests/test_heocr_table_det_diff.cpp)
+target_include_directories(test-heocr-table-det-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-heocr-table-det-diff PRIVATE crispembed)
 
 add_executable(test-pylaia tests/test_pylaia.cpp)
 target_include_directories(test-pylaia PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)

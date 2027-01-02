@@ -248,6 +248,17 @@ pub struct CrispembedOcrResult {
     pub orientation_confidence: c_float,
 }
 
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct CrispembedHeocrTableBox {
+    pub score: f32,
+    pub x0: f32,
+    pub y0: f32,
+    pub x1: f32,
+    pub y1: f32,
+}
+
 /// Opaque diacritizer (Nakdimon, Ichkil); see src/diacritizer.h.
 #[repr(C)]
 pub struct CrispembedDiacritizer {
@@ -1844,6 +1855,50 @@ extern "C" {
         h: c_int,
         model_path: *const c_char,
         out: *mut u8,
+    ) -> c_int;
+
+    pub fn crispembed_uvdoc_init(model_path: *const c_char, n_threads: c_int) -> *mut c_void;
+    pub fn crispembed_uvdoc_free(ctx: *mut c_void);
+    pub fn crispembed_uvdoc_grid(
+        ctx: *mut c_void,
+        pixels: *const u8,
+        w: c_int,
+        h: c_int,
+        channels: c_int,
+        out_xy: *mut f32,
+        capacity: c_int,
+        out_rows: *mut c_int,
+        out_cols: *mut c_int,
+    ) -> c_int;
+    pub fn crispembed_uvdoc_flatten(
+        ctx: *mut c_void,
+        pixels: *const u8,
+        w: c_int,
+        h: c_int,
+        channels: c_int,
+        out_pixels: *mut *mut u8,
+        out_w: *mut c_int,
+        out_h: *mut c_int,
+        out_ch: *mut c_int,
+        out_bend_deg: *mut f32,
+    ) -> c_int;
+    pub fn crispembed_uvdoc_free_image(pixels: *mut c_void);
+    pub fn crispembed_heocr_table_det_init(model_path: *const c_char, n_threads: c_int) -> *mut c_void;
+    pub fn crispembed_heocr_table_det_free(ctx: *mut c_void);
+    pub fn crispembed_heocr_table_det_detect(
+        ctx: *mut c_void,
+        pixels: *const u8,
+        w: c_int,
+        h: c_int,
+        channels: c_int,
+        out_boxes: *mut CrispembedHeocrTableBox,
+        capacity: c_int,
+    ) -> c_int;
+    pub fn crispembed_heocr_table_det_continuation(
+        ctx: *mut c_void,
+        pair_features: *const f32,
+        pairs: c_int,
+        out_logits: *mut f32,
     ) -> c_int;
 
     pub fn crispembed_cc_detect(

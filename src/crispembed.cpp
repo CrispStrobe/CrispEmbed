@@ -5203,6 +5203,8 @@ extern "C" int crispembed_colbert_score_batch(const float * query_vecs, int n_qu
 #include "waraqa_ocr.h"
 #include "heocr_ocr.h"
 #include "heocr_crnn_ocr.h"
+#include "uvdoc.h"
+#include "heocr_table_det.h"
 #include "pylaia_ocr.h"
 #include "muharaf_ocr.h"
 #include "core/gguf_loader.h"
@@ -8097,6 +8099,41 @@ extern "C" int crispembed_tps_dewarp(const uint8_t * gray, int w, int h, const f
 
 extern "C" int crispembed_tps_auto_dewarp(const uint8_t * gray, int w, int h, const char * model_path, uint8_t * out) {
     return tps_auto_dewarp(gray, w, h, model_path, out);
+}
+
+// HeOCR page-level helper models (additive, no text output).
+extern "C" void * crispembed_uvdoc_init(const char * model_path, int n_threads) {
+    return (void *)uvdoc_init(model_path, n_threads);
+}
+extern "C" void crispembed_uvdoc_free(void * ctx) {
+    uvdoc_free((uvdoc_context *)ctx);
+}
+extern "C" int crispembed_uvdoc_grid(void * ctx, const uint8_t * pixels, int w, int h, int channels, float * out_xy,
+                                     int capacity, int * out_rows, int * out_cols) {
+    return uvdoc_grid((uvdoc_context *)ctx, pixels, w, h, channels, out_xy, capacity, out_rows, out_cols);
+}
+extern "C" int crispembed_uvdoc_flatten(void * ctx, const uint8_t * pixels, int w, int h, int channels,
+                                        uint8_t ** out_pixels, int * out_w, int * out_h, int * out_ch,
+                                        float * out_bend_deg) {
+    return uvdoc_flatten((uvdoc_context *)ctx, pixels, w, h, channels, out_pixels, out_w, out_h, out_ch, out_bend_deg);
+}
+extern "C" void crispembed_uvdoc_free_image(void * pixels) {
+    uvdoc_free_image(pixels);
+}
+extern "C" void * crispembed_heocr_table_det_init(const char * model_path, int n_threads) {
+    return (void *)heocr_table_det_init(model_path, n_threads);
+}
+extern "C" void crispembed_heocr_table_det_free(void * ctx) {
+    heocr_table_det_free((heocr_table_det_context *)ctx);
+}
+extern "C" int crispembed_heocr_table_det_detect(void * ctx, const uint8_t * pixels, int w, int h, int channels,
+                                                 crispembed_heocr_table_box * out_boxes, int capacity) {
+    return heocr_table_det_detect((heocr_table_det_context *)ctx, pixels, w, h, channels, (heocr_table_box *)out_boxes,
+                                  capacity);
+}
+extern "C" int crispembed_heocr_table_det_continuation(void * ctx, const float * pair_features, int pairs,
+                                                       float * out_logits) {
+    return heocr_table_det_continuation((heocr_table_det_context *)ctx, pair_features, pairs, out_logits);
 }
 
 extern "C" crispembed_ocr_result * crispembed_cc_detect(const uint8_t * gray, int w, int h, int * out_n) {

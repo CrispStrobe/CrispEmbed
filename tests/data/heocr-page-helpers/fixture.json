@@ -1,0 +1,37 @@
+{
+ "fixtures": [
+  {
+   "file": "page51.png",
+   "role": "table-detector + UVDoc flat-page parity fixture",
+   "bytes": 432990,
+   "sha256": "45811a548bfc50dd273df8e080ca194a4f3f2b6cdf31a23d7c52a5fe0a798112",
+   "dimensions": [
+    800,
+    1113
+   ],
+   "mode": "L (stored as 8-bit grayscale PNG)",
+   "source": "The World Almanac and Encyclopedia (1918), page 51 ('Moonlight Chart, 1918')",
+   "upstream_url": "https://commons.wikimedia.org/wiki/File:The_World_almanac_and_encyclopedia_(1918)_(14579564590).jpg",
+   "upstream_sha1": "4e4461276a65354878a2efa462eccc851cfd08f3",
+   "licence": "Public domain (Commons extmetadata LicenseShortName: 'No restrictions', UsageTerms 'No known copyright restrictions'; Internet Archive Book Images scan)",
+   "provenance": "Downscaled with Pillow LANCZOS to width 800 and saved as an 8-bit grayscale PNG so the reference (Pillow) and the native test harness (stb_image) decode identical input bytes. Page 51 of The World Almanac and Encyclopedia (1918): 'Moonlight Chart, 1918', a ruled 31-row x 12-column tabular chart.",
+   "upstream_original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/The_World_almanac_and_encyclopedia_%281918%29_%2814579564590%29.jpg",
+   "upstream_upload_timestamp": "2018-10-17T23:18:20Z"
+  },
+  {
+   "file": "bent-page.png",
+   "role": "UVDoc bent-sheet flattening fixture",
+   "bytes": 873505,
+   "sha256": "0e19106889362d18319f5d97e99d680a1b52acfa809afc192d61c3e488093574",
+   "dimensions": [
+    800,
+    1113
+   ],
+   "mode": "RGB",
+   "source": "Synthetic render of page51.png",
+   "generator": "tools/make_uvdoc_bent_fixture.py --curl 0.10 --wave 0.06 --cells 24 (Pillow MESH bicubic warp)",
+   "licence": "Public domain (derivative of the public-domain page51.png scan)",
+   "provenance": "Synthetic bent 'photo' used to exercise the upstream bend check (heocr.ocr.flatsheet.bend 19.75 deg > 7.5 deg) and the MESH bicubic flattening pipeline; no photographic rights involved."
+  }
+ ]
+}

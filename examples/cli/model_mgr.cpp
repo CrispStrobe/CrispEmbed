@@ -2225,6 +2225,45 @@ static const ModelEntry k_registry[] = {
       "TPS localization CNN for document dewarping (108K params, 20 control points)", "0.4 MB", "apache-2.0",
       "https://huggingface.co/cstr/tps-loc-GGUF" },
 
+    // HeOCR page-level helpers (no text output): UVDoc flattening (MIT) and
+    // scan-table detector + continuation head (Apache-2.0). Converted by
+    // models/convert-uvdoc-to-gguf.py and models/convert-heocr-table-det-to-gguf.py;
+    // C ABI crispembed_{uvdoc,heocr_table_det}_*, CLI --flatten-page / --table-detect,
+    // env gates CRISPEMBED_UVDOC / CRISPEMBED_HEOCR_TABLE_DET (default-off).
+    { "uvdoc", "heocr-flatten-uvdoc-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-flatten-uvdoc-v1.0-GGUF/resolve/687399ded7eb5808011386ef4d7a60d24adfeab0/"
+      "heocr-flatten-uvdoc-v1.0-f16.gguf",
+      "UVDoc page flattening helper v1.0 F16 (--flatten-page, CRISPEMBED_UVDOC=1)", "16 MB", "mit",
+      "https://huggingface.co/cstr/heocr-flatten-uvdoc-v1.0-GGUF" },
+    { "uvdoc-q8_0", "heocr-flatten-uvdoc-v1.0-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-flatten-uvdoc-v1.0-GGUF/resolve/687399ded7eb5808011386ef4d7a60d24adfeab0/"
+      "heocr-flatten-uvdoc-v1.0-q8_0.gguf",
+      "UVDoc page flattening helper v1.0 Q8_0 (--flatten-page, CRISPEMBED_UVDOC=1)", "9 MB", "mit",
+      "https://huggingface.co/cstr/heocr-flatten-uvdoc-v1.0-GGUF" },
+    { "heocr-flatten-uvdoc", "heocr-flatten-uvdoc-v1.0-f16.gguf",
+      "https://huggingface.co/cstr/heocr-flatten-uvdoc-v1.0-GGUF/resolve/687399ded7eb5808011386ef4d7a60d24adfeab0/"
+      "heocr-flatten-uvdoc-v1.0-f16.gguf",
+      "UVDoc page flattening helper v1.0 F16 (--flatten-page, CRISPEMBED_UVDOC=1)", "16 MB", "mit",
+      "https://huggingface.co/cstr/heocr-flatten-uvdoc-v1.0-GGUF" },
+    { "heocr-table-det", "heocr-scan-table-detector-v1.3-f16.gguf",
+      "https://huggingface.co/cstr/heocr-scan-table-detector-v1.3-GGUF/resolve/"
+      "7c2eed40b077eeeaa3b51e09381527b7f0900a01/"
+      "heocr-scan-table-detector-v1.3-f16.gguf",
+      "HeOCR scan-table detector v1.3 F16 (--table-detect, CRISPEMBED_HEOCR_TABLE_DET=1)", "0.4 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-scan-table-detector-v1.3-GGUF" },
+    { "heocr-table-det-q8_0", "heocr-scan-table-detector-v1.3-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-scan-table-detector-v1.3-GGUF/resolve/"
+      "7c2eed40b077eeeaa3b51e09381527b7f0900a01/"
+      "heocr-scan-table-detector-v1.3-q8_0.gguf",
+      "HeOCR scan-table detector v1.3 Q8_0 (--table-detect, CRISPEMBED_HEOCR_TABLE_DET=1)", "0.3 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-scan-table-detector-v1.3-GGUF" },
+    { "heocr-table-detector", "heocr-scan-table-detector-v1.3-f16.gguf",
+      "https://huggingface.co/cstr/heocr-scan-table-detector-v1.3-GGUF/resolve/"
+      "7c2eed40b077eeeaa3b51e09381527b7f0900a01/"
+      "heocr-scan-table-detector-v1.3-f16.gguf",
+      "HeOCR scan-table detector v1.3 F16 (--table-detect, CRISPEMBED_HEOCR_TABLE_DET=1)", "0.4 MB", "apache-2.0",
+      "https://huggingface.co/cstr/heocr-scan-table-detector-v1.3-GGUF" },
+
     // --- Text super-resolution ---
 
     { "tbsrn-telescope", "tbsrn-telescope-f16.gguf",

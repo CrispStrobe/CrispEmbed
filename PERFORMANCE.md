@@ -1,3 +1,13 @@
+## HeOCR page helpers on local CPU
+
+Apple Silicon, 4 CPU threads, single page 800x1113: the scan-table detector
+runs in 339 ms graph time (8.4 ms preprocessing, 0.02 ms decode; 0.92 s wall
+including model load). The UVDoc grid runs in 6.4 s wall including load and
+the bent-page flatten (grid + scalar Catmull-Rom MESH bicubic) in 14.1 s wall.
+Both F16 and Q8_0 were measured; Q8_0 shrinks UVDoc from 16 MB to 8.6 MB and
+the table detector from 0.44 MB to 0.34 MB.
+[Page helpers](docs/heocr-page-helpers.md)
+
 ## Arabic POS adaptation on native splitter output
 
 On Kaggle CPU, the head fitted on distilled activations scored 94.80%

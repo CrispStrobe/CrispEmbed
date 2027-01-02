@@ -9,6 +9,8 @@
 #include "heocr_crnn_ocr.h"
 #include "pylaia_ocr.h"
 #include "muharaf_ocr.h"
+#include "uvdoc.h"
+#include "heocr_table_det.h"
 #include "gguf.h"
 
 #include <algorithm>
@@ -29,6 +31,8 @@ void require(bool ok, const char * what) {
 }
 
 void exercise_heocr_crnn();
+void exercise_uvdoc();
+void exercise_heocr_table_det();
 
 struct fixture_file {
     std::string path =
@@ -1241,6 +1245,8 @@ static int crispembed_test_main(int argc, char ** argv) {
         exercise_waraqa();
         exercise_heocr();
         exercise_heocr_crnn();
+        exercise_uvdoc();
+        exercise_heocr_table_det();
         exercise_pylaia();
         exercise_muharaf();
         exercise_capacity();
@@ -1414,6 +1420,163 @@ void exercise_heocr_crnn() {
     ctext = heocr_crnn_recognize_gray(cctx, gray.data(), 32, 48, &cn);
     require(ctext && std::string(ctext) == "\xd7\x90", "HeOCR CRNN auto convention decode");
     heocr_crnn_free(cctx);
+}
+
+void exercise_uvdoc() {
+    fixture_file file;
+    ggml_context * g = ggml_init({ 48u << 20, nullptr, false });
+    gguf_context * f = gguf_init_empty();
+    gguf_set_val_str(f, "general.architecture", "uvdoc");
+    gguf_set_val_str(f, "general.name", "UVDoc synthetic graph check");
+    gguf_set_val_u32(f, "uvdoc.format_version", 1);
+    gguf_set_val_u32(f, "uvdoc.input_width", 488);
+    gguf_set_val_u32(f, "uvdoc.input_height", 712);
+    gguf_set_val_u32(f, "uvdoc.grid_rows", 45);
+    gguf_set_val_u32(f, "uvdoc.grid_cols", 31);
+    gguf_set_val_f32(f, "uvdoc.bent_deg", 7.5f);
+    auto t4 = [&](const std::string & n, int k, int ic, int oc) {
+        ggml_tensor * t = ggml_new_tensor_4d(g, GGML_TYPE_F32, k, k, ic, oc);
+        ggml_set_name(t, n.c_str());
+        gguf_add_tensor(f, t);
+    };
+    auto t1 = [&](const std::string & n, int c) {
+        ggml_tensor * t = ggml_new_tensor_1d(g, GGML_TYPE_F32, c);
+        ggml_set_name(t, n.c_str());
+        gguf_add_tensor(f, t);
+    };
+    auto conv = [&](const std::string & p, int k, int ic, int oc) {
+        t4(p + ".weight", k, ic, oc);
+        t1(p + ".bias", oc);
+    };
+    conv("head.0", 5, 3, 32);
+    conv("head.1", 5, 32, 32);
+    for (int b = 0; b < 3; b++) {
+        conv("layer1." + std::to_string(b) + ".conv1", 5, 32, 32);
+        conv("layer1." + std::to_string(b) + ".conv2", 5, 32, 32);
+    }
+    conv("layer2.downsample", 5, 32, 64);
+    for (int b = 0; b < 4; b++) {
+        conv("layer2." + std::to_string(b) + ".conv1", 5, b == 0 ? 32 : 64, 64);
+        conv("layer2." + std::to_string(b) + ".conv2", 5, 64, 64);
+    }
+    conv("layer3.downsample", 5, 64, 128);
+    for (int b = 0; b < 6; b++) {
+        conv("layer3." + std::to_string(b) + ".conv1", 5, b == 0 ? 64 : 128, 128);
+        conv("layer3." + std::to_string(b) + ".conv2", 5, 128, 128);
+    }
+    conv("bridge.1.0", 3, 128, 128);
+    conv("bridge.2.0", 3, 128, 128);
+    conv("bridge.3.0", 3, 128, 128);
+    for (int k = 4; k <= 6; k++)
+        for (int j = 0; j < 3; j++) conv("bridge." + std::to_string(k) + "." + std::to_string(j), 3, 128, 128);
+    conv("bridge_concat", 1, 768, 128);
+    conv("out.0", 5, 128, 32);
+    conv("out.3", 5, 32, 2);
+    t1("out.prelu", 1);
+    const bool ok = gguf_write_to_file(f, file.path.c_str(), false);
+    gguf_free(f);
+    ggml_free(g);
+    require(ok, "writing synthetic UVDoc GGUF");
+
+    uvdoc_context * ctx = uvdoc_init(file.path.c_str(), 2);
+    require(ctx, "loading synthetic UVDoc GGUF");
+    require(uvdoc_input_width(ctx) == 488 && uvdoc_input_height(ctx) == 712 && uvdoc_grid_rows(ctx) == 45 &&
+                uvdoc_grid_cols(ctx) == 31 && std::fabs(uvdoc_bent_threshold(ctx) - 7.5f) < 1e-6f,
+            "UVDoc metadata");
+    std::vector<uint8_t> gray(64 * 48, 200);
+    std::vector<float> grid(45 * 31 * 2, -1.0f);
+    int rows = 0, cols = 0;
+    require(uvdoc_grid(ctx, gray.data(), 64, 48, 1, grid.data(), (int)grid.size(), &rows, &cols) == 0 && rows == 45 &&
+                cols == 31,
+            "UVDoc grid run");
+    for (float v : grid) require(std::fabs(v) < 1e-6f, "UVDoc zero-weight grid is uniform zero");
+    int count = 0;
+    const float * raw = uvdoc_last_grid(ctx, &count);
+    require(raw && count == 2 * 45 * 31, "UVDoc raw grid shape");
+    uint8_t * out = nullptr;
+    int ow = 0, oh = 0, och = 0;
+    float bend = 0.0f;
+    // A constant grid has zero bend: the upstream flatten check leaves it as lies.
+    require(uvdoc_flatten(ctx, gray.data(), 64, 48, 1, &out, &ow, &oh, &och, &bend) == 0 && out == nullptr,
+            "UVDoc flat-sheet short circuit");
+    uvdoc_free(ctx);
+}
+
+void exercise_heocr_table_det() {
+    fixture_file file;
+    ggml_context * g = ggml_init({ 8u << 20, nullptr, false });
+    gguf_context * f = gguf_init_empty();
+    gguf_set_val_str(f, "general.architecture", "heocr_table_det");
+    gguf_set_val_str(f, "general.name", "HeOCR table detector synthetic graph check");
+    gguf_set_val_u32(f, "heocr_table_det.format_version", 1);
+    gguf_set_val_u32(f, "heocr_table_det.page_width", 384);
+    gguf_set_val_u32(f, "heocr_table_det.page_height", 512);
+    gguf_set_val_u32(f, "heocr_table_det.grid_rows", 32);
+    gguf_set_val_u32(f, "heocr_table_det.grid_cols", 24);
+    gguf_set_val_u32(f, "heocr_table_det.link_dim", 68);
+    gguf_set_val_u32(f, "heocr_table_det.link_hidden", 240);
+    gguf_set_val_f32(f, "heocr_table_det.score_threshold", 0.25f);
+    const int ch[9] = { 16, 24, 32, 48, 64, 64, 80, 80, 64 };
+    const int kk[9] = { 3, 3, 3, 3, 3, 3, 3, 3, 1 };
+    auto t4 = [&](const std::string & n, int a, int b, int c, int d) {
+        ggml_tensor * t = ggml_new_tensor_4d(g, GGML_TYPE_F32, a, b, c, d);
+        ggml_set_name(t, n.c_str());
+        gguf_add_tensor(f, t);
+    };
+    auto t2 = [&](const std::string & n, int a, int b) {
+        ggml_tensor * t = ggml_new_tensor_2d(g, GGML_TYPE_F32, a, b);
+        ggml_set_name(t, n.c_str());
+        gguf_add_tensor(f, t);
+    };
+    auto t1 = [&](const std::string & n, int a) {
+        ggml_tensor * t = ggml_new_tensor_1d(g, GGML_TYPE_F32, a);
+        ggml_set_name(t, n.c_str());
+        gguf_add_tensor(f, t);
+    };
+    for (int i = 0; i < 9; i++) {
+        const int ic = i == 0 ? 1 : ch[i - 1];
+        t4("page." + std::to_string(i) + ".weight", kk[i], kk[i], ic, ch[i]);
+        t1("page." + std::to_string(i) + ".bias", ch[i]);
+    }
+    t4("centers.weight", 1, 1, 64, 1);
+    t1("centers.bias", 1);
+    t4("distances.weight", 1, 1, 64, 4);
+    t1("distances.bias", 4);
+    t2("link.w1", 68, 240);
+    t1("link.b1", 240);
+    t2("link.w2", 240, 1);
+    t1("link.b2", 1);
+    const bool ok = gguf_write_to_file(f, file.path.c_str(), false);
+    gguf_free(f);
+    ggml_free(g);
+    require(ok, "writing synthetic HeOCR table detector GGUF");
+
+    heocr_table_det_context * ctx = heocr_table_det_init(file.path.c_str(), 2);
+    require(ctx, "loading synthetic HeOCR table detector GGUF");
+    require(heocr_table_det_page_width(ctx) == 384 && heocr_table_det_page_height(ctx) == 512 &&
+                heocr_table_det_link_dim(ctx) == 68 && std::fabs(heocr_table_det_score_threshold(ctx) - 0.25f) < 1e-6f,
+            "table detector metadata");
+    std::vector<uint8_t> gray(64 * 48, 200);
+    heocr_table_box boxes[12];
+    const int n = heocr_table_det_detect_gray(ctx, gray.data(), 64, 48, boxes, 12);
+    // sigmoid(0) = 0.5 everywhere and left/top/right/bottom = 0.5 spans the whole
+    // page, so every peak overlaps and NMS keeps the first (surest) cell only.
+    require(n == 1, "zero-weight detector keeps one full-page box after NMS");
+    for (int i = 0; i < n; i++) {
+        require(std::fabs(boxes[i].score - 0.5f) < 1e-5f, "zero-weight detector score sigmoid(0)");
+        require(boxes[i].x1 > boxes[i].x0 && boxes[i].y1 > boxes[i].y0, "detector box geometry");
+    }
+    int count = 0;
+    const float * center = heocr_table_det_last_center_logits(ctx, &count);
+    require(center && count == 32 * 24, "table detector center logits shape");
+    const float * ltrb = heocr_table_det_last_box_ltrb(ctx, &count);
+    require(ltrb && count == 4 * 32 * 24, "table detector box_ltrb shape");
+    std::vector<float> feats(2 * 68, 0.0f);
+    float logits[2] = { 1.0f, 1.0f };
+    require(heocr_table_det_continuation(ctx, feats.data(), 2, logits) == 0 && std::fabs(logits[0]) < 1e-6f &&
+                std::fabs(logits[1]) < 1e-6f,
+            "zero-weight link head logits");
+    heocr_table_det_free(ctx);
 }
 
 } // namespace

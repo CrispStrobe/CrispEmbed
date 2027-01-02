@@ -4580,6 +4580,126 @@ class CrispPreprocess {
     return result;
   }
 
+  /// UVDoc page grid helper (`CRISPEMBED_UVDOC=1`). Returns 45*31*2 floats (x,y interleaved)
+  /// or null when the native library predates the helper or loading fails.
+  List<double>? uvdocGrid(
+      Uint8List pixels, int w, int h, int channels, String modelPath) {
+    if (!_lib.providesSymbol('crispembed_uvdoc_init')) return null;
+    final initFn = _lib.lookupFunction<CrispembedUvdocInitNative,
+        CrispembedUvdocInitDart>('crispembed_uvdoc_init');
+    final freeFn = _lib.lookupFunction<CrispembedUvdocFreeNative,
+        CrispembedUvdocFreeDart>('crispembed_uvdoc_free');
+    final gridFn = _lib.lookupFunction<CrispembedUvdocGridNative,
+        CrispembedUvdocGridDart>('crispembed_uvdoc_grid');
+    final inp = calloc<Uint8>(w * h * channels);
+    final cPath = modelPath.toNativeUtf8();
+    final rows = calloc<Int32>();
+    final cols = calloc<Int32>();
+    final buf = calloc<Float>(45 * 31 * 2);
+    Pointer<Void> ctx = nullptr;
+    try {
+      inp.asTypedList(w * h * channels).setAll(0, pixels);
+      ctx = initFn(cPath.cast<Utf8>(), 4);
+      if (ctx == nullptr) return null;
+      final ret = gridFn(ctx, inp, w, h, channels, buf, 45 * 31 * 2, rows, cols);
+      if (ret != 0) return null;
+      final n = rows.value * cols.value * 2;
+      return List<double>.from(buf.asTypedList(n));
+    } finally {
+      if (ctx != nullptr) freeFn(ctx);
+      calloc.free(inp);
+      calloc.free(cPath);
+      calloc.free(rows);
+      calloc.free(cols);
+      calloc.free(buf);
+    }
+  }
+
+  /// UVDoc page flattening helper (`CRISPEMBED_UVDOC=1`). Returns the flattened
+  /// image and geometry, null when already flat, or null when unavailable.
+  ({Uint8List image, int w, int h, int channels, double bendDeg})? flattenPage(
+      Uint8List pixels, int w, int h, int channels, String modelPath) {
+    if (!_lib.providesSymbol('crispembed_uvdoc_init')) return null;
+    final initFn = _lib.lookupFunction<CrispembedUvdocInitNative,
+        CrispembedUvdocInitDart>('crispembed_uvdoc_init');
+    final freeFn = _lib.lookupFunction<CrispembedUvdocFreeNative,
+        CrispembedUvdocFreeDart>('crispembed_uvdoc_free');
+    final freeImgFn = _lib.lookupFunction<CrispembedUvdocFreeImageNative,
+        CrispembedUvdocFreeImageDart>('crispembed_uvdoc_free_image');
+    final flattenFn = _lib.lookupFunction<CrispembedUvdocFlattenNative,
+        CrispembedUvdocFlattenDart>('crispembed_uvdoc_flatten');
+    final inp = calloc<Uint8>(w * h * channels);
+    final cPath = modelPath.toNativeUtf8();
+    final outPtr = calloc<Pointer<Uint8>>();
+    final ow = calloc<Int32>();
+    final oh = calloc<Int32>();
+    final och = calloc<Int32>();
+    final bend = calloc<Float>();
+    Pointer<Void> ctx = nullptr;
+    try {
+      inp.asTypedList(w * h * channels).setAll(0, pixels);
+      ctx = initFn(cPath.cast<Utf8>(), 4);
+      if (ctx == nullptr) return null;
+      final ret =
+          flattenFn(ctx, inp, w, h, channels, outPtr, ow, oh, och, bend);
+      if (ret != 1 || outPtr.value == nullptr) return null;
+      final n = ow.value * oh.value * och.value;
+      final bytes = Uint8List.fromList(outPtr.value.asTypedList(n));
+      freeImgFn(outPtr.value.cast<Void>());
+      return (
+        image: bytes,
+        w: ow.value,
+        h: oh.value,
+        channels: och.value,
+        bendDeg: bend.value,
+      );
+    } finally {
+      if (ctx != nullptr) freeFn(ctx);
+      calloc.free(inp);
+      calloc.free(cPath);
+      calloc.free(outPtr);
+      calloc.free(ow);
+      calloc.free(oh);
+      calloc.free(och);
+      calloc.free(bend);
+    }
+  }
+
+  /// HeOCR scan-table detector v1.3 (`CRISPEMBED_HEOCR_TABLE_DET=1`).
+  List<({double score, List<double> box})> tableDetect(
+      Uint8List pixels, int w, int h, int channels, String modelPath) {
+    if (!_lib.providesSymbol('crispembed_heocr_table_det_init')) return const [];
+    final initFn = _lib.lookupFunction<CrispembedHeocrTableDetInitNative,
+        CrispembedHeocrTableDetInitDart>('crispembed_heocr_table_det_init');
+    final freeFn = _lib.lookupFunction<CrispembedHeocrTableDetFreeNative,
+        CrispembedHeocrTableDetFreeDart>('crispembed_heocr_table_det_free');
+    final detectFn = _lib.lookupFunction<CrispembedHeocrTableDetDetectNative,
+        CrispembedHeocrTableDetDetectDart>('crispembed_heocr_table_det_detect');
+    final inp = calloc<Uint8>(w * h * channels);
+    final cPath = modelPath.toNativeUtf8();
+    final boxes = calloc<CrispembedHeocrTableBoxFFI>(12);
+    Pointer<Void> ctx = nullptr;
+    try {
+      inp.asTypedList(w * h * channels).setAll(0, pixels);
+      ctx = initFn(cPath.cast<Utf8>(), 4);
+      if (ctx == nullptr) return const [];
+      final n = detectFn(ctx, inp, w, h, channels, boxes, 12);
+      if (n < 0) return const [];
+      return [
+        for (var i = 0; i < n; i++)
+          (
+            score: boxes[i].score,
+            box: [boxes[i].x0, boxes[i].y0, boxes[i].x1, boxes[i].y1],
+          )
+      ];
+    } finally {
+      if (ctx != nullptr) freeFn(ctx);
+      calloc.free(inp);
+      calloc.free(cPath);
+      calloc.free(boxes);
+    }
+  }
+
   /// Find skew angle in degrees. Returns (angle, confidence).
   ({double angle, double confidence}) findSkew(Uint8List gray, int w, int h) {
     final inp = calloc<Uint8>(w * h);

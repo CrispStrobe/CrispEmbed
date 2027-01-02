@@ -1,3 +1,21 @@
+## HeOCR page helpers: UVDoc flattening and scan-table detector — 1 January 2027
+
+The two page-level HeOCR helper models are now native CrispEmbed runtimes: UVDoc
+(`HeOCR/heocr-flatten-uvdoc` v1.0, MIT) and the scan-table detector v1.3 + link
+head (`HeOCR/heocr-scan-table-detector`, Apache-2.0). Neither produces text,
+so neither adds an OCR engine; they are exposed through the C ABI, CLI
+(`--flatten-page`, `--table-detect`), HTTP endpoints and default-off env gates
+`CRISPEMBED_UVDOC` / `CRISPEMBED_HEOCR_TABLE_DET`, plus registry rows, bindings
+and published GGUFs. ONNX Runtime intermediates match the native graphs on all
+stages (UVDoc 63/63 F32 and F16 on a flat public-domain page and a 19.75 degree
+bent fixture, grid max_abs 6.6e-7; table detector 21/21, decoded box max_abs
+1.2e-4 px and exact link logits). F16 and Q8_0 are published in
+`cstr/heocr-flatten-uvdoc-v1.0-GGUF` and
+`cstr/heocr-scan-table-detector-v1.3-GGUF` with SHA-256 readback; Q8_0 shifts
+the UVDoc pixel grid by at most 1.32 px and detector boxes by 1.1 px while
+keeping the table count and link logits. Q5/Q4 recipes drift 10-31 px and are
+unpublished. See [the page-helpers guide](docs/heocr-page-helpers.md).
+
 ## Salamanca ByT5 expansion candidate — 1 January 2027
 
 The [ByT5 text probe](docs/byt5-salamanca.md) reuses the Pix2Struct decoder

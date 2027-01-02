@@ -1,0 +1,24 @@
+crispembed_diff: loaded 20 tensors from /Volumes/PortableSSD/mac-offload/work/page-helpers-scratch/table-det-ref.gguf
+tables=1
+  box 0.503441 [81.2523, 118.6794, 723.5391, 966.6140]
+input_page_ink           cos_min=1.0000000 cos_global=1.0000000 max_abs=0.000e+00 rms=0.000e+00 mine=97.3 ref=97.3 PASS
+page.0                   cos_min=1.0000000 cos_global=1.0000000 max_abs=4.768e-06 rms=1.593e-07 mine=1341 ref=1341 PASS
+page.1                   cos_min=0.9999945 cos_global=1.0000000 max_abs=2.790e-03 rms=2.254e-04 mine=984.6 ref=984.6 PASS
+page.2                   cos_min=0.9999036 cos_global=1.0000000 max_abs=3.009e-03 rms=2.926e-04 mine=537.2 ref=537.3 PASS
+page.3                   cos_min=0.9999890 cos_global=1.0000000 max_abs=3.932e-03 rms=3.354e-04 mine=262.9 ref=262.9 PASS
+page.4                   cos_min=0.9999883 cos_global=0.9999999 max_abs=3.162e-03 rms=3.328e-04 mine=244 ref=244 PASS
+page.5                   cos_min=0.9999760 cos_global=0.9999999 max_abs=2.739e-03 rms=3.030e-04 mine=211.7 ref=211.7 PASS
+page.6                   cos_min=0.9999964 cos_global=0.9999999 max_abs=2.151e-03 rms=2.337e-04 mine=228.7 ref=228.7 PASS
+page.7                   cos_min=0.9999769 cos_global=1.0000000 max_abs=1.354e-03 rms=1.445e-04 mine=239.5 ref=239.5 PASS
+page.8                   cos_min=0.9999677 cos_global=1.0000000 max_abs=3.267e-03 rms=2.382e-04 mine=248.2 ref=248.2 PASS
+center_logits            cos_min=1.0000000 cos_global=1.0000000 max_abs=2.386e-03 rms=5.478e-04 mine=213.1 ref=213.1 PASS
+distances                cos_min=0.9999999 cos_global=1.0000000 max_abs=6.096e-04 rms=1.503e-04 mine=54.5 ref=54.5 PASS
+box_ltrb                 cos_min=1.0000000 cos_global=1.0000000 max_abs=1.485e-04 rms=3.219e-05 mine=17.18 ref=17.18 PASS
+link_input               cos_min=1.0000000 cos_global=1.0000000 max_abs=0.000e+00 rms=0.000e+00 mine=4.831 ref=4.831 PASS
+link_affine              cos_min=1.0000000 cos_global=1.0000000 max_abs=6.968e-04 rms=1.310e-04 mine=13.83 ref=13.83 PASS
+link_bias                cos_min=1.0000000 cos_global=1.0000000 max_abs=6.968e-04 rms=1.310e-04 mine=13.39 ref=13.39 PASS
+link_hidden              cos_min=0.9999999 cos_global=0.9999999 max_abs=6.722e-04 rms=8.482e-05 mine=6.746 ref=6.746 PASS
+link_project             cos_min=1.0000000 cos_global=1.0000000 max_abs=2.766e-05 rms=1.956e-05 mine=2.826 ref=2.826 PASS
+continuation_logit       cos_min=1.0000000 cos_global=1.0000000 max_abs=2.766e-05 rms=1.956e-05 mine=2.892 ref=2.892 PASS
+boxes_vs_ref             count=1 ref=1 max_abs=0.05353 PASS
+link_logits_vs_ref       n=2 max_abs=2.766e-05 PASS
