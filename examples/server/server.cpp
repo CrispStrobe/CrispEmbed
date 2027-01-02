@@ -3741,6 +3741,107 @@ int main(int argc, char ** argv) {
         res.set_content(buf, "application/json");
     });
 
+    // POST /preprocess/flatten-page — UVDoc page flattening helper (default-off)
+    svr.Post("/preprocess/flatten-page", [&](const httplib::Request & req, httplib::Response & res) {
+        if (!core_env::on("CRISPEMBED_UVDOC")) {
+            res.status = 403;
+            res.set_content("{\"error\": \"CRISPEMBED_UVDOC is not enabled\"}", "application/json");
+            return;
+        }
+        auto body = req.body;
+        std::string image_path = extract_image_path(body);
+        std::string model_path = extract_path_field(body, "model", g_model_root, "--model-root");
+        if (image_path.empty() || model_path.empty()) {
+            res.status = 400;
+            res.set_content("{\"error\": \"missing 'image' or 'model' field\"}", "application/json");
+            return;
+        }
+        int w = 0, h = 0, ch = 0;
+        unsigned char * data = stbi_load(image_path.c_str(), &w, &h, &ch, 0);
+        if (!data) {
+            res.status = 400;
+            res.set_content("{\"error\": \"cannot load image\"}", "application/json");
+            return;
+        }
+        void * uctx = crispembed_uvdoc_init(model_path.c_str(), 4);
+        if (!uctx) {
+            stbi_image_free(data);
+            res.status = 400;
+            res.set_content("{\"error\": \"cannot load flatten model\"}", "application/json");
+            return;
+        }
+        uint8_t * out = nullptr;
+        int ow = 0, oh = 0, och = 0;
+        float bend = 0.0f;
+        int rc = crispembed_uvdoc_flatten(uctx, data, w, h, ch, &out, &ow, &oh, &och, &bend);
+        crispembed_uvdoc_free(uctx);
+        stbi_image_free(data);
+        if (rc < 0) {
+            res.status = 400;
+            res.set_content("{\"error\": \"flatten failed\"}", "application/json");
+            return;
+        }
+        char buf[256];
+        if (rc == 0) {
+            snprintf(buf, sizeof(buf), "{\"flattened\":false,\"reason\":\"already flat\",\"bend_deg\":%.4f}", bend);
+        } else {
+            snprintf(buf, sizeof(buf),
+                     "{\"flattened\":true,\"width\":%d,\"height\":%d,\"channels\":%d,\"bend_deg\":%.4f}", ow, oh, och,
+                     bend);
+            crispembed_uvdoc_free_image(out);
+        }
+        res.set_content(buf, "application/json");
+    });
+
+    // POST /table/detect — HeOCR scan-table detector v1.3 (default-off)
+    svr.Post("/table/detect", [&](const httplib::Request & req, httplib::Response & res) {
+        if (!core_env::on("CRISPEMBED_HEOCR_TABLE_DET")) {
+            res.status = 403;
+            res.set_content("{\"error\": \"CRISPEMBED_HEOCR_TABLE_DET is not enabled\"}", "application/json");
+            return;
+        }
+        auto body = req.body;
+        std::string image_path = extract_image_path(body);
+        std::string model_path = extract_path_field(body, "model", g_model_root, "--model-root");
+        if (image_path.empty() || model_path.empty()) {
+            res.status = 400;
+            res.set_content("{\"error\": \"missing 'image' or 'model' field\"}", "application/json");
+            return;
+        }
+        int w = 0, h = 0, ch = 0;
+        unsigned char * data = stbi_load(image_path.c_str(), &w, &h, &ch, 0);
+        if (!data) {
+            res.status = 400;
+            res.set_content("{\"error\": \"cannot load image\"}", "application/json");
+            return;
+        }
+        void * tctx = crispembed_heocr_table_det_init(model_path.c_str(), 4);
+        if (!tctx) {
+            stbi_image_free(data);
+            res.status = 400;
+            res.set_content("{\"error\": \"cannot load table detector model\"}", "application/json");
+            return;
+        }
+        crispembed_heocr_table_box boxes[12];
+        int n = crispembed_heocr_table_det_detect(tctx, data, w, h, ch, boxes, 12);
+        crispembed_heocr_table_det_free(tctx);
+        stbi_image_free(data);
+        if (n < 0) {
+            res.status = 400;
+            res.set_content("{\"error\": \"table detect failed\"}", "application/json");
+            return;
+        }
+        std::string out = "{\"tables\": [";
+        for (int i = 0; i < n; i++) {
+            char b[192];
+            snprintf(b, sizeof(b), "%s{\"score\": %.6f, \"box\": [%.3f, %.3f, %.3f, %.3f]}", i ? ", " : "",
+                     boxes[i].score, boxes[i].x0, boxes[i].y0, boxes[i].x1, boxes[i].y1);
+            out += b;
+        }
+        out += "]}";
+        res.set_content(out, "application/json");
+    });
+
     // POST /preprocess/cc-detect — model-free text line detection
     svr.Post("/preprocess/cc-detect", [&](const httplib::Request & req, httplib::Response & res) {
         auto body = req.body;
@@ -5081,6 +5182,10 @@ int main(int argc, char ** argv) {
     fprintf(stderr, "  POST /preprocess/orientation — {\"image\": \"...\"} (four-way orientation advisory)\n");
     fprintf(stderr, "  POST /preprocess/dewarp    — {\"image\": \"...\"} (straighten curved text)\n");
     fprintf(stderr, "  POST /preprocess/tps-dewarp — {\"image\": \"...\", \"model\": \"tps-loc.gguf\"}\n");
+    fprintf(stderr,
+            "  POST /preprocess/flatten-page — {\"image\": \"...\", \"model\": \"uvdoc.gguf\"} (CRISPEMBED_UVDOC=1)\n");
+    fprintf(stderr, "  POST /table/detect        — {\"image\": \"...\", \"model\": \"table-det.gguf\"} "
+                    "(CRISPEMBED_HEOCR_TABLE_DET=1)\n");
     fprintf(stderr, "  POST /preprocess/cc-detect — {\"image\": \"...\"} (model-free line detection)\n");
     fprintf(stderr, "  POST /render/ocr           — {\"results\": [...], \"format\": \"hocr|alto|pdf\"}\n");
     fprintf(stderr, "  POST /ocr/document         — multi-page OCR → searchable PDF/hOCR/text (upload or paths)\n");

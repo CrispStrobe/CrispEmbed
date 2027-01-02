@@ -180,6 +180,8 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "  --find-skew FILE   detect skew angle (degrees) of a document image\n");
     fprintf(stderr, "  --dewarp FILE      dewarp a curved document page (straighten text lines)\n");
     fprintf(stderr, "  --tps-dewarp MODEL FILE  TPS-based dewarp (learned, needs model GGUF)\n");
+    fprintf(stderr, "  --flatten-page MODEL FILE  UVDoc page flattening (needs CRISPEMBED_UVDOC=1)\n");
+    fprintf(stderr, "  --table-detect MODEL FILE  HeOCR scan-table detector (needs CRISPEMBED_HEOCR_TABLE_DET=1)\n");
     fprintf(stderr, "  --cc-detect FILE   detect text lines via connected components (model-free)\n");
     fprintf(stderr, "  --cleanup        preprocess scan before OCR (deskew, crop borders, whiten background)\n");
     fprintf(stderr, "  --cleanup-only F process scan and write cleaned image to stdout (no OCR)\n");
@@ -406,6 +408,10 @@ static int cli_main(int argc, char ** argv) {
     std::string dewarp_path;         // --dewarp FILE
     std::string tps_dewarp_model;    // --tps-dewarp MODEL FILE
     std::string tps_dewarp_path;
+    std::string flatten_page_model; // --flatten-page MODEL FILE (UVDoc)
+    std::string flatten_page_path;
+    std::string table_detect_model; // --table-detect MODEL FILE (HeOCR scan-table detector)
+    std::string table_detect_path;
     std::string cc_detect_path; // --cc-detect FILE
     bool face_pipeline_mode = false;
     float conf_threshold = 0.5f;
@@ -552,6 +558,12 @@ static int cli_main(int argc, char ** argv) {
         } else if (strcmp(argv[i], "--tps-dewarp") == 0 && i + 2 < argc) {
             tps_dewarp_model = argv[++i];
             tps_dewarp_path = argv[++i];
+        } else if (strcmp(argv[i], "--flatten-page") == 0 && i + 2 < argc) {
+            flatten_page_model = argv[++i];
+            flatten_page_path = argv[++i];
+        } else if (strcmp(argv[i], "--table-detect") == 0 && i + 2 < argc) {
+            table_detect_model = argv[++i];
+            table_detect_path = argv[++i];
         } else if (strcmp(argv[i], "--cc-detect") == 0 && i + 1 < argc) {
             cc_detect_path = argv[++i];
         } else if (strcmp(argv[i], "--cleanup") == 0) {
@@ -845,6 +857,85 @@ static int cli_main(int argc, char ** argv) {
             return 1;
         }
         core_imgout::emit(stdout, out.data(), w, h, 1, "dewarp");
+        return 0;
+    }
+    if (!flatten_page_path.empty()) {
+        if (!core_env::on("CRISPEMBED_UVDOC")) {
+            fprintf(stderr, "error: --flatten-page needs CRISPEMBED_UVDOC=1 (UVDoc page flattening helper)\n");
+            return 1;
+        }
+        int w = 0, h = 0, ch = 0;
+        unsigned char * data = stbi_load(flatten_page_path.c_str(), &w, &h, &ch, 0);
+        if (!data) {
+            fprintf(stderr, "error: cannot load %s\n", flatten_page_path.c_str());
+            return 1;
+        }
+        void * uctx = crispembed_uvdoc_init(flatten_page_model.c_str(), n_threads);
+        if (!uctx) {
+            fprintf(stderr, "error: cannot load flatten model %s\n", flatten_page_model.c_str());
+            stbi_image_free(data);
+            return 1;
+        }
+        uint8_t * out = nullptr;
+        int ow = 0, oh = 0, och = 0;
+        float bend = 0.0f;
+        int rc = crispembed_uvdoc_flatten(uctx, data, w, h, ch, &out, &ow, &oh, &och, &bend);
+        crispembed_uvdoc_free(uctx);
+        if (rc < 0) {
+            fprintf(stderr, "error: flatten-page failed\n");
+            stbi_image_free(data);
+            return 1;
+        }
+        if (rc == 0) {
+            fprintf(stderr, "page is already flat (bend %.2f deg); emitting the page unchanged\n", bend);
+            core_imgout::emit(stdout, data, w, h, ch, "flatten");
+            stbi_image_free(data);
+            return 0;
+        }
+        core_imgout::emit(stdout, out, ow, oh, och, "flatten");
+        crispembed_uvdoc_free_image(out);
+        stbi_image_free(data);
+        return 0;
+    }
+    if (!table_detect_path.empty()) {
+        if (!core_env::on("CRISPEMBED_HEOCR_TABLE_DET")) {
+            fprintf(stderr,
+                    "error: --table-detect needs CRISPEMBED_HEOCR_TABLE_DET=1 (HeOCR scan-table detector v1.3)\n");
+            return 1;
+        }
+        int w = 0, h = 0, ch = 0;
+        unsigned char * data = stbi_load(table_detect_path.c_str(), &w, &h, &ch, 0);
+        if (!data) {
+            fprintf(stderr, "error: cannot load %s\n", table_detect_path.c_str());
+            return 1;
+        }
+        void * tctx = crispembed_heocr_table_det_init(table_detect_model.c_str(), n_threads);
+        if (!tctx) {
+            fprintf(stderr, "error: cannot load table detector model %s\n", table_detect_model.c_str());
+            stbi_image_free(data);
+            return 1;
+        }
+        crispembed_heocr_table_box boxes[12];
+        int n = crispembed_heocr_table_det_detect(tctx, data, w, h, ch, boxes, 12);
+        crispembed_heocr_table_det_free(tctx);
+        stbi_image_free(data);
+        if (n < 0) {
+            fprintf(stderr, "error: table-detect failed\n");
+            return 1;
+        }
+        if (json_output) {
+            printf("{\"tables\": [");
+            for (int i = 0; i < n; i++) {
+                printf("%s{\"score\": %.6f, \"box\": [%.3f, %.3f, %.3f, %.3f]}", i ? ", " : "", boxes[i].score,
+                       boxes[i].x0, boxes[i].y0, boxes[i].x1, boxes[i].y1);
+            }
+            printf("]}\n");
+        } else {
+            printf("tables=%d\n", n);
+            for (int i = 0; i < n; i++)
+                printf("  %.6f %.3f %.3f %.3f %.3f\n", boxes[i].score, boxes[i].x0, boxes[i].y0, boxes[i].x1,
+                       boxes[i].y1);
+        }
         return 0;
     }
     if (!cc_detect_path.empty()) {

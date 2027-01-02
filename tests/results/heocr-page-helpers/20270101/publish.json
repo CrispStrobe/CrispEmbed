@@ -1,0 +1,57 @@
+{
+ "published": true,
+ "repositories": [
+  {
+   "destination": "cstr/heocr-scan-table-detector-v1.3-GGUF",
+   "upstream": "HeOCR/heocr-scan-table-detector",
+   "upstream_revision": "cb91b9437bc4bde535e12232f04a9e10fe76c93b",
+   "upstream_file": "heocr-scan-table-detector-v1.3.onnx",
+   "upstream_file_sha256": "18c081c0cfd0834b3e9a709f0eccd6e722bb6626fa74e1ea569b4a9b2e16dfaa",
+   "files": {
+    "f16": {
+     "filename": "heocr-scan-table-detector-v1.3-f16.gguf",
+     "bytes": 435616,
+     "sha256": "1a0ea75eb279354a7dc26281134d7fb3f25cfac6fa7430d03256c0ec73290660"
+    },
+    "q8_0": {
+     "filename": "heocr-scan-table-detector-v1.3-q8_0.gguf",
+     "bytes": 344736,
+     "sha256": "f91bf2205cf53d43512df7013563e587f36e863f3d42329cad86cb06d81541fc"
+    }
+   },
+   "hub_revision": "7c2eed40b077eeeaa3b51e09381527b7f0900a01",
+   "published": true,
+   "visibility_after_checks": "public",
+   "readback": {
+    "authenticated": "sha256 match",
+    "anonymous": "sha256 match"
+   }
+  },
+  {
+   "destination": "cstr/heocr-flatten-uvdoc-v1.0-GGUF",
+   "upstream": "HeOCR/heocr-flatten-uvdoc",
+   "upstream_revision": "0ba4107b4c4fbd58336e398a102c027c9e6276af",
+   "upstream_file": "heocr-flatten-uvdoc-v1.0.onnx",
+   "upstream_file_sha256": "a09e0eb4b4f1c046408b9c92c059c9c56cf6f15ab1ea454593b42ad86f558803",
+   "files": {
+    "f16": {
+     "filename": "heocr-flatten-uvdoc-v1.0-f16.gguf",
+     "bytes": 15798400,
+     "sha256": "8c7afdb37d94befa3cddbc474451aef7cc5e7816e697189b5f183d78ffe8d979"
+    },
+    "q8_0": {
+     "filename": "heocr-flatten-uvdoc-v1.0-q8_0.gguf",
+     "bytes": 8645952,
+     "sha256": "a301ae0ca567703e804f957accb0f2d02e8e9355d9f9ae42f7c4cf80bca20ce0"
+    }
+   },
+   "hub_revision": "687399ded7eb5808011386ef4d7a60d24adfeab0",
+   "published": true,
+   "visibility_after_checks": "public",
+   "readback": {
+    "authenticated": "sha256 match",
+    "anonymous": "sha256 match"
+   }
+  }
+ ]
+}
