@@ -46,6 +46,8 @@ TASHKEEL = set(range(0x064B, 0x0653)) | set(range(0x0653, 0x0660)) | {0x0670} | 
 QURANIC = (set(range(0x0610, 0x061B)) | set(range(0x06D6, 0x06EE)) | set(range(0x08D3, 0x0900))
            | {0x06DD, 0x06DE, 0x06E9, 0xFD3E, 0xFD3F})
 MARKS = TASHKEEL | QURANIC
+# U+06D6..U+06ED small-high Quranic annotation marks (the WARAQA-06 scope).
+SMALL_HIGH_MARKS = {chr(cp) for cp in range(0x06D6, 0x06EE)}
 FORMAT_CATEGORIES = {"Cf"}
 
 VARIANTS = {
@@ -129,6 +131,164 @@ def score(pairs, variant):
         "wer_micro": total_wer_edit / total_ref_words if total_ref_words else 0.0,
         "wer_macro": sum(ratios_wer) / n if n else 0.0,
     }
+
+
+def align_chars(a, b):
+    """Levenshtein alignment with mark-sensitive costs.
+
+    Matches cost 0, same-kind substitutions cost 1, a mark aligned against a
+    non-mark costs 3 (so a missing mark is classified as a deletion + an
+    insertion rather than substituted with its neighbour), and gaps cost 1.
+    Returns ops in forward order: ('match'|'sub'|'del'|'ins', ref_char, hyp_char).
+    """
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        dp[i][0] = i
+    for j in range(1, m + 1):
+        dp[0][j] = j
+    for i in range(1, n + 1):
+        ca = a[i - 1]
+        for j in range(1, m + 1):
+            cb = b[j - 1]
+            if ca == cb:
+                cost = 0
+            elif (ca in SMALL_HIGH_MARKS) != (cb in SMALL_HIGH_MARKS):
+                cost = 3
+            else:
+                cost = 1
+            dp[i][j] = min(dp[i - 1][j - 1] + cost, dp[i - 1][j] + 1, dp[i][j - 1] + 1)
+    ops = []
+    i, j = n, m
+    while i > 0 or j > 0:
+        if i > 0 and j > 0:
+            ca, cb = a[i - 1], b[j - 1]
+            if ca == cb:
+                cost = 0
+            elif (ca in SMALL_HIGH_MARKS) != (cb in SMALL_HIGH_MARKS):
+                cost = 3
+            else:
+                cost = 1
+            if dp[i][j] == dp[i - 1][j - 1] + cost:
+                ops.append(("match" if ca == cb else "sub", ca, cb))
+                i -= 1
+                j -= 1
+                continue
+        if i > 0 and dp[i][j] == dp[i - 1][j] + 1:
+            ops.append(("del", a[i - 1], None))
+            i -= 1
+        else:
+            ops.append(("ins", None, b[j - 1]))
+            j -= 1
+    ops.reverse()
+    return ops
+
+
+def cp_key(ch):
+    return f"U+{ord(ch):04X}"
+
+
+def mark_line_metrics(hyp, ref):
+    """Mark-presence metrics for one (hypothesis, reference) pair.
+
+    Scope is U+06D6..U+06ED on the raw/NFC strings.  `matched` counts
+    reference marks emitted as the same codepoint in the alignment; `deleted`
+    counts reference marks aligned to a gap; `substituted` counts reference
+    marks aligned to a different mark; `inserted` counts extra hypothesis
+    marks aligned to a gap.
+    """
+    a = normalize(ref, "raw")
+    b = normalize(hyp, "raw")
+    ref_marks = sum(1 for ch in a if ch in SMALL_HIGH_MARKS)
+    hyp_marks = sum(1 for ch in b if ch in SMALL_HIGH_MARKS)
+    matched = deleted = substituted = inserted = 0
+    ref_by, hyp_by, matched_by, deleted_by, sub_by = {}, {}, {}, {}, {}
+    for ch in a:
+        if ch in SMALL_HIGH_MARKS:
+            ref_by[cp_key(ch)] = ref_by.get(cp_key(ch), 0) + 1
+    for ch in b:
+        if ch in SMALL_HIGH_MARKS:
+            hyp_by[cp_key(ch)] = hyp_by.get(cp_key(ch), 0) + 1
+    for op, ca, cb in align_chars(a, b):
+        if ca in SMALL_HIGH_MARKS:
+            if op == "match":
+                matched += 1
+                matched_by[cp_key(ca)] = matched_by.get(cp_key(ca), 0) + 1
+            elif op == "del":
+                deleted += 1
+                deleted_by[cp_key(ca)] = deleted_by.get(cp_key(ca), 0) + 1
+            elif op == "sub":
+                substituted += 1
+                sub_by[cp_key(ca)] = sub_by.get(cp_key(ca), 0) + 1
+        if op == "ins" and cb in SMALL_HIGH_MARKS:
+            inserted += 1
+    return {
+        "reference_marks": ref_marks,
+        "hypothesis_marks": hyp_marks,
+        "aligned_matched": matched,
+        "aligned_deleted": deleted,
+        "aligned_substituted": substituted,
+        "hypothesis_inserted": inserted,
+        "emitted_fraction": matched / ref_marks if ref_marks else 0.0,
+        "deleted_fraction": deleted / ref_marks if ref_marks else 0.0,
+        "substituted_fraction": substituted / ref_marks if ref_marks else 0.0,
+        "not_emitted_fraction": (deleted + substituted) / ref_marks if ref_marks else 0.0,
+        "ref_marks_by_codepoint": ref_by,
+        "hypothesis_marks_by_codepoint": hyp_by,
+        "matched_marks_by_codepoint": matched_by,
+        "deleted_marks_by_codepoint": deleted_by,
+        "substituted_marks_by_codepoint": sub_by,
+    }
+
+
+def mark_score(pairs, with_lines=False):
+    """Aggregate U+06D6..U+06ED mark-presence metrics over (hyp, ref) pairs."""
+    metrics = [mark_line_metrics(hyp, ref) for hyp, ref in pairs]
+    total_ref = sum(m["reference_marks"] for m in metrics)
+    total_hyp = sum(m["hypothesis_marks"] for m in metrics)
+    matched = sum(m["aligned_matched"] for m in metrics)
+    deleted = sum(m["aligned_deleted"] for m in metrics)
+    substituted = sum(m["aligned_substituted"] for m in metrics)
+    inserted = sum(m["hypothesis_inserted"] for m in metrics)
+    ref_by, hyp_by, matched_by, deleted_by, sub_by = {}, {}, {}, {}, {}
+    for m in metrics:
+        for dst, src in ((ref_by, m["ref_marks_by_codepoint"]),
+                         (hyp_by, m["hypothesis_marks_by_codepoint"]),
+                         (matched_by, m["matched_marks_by_codepoint"]),
+                         (deleted_by, m["deleted_marks_by_codepoint"]),
+                         (sub_by, m["substituted_marks_by_codepoint"])):
+            for k, v in src.items():
+                dst[k] = dst.get(k, 0) + v
+    lines_with_ref = sum(1 for m in metrics if m["reference_marks"])
+    lines_all_emitted = sum(1 for m in metrics
+                            if m["reference_marks"] and m["aligned_matched"] == m["reference_marks"])
+    lines_any_emitted = sum(1 for m in metrics
+                            if m["reference_marks"] and m["aligned_matched"] > 0)
+    result = {
+        "scope": "U+06D6..U+06ED",
+        "reference_marks": total_ref,
+        "hypothesis_marks": total_hyp,
+        "aligned_matched": matched,
+        "aligned_deleted": deleted,
+        "aligned_substituted": substituted,
+        "hypothesis_inserted": inserted,
+        "emitted_fraction": matched / total_ref if total_ref else 0.0,
+        "deleted_fraction": deleted / total_ref if total_ref else 0.0,
+        "substituted_fraction": substituted / total_ref if total_ref else 0.0,
+        "not_emitted_fraction": (deleted + substituted) / total_ref if total_ref else 0.0,
+        "hypothesis_mark_ratio": total_hyp / total_ref if total_ref else 0.0,
+        "lines_with_reference_marks": lines_with_ref,
+        "lines_all_reference_marks_emitted": lines_all_emitted,
+        "lines_any_reference_mark_emitted": lines_any_emitted,
+        "ref_marks_by_codepoint": ref_by,
+        "hypothesis_marks_by_codepoint": hyp_by,
+        "matched_marks_by_codepoint": matched_by,
+        "deleted_marks_by_codepoint": deleted_by,
+        "substituted_marks_by_codepoint": sub_by,
+    }
+    if with_lines:
+        result["per_line"] = metrics
+    return result
 
 
 def sha256_file(path):
@@ -274,12 +434,24 @@ def main():
 
     pairs = [(hyp, row["text"]) for hyp, row in zip(preds, rows)]
     variants = {name: score(pairs, name) for name in VARIANTS}
+    mark_metrics = mark_score(pairs)
     books = sorted({row.get("book", "?") for row in rows})
     by_book = {}
     for b in books:
         idx = [i for i, row in enumerate(rows) if row.get("book", "?") == b]
         bp = [pairs[i] for i in idx]
         by_book[b] = {name: score(bp, name) for name in VARIANTS}
+    # Optional paired-variant subset (synthetic clean/marked minimal pairs).
+    variant_names = sorted({row.get("variant") for row in rows if row.get("variant")})
+    by_variant = {}
+    for v in variant_names:
+        idx = [i for i, row in enumerate(rows) if row.get("variant") == v]
+        vp = [pairs[i] for i in idx]
+        by_variant[v] = {
+            "lines": len(idx),
+            "variants": {name: score(vp, name) for name in VARIANTS},
+            "mark_metrics": mark_score(vp),
+        }
     total_ms = [m.get("total_ms", m.get("wall_ms", 0.0)) for m in metas]
     wall_ms = [m.get("wall_ms", 0.0) for m in metas]
     timings = {
@@ -301,9 +473,22 @@ def main():
         "raw": variants["raw"],
         "norm": variants["nfkc_nomarks_nopunct"],
         "variants": variants,
+        "mark_metrics": mark_metrics,
+        "mark_metrics_definition": {
+            "scope": "U+06D6..U+06ED on raw/NFC text",
+            "emitted_fraction": "aligned identical reference marks / reference marks",
+            "deleted_fraction": "reference marks aligned to a gap / reference marks",
+            "substituted_fraction": "reference marks aligned to another mark / reference marks",
+            "hypothesis_inserted": "hypothesis marks aligned to a gap",
+            "alignment": "mark-sensitive Levenshtein; mark vs non-mark costs 3 (delete+insert)",
+            "keep_variants": ["raw", "nfkc", "nfkc_nopunct"],
+            "strip_variants": ["nfkc_nomarks", "nfkc_nomarks_nopunct", "nfkc_nomarks_nopunct_nospace"],
+        },
         "by_book": by_book,
         "timing": timings,
     }
+    if by_variant:
+        result["by_variant"] = by_variant
     confs = [m["confidence"] for m in metas if "confidence" in m]
     if confs:
         result["confidence"] = {"mean": sum(confs) / len(confs), "min": min(confs), "max": max(confs), "n": len(confs)}
@@ -311,14 +496,22 @@ def main():
         result["per_line"] = []
         for row, hyp, meta in zip(rows, preds, metas):
             rec = {"id": row["id"], "file": row["file"], "book": row.get("book"),
-                   "page_title": row.get("page_title"), "ref": row["text"], "hyp": hyp}
+                   "page_title": row.get("page_title"), "ref": row["text"], "hyp": hyp,
+                   "variant": row.get("variant"), "base_id": row.get("base_id"),
+                   "mark_count": row.get("mark_count", 0),
+                   "mark_metrics": mark_line_metrics(hyp, row["text"])}
             rec.update(meta)
             result["per_line"].append(rec)
     Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
-    print(json.dumps({"label": result["label"], "lines": result["lines"],
-                      "raw": {k: result["raw"][k] for k in ("exact", "cer_micro", "cer_macro", "wer_micro", "wer_macro")},
-                      "norm": {k: result["norm"][k] for k in ("exact", "cer_micro", "cer_macro", "wer_micro", "wer_macro")},
-                      "timing": timings}, ensure_ascii=False, indent=1))
+    summary = {"label": result["label"], "lines": result["lines"],
+               "raw": {k: result["raw"][k] for k in ("exact", "cer_micro", "cer_macro", "wer_micro", "wer_macro")},
+               "norm": {k: result["norm"][k] for k in ("exact", "cer_micro", "cer_macro", "wer_micro", "wer_macro")},
+               "mark_metrics": {k: mark_metrics[k] for k in (
+                   "reference_marks", "hypothesis_marks", "aligned_matched", "aligned_deleted",
+                   "aligned_substituted", "emitted_fraction", "deleted_fraction",
+                   "lines_all_reference_marks_emitted")},
+               "timing": timings}
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

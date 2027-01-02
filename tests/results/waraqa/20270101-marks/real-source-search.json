@@ -1,0 +1,264 @@
+{
+ "label": "waraqa06-real-source-search",
+ "created": "2027-01-02",
+ "scope": "Bounded re-check for a real scanned Arabic source carrying U+06D6..U+06ED that pairs line-for-line with GT (20-60 lines over 1-3 pages).",
+ "outcome": "negative: no clean bounded real-scanned line-for-line pairing found; synthetic minimal-pair benchmark used instead. The real-scan U+06D6..U+06ED gate remains open.",
+ "queries": [
+  {
+   "source": "ar.wikisource.org MediaWiki API (CirrusSearch)",
+   "query": "action=query&list=search&srsearch=insource:/[ۖ-ۭ]/&srnamespace=104&srlimit=500",
+   "observed_totalhits": 108,
+   "returned": 108,
+   "proofread_quality_counts": {
+    "3": 59,
+    "4": 14,
+    "1": 35
+   },
+   "quality_ge3_pages": 73,
+   "quality_ge3_books": 27,
+   "carriers_top": [
+    {
+     "book": "صفحة:المقدمة الآجرومية (1283 هـ).pdf",
+     "quality_ge3_pages": 21,
+     "wikitext_marks": 1083
+    },
+    {
+     "book": "صفحة:كتاب في الشطرنج ومنصوباته وملحه (Add MS 7515).pdf",
+     "quality_ge3_pages": 6,
+     "wikitext_marks": 13
+    },
+    {
+     "book": "صفحة:محاضرات في تاريخ الدولة العباسية.pdf",
+     "quality_ge3_pages": 5,
+     "wikitext_marks": 9
+    },
+    {
+     "book": "صفحة:مصطلح التاريخ (الطبعة الثالثة).pdf",
+     "quality_ge3_pages": 4,
+     "wikitext_marks": 25
+    },
+    {
+     "book": "صفحة:من الملوم.pdf",
+     "quality_ge3_pages": 4,
+     "wikitext_marks": 4
+    },
+    {
+     "book": "صفحة:التيجان في ملوك حمير.pdf",
+     "quality_ge3_pages": 4,
+     "wikitext_marks": 23
+    },
+    {
+     "book": "صفحة:آثار البلاد وأخبار العباد.pdf",
+     "quality_ge3_pages": 3,
+     "wikitext_marks": 15
+    },
+    {
+     "book": "صفحة:لغة الجرائد - 1319 هـ.pdf",
+     "quality_ge3_pages": 3,
+     "wikitext_marks": 13
+    },
+    {
+     "book": "صفحة:داعي السماء.pdf",
+     "quality_ge3_pages": 2,
+     "wikitext_marks": 3
+    },
+    {
+     "book": "صفحة:معركة الإسلام والرأسمالية (1952) - سيد قطب.pdf",
+     "quality_ge3_pages": 2,
+     "wikitext_marks": 2
+    },
+    {
+     "book": "صفحة:التوراة (مخطوطة 1353م).pdf",
+     "quality_ge3_pages": 2,
+     "wikitext_marks": 186
+    },
+    {
+     "book": "صفحة:رياض الصالحين (دار الريان).pdf",
+     "quality_ge3_pages": 2,
+     "wikitext_marks": 5
+    }
+   ],
+   "wikitext_marks_quality_ge3_total": 1463,
+   "note": "This fresh wikitext census is broader than the WARAQA-05 census note (38 quality-3/4 pages, 1,178 rendered-GT marks); the additional pages are mostly 1-3-mark prose pages and do not pass the line-for-line pairing gate. 246 rejected pages from the WARAQA-05 render/crop pass are recorded in tests/results/waraqa/20270101-v2/manifest.json."
+  },
+  {
+   "source": "ar.wikisource.org proofread Page: candidates inspected (new/dense carriers)",
+   "method": "action=parse rendered GT line count and mark count; projection-band probe on 1280px page renders (scratch, same threshold family as the v2 cropper)",
+   "candidate_pages": [
+    {
+     "page_title": "صفحة:التوراة (مخطوطة 1353م).pdf/415",
+     "revid": 606548,
+     "image": "tawrah_415.jpg",
+     "image_sha256": "920c5e47b2e52ec554bd93cb78d941fab5b2df43f0dd299846634b13fbdf5503",
+     "gt_lines": 14,
+     "gt_marks": 103,
+     "projection_bands": 11,
+     "band_heights": [
+      167,
+      68,
+      80,
+      73,
+      73,
+      73,
+      165,
+      82,
+      69,
+      68,
+      65
+     ],
+     "pairing_gate": "count mismatch",
+     "pageid": 302923,
+     "quality": 3,
+     "wikitext_marks": 103
+    },
+    {
+     "page_title": "صفحة:التوراة (مخطوطة 1353م).pdf/424",
+     "revid": 606549,
+     "image": "tawrah_424.jpg",
+     "image_sha256": "9510b1820464ca972e5cebae09720648387ce651ec9a4e830bf258978aad0844",
+     "gt_lines": 12,
+     "gt_marks": 83,
+     "projection_bands": 14,
+     "band_heights": [
+      40,
+      81,
+      58,
+      82,
+      61,
+      77,
+      62,
+      60,
+      88,
+      68,
+      81,
+      78,
+      62,
+      87
+     ],
+     "pairing_gate": "count mismatch",
+     "pageid": 302702,
+     "quality": 3,
+     "wikitext_marks": 83
+    },
+    {
+     "page_title": "صفحة:المقدمة الآجرومية (1283 هـ).pdf/12",
+     "revid": 608348,
+     "image": "ajur_12.jpg",
+     "image_sha256": "019606137ff4db60b69fdffc1f7fe99ec4ccde9dd62543b29f0dfce5702e23a2",
+     "gt_lines": 14,
+     "gt_marks": 56,
+     "projection_bands": 9,
+     "band_heights": [
+      199,
+      101,
+      85,
+      404,
+      70,
+      108,
+      91,
+      178,
+      74
+     ],
+     "pairing_gate": "count mismatch",
+     "pageid": 303691,
+     "quality": 3,
+     "wikitext_marks": 56
+    },
+    {
+     "page_title": "صفحة:المقدمة الآجرومية (1283 هـ).pdf/13",
+     "revid": 618963,
+     "image": "ajur_13.jpg",
+     "image_sha256": "16d90446ba7ac28d2b1f87a5d91ec6e2011317f3cd342df44da35c3c1ca1347d",
+     "gt_lines": 14,
+     "gt_marks": 63,
+     "projection_bands": 12,
+     "band_heights": [
+      95,
+      95,
+      88,
+      87,
+      87,
+      107,
+      105,
+      206,
+      94,
+      100,
+      185,
+      95
+     ],
+     "pairing_gate": "count mismatch",
+     "pageid": 303692,
+     "quality": 3,
+     "wikitext_marks": 63
+    },
+    {
+     "page_title": "صفحة:المقدمة الآجرومية (1283 هـ).pdf/14",
+     "revid": 608491,
+     "image": "ajur_14.jpg",
+     "image_sha256": "d4bd7ef371162860fa85840a0cd66e6ee9f280d3aaf441d14f98fcf2e00c228b",
+     "gt_lines": 13,
+     "gt_marks": 66,
+     "projection_bands": 12,
+     "band_heights": [
+      44,
+      192,
+      82,
+      104,
+      185,
+      175,
+      79,
+      88,
+      92,
+      84,
+      85,
+      96
+     ],
+     "pairing_gate": "count mismatch",
+     "pageid": 303783,
+     "quality": 3,
+     "wikitext_marks": 66
+    }
+   ],
+   "rejection_reason": "GT line count != detected bands on every inspected page; in addition the Torah manuscript GT includes an unprinted proofread header notice and page 424 line 7 is a 202-character GT line spanning two physical print lines, while Ajurrumiyya pages have marginal gloss/heading/short-line breaks that do not match print lines. No page was selected by OCR accuracy."
+  },
+  {
+   "source": "Wikimedia Commons / Wikisource Quran editions and web search for open Quran page datasets",
+   "candidates_checked": [
+    {
+     "name": "File:Madinah Mushaf.pdf (Wikimedia Commons)",
+     "licence": "Public domain (uploader release)",
+     "finding": "digital typeset Othmanic Mushaf PDF, 547 pages; not a scan and has no line-level transcription/line GT; excluded for real-scanned pairing."
+    },
+    {
+     "name": "Sheople3/data-quran",
+     "licence": "CC BY-NC-ND 4.0",
+     "finding": "NC/ND excluded by policy; text-only Quran dataset, no scanned pages."
+    },
+    {
+     "name": "hazemIII/Quran-OCR-data",
+     "licence": "CC BY-ND 4.0",
+     "finding": "ND excluded by policy; line/ayah data extracted from Madina Mushaf, not an independently licensed scan with line transcription."
+    },
+    {
+     "name": "Tanzil Quran text",
+     "licence": "CC BY 3.0 with terms 'CHANGING IT IS NOT ALLOWED' (no derivatives)",
+     "finding": "no-derivatives terms exclude modified GT; text only, no scanned pages."
+    },
+    {
+     "name": "Kaggle Quran Transcription Dataset / Quranc OCR / AHDQ; 'A Quranic Dataset for Text Recognition' (EUDL)",
+     "licence": "not established as open scan+line GT without NC/ND",
+     "finding": "not used; no verified open licence with line-paired real scans."
+    }
+   ],
+   "web_search_queries": [
+    "Quran page image dataset line transcription open license",
+    "Quran OCR dataset line images transcription CC BY",
+    "openly licensed Quran mushaf page dataset OCR benchmark",
+    "site:commons.wikimedia.org Quran mushaf scanned page transcription Wikisource",
+    "Quran verse text U+06D6 U+06ED dataset license Tanzil"
+   ],
+   "note": "Bounded web search only; candidate dataset licences were read from repository/file pages, not exhaustively audited."
+  }
+ ],
+ "conclusion": "No quality>=3/4 Arabic Wikisource Page: page bearing U+06D6..U+06ED pairs line-for-line under the crop/GT gate; the inspected dense carriers fail geometry/GT line-break pairing. Open Quran page datasets found are NC/ND, text-only, digital typeset, or have unverified licences. Therefore no real-scan marks panel was frozen; the synthetic minimal-pair panel under tests/results/waraqa/20270101-marks/ and tests/data/waraqa-panel-marks/ supplies the controlled mark-retention evidence."
+}
