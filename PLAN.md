@@ -42,7 +42,7 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
-| GRC-X1 | Active | `feat/greek-compact-x1` at `ee1f8466f` | `models/*greek_compact*`, `src/greek_compact.*`, `greek-compact/x1/` | fffoivos Greek OCR v0.11 x1 | 2027-01-01 UTC. Dump reference blocks, compare GGML and decoded text, hold quantization until parity. |
+| GRC-X1 | Active | `feat/greek-engine-ports` at `39f83caff` | `src/greek_compact.*`, `models/greek_compact*`, CMake target, `greek-compact/x1/` | fffoivos v0.11 x1 | 2027-01-02 UTC. Verify the line-recognition C API with the existing F32 and Q8 replay. Stop before distribution on any output mismatch. |
 | HGR-01 | Active | `feat/greek-ocr-20270101` at `ee1f8466f` | `models/*historical_ocr*`, `src/ppocrv6_ocr.cpp` historical recognizers, `historical-ocr/20270101/` | ONNX tensor replay | 2027-01-01 UTC. Verify Greek, Fraktur and Antiqua recognizers and PG-OCR, stop before distribution if native outputs diverge. |
 | TESS-01 HE/FA | Further validation | `1d874411b` | [Tesseract line evidence](tests/results/ocr-portfolio/tesseract/languages/README.md) | Hebrew and Persian weights withheld | 2027-01-01 UTC. Verify punctuation and mixed scripts on independent lines before any release or changes to automatic routing. |
 | NUQ-08 | Further validation | `5289f13e4` | [Native Nuqta replay](tests/results/ocr-portfolio/nuqta/native-review.json) | Explicit unified stage 14 | 2027-01-01 UTC. Isolate bounded 4B vision layer 10 and score independent scans before default selection or a consumer runtime upgrade. |
