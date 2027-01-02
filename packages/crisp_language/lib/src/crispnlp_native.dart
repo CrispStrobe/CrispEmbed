@@ -136,6 +136,11 @@ final class NativeCrispNlpHost implements CrispNlpHost {
     final file = _file(model);
     await _verify(file, model);
     if (_closed) throw StateError('Closed');
+    final classical = await verifiedClassicalArabicArguments(
+      model.language,
+      Platform.environment,
+    );
+    if (_closed) throw StateError('Closed');
     final process = await Process.start(
       executable,
       [
@@ -143,7 +148,7 @@ final class NativeCrispNlpHost implements CrispNlpHost {
         model.language,
         '--model',
         file.absolute.path,
-        ...classicalArabicArguments(model.language, Platform.environment),
+        ...classical,
       ],
       // Older helpers require a positive flag. Preserve the operator's opt-out.
       environment: {
@@ -201,4 +206,26 @@ List<String> classicalArabicArguments(
     );
   }
   return ['--classical', '--manifest', manifest, '--sha256', digest];
+}
+
+/// Opt-in local vowel hints for crisp-ar. Never resolve a relative path
+/// against an imported book. No model is downloaded by document analysis.
+Future<List<String>> verifiedClassicalArabicArguments(
+  String language,
+  Map<String, String> env,
+) async {
+  final args = classicalArabicArguments(language, env);
+  final path = env['CRISPNLP_AR_ICHKIL'];
+  if (args.isEmpty || path == null) return args;
+  const digest =
+      '58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd';
+  final file = File(path);
+  if (!file.isAbsolute ||
+      !await file.exists() ||
+      (await sha256.bind(file.openRead()).first).toString() != digest) {
+    throw const FormatException(
+      'CRISPNLP_AR_ICHKIL requires the absolute path to the verified Ichkil Q8 model',
+    );
+  }
+  return [...args, '--diacritizer', file.path];
 }

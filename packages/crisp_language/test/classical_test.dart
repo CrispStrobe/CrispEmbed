@@ -4,6 +4,27 @@ import 'package:crisp_language/crispnlp.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Ichkil is optional and applies only to classical Arabic', () async {
+    final env = {
+      'CRISPNLP_CLASSICAL': '1',
+      'CRISPNLP_AR_MANIFEST': 'manifest.json',
+      'CRISPNLP_AR_SHA256': 'a' * 64,
+    };
+    expect(
+      await verifiedClassicalArabicArguments('ar', env),
+      classicalArabicArguments('ar', env),
+    );
+    env['CRISPNLP_AR_ICHKIL'] = 'model.gguf';
+    expect(await verifiedClassicalArabicArguments('la', env), isEmpty);
+    expect(
+      await verifiedClassicalArabicArguments('ar', {
+        ...env,
+        'CRISPNLP_CLASSICAL': '0',
+      }),
+      isEmpty,
+    );
+  });
+
   test('classical morphology requires an explicit Arabic bundle', () {
     expect(classicalArabicArguments('ar', {}), isEmpty);
     const flags = {'CRISPNLP_CLASSICAL': '1'};
