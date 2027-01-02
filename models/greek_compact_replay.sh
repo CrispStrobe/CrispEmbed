@@ -7,7 +7,7 @@ export LD_LIBRARY_PATH="$build/ggml/src:${LD_LIBRARY_PATH:-}"
 export PYTHONPATH="$PWD:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 unset CRISPEMBED_DIFF_COS_THRESHOLD
 python "$repo/models/greek_compact_reference.py" assets out --font "${FONT:-DejaVuSerif.ttf}"
-"${CXX:-c++}" -std=c++17 -O1 -I "$repo/src" -I "$repo/ggml/include" \
+"${CXX:-c++}" -std=c++17 -DGREEK_COMPACT_DIFF -O1 -I "$repo/src" -I "$repo/ggml/include" \
     "$repo/src/greek_compact.cpp" "$repo/src/core/gguf_loader.cpp" \
     -L "$build/ggml/src" -lggml -lggml-cpu -lggml-base -pthread -ldl -o out/greek-compact
 check_model() {

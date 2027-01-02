@@ -1,7 +1,10 @@
-// Standalone CPU graph and differential runner for fffoivos Greek OCR v0.11 x1.
+// CPU line recognizer and differential runner for fffoivos Greek OCR v0.11 x1.
 #include "core/gguf_loader.h"
 #include "core/nfc.h"
+#include "greek_compact.h"
+#ifdef GREEK_COMPACT_DIFF
 #include "crispembed_diff.h"
+#endif
 #include "ggml-alloc.h"
 #include "ggml-cpu.h"
 
@@ -22,8 +25,12 @@ struct CompactGraph {
     std::vector<std::pair<string, T>> taps;
 
     T tap(const string & name, T x) {
+#ifdef GREEK_COMPACT_DIFF
         ggml_set_output(x);
         taps.emplace_back(name, x);
+#else
+        (void)name;
+#endif
         return x;
     }
 
@@ -142,39 +149,122 @@ struct CompactGraph {
     }
 };
 
-int main(int argc, char ** argv) try {
-    if (argc != 4 || (string(argv[2]) != "--gray" && string(argv[2]) != "--ref")) {
-        fprintf(stderr, "usage: greek-compact model.gguf (--gray line.gray | --ref line.gguf)\n");
-        return 2;
+using Context = std::unique_ptr<ggml_context, decltype(&ggml_free)>;
+struct greek_compact_ocr_context {
+    Context weights{ nullptr, ggml_free };
+    std::vector<string> labels;
+    string result;
+    int threads = 1;
+
+    // Check geometry before GGML operators can assert on an incompatible file.
+    void check() const {
+        auto check_tensor = [&](const string & name, int rows, int cols, bool exact) {
+            auto t = ggml_get_tensor(weights.get(), name.c_str());
+            if (!t || t->ne[0] != rows || t->ne[1] != cols || t->ne[2] != 1 || t->ne[3] != 1 ||
+                !(t->type == GGML_TYPE_F32 || (!exact && t->type == GGML_TYPE_Q8_0))) {
+                throw std::runtime_error("Invalid compact tensor " + name);
+            }
+        };
+        auto layer = [&](const string & name, int in, int out, bool exact = false) {
+            check_tensor(name + ".weight", in, out, exact);
+            check_tensor(name + ".bias", out, 1, true);
+        };
+        auto norm = [&](const string & name, int dim) {
+            check_tensor(name + ".weight", dim, 1, true);
+            check_tensor(name + ".bias", dim, 1, true);
+        };
+        auto conv = [&](const string & name, int k, int in, int out) {
+            auto t = ggml_get_tensor(weights.get(), (name + ".weight").c_str());
+            if (!t || t->type != GGML_TYPE_F32 ||
+                !((t->ne[0] == k && t->ne[1] == k && t->ne[2] == in && t->ne[3] == out) ||
+                  (t->ne[0] == k * k * in && t->ne[1] == out && t->ne[2] == 1 && t->ne[3] == 1)))
+                throw std::runtime_error("Invalid compact kernel " + name);
+            check_tensor(name + ".bias", out, 1, true);
+        };
+        conv("stem.0.conv", 3, 1, 48);
+        conv("stem.1.conv", 3, 48, 64);
+        conv("down1.conv", 3, 64, 128);
+        conv("down2.conv", 3, 128, 256);
+        for (int stage = 1; stage <= 3; ++stage) {
+            const int dim = 32 << stage;
+            for (int i = 0; i < (stage == 2 ? 6 : 3); ++i) {
+                const string p = "stage" + std::to_string(stage) + "." + std::to_string(i);
+                if (stage == 3) {
+                    norm(p + ".norm1", dim);
+                    norm(p + ".norm2", dim);
+                    check_tensor(p + ".attn.in_proj_weight", dim, 3 * dim, false);
+                    check_tensor(p + ".attn.in_proj_bias", 3 * dim, 1, true);
+                    layer(p + ".attn.out_proj", dim, dim);
+                } else {
+                    conv(p + ".dwconv", 7, 1, dim);
+                    norm(p + ".norm", dim);
+                }
+                layer(p + ".fc1", dim, 4 * dim);
+                layer(p + ".fc2", 4 * dim, dim);
+            }
+        }
+        norm("norm", 256);
+        layer("head", 256, 278, true);
     }
-    const bool compare = string(argv[2]) == "--ref";
-    crispembed_diff::Ref ref;
-    std::vector<float> data;
-    if (compare) {
-        if (!ref.load(argv[3])) return 2;
-        auto raw = ref.get_f32("input");
-        if (!raw.first || raw.second % 48) return 2;
-        data.assign(raw.first, raw.first + raw.second);
-    } else {
-        std::ifstream file(argv[3], std::ios::binary | std::ios::ate);
-        const int64_t size = file.tellg();
-        if (size < 48 || size > 48 * 2048 || size % 48) return 2;
-        std::vector<uint8_t> pixels(size);
-        if (!file.seekg(0).read((char *)pixels.data(), size)) return 2;
-        const int w = size / 48;
-        data.assign((w + 128) * 48, 1.0f);
-        for (int i = 0; i < size; ++i) data[i + i / w * 128] = pixels[i] / 127.5f - 1;
-    }
-    if (data.size() <= 128 * 48 || data.size() > 2176 * 48) return 2;
-    const int width = data.size() / 48, valid = (width - 128 + 3) / 4;
-    ggml_context * w = nullptr;
+};
+
+greek_compact_ocr_context * greek_compact_ocr_init(const char * path, int threads) try {
+    if (!path || !*path) return nullptr;
+    auto ctx = std::make_unique<greek_compact_ocr_context>();
+    ggml_context * weights = nullptr;
     auto meta =
-        std::unique_ptr<gguf_context, decltype(&gguf_free)>(gguf_init_from_file(argv[1], { false, &w }), gguf_free);
-    using Context = std::unique_ptr<ggml_context, decltype(&ggml_free)>;
-    Context weights(w, ggml_free);
-    if (!meta || !w || core_gguf::kv_str(meta.get(), "general.architecture", "") != "greek_compact") return 2;
-    auto labels = core_gguf::kv_str_array(meta.get(), "greek_compact.atoms");
-    if (labels.size() != 277) return 2;
+        std::unique_ptr<gguf_context, decltype(&gguf_free)>(gguf_init_from_file(path, { false, &weights }), gguf_free);
+    ctx->weights.reset(weights);
+    if (!meta || !weights || core_gguf::kv_str(meta.get(), "general.architecture", "") != "greek_compact")
+        return nullptr;
+    ctx->labels = core_gguf::kv_str_array(meta.get(), "greek_compact.atoms");
+    if (ctx->labels.size() != 277) return nullptr;
+    ctx->threads = std::clamp(threads, 1, 8);
+    ctx->check();
+    return ctx.release();
+} catch (...) {
+    return nullptr;
+}
+
+void greek_compact_ocr_free(greek_compact_ocr_context * ctx) {
+    delete ctx;
+}
+
+static std::vector<float> prepare(const uint8_t * pixels, int width, int height, int channels) {
+    if (!pixels || width < 1 || height < 1 || width > 32768 || height > 32768 ||
+        (channels != 1 && channels != 3 && channels != 4))
+        throw std::invalid_argument("Invalid compact image");
+    const int w = std::max(1, (width * 48 + height / 2) / height);
+    if (w > 2048) throw std::invalid_argument("Split long lines before compact OCR");
+    std::vector<float> data((w + 128) * 48, 1.f);
+    auto sample = [&](int x, int y) {
+        const auto * p = pixels + (size_t(y) * width + x) * channels;
+        if (channels == 1) return float(*p);
+        const float gray = (299 * p[0] + 587 * p[1] + 114 * p[2]) / 1000.f;
+        return channels == 4 ? 255.f + (gray - 255.f) * (p[3] / 255.f) : gray;
+    };
+    for (int i = 0; i < 48; ++i) {
+        const float y = std::clamp((i + .5f) * height / 48 - .5f, 0.f, float(height - 1));
+        const int iy = int(y), yy = std::min(iy + 1, height - 1);
+        for (int j = 0; j < w; ++j) {
+            const float x = std::clamp((j + .5f) * width / w - .5f, 0.f, float(width - 1));
+            const int ix = int(x), xx = std::min(ix + 1, width - 1);
+            auto mix = [&](int row) { return sample(ix, row) * (1 - (x - ix)) + sample(xx, row) * (x - ix); };
+            data[i * (w + 128) + j] = (mix(iy) * (1 - (y - iy)) + mix(yy) * (y - iy)) / 127.5f - 1;
+        }
+    }
+    return data;
+}
+
+static int infer(greek_compact_ocr_context & ctx, const std::vector<float> & data
+#ifdef GREEK_COMPACT_DIFF
+                 ,
+                 crispembed_diff::Ref * reference = nullptr
+#endif
+) {
+    auto w = ctx.weights.get();
+    const auto & labels = ctx.labels;
+    const int width = data.size() / 48, valid = (width - 128 + 3) / 4;
     Context g(ggml_init({ 4u << 20, nullptr, true }), ggml_free);
     CompactGraph encoder{ g.get(), w, {} };
     auto input = ggml_new_tensor_3d(g.get(), GGML_TYPE_F32, width, 48, 1);
@@ -183,7 +273,7 @@ int main(int argc, char ** argv) try {
     auto graph = ggml_new_graph(g.get());
     ggml_build_forward_expand(graph, logits);
     auto cpu = std::unique_ptr<ggml_backend, decltype(&ggml_backend_free)>(ggml_backend_cpu_init(), ggml_backend_free);
-    ggml_backend_cpu_set_n_threads(cpu.get(), 1);
+    ggml_backend_cpu_set_n_threads(cpu.get(), ctx.threads);
     auto alloc = std::unique_ptr<ggml_gallocr, decltype(&ggml_gallocr_free)>(
         ggml_gallocr_new(ggml_backend_get_default_buffer_type(cpu.get())), ggml_gallocr_free);
     if (!ggml_gallocr_alloc_graph(alloc.get(), graph)) return 2;
@@ -191,7 +281,9 @@ int main(int argc, char ** argv) try {
     encoder.fill_positions(valid);
     if (ggml_backend_graph_compute(cpu.get(), graph) != GGML_STATUS_SUCCESS) return 2;
     bool pass = true;
-    if (compare) {
+#ifdef GREEK_COMPACT_DIFF
+    if (reference) {
+        auto & ref = *reference;
         for (auto & pair : encoder.taps) {
             T x = pair.second;
             const float * values = static_cast<float *>(x->data);
@@ -211,6 +303,7 @@ int main(int argc, char ** argv) try {
             pass &= r.is_pass();
         }
     }
+#endif
     auto decode = [&](const float * scores) {
         string result;
         int previous = 0;
@@ -224,14 +317,58 @@ int main(int argc, char ** argv) try {
         return core_nfc::normalize(result);
     };
     string text = decode(static_cast<float *>(logits->data));
-    puts(text.c_str());
-    if (compare) {
+    ctx.result = text;
+#ifdef GREEK_COMPACT_DIFF
+    if (reference) {
+        auto & ref = *reference;
         auto expected = ref.get_f32("log_probs");
         if (!expected.first || expected.second != size_t(ggml_nelements(logits))) return 2;
         if (decode(expected.first) != text) return 1;
     }
+#endif
     return pass ? 0 : 1;
+}
+
+const char * greek_compact_ocr_recognize_raw_with_confidence(greek_compact_ocr_context * ctx, const uint8_t * pixels,
+                                                             int width, int height, int channels, int * out_len,
+                                                             float * confidence) try {
+    if (out_len) *out_len = 0;
+    if (confidence) *confidence = -1.f;
+    if (!ctx || infer(*ctx, prepare(pixels, width, height, channels))) return nullptr;
+    if (out_len) *out_len = static_cast<int>(ctx->result.size());
+    return ctx->result.c_str();
+} catch (...) {
+    return nullptr;
+}
+
+#ifdef GREEK_COMPACT_DIFF
+int main(int argc, char ** argv) try {
+    if (argc != 4) return 2;
+    std::unique_ptr<greek_compact_ocr_context, decltype(&greek_compact_ocr_free)> ctx(
+        greek_compact_ocr_init(argv[1], 1), greek_compact_ocr_free);
+    if (!ctx) return 2;
+    if (string(argv[2]) == "--ref") {
+        crispembed_diff::Ref ref;
+        if (!ref.load(argv[3])) return 2;
+        auto raw = ref.get_f32("input");
+        if (!raw.first || raw.second % 48 || raw.second <= 128 * 48 || raw.second > 2176 * 48) return 2;
+        int status = infer(*ctx, std::vector<float>(raw.first, raw.first + raw.second), &ref);
+        puts(ctx->result.c_str());
+        return status;
+    }
+    if (string(argv[2]) != "--gray") return 2;
+    std::ifstream file(argv[3], std::ios::binary | std::ios::ate);
+    const int64_t size = file.tellg();
+    if (size < 48 || size > 48 * 2048 || size % 48) return 2;
+    std::vector<uint8_t> pixels(size);
+    if (!file.seekg(0).read((char *)pixels.data(), size)) return 2;
+    const auto * text =
+        greek_compact_ocr_recognize_raw_with_confidence(ctx.get(), pixels.data(), size / 48, 48, 1, nullptr, nullptr);
+    if (!text) return 2;
+    puts(text);
+    return 0;
 } catch (const std::exception & e) {
     fprintf(stderr, "%s\n", e.what());
     return 2;
 }
+#endif
