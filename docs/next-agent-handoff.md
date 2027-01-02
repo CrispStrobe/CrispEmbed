@@ -4,6 +4,15 @@ For OCR, use the [22 December work lanes](../PLAN.md#ocr-work-lanes),
 [shared protocol](ocr-agent-protocol.md) and [evidence archive](../HISTORY.md#ocr-evidence-through-22-december-2026).
 Check the [claims](../PLAN.md#ocr-claims) before resuming an older task.
 
+## Classical Arabic ranking — 2 January 2027
+
+The [frame replay](../HISTORY.md#classical-arabic-frame-replay) compares
+native selections with and without Ichkil. Keep the existing opt-in mode.
+A change to the chosen lemma leaves the neural tag and dependency head
+unchanged. Check independent examples before broadening these rules or
+refreshing downstream runtime pins. The browser test covers the ranking
+ABI with supplied analyses. Full browser inference needs its own check.
+
 ## Language models — 27 December 2026
 
 Keep Ichkil preferred for Arabic and treat [Crisp Tashkeel](validation/nlp/vowels/README.md) as experimental. The [POS report](validation/nlp/context/README.md) records rejected continuations and the remaining error counts. The new review passages need independent annotation before evaluation. Measure both POS and span agreement before proposing a default change.

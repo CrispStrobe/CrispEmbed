@@ -1,3 +1,49 @@
+## Classical Arabic frame replay
+
+On 2 January 2027 the classical ranker gained three restricted repairs.
+The first pass can split أوحي into an interrogative, conjunction and adjective,
+read منعمة as an active benefactor in a passive contrast, or read مسكنه
+as an imperative with an object. The second pass chooses a supplied analysis
+only. A pronoun by itself does not establish a possessive reading.
+
+A CPU comparison used parent `243297cf0`, ggml `1954f130d`, the continued
+Arabic Q8 model, proofing-bin and optional Ichkil Q8 pinned in
+[CrispFolio's scorer](https://github.com/CrispStrobe/CrispFolio/blob/6508099fe/tool/arabic_contrasts.py).
+The same one-thread pipeline processed each line separately. We compared
+token text, UPOS, lemma, vocalization and selected index. Counts are changed
+selections, not independently adjudicated accuracy.
+
+| Inputs | Default | Classical | Classical + Ichkil |
+|---|---:|---:|---:|
+| 15 original prose clauses | 0 | 2 | 2 |
+| 15 additional prose clauses | 0 | 0 | 1 |
+| 30 contrast sentences | 0 | 0 | 0 |
+| 131 selected clauses from eight other volumes | 0 | 2 | 0 |
+| 8 constructed controls | 0 | 0 | 0 |
+
+In the original prose, حَيّ became أَوْحَى and مُنْعِم became مُنَعَّم.
+With Ichkil the additional panel also recovered مَسْكَن in الذي مسكنه القلب.
+All three still have incorrect neural tags under the provisional labels.
+No strict joint lemma and document POS gain follows from these changes.
+
+The other clauses came from the Hindawi Foundation and Andreas Hallberg,
+[The Arabic E-Book Corpus v1](https://doi.org/10.5878/7rbh-gy93)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), volumes
+73717407, 74715296, 82924024, 84694028, 93861582, 95904020, 95926405
+and 97086179. We removed marks and tatweel, split as in the prose scorer,
+kept 3–21 word Arabic clauses and searched for whole words matching
+`أوحي|منعمة|منعم|معذبة|معذب|مسكنه|موضعه|محله|مكانه|الذي \w+ه ال\w+|إما \w+ وإما \w+`.
+These became development examples after inspection. Initially neither
+passive changed. Checking preposition candidates even when the baseline
+chose a proper noun for إليك recovered أُوْحِيَ in قد أوحي إليك and بما أوحي
+إليها without Ichkil. With Ichkil both were already passive. Ambiguous
+مسكنه outside the relative clause remains unresolved in some readings.
+
+The four standalone CTest cases passed after restoring the standard CLI.
+Emscripten 6.0.2 with exceptions and SIMD built `crispnlp-wasm` and
+`node tools/arabic_nlp/test_classical_wasm.mjs wasm` passed. No runtime
+artifact was published by the comparison.
+
 ## Salamanca CANINE CPU attribution and packing — 2 January 2027
 
 With matching float32 precision, shapes and CPU worker, Linux release
