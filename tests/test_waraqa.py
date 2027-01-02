@@ -396,5 +396,281 @@ class WaraqaPanelV2(unittest.TestCase):
             self.assertIn(key, doc)
 
 
+class WaraqaMarksPanel(unittest.TestCase):
+    RES = "tests/results/waraqa/20270101-marks"
+    CROPS = "tests/data/waraqa-panel-marks"
+    RECEIPTS = {
+        "waraqa-v1-f16": "cer-panel-f16.json",
+        "waraqa-v1-q6_k": "cer-panel-q6_k.json",
+        "waraqa-v1-q8_0": "cer-panel-q8_0.json",
+        "waraqa-v1-q4_k": "cer-panel-q4_k.json",
+        "tesseract-lstm-ara": "cer-panel-tesseract-ara.json",
+    }
+    VARIANTS = ("raw", "nfkc", "nfkc_nopunct", "nfkc_nomarks", "nfkc_nomarks_nopunct",
+                "nfkc_nomarks_nopunct_nospace")
+    MARKS = [chr(cp) for cp in range(0x06D6, 0x06EE)]
+
+    def manifest(self):
+        import json
+        return json.loads(text(f"{self.RES}/manifest.json"))
+
+    def test_marks_manifest_frozen(self):
+        import hashlib
+        import json
+        import struct
+        m = self.manifest()
+        self.assertEqual(m["label"], "synthetic-quranic-marks-minimal-pairs-v1")
+        self.assertTrue(m["synthetic"])
+        self.assertEqual(m["counts"]["base_lines"], 50)
+        self.assertEqual(m["counts"]["lines"], 100)
+        self.assertEqual(m["counts"]["variants"], {"clean": 50, "marked": 50})
+        self.assertEqual(m["counts"]["marks_inserted_total"], 200)
+        self.assertEqual(m["counts"]["marks_distinct_codepoints"], 24)
+        self.assertEqual(m["counts"]["lines_by_book"],
+                         {"riyad": 5, "araa": 10, "adab": 5, "rum": 8, "mudh": 9,
+                          "damaa": 7, "tijan": 6})
+        self.assertEqual(m["counts"]["lines_by_source_panel"],
+                         {"wikisource-arabic-print-3books-v1": 20,
+                          "wikisource-arabic-print-extended-v2": 30})
+        self.assertIn("CC-BY-SA-4.0", m["licence"])
+        self.assertIn("insertion_rules", m)
+        self.assertIn("glyph_verification", m)
+        self.assertEqual(len(m["base_rows"]), 50)
+        self.assertEqual(len(m["rows"]), 100)
+        ids = [r["id"] for r in m["rows"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        markset = set(self.MARKS)
+        base_by_id = {}
+        for b in m["base_rows"]:
+            base_by_id[b["base_id"]] = b
+            self.assertIn(b["source_panel"],
+                          ("wikisource-arabic-print-3books-v1", "wikisource-arabic-print-extended-v2"))
+            self.assertTrue((ROOT / b["source_manifest"]).exists())
+            self.assertGreaterEqual(b["quality"], 3)
+            self.assertRegex(str(b["pageid"]), r"^\d+$")
+            self.assertRegex(str(b["revid"]), r"^\d+$")
+            self.assertRegex(b["page_title"], r"^صفحة:.+/\d+$")
+            self.assertEqual(set(b["source_text"]) & markset, set())
+            self.assertEqual(sum(1 for c in b["marked_text"] if c in markset), 4)
+            self.assertEqual(len(b["inserted_marks"]), 4)
+            self.assertEqual(hashlib.sha256(b["source_text"].encode("utf-8")).hexdigest(),
+                             b["source_text_sha256"])
+            self.assertEqual(hashlib.sha256(b["marked_text"].encode("utf-8")).hexdigest(),
+                             b["marked_text_sha256"])
+            for rec in b["inserted_marks"]:
+                self.assertIn(rec["codepoint"], {f"U+{ord(c):04X}" for c in self.MARKS})
+                self.assertEqual(b["marked_text"][rec["marked_offset"]], rec["mark"])
+                self.assertIn("word", rec)
+                self.assertIn("base_offset", rec)
+        self.assertEqual(len(list((ROOT / self.CROPS).glob("*.png"))), 100)
+        variants = {"clean": 0, "marked": 0}
+        by_base_variant = {}
+        for r in m["rows"]:
+            self.assertRegex(r["id"], r"-(clean|marked)$")
+            self.assertIn(r["variant"], ("clean", "marked"))
+            variants[r["variant"]] += 1
+            b = base_by_id[r["base_id"]]
+            self.assertEqual(r["page_title"], b["page_title"])
+            self.assertEqual(r["revid"], b["revid"])
+            self.assertEqual(r["quality"], b["quality"])
+            self.assertEqual(r["base_text"], b["source_text"])
+            self.assertEqual(hashlib.sha256(r["text"].encode("utf-8")).hexdigest(), r["text_sha256"])
+            if r["variant"] == "clean":
+                self.assertEqual(r["text"], r["base_text"])
+                self.assertEqual(r["mark_count"], 0)
+                self.assertEqual(r["inserted_marks"], [])
+            else:
+                self.assertEqual(r["text"], b["marked_text"])
+                self.assertEqual(r["mark_count"], 4)
+                self.assertEqual(len(r["inserted_marks"]), 4)
+            crop = ROOT / self.CROPS / r["file"]
+            data = crop.read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), r["crop_sha256"], r["file"])
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+            w, h = struct.unpack(">II", data[16:24])
+            self.assertEqual([w, h], r["crop_size"])
+            self.assertEqual(r["crop_box"], [0, 0, w, h])
+            by_base_variant.setdefault(r["base_id"], set()).add(r["variant"])
+        self.assertEqual(variants, {"clean": 50, "marked": 50})
+        self.assertTrue(all(v == {"clean", "marked"} for v in by_base_variant.values()))
+
+    def test_marks_glyph_verification_and_alphabet(self):
+        import json
+        m = self.manifest()
+        gv = m["glyph_verification"]
+        self.assertEqual(gv["chosen_font"], "GeezaPro")
+        self.assertEqual(gv["marks_checked"], 24)
+        self.assertEqual(gv["marks_drawable"], 24)
+        self.assertEqual(gv["undrawable_marks"], [])
+        self.assertEqual(len(gv["per_mark"]), 24)
+        for cp in range(0x06D6, 0x06EE):
+            key = f"U+{cp:04X}"
+            self.assertIn(key, gv["per_mark"])
+            info = gv["per_mark"][key]
+            self.assertTrue(info["drawable"], key)
+            self.assertTrue(info["cmap_present"], key)
+            self.assertGreater(info["pixel_diff_px"], 0, key)
+            self.assertIn("in_waraqa_alphabet", info)
+        cov = m["coverage"]
+        self.assertEqual(cov["base_text_has_06d6_06ed"], 0)
+        self.assertEqual(len(cov["marks_by_codepoint"]), 24)
+        self.assertEqual(sum(v["inserted_count"] for v in cov["marks_by_codepoint"].values()), 200)
+        for v in cov["marks_by_codepoint"].values():
+            self.assertIn(v["inserted_count"], (8, 9))
+            self.assertTrue(v["glyph_drawable"])
+        self.assertEqual(cov["marks_in_waraqa_alphabet"],
+                         ["U+06DD", "U+06DE", "U+06DF", "U+06E1", "U+06E5", "U+06E6", "U+06E9"])
+        self.assertEqual(len(cov["marks_not_in_waraqa_alphabet"]), 17)
+        fc = gv["fonts_checked"]
+        self.assertEqual(fc["GeezaPro"]["cmap_marks_present"], 24)
+        self.assertEqual(fc["GeezaPro"]["pixel_diff_drawable"], 24)
+        self.assertEqual(fc["GeezaPro"]["undrawable"], [])
+        self.assertEqual(fc["SFArabic"]["cmap_marks_present"], 24)
+        self.assertEqual(fc["SFArabic"]["pixel_diff_drawable"], 24)
+        self.assertEqual(fc["ArialHB"]["cmap_marks_present"], 0)
+        self.assertEqual(len(fc["ArialHB"]["undrawable"]), 24)
+
+    def test_marks_real_source_search_receipt(self):
+        import json
+        r = json.loads(text(f"{self.RES}/real-source-search.json"))
+        self.assertEqual(r["outcome"].split(":")[0], "negative")
+        self.assertEqual(r["queries"][0]["observed_totalhits"], 108)
+        self.assertEqual(r["queries"][0]["quality_ge3_pages"], 73)
+        self.assertEqual(r["queries"][0]["quality_ge3_books"], 27)
+        self.assertGreaterEqual(r["queries"][0]["wikitext_marks_quality_ge3_total"], 1000)
+        titles = {p["page_title"] for p in r["queries"][1]["candidate_pages"]}
+        self.assertIn("صفحة:التوراة (مخطوطة 1353م).pdf/415", titles)
+        for p in r["queries"][1]["candidate_pages"]:
+            self.assertRegex(str(p["revid"]), r"^\d+$")
+            self.assertGreaterEqual(p["quality"], 3)
+            self.assertNotEqual(p["gt_lines"], p["projection_bands"],
+                                p["page_title"])
+            self.assertIn("count mismatch", p["pairing_gate"])
+
+    def test_marks_receipts(self):
+        import json
+        for label, fname in self.RECEIPTS.items():
+            d = json.loads(text(f"{self.RES}/{fname}"))
+            self.assertEqual(d["label"], label)
+            self.assertEqual(d["lines"], 100)
+            self.assertEqual(len(d["per_line"]), 100)
+            self.assertEqual(d["raw"], d["variants"]["raw"])
+            self.assertEqual(d["norm"], d["variants"]["nfkc_nomarks_nopunct"])
+            for v in self.VARIANTS:
+                self.assertIn(v, d["variants"])
+                s = d["variants"][v]
+                for k in ("lines", "exact", "exact_rate", "char_edits", "ref_chars",
+                          "cer_micro", "cer_macro", "word_edits", "ref_words",
+                          "wer_micro", "wer_macro"):
+                    self.assertIn(k, s, (label, v, k))
+                self.assertEqual(s["lines"], 100)
+                self.assertGreaterEqual(s["cer_micro"], 0.0)
+                self.assertLessEqual(s["cer_micro"], 1.0)
+            exact = sum(1 for r in d["per_line"] if r["hyp"] == r["ref"])
+            self.assertEqual(exact, d["variants"]["raw"]["exact"])
+            self.assertEqual(sorted(d["by_book"]),
+                             ["adab", "araa", "damaa", "mudh", "riyad", "rum", "tijan"])
+            self.assertEqual(d["by_variant"]["clean"]["lines"], 50)
+            self.assertEqual(d["by_variant"]["marked"]["lines"], 50)
+            mm = d["mark_metrics"]
+            self.assertEqual(mm["scope"], "U+06D6..U+06ED")
+            self.assertEqual(mm["reference_marks"], 200)
+            self.assertEqual(mm["lines_with_reference_marks"], 50)
+            self.assertEqual(mm["aligned_matched"] + mm["aligned_deleted"]
+                             + mm["aligned_substituted"], 200)
+            self.assertAlmostEqual(mm["emitted_fraction"],
+                                   mm["aligned_matched"] / 200)
+            self.assertAlmostEqual(mm["deleted_fraction"],
+                                   mm["aligned_deleted"] / 200)
+            self.assertEqual(sum(v for v in mm["ref_marks_by_codepoint"].values()), 200)
+            self.assertEqual(d["mark_metrics_definition"]["keep_variants"],
+                             ["raw", "nfkc", "nfkc_nopunct"])
+            self.assertEqual(d["mark_metrics_definition"]["strip_variants"],
+                             ["nfkc_nomarks", "nfkc_nomarks_nopunct",
+                              "nfkc_nomarks_nopunct_nospace"])
+            for r in d["per_line"]:
+                self.assertIn("mark_metrics", r)
+                self.assertIn("variant", r)
+                self.assertIn("base_id", r)
+            refsum = sum(r["mark_metrics"]["reference_marks"] for r in d["per_line"])
+            self.assertEqual(refsum, 200)
+            self.assertGreater(d["timing"]["mean_ms_per_line"], 0.0)
+            if label.startswith("waraqa"):
+                self.assertIn("confidence", d)
+                self.assertEqual(d["confidence"]["n"], 100)
+                self.assertRegex(d["engine"]["model_sha256"], r"^[0-9a-f]{64}$")
+                self.assertEqual(d["engine"]["engine"], "waraqa")
+            else:
+                self.assertEqual(d["engine"]["lang"], "ara")
+                self.assertEqual(d["engine"]["psm"], 13)
+                self.assertNotIn("confidence", d)
+
+    def test_marks_summary_and_doc_section(self):
+        import json
+        s = json.loads(text(f"{self.RES}/panel-summary.json"))
+        self.assertEqual(s["label"], "synthetic-quranic-marks-minimal-pairs-v1")
+        self.assertTrue(s["synthetic"])
+        self.assertEqual(s["lines"], 100)
+        self.assertEqual(s["base_lines"], 50)
+        self.assertEqual(s["variants"], {"clean": 50, "marked": 50})
+        self.assertEqual(s["marks_inserted"], 200)
+        self.assertEqual(s["glyph_verification"]["chosen_font"], "GeezaPro")
+        self.assertEqual(s["glyph_verification"]["marks_drawable"], 24)
+        self.assertEqual(s["real_source_search"]["outcome"],
+                         "negative: no clean bounded real line-for-line pairing")
+        self.assertEqual([m["id"] for m in s["models"]],
+                         ["waraqa-v1-f16", "waraqa-v1-q6_k", "waraqa-v1-q8_0", "waraqa-v1-q4_k",
+                          "tesseract-lstm-ara"])
+        for m in s["models"]:
+            self.assertTrue((ROOT / m["receipt"]).exists())
+            d = json.loads(text(m["receipt"]))
+            for v in self.VARIANTS:
+                self.assertAlmostEqual(m["variants"][v]["cer_micro"],
+                                       d["variants"][v]["cer_micro"])
+                self.assertAlmostEqual(m["variants"][v]["wer_micro"],
+                                       d["variants"][v]["wer_micro"])
+            self.assertAlmostEqual(m["mark_metrics"]["emitted_fraction"],
+                                   d["mark_metrics"]["emitted_fraction"])
+            self.assertEqual(m["by_variant"]["clean"]["exact"],
+                             d["by_variant"]["clean"]["variants"]["raw"]["exact"])
+            self.assertEqual(m["by_variant"]["marked"]["exact"],
+                             d["by_variant"]["marked"]["variants"]["raw"]["exact"])
+        doc = text("docs/waraqa-ocr.md")
+        for key in ("synthetic-quranic-marks-minimal-pairs-v1", "20270101-marks",
+                    "waraqa-panel-marks", "build_waraqa_marks_panel.py",
+                    "real-source-search.json", "U+06D6..U+06ED", "ArialHB",
+                    "emitted"):
+            self.assertIn(key, doc)
+
+    def test_marks_scoring_definition(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("bench_waraqa_panel",
+                                                      ROOT / "tools/bench_waraqa_panel.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        ref = "كتابۖ نورۗ"
+        mm = mod.mark_line_metrics("كتاب نورۗ", ref)
+        self.assertEqual(mm["reference_marks"], 2)
+        self.assertEqual(mm["hypothesis_marks"], 1)
+        self.assertEqual(mm["aligned_matched"], 1)
+        self.assertEqual(mm["aligned_deleted"], 1)
+        self.assertEqual(mm["aligned_substituted"], 0)
+        self.assertAlmostEqual(mm["emitted_fraction"], 0.5)
+        self.assertAlmostEqual(mm["deleted_fraction"], 0.5)
+        self.assertEqual(mm["deleted_marks_by_codepoint"], {"U+06D6": 1})
+        mm = mod.mark_line_metrics("كتابۗ نورۗ", ref)
+        self.assertEqual(mm["aligned_matched"], 1)
+        self.assertEqual(mm["aligned_substituted"], 1)
+        self.assertEqual(mm["substituted_marks_by_codepoint"], {"U+06D6": 1})
+        mm = mod.mark_line_metrics(ref + "ۙ", ref)
+        self.assertEqual(mm["hypothesis_inserted"], 1)
+        self.assertEqual(mm["emitted_fraction"], 1.0)
+        agg = mod.mark_score([("كتاب", ref), (ref, ref)])
+        self.assertEqual(agg["reference_marks"], 4)
+        self.assertAlmostEqual(agg["emitted_fraction"], 0.5)
+        self.assertEqual(agg["lines_with_reference_marks"], 2)
+        self.assertEqual(agg["lines_all_reference_marks_emitted"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

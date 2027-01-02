@@ -22,6 +22,40 @@ encoder quantized 36 matrices, reducing 36,345,504 bytes to 23,904,000.
 These are synthetic line checks using DejaVu Serif. Historical scan
 accuracy, application routing and distribution remain unverified.
 
+## Waraqa Quranic annotation marks (U+06D6..U+06ED) — 2 January 2027
+
+- Bounded real-source re-check: ar.wikisource CirrusSearch `insource:/[ۖ-ۭ]/`
+  namespace 104 returned 108 `Page:` pages (quality 1/3/4 = 35/59/14), i.e. 73
+  quality-3/4 pages across 27 books with 1,463 wikitext marks. Inspected
+  specimen carriers (التوراة 415/424, الآجرومية 12-14) all fail the
+  line-for-line pairing gate (GT line count vs projection bands and wrapped
+  proofread GT lines). Commons `Madinah Mushaf.pdf` is a public-domain digital
+  typeset PDF without line GT; open Quran datasets checked were NC/ND
+  (`Sheople3/data-quran`), ND (`hazemIII/Quran-OCR-data`) or no-derivatives
+  (Tanzil), or lacked a verified open scan+line-GT licence. No real-scan marks
+  panel was frozen; the real-scan U+06D6..U+06ED gate remains open. Full
+  queries/reasons: `tests/results/waraqa/20270101-marks/real-source-search.json`.
+- Added the synthetic minimal-pair panel
+  `synthetic-quranic-marks-minimal-pairs-v1`: 50 clean base lines from the
+  frozen WARAQA-02/v2 panels rendered twice with Pillow/Geeza Pro (50 clean +
+  50 marked = 100 PNGs, 200 inserted marks), deterministic word-end insertion
+  of all 24 U+06D6..U+06ED marks (8-9 per mark), and fixed-canvas Pillow pixel
+  diff + cmap glyph verification (24/24 drawable in Geeza Pro and SF Arabic;
+  ArialHB cmap lacks all 24). Waraqa's alphabet covers 7/24 marks. Receipts in
+  `tests/results/waraqa/20270101-marks/` (`manifest.json`,
+  `panel-summary.json`, `cer-panel-{f16,q6_k,q8_0,q4_k,tesseract-ara}.json`),
+  crops in `tests/data/waraqa-panel-marks/`, builder/renderer
+  `tools/build_waraqa_marks_panel.py`, and mark-presence metrics plus
+  `by_variant` subsets in `tools/bench_waraqa_panel.py`.
+- Local CPU results on 100 lines: F16 raw/norm CER 0.0526/0.0138 (27/73 exact),
+  `q6_k` 0.0524/0.0138 (27/73), `q8_0` 0.0524/0.0138 (27/73), `q4_k`
+  0.0535/0.0138 (26/72), Tesseract-LSTM `ara` 0.0992/0.0352 (19/35). All 200
+  reference marks were emitted 0/200 (deleted 200/200) by every engine;
+  Waraqa marked raw CER 0.0851-0.0866 vs clean 0.0175-0.0182 (F16 0.0854 vs
+  0.0175) and marked raw exact 0/50. This is a synthetic font benchmark, not
+  real-scan provenance. Docs `docs/waraqa-ocr.md` marks section, PLAN
+  WARAQA-06 Done, `tests/test_waraqa.py` `WaraqaMarksPanel`.
+
 ## Salamanca CANINE compact padding — 2 January 2027
 
 The standalone CANINE CLI has opt-in batching and compact padding.
@@ -110,6 +144,15 @@ and output. Its 136-byte input reduced median subsequent decode from
 0.571 seconds. End-to-end times had enough spread to warrant further
 benchmarking before changing the release graph.
 [Timing and model identity](tests/results/salamanca-release/byt5-graph-comparison.json)
+
+## Arabic native proper-name classifier training
+
+Trained the PROPN classifier row with matched IAHLT and MASSIVE name
+contexts and the frozen distilled splitter. The fits recovered two and
+one PUD written tags against the frozen head. Both lost one PADT tag and
+retained the literal clitic gains. Two Kaggle CPU runs reproduced the
+fit, selected Q8 model hashes and held-out scores exactly.
+[Training and native checks](docs/validation/nlp/arabic-native-name-head/README.md)
 
 ## Arabic adjacent-name guards and focused news review
 
