@@ -1,6 +1,7 @@
 // Standalone driver and synthetic checks for the HeOCR scan-table detector.
 //   test-heocr-table-det <model.gguf> <page-image> [--features f.json]
 //   test-heocr-table-det --synthetic
+#include <cmath>
 #include "heocr_table_det.h"
 #include "core/clean_exit.h"
 #include "stb_image.h"

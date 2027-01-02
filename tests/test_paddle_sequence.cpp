@@ -1437,11 +1437,13 @@ void exercise_uvdoc() {
     auto t4 = [&](const std::string & n, int k, int ic, int oc) {
         ggml_tensor * t = ggml_new_tensor_4d(g, GGML_TYPE_F32, k, k, ic, oc);
         ggml_set_name(t, n.c_str());
+        ggml_set_zero(t);
         gguf_add_tensor(f, t);
     };
     auto t1 = [&](const std::string & n, int c) {
         ggml_tensor * t = ggml_new_tensor_1d(g, GGML_TYPE_F32, c);
         ggml_set_name(t, n.c_str());
+        ggml_set_zero(t);
         gguf_add_tensor(f, t);
     };
     auto conv = [&](const std::string & p, int k, int ic, int oc) {
@@ -1521,17 +1523,22 @@ void exercise_heocr_table_det() {
     auto t4 = [&](const std::string & n, int a, int b, int c, int d) {
         ggml_tensor * t = ggml_new_tensor_4d(g, GGML_TYPE_F32, a, b, c, d);
         ggml_set_name(t, n.c_str());
+        ggml_set_zero(t);
         gguf_add_tensor(f, t);
     };
     auto t2 = [&](const std::string & n, int a, int b) {
         ggml_tensor * t = ggml_new_tensor_2d(g, GGML_TYPE_F32, a, b);
         ggml_set_name(t, n.c_str());
+        ggml_set_zero(t);
         gguf_add_tensor(f, t);
+        return t;
     };
     auto t1 = [&](const std::string & n, int a) {
         ggml_tensor * t = ggml_new_tensor_1d(g, GGML_TYPE_F32, a);
         ggml_set_name(t, n.c_str());
+        ggml_set_zero(t);
         gguf_add_tensor(f, t);
+        return t;
     };
     for (int i = 0; i < 9; i++) {
         const int ic = i == 0 ? 1 : ch[i - 1];
@@ -1541,7 +1548,10 @@ void exercise_heocr_table_det() {
     t4("centers.weight", 1, 1, 64, 1);
     t1("centers.bias", 1);
     t4("distances.weight", 1, 1, 64, 4);
-    t1("distances.bias", 4);
+    auto * distances_bias = t1("distances.bias", 4);
+    // ltrb distances of 1 page make every cell's box the full page, so all
+    // equal-score candidates overlap and NMS keeps only the first.
+    for (int i = 0; i < 4; i++) static_cast<float *>(distances_bias->data)[i] = 1.0f;
     t2("link.w1", 68, 240);
     t1("link.b1", 240);
     t2("link.w2", 240, 1);
@@ -1559,8 +1569,8 @@ void exercise_heocr_table_det() {
     std::vector<uint8_t> gray(64 * 48, 200);
     heocr_table_box boxes[12];
     const int n = heocr_table_det_detect_gray(ctx, gray.data(), 64, 48, boxes, 12);
-    // sigmoid(0) = 0.5 everywhere and left/top/right/bottom = 0.5 spans the whole
-    // page, so every peak overlaps and NMS keeps the first (surest) cell only.
+    // sigmoid(0) = 0.5 everywhere and ltrb = 1 page spans the whole page, so
+    // every peak overlaps and NMS keeps the first (surest) cell only.
     require(n == 1, "zero-weight detector keeps one full-page box after NMS");
     for (int i = 0; i < n; i++) {
         require(std::fabs(boxes[i].score - 0.5f) < 1e-5f, "zero-weight detector score sigmoid(0)");
