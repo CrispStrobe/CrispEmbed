@@ -1,0 +1,423 @@
+{
+  "native_threads": 2,
+  "parity_tsv_sha256": "538d86ee33cd5da2e67697c453a99666511504d5227fa7ae5cd0fb8db3bfefd0",
+  "timing_tsv_sha256": "a2c0facc6f9a2f5ef06f7feeb845a1960e4035a8beab8de71db530e6a2be879d",
+  "full_reference_sha256": "f8fe90263e9ae27af6a427310d70ad3d0574a2c57e8e9209080e36c746796b10",
+  "weights": {
+    "f16.gguf": "c025f9c1dc91f77b0d0ac3461ced536de19495312f0447cf60e874f3e80148d1",
+    "q8_0.gguf": "83e7031e2cc5c9cb1e605c8b1e841a0437fd0e0644bbf8729af7d1f74ac36540"
+  },
+  "predicted_buckets": {
+    "parity_batch_2": {
+      "64": 5,
+      "96": 31
+    },
+    "timing_batch_2": {
+      "64": 1,
+      "96": 25
+    }
+  },
+  "precision": {
+    "f16": {
+      "against_fixed": {
+        "pairs": 71,
+        "logits_exact_in_tsv": 71,
+        "max_logit_difference": 0.0,
+        "matched_decisions": 71,
+        "nearest_pair_id": "window",
+        "nearest_baseline_threshold_margin": 0.00022655221807893044,
+        "nearest_candidate_threshold_margin": 0.00022655221807893044
+      },
+      "fixed_source_parity": {
+        "stages": 18,
+        "worst_stage_cosine": 0.999998748,
+        "final_cosine": 1.0,
+        "max_logit_error": 0.0108966827,
+        "sign_mismatches": 0,
+        "decision_mismatches": 0
+      },
+      "compact_source_parity": {
+        "stages": 18,
+        "worst_stage_cosine": 0.999998808,
+        "final_cosine": 1.0,
+        "max_logit_error": 0.0108966827,
+        "sign_mismatches": 0,
+        "decision_mismatches": 0
+      },
+      "native_retained_stage_comparison": {
+        "down": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "embedding": {
+          "rows": 5496,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "final": {
+          "rows": 71,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "initial": {
+          "rows": 5496,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "logits": {
+          "rows": 71,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.0": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.1": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.10": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.11": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.2": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.3": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.4": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.5": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.6": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.7": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.8": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.9": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "projection": {
+          "rows": 5169,
+          "byte_exact": true,
+          "max_abs": 0.0
+        }
+      }
+    },
+    "q8_0": {
+      "against_fixed": {
+        "pairs": 71,
+        "logits_exact_in_tsv": 71,
+        "max_logit_difference": 0.0,
+        "matched_decisions": 71,
+        "nearest_pair_id": "window",
+        "nearest_baseline_threshold_margin": 0.00020102578807893031,
+        "nearest_candidate_threshold_margin": 0.00020102578807893031
+      },
+      "fixed_source_parity": {
+        "stages": 18,
+        "worst_stage_cosine": 0.994791389,
+        "final_cosine": 0.999918103,
+        "max_logit_error": 0.780961215,
+        "sign_mismatches": 0,
+        "decision_mismatches": 0
+      },
+      "compact_source_parity": {
+        "stages": 18,
+        "worst_stage_cosine": 0.997286379,
+        "final_cosine": 0.999918103,
+        "max_logit_error": 0.780961215,
+        "sign_mismatches": 0,
+        "decision_mismatches": 0
+      },
+      "native_retained_stage_comparison": {
+        "down": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "embedding": {
+          "rows": 5496,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "final": {
+          "rows": 71,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "initial": {
+          "rows": 5496,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "logits": {
+          "rows": 71,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.0": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.1": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.10": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.11": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.2": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.3": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.4": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.5": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.6": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.7": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.8": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "molecule.9": {
+          "rows": 1445,
+          "byte_exact": true,
+          "max_abs": 0.0
+        },
+        "projection": {
+          "rows": 5169,
+          "byte_exact": true,
+          "max_abs": 0.0
+        }
+      }
+    }
+  },
+  "compact_reference_sha256": "9bce05bddd523ddeacb3a236d3723231c5cfa4bdf475761f6b8b0a13d02107b5",
+  "tail_and_order_controls": {
+    "1": {
+      "pairs": 7,
+      "logits_exact_in_tsv": 7,
+      "max_logit_difference": 0.0,
+      "matched_decisions": 7,
+      "nearest_pair_id": "window-082",
+      "nearest_baseline_threshold_margin": -0.0015812420523210696,
+      "nearest_candidate_threshold_margin": -0.0015812420523210696
+    },
+    "2": {
+      "pairs": 7,
+      "logits_exact_in_tsv": 7,
+      "max_logit_difference": 0.0,
+      "matched_decisions": 7,
+      "nearest_pair_id": "window-082",
+      "nearest_baseline_threshold_margin": -0.0015812420523210696,
+      "nearest_candidate_threshold_margin": -0.0015812420523210696
+    },
+    "4": {
+      "pairs": 7,
+      "logits_exact_in_tsv": 7,
+      "max_logit_difference": 0.0,
+      "matched_decisions": 7,
+      "nearest_pair_id": "window-082",
+      "nearest_baseline_threshold_margin": -0.0015812420523210696,
+      "nearest_candidate_threshold_margin": -0.0015812420523210696
+    },
+    "4-reversed": {
+      "pairs": 7,
+      "logits_exact_in_tsv": 7,
+      "max_logit_difference": 0.0,
+      "matched_decisions": 7,
+      "nearest_pair_id": "window-082",
+      "nearest_baseline_threshold_margin": -0.0015812420523210696,
+      "nearest_candidate_threshold_margin": -0.0015812420523210696
+    }
+  },
+  "q8_0_timing": {
+    "fixed-1": {
+      "runs": [
+        {
+          "graph_seconds": 17.69422,
+          "end_to_end_seconds": 17.704975562000072
+        },
+        {
+          "graph_seconds": 17.64629,
+          "end_to_end_seconds": 17.656987500000014
+        },
+        {
+          "graph_seconds": 18.81151,
+          "end_to_end_seconds": 18.821865879999905
+        }
+      ],
+      "median": {
+        "graph_seconds": 17.69422,
+        "end_to_end_seconds": 17.704975562000072
+      }
+    },
+    "fixed-2": {
+      "runs": [
+        {
+          "graph_seconds": 18.83948,
+          "end_to_end_seconds": 18.849871983999947
+        },
+        {
+          "graph_seconds": 17.35824,
+          "end_to_end_seconds": 17.367002084999967
+        },
+        {
+          "graph_seconds": 17.85738,
+          "end_to_end_seconds": 17.86622490900004
+        }
+      ],
+      "median": {
+        "graph_seconds": 17.85738,
+        "end_to_end_seconds": 17.86622490900004
+      }
+    },
+    "compact-2": {
+      "runs": [
+        {
+          "graph_seconds": 13.32465,
+          "end_to_end_seconds": 13.333827137000071
+        },
+        {
+          "graph_seconds": 13.35442,
+          "end_to_end_seconds": 13.363423839000006
+        },
+        {
+          "graph_seconds": 14.42595,
+          "end_to_end_seconds": 14.443913991000045
+        }
+      ],
+      "median": {
+        "graph_seconds": 13.35442,
+        "end_to_end_seconds": 13.363423839000006
+      }
+    }
+  },
+  "run": {
+    "fixed_batch_control_source": "5654d94669dec2058e7a96933715bfdc62fab4fa",
+    "candidate_source": "c1b57ebd3c3eb9b78343390c7f20c94ca30e2ee8",
+    "ggml_revision": "1954f130d2ba20a40cd026b321edb61603b67906",
+    "ggml_native": false,
+    "reference_hardware": "Tesla T4, 580.82.07",
+    "reference_precision": "PyTorch F32, CUDA TF32 disabled",
+    "execution": "Colab CPU",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "weight_revision": "a621f799ee21871350a775666eac6e54e84235ae"
+  },
+  "standalone_rss": {
+    "scope": "One separate process per arm with a lightweight parent. Timing medians above were collected separately.",
+    "fixed-2": {
+      "graph_seconds": 20.0026,
+      "end_to_end_seconds": 20.012558141,
+      "max_rss_kib": 135552
+    },
+    "compact-2": {
+      "graph_seconds": 13.78648,
+      "end_to_end_seconds": 13.795761591999963,
+      "max_rss_kib": 138000
+    }
+  },
+  "native_frame_probe": [
+    {
+      "visible": 5,
+      "max_logit_delta": 0.0
+    },
+    {
+      "visible": 58,
+      "max_logit_delta": 0.0
+    },
+    {
+      "visible": 59,
+      "max_logit_delta": 0.0
+    },
+    {
+      "visible": 83,
+      "max_logit_delta": 0.0
+    },
+    {
+      "visible": 90,
+      "max_logit_delta": 0.0
+    },
+    {
+      "visible": 91,
+      "max_logit_delta": 0.0
+    },
+    {
+      "visible": 126,
+      "max_logit_delta": 0.0
+    },
+    {
+      "visible": 127,
+      "max_logit_delta": 0.0
+    },
+    {
+      "visible": 128,
+      "max_logit_delta": 0.0
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "candidate_source": "ca6499fb97dc64ddee8cfb4728f957fde2e7e9b5",
+  "max_logit_drift_on_71_pairs": 0.07085609000000126,
+  "decision_changes_on_71_pairs": 0,
+  "probe_visible_positions": [
+    40,
+    43,
+    42,
+    83
+  ],
+  "probe_stages": {
+    "embedding": {
+      "maximum_absolute_error": 0.0,
+      "rms": 0.0,
+      "exact_fraction": 1.0
+    },
+    "initial": {
+      "maximum_absolute_error": 0.0,
+      "rms": 0.0,
+      "exact_fraction": 1.0
+    },
+    "down": {
+      "maximum_absolute_error": 0.0,
+      "rms": 0.0,
+      "exact_fraction": 1.0
+    },
+    "molecule.0": {
+      "maximum_absolute_error": 0.0,
+      "rms": 0.0,
+      "exact_fraction": 1.0
+    },
+    "molecule.1": {
+      "maximum_absolute_error": 0.0,
+      "rms": 0.0,
+      "exact_fraction": 1.0
+    },
+    "molecule.2": {
+      "maximum_absolute_error": 0.0,
+      "rms": 0.0,
+      "exact_fraction": 1.0
+    },
+    "molecule.3": {
+      "maximum_absolute_error": 0.0,
+      "rms": 0.0,
+      "exact_fraction": 1.0
+    },
+    "molecule.4": {
+      "maximum_absolute_error": 0.0,
+      "rms": 0.0,
+      "exact_fraction": 1.0
+    },
+    "molecule.5": {
+      "maximum_absolute_error": 0.0,
+      "rms": 0.0,
+      "exact_fraction": 1.0
+    },
+    "molecule.6": {
+      "maximum_absolute_error": 0.0,
+      "rms": 0.0,
+      "exact_fraction": 1.0
+    },
+    "molecule.7": {
+      "maximum_absolute_error": 0.008223384618759155,
+      "rms": 0.0002946777385659516,
+      "exact_fraction": 0.9833333333333333
+    },
+    "molecule.8": {
+      "maximum_absolute_error": 0.013660967350006104,
+      "rms": 0.0019181384705007076,
+      "exact_fraction": 0.6166883680555556
+    },
+    "molecule.9": {
+      "maximum_absolute_error": 0.02439907193183899,
+      "rms": 0.0034510220866650343,
+      "exact_fraction": 0.6166666666666667
+    },
+    "molecule.10": {
+      "maximum_absolute_error": 0.03297679126262665,
+      "rms": 0.004998937714844942,
+      "exact_fraction": 0.6
+    },
+    "molecule.11": {
+      "maximum_absolute_error": 0.0071330927312374115,
+      "rms": 0.0008519550319761038,
+      "exact_fraction": 0.4
+    },
+    "projection": {
+      "maximum_absolute_error": 0.039508700370788574,
+      "rms": 0.0028882152400910854,
+      "exact_fraction": 0.3942558092948718
+    },
+    "final": {
+      "maximum_absolute_error": 0.0594785213470459,
+      "rms": 0.012277757748961449,
+      "exact_fraction": 0.5
+    },
+    "logits": {
+      "maximum_absolute_error": 0.024480819702148438,
+      "rms": 0.012604905292391777,
+      "exact_fraction": 0.5
+    }
+  }
+}
