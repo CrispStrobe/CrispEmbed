@@ -675,7 +675,6 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_SERVER_RETRY_AFTER` | value | unset | int | tuning / config | `examples/server/load_control.h` |  |
 | `CRISPEMBED_SERVER_USAGE_TOKENS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/server/server.cpp` | API usage reports observed tokenizer counts; CRISPEMBED_SERVER_USAGE_TOKENS=0 restores the historical zeros. |
 | `CRISPEMBED_UVDOC` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp` |  |
-| `CRISPEMBED_WARAQA_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp` |  |
 
 ### Rust bindings
 
@@ -1554,6 +1553,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_TESSERACT_SEG_GUTTER_BALANCE` | on | off | bool | default-off experimental / opt-in | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_TESSERACT_SEG_ROUTER` | value | unset | string | tuning / config | `src/ocr_orchestrator.cpp` | CRISPEMBED_TESSERACT_SEG_ROUTER=0 restores the dbnet-first default. Value-parsed (the UOCR =0 lesson). |
 | `CRISPEMBED_TESSERACT_WORKERS` | value | unset | int | tuning / config | `src/ocr_orchestrator.cpp` |  |
+| `CRISPEMBED_WARAQA_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` | engine_name()/CLI kept engine 28 reachable, so --ocr-engine waraqa failed with "engine 28 not wired"; restored for the page pipeline. |
 
 ### ocr_pipeline
 
