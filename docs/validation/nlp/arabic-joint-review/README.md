@@ -34,6 +34,33 @@ A review identifies the exact packet with `packet_sha256`. Under `passages`, key
 
 The final packet contains 128 passages and 2,503 written tokens from 95 normalized bylines. It holds 80 training, 24 development and 24 test passages. The splitter folds clear middle-initial variations in bylines before assigning partitions. The first assistant review marks 54 written POS labels and 28 literal splits on 13 passages, covering names and foreign glosses. The provisional checker passed. The standard checker requires independent source review, and these labels remain outside training. [Packet inventory](press-inventory.json) · [Draft annotations](provisional-labels.json)
 
+### Written POS review in CrispFolio
+
+Use a CrispFolio build with `correct-token`. Export a separate blank CoNLL-U pack for each reviewer and partition. Each pack has a token index with the written token ID, pack token number, original UTF-8 byte range, source and attribution. Keep the original packet with the review. The development and test packs can go directly to their reviewers.
+
+```sh
+python tools/nlp/arabic_press_conllu.py export arabic-press-review.json review-a/train --split train
+folio import review-a/train/review.conllu --id=ar.press.train.a --title="Arabic news POS review" --language=ar --licence=CC-BY-4.0 --attribution="Global Voices contributors"
+folio correct-token ar.press.train.a --token=N --pos=PROPN
+folio export ar.press.train.a --format=conllu --out=review-a/train/returned.conllu
+```
+
+In Reader, open **Word details** and use **Edit UD treebank** to set written UPOS. Use a pack token number from `tokens.tsv` for the CLI. Keep an unresolved label blank and use X for a confirmed X decision. For literal components, edit `review.json` using the zero-based written index. Each entry supplies `components` with `form`, `start`, `end` and `pos`, and `representative` with the zero-based component index. Keep the written tag in CoNLL-U. An explicit one-piece annotation records a reviewed unsplit word. Keep the definite article with its host under the UD-style review convention.
+
+Set `reviewer` in the sidecar and confirm the source URL, original byline, translator credit and reuse terms before setting `source_reviewed` for each included passage. The collection step checks the packet hash, partition, written tokens and literal clitic coverage. Add `--provisional` when testing a draft. That mode clears all source-review flags. Use `compare` with a separate review to list conflicts and labels supplied by only one reviewer. Resolve those entries in the review files and collect the adjudicated result.
+
+```sh
+python tools/nlp/arabic_press_conllu.py collect arabic-press-review.json review-a/train/returned.conllu review-a/train/review.json review-a/train.json
+python tools/nlp/arabic_press_conllu.py compare arabic-press-review.json review-a/train.json review-b/train.json conflicts.json
+python tools/nlp/arabic_press_review.py check-review arabic-press-review.json adjudicated-train.json
+```
+
+A second model-assisted pilot supplies 117 written labels, including 11 PROPN, from 10 training passages by distinct contributors. It marks 22 literal splits and 95 unsplit words. The reader annotated from the text without access to the first pilot or runtime predictions. The ten passages were chosen for contextual clarity and clitic variety. A separate model-assisted review labels 190 words on the same passages. The two agree on 116 of 117 jointly labelled words and all 117 jointly marked boundaries. The unresolved POS distinction is NOUN versus PROPN inside a conventional nickname. Source review and human adjudication are still pending. [Draft agreement counts](press-pilot-comparison.json)
+
+A CrispFolio source build on Colab CPU imported and exported all 128 passages and 2,503 written tokens. It recovered one test POS edit per partition and one literal clitic annotation at the original offsets. The checker rejected changed words, invalid byte cuts, cross-partition imports, repeated reviewer IDs and drafts without source review. The published v0.3.0 CLI lacked the `correct-token` command used in this check. [Source-build and round-trip receipt](press-folio-roundtrip.json) · [Tested CrispFolio revision](https://github.com/CrispStrobe/CrispFolio/tree/c70a1d91855c0636407cf4d352cf9ea0f0bb135f)
+
+A follow-up packet reserves 96 new passages that contain attested name phrases. It uses the same CoNLL-U export and clitic sidecar. The contributor, article and matched-name split lets reviewers test name generalization on separate contexts. [Name-focused sample and reproduction](../arabic-name-phrase-guard/README.md#blind-name-focused-news-review)
+
 The Graeco-Arabic OpenITI readings in CrispFolio are available for historical evaluation under the source corpus's CC BY-NC-SA 4.0 terms. Prefer reviewed witnesses such as *On Interpretation* and *Categories* for a blind historical sample, preserving exact editions and passage references. They need independently adjudicated POS and clitic labels for an accuracy measurement. [CrispFolio witness inventory and terms](https://github.com/CrispStrobe/CrispFolio/pull/436)
 
 The released runtime was also checked on 12 passages from each of those two witnesses. Written and component byte spans covered the original excerpts, yielding 321 written tokens and 369 components. This checks span integrity on historical text. [Pinned editions and passage receipt](historical-openiti-receipt.json)

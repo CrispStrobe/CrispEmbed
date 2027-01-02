@@ -1,0 +1,1218 @@
+{
+  "pins": {
+    "replay": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "native": "c061a5772b374fc581f1e658dd82d2f84208f76394d71984348a52923fa07566",
+    "scorer": "ef9fb1b2f27fd26bf37040e9b3a7781a302939d8c55c63687581f5fcb6ee8ae1",
+    "native_pos_adapt": "6f13329e1562b25b15a3bdf544f7d4bed59d648ed0472a25d9e5dff40b765ac9",
+    "previous_name_fit": "56c518852d1e99948aecd170eaca590b8c33b086863e6090d09cbe83dbd1b827",
+    "massive_scorer": "f5b5b87874b8689e6a6a3736bf9d6f93d87f7775af08078c77ae425eebed198e",
+    "massive": "39f70ecf4468d75dbdf8fc302e3870ac11e96c23c69b6b38d6ae8dce85d7daa7",
+    "iahlt": {
+      "train": "20f7df8133499c988bd4703b6574f684198138fc3d0482c0912fd8221f5d65ee",
+      "val": "fde6df7118c13d50cb147bb0552ae509a5894e40556dd5cfb2f0c2f9b144e2b0"
+    },
+    "splitter": "0ab0192e29de9fefbb7e331a17f79f4c6a9ef27e947583649a09ae304355c1db",
+    "models": {
+      "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+      "distilled_splitter": "7dde0bd35d73c20e45bdbff25095e7016f93bb9a43d4e003662c2a6b38c2ee98"
+    }
+  },
+  "class_index": 11,
+  "parity": {
+    "released": {
+      "written_words": 988,
+      "extra_components": 190
+    },
+    "distilled_splitter": {
+      "written_words": 988,
+      "extra_components": 190
+    }
+  },
+  "analytic_f32_max_abs": 3.0517578125e-05,
+  "f32_control": "da7e16ec59f0dc96260e31d2b9ccb797865e557c7d1db951011910065269214e",
+  "replay": {
+    "literary": {
+      "words": 33999,
+      "sentences": 2329,
+      "overlap_removed": 0,
+      "proper_names": 97
+    },
+    "modern": {
+      "words": 34000,
+      "sentences": 1474,
+      "overlap_removed": 775,
+      "proper_names": 37
+    }
+  },
+  "proxy": {
+    "arms": {
+      "iahlt_name_head": {
+        "labels": 857,
+        "sentences": 555,
+        "supplied_words": 15287
+      },
+      "massive_name_head": {
+        "labels": 857,
+        "sentences": 833,
+        "supplied_words": 5441
+      }
+    },
+    "massive": {
+      "utterances": 11514,
+      "sentence_candidates": 1148,
+      "screened_overlap": {
+        "entity_sentences": 0,
+        "entity_phrases": 0,
+        "pos_replay": {
+          "excluded": 0,
+          "sentence": 0,
+          "phrase": 0
+        },
+        "excluded": 0
+      },
+      "distinct_name_forms": 357,
+      "supported_name_forms": 128,
+      "sample_sentences": 854,
+      "positive_slots": 879
+    },
+    "iahlt_development_overlap": {
+      "entity_sentences": 21,
+      "entity_phrases": 41,
+      "excluded": 43
+    },
+    "fingerprints": 14668,
+    "overlap_sha256": "b95d236128bc8ba0cc582f51fc2e49d4ba9de363e712dad37002396553c36904"
+  },
+  "arms": {
+    "iahlt_name_head": {
+      "step": 100,
+      "scale": 0.5,
+      "checkpoints": {
+        "40": {
+          "0.25": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 8,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "0.5": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 8,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "1.0": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8677,
+                "tokens": 8998,
+                "delta": 16,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 9,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          }
+        },
+        "100": {
+          "0.25": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 8,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "0.5": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8677,
+                "tokens": 8998,
+                "delta": 16,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 9,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "1.0": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 10,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          }
+        },
+        "180": {
+          "0.25": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 8,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "0.5": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8677,
+                "tokens": 8998,
+                "delta": 16,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 9,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "1.0": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 11,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          }
+        },
+        "240": {
+          "0.25": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 8,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "0.5": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8677,
+                "tokens": 8998,
+                "delta": 16,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 9,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "1.0": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8675,
+                "tokens": 8998,
+                "delta": 14,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 11,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          }
+        }
+      },
+      "hard_negatives": 412,
+      "chosen": "q8_0",
+      "versions": {
+        "f32": {
+          "sha256": "f0cb7d9174fe70af33557d1940f0e7010a50d48f71c77747314ef3ad4c482c41",
+          "folds": {
+            "hindawi-hallberg-38039429": {
+              "correct": 8158,
+              "tokens": 8984,
+              "delta": 6,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2282
+            },
+            "hindawi-hallberg-97086179": {
+              "correct": 7812,
+              "tokens": 8974,
+              "delta": 22,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2121
+            },
+            "modern-replay": {
+              "correct": 8677,
+              "tokens": 8998,
+              "delta": 16,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 1407
+            }
+          },
+          "qualifies": true
+        },
+        "f16": {
+          "sha256": "567c67325a7043bfc7781726232cea2e59c3e2208c6d532c2b936e34f7729fc1",
+          "folds": {
+            "hindawi-hallberg-38039429": {
+              "correct": 8158,
+              "tokens": 8984,
+              "delta": 6,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2282
+            },
+            "hindawi-hallberg-97086179": {
+              "correct": 7812,
+              "tokens": 8974,
+              "delta": 22,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2121
+            },
+            "modern-replay": {
+              "correct": 8677,
+              "tokens": 8998,
+              "delta": 16,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 1407
+            }
+          },
+          "qualifies": true
+        },
+        "q8_0": {
+          "sha256": "ea0a6e775258f5132d71a7eedcd63e219fa92552cdfe7feb6125d5aa92daf87c",
+          "folds": {
+            "hindawi-hallberg-38039429": {
+              "correct": 8159,
+              "tokens": 8984,
+              "delta": 7,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2282
+            },
+            "hindawi-hallberg-97086179": {
+              "correct": 7812,
+              "tokens": 8974,
+              "delta": 22,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2121
+            },
+            "modern-replay": {
+              "correct": 8677,
+              "tokens": 8998,
+              "delta": 16,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 1407
+            }
+          },
+          "qualifies": true
+        }
+      },
+      "diff": {
+        "q8_0": {
+          "tokens": 988,
+          "changed": 0,
+          "max_abs": 0.6538085938,
+          "min_cos": 0.9999967813,
+          "sha256": "ea0a6e775258f5132d71a7eedcd63e219fa92552cdfe7feb6125d5aa92daf87c",
+          "bytes": 12970432
+        }
+      }
+    },
+    "massive_name_head": {
+      "step": 100,
+      "scale": 0.5,
+      "checkpoints": {
+        "40": {
+          "0.25": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8675,
+                "tokens": 8998,
+                "delta": 14,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 7,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "0.5": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 8,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "1.0": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8677,
+                "tokens": 8998,
+                "delta": 16,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 9,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          }
+        },
+        "100": {
+          "0.25": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 8,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "0.5": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8677,
+                "tokens": 8998,
+                "delta": 16,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 9,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "1.0": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 10,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          }
+        },
+        "180": {
+          "0.25": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 8,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "0.5": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8677,
+                "tokens": 8998,
+                "delta": 16,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 9,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "1.0": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 10,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          }
+        },
+        "240": {
+          "0.25": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 8,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "0.5": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8677,
+                "tokens": 8998,
+                "delta": 16,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 9,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          },
+          "1.0": {
+            "folds": {
+              "hindawi-hallberg-38039429": {
+                "correct": 8158,
+                "tokens": 8984,
+                "delta": 6,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2282,
+                "proper_names": {
+                  "correct": 61,
+                  "reference": 62
+                }
+              },
+              "hindawi-hallberg-97086179": {
+                "correct": 7812,
+                "tokens": 8974,
+                "delta": 22,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 2121,
+                "proper_names": {
+                  "correct": 22,
+                  "reference": 22
+                }
+              },
+              "modern-replay": {
+                "correct": 8676,
+                "tokens": 8998,
+                "delta": 15,
+                "nonrepresentative_agreement": 1.0,
+                "nonrepresentative_total": 1407,
+                "proper_names": {
+                  "correct": 10,
+                  "reference": 15
+                }
+              }
+            },
+            "qualifies": true
+          }
+        }
+      },
+      "hard_negatives": 412,
+      "chosen": "q8_0",
+      "versions": {
+        "f32": {
+          "sha256": "bed19e9e21be79ec337b28d7da7f04f35c7ef67ce1a9c115173a44655e4d0830",
+          "folds": {
+            "hindawi-hallberg-38039429": {
+              "correct": 8158,
+              "tokens": 8984,
+              "delta": 6,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2282
+            },
+            "hindawi-hallberg-97086179": {
+              "correct": 7812,
+              "tokens": 8974,
+              "delta": 22,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2121
+            },
+            "modern-replay": {
+              "correct": 8677,
+              "tokens": 8998,
+              "delta": 16,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 1407
+            }
+          },
+          "qualifies": true
+        },
+        "f16": {
+          "sha256": "2fd05f0fc2f36f28715dd20a9b4ebc8a795becfec3573b552ec1fe2af00360fc",
+          "folds": {
+            "hindawi-hallberg-38039429": {
+              "correct": 8158,
+              "tokens": 8984,
+              "delta": 6,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2282
+            },
+            "hindawi-hallberg-97086179": {
+              "correct": 7812,
+              "tokens": 8974,
+              "delta": 22,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2121
+            },
+            "modern-replay": {
+              "correct": 8677,
+              "tokens": 8998,
+              "delta": 16,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 1407
+            }
+          },
+          "qualifies": true
+        },
+        "q8_0": {
+          "sha256": "217e14c6f883d01cc5a3f8d9ea7da0b8aef6abf1debd1592e3f30d2c87aa91b1",
+          "folds": {
+            "hindawi-hallberg-38039429": {
+              "correct": 8159,
+              "tokens": 8984,
+              "delta": 7,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2282
+            },
+            "hindawi-hallberg-97086179": {
+              "correct": 7812,
+              "tokens": 8974,
+              "delta": 22,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 2121
+            },
+            "modern-replay": {
+              "correct": 8677,
+              "tokens": 8998,
+              "delta": 16,
+              "nonrepresentative_agreement": 1.0,
+              "nonrepresentative_total": 1407
+            }
+          },
+          "qualifies": true
+        }
+      },
+      "diff": {
+        "q8_0": {
+          "tokens": 988,
+          "changed": 0,
+          "max_abs": 0.6538085938,
+          "min_cos": 0.9999973774,
+          "sha256": "217e14c6f883d01cc5a3f8d9ea7da0b8aef6abf1debd1592e3f30d2c87aa91b1",
+          "bytes": 12970432
+        }
+      }
+    }
+  }
+}

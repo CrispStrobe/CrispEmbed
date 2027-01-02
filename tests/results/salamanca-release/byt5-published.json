@@ -1,0 +1,28 @@
+{
+  "repo": "cstr/byt5-salamanca-abbr-GGUF",
+  "revision": "bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573",
+  "private_readback": [
+    {
+      "name": "byt5-salamanca-abbr-F16.gguf",
+      "bytes": 1165855968,
+      "sha256": "a40d20eb3e8a26639db93031c3afcd87e5a6562b5df53bfbd2392adcaa2d4fa7"
+    },
+    {
+      "name": "byt5-salamanca-abbr-Q8_0.gguf",
+      "bytes": 619531488,
+      "sha256": "70d5e82bf109de83ad60dae4547ce929fff09b054a1b42a401cc5f27ebc298d3"
+    }
+  ],
+  "anonymous_readback": [
+    {
+      "name": "byt5-salamanca-abbr-F16.gguf",
+      "bytes": 1165855968,
+      "sha256": "a40d20eb3e8a26639db93031c3afcd87e5a6562b5df53bfbd2392adcaa2d4fa7"
+    },
+    {
+      "name": "byt5-salamanca-abbr-Q8_0.gguf",
+      "bytes": 619531488,
+      "sha256": "70d5e82bf109de83ad60dae4547ce929fff09b054a1b42a401cc5f27ebc298d3"
+    }
+  ]
+}

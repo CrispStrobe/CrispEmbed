@@ -8,6 +8,32 @@ Both F16 and Q8_0 were measured; Q8_0 shrinks UVDoc from 16 MB to 8.6 MB and
 the table detector from 0.44 MB to 0.34 MB.
 [Page helpers](docs/heocr-page-helpers.md)
 
+## Arabic native proper-name classifier training
+
+Both name fits retain 93.64% literal span and tag F1 on PADT and 74.83%
+on PUD. Their written POS scores are 22,307 on PADT and 16,425 and
+16,424 on PUD from IAHLT and MASSIVE supervision, respectively. The
+untrained classifier precision control scores 22,310 and 16,424. Both
+Q8 exports preserve all 988 F32 reference decisions.
+[Matched results and precision](docs/validation/nlp/arabic-native-name-head/README.md)
+
+## Arabic adjacent-name guards
+
+At the fixed candidate threshold a singleton diagnostic fixes 44 PUD
+tags and breaks 12. It fixes three PADT tags and breaks 193. Requiring an
+adjacent decoded proper name exposes no PUD decisions. All calibrated
+rules abstain and retain the released written POS and clitic scores.
+[Full and screened results](docs/validation/nlp/arabic-name-phrase-guard/README.md)
+
+## Arabic name transfer from MASSIVE
+
+Adding 857 MASSIVE name examples raises PUD candidate coverage from
+18,867 to 18,894 of 20,747 tags. Resampling the same number of IAHLT
+positives raises it to 18,868. The written POS gates abstain. Written POS
+ties the released Q8 at 94.79% on PADT and 79.19% on PUD. Literal span and
+tag F1 also ties at 92.80% and 74.27%.
+[Matched benchmark](docs/validation/nlp/arabic-massive-names/README.md)
+
 ## Arabic POS adaptation on native splitter output
 
 On Kaggle CPU, the head fitted on distilled activations scored 94.80%

@@ -1,0 +1,539 @@
+{
+  "seal": "0fe12854701b7b45952a46156c3aec4cdd400baa754b8be09173a86ab0e54fa8",
+  "treebanks": {
+    "padt": {
+      "overlap": {
+        "entity_sentences": 0,
+        "entity_phrases": 11,
+        "pos_replay": {
+          "excluded": 11,
+          "sentence": 0,
+          "phrase": 11
+        },
+        "excluded": 11
+      },
+      "all": {
+        "baseline": {
+          "words": 23537,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 22310,
+          "correct": 22310
+        },
+        "guarded": {
+          "singleton": {
+            "words": 23537,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 22310,
+            "correct": 22310
+          },
+          "adjacent": {
+            "words": 23537,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 22310,
+            "correct": 22310
+          },
+          "attested_phrase": {
+            "words": 23537,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 22310,
+            "correct": 22310
+          }
+        },
+        "candidate_diagnostic": {
+          "singleton": {
+            "words": 23537,
+            "proposed": 209,
+            "fixed": 3,
+            "broken": 193,
+            "gain": -190,
+            "baseline": 22310,
+            "correct": 22120
+          },
+          "adjacent": {
+            "words": 23537,
+            "proposed": 7,
+            "fixed": 0,
+            "broken": 6,
+            "gain": -6,
+            "baseline": 22310,
+            "correct": 22304
+          },
+          "attested_phrase": {
+            "words": 23537,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 22310,
+            "correct": 22310
+          }
+        }
+      },
+      "screened": {
+        "baseline": {
+          "words": 23046,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 21834,
+          "correct": 21834
+        },
+        "guarded": {
+          "singleton": {
+            "words": 23046,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 21834,
+            "correct": 21834
+          },
+          "adjacent": {
+            "words": 23046,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 21834,
+            "correct": 21834
+          },
+          "attested_phrase": {
+            "words": 23046,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 21834,
+            "correct": 21834
+          }
+        },
+        "candidate_diagnostic": {
+          "singleton": {
+            "words": 23046,
+            "proposed": 201,
+            "fixed": 2,
+            "broken": 187,
+            "gain": -185,
+            "baseline": 21834,
+            "correct": 21649
+          },
+          "adjacent": {
+            "words": 23046,
+            "proposed": 6,
+            "fixed": 0,
+            "broken": 5,
+            "gain": -5,
+            "baseline": 21834,
+            "correct": 21829
+          },
+          "attested_phrase": {
+            "words": 23046,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 21834,
+            "correct": 21834
+          }
+        }
+      },
+      "clitics": {
+        "all": {
+          "released": {
+            "gold": 26775,
+            "predicted": 26603,
+            "correct": 24767,
+            "boundaries": 25766,
+            "ignored": 934,
+            "boundary_f1": 0.9654164637116415,
+            "joint_f1": 0.9279853123009479
+          },
+          "singleton": {
+            "gold": 26775,
+            "predicted": 26603,
+            "correct": 24767,
+            "boundaries": 25766,
+            "ignored": 934,
+            "boundary_f1": 0.9654164637116415,
+            "joint_f1": 0.9279853123009479
+          },
+          "adjacent": {
+            "gold": 26775,
+            "predicted": 26603,
+            "correct": 24767,
+            "boundaries": 25766,
+            "ignored": 934,
+            "boundary_f1": 0.9654164637116415,
+            "joint_f1": 0.9279853123009479
+          },
+          "attested_phrase": {
+            "gold": 26775,
+            "predicted": 26603,
+            "correct": 24767,
+            "boundaries": 25766,
+            "ignored": 934,
+            "boundary_f1": 0.9654164637116415,
+            "joint_f1": 0.9279853123009479
+          }
+        },
+        "screened": {
+          "released": {
+            "gold": 26237,
+            "predicted": 26063,
+            "correct": 24266,
+            "boundaries": 25254,
+            "ignored": 916,
+            "boundary_f1": 0.965736137667304,
+            "joint_f1": 0.9279541108986615
+          },
+          "singleton": {
+            "gold": 26237,
+            "predicted": 26063,
+            "correct": 24266,
+            "boundaries": 25254,
+            "ignored": 916,
+            "boundary_f1": 0.965736137667304,
+            "joint_f1": 0.9279541108986615
+          },
+          "adjacent": {
+            "gold": 26237,
+            "predicted": 26063,
+            "correct": 24266,
+            "boundaries": 25254,
+            "ignored": 916,
+            "boundary_f1": 0.965736137667304,
+            "joint_f1": 0.9279541108986615
+          },
+          "attested_phrase": {
+            "gold": 26237,
+            "predicted": 26063,
+            "correct": 24266,
+            "boundaries": 25254,
+            "ignored": 916,
+            "boundary_f1": 0.965736137667304,
+            "joint_f1": 0.9279541108986615
+          }
+        }
+      }
+    },
+    "ar_pud": {
+      "overlap": {
+        "entity_sentences": 0,
+        "entity_phrases": 11,
+        "pos_replay": {
+          "excluded": 11,
+          "sentence": 0,
+          "phrase": 11
+        },
+        "excluded": 11
+      },
+      "all": {
+        "baseline": {
+          "words": 20747,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 16430,
+          "correct": 16430
+        },
+        "guarded": {
+          "singleton": {
+            "words": 20747,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 16430,
+            "correct": 16430
+          },
+          "adjacent": {
+            "words": 20747,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 16430,
+            "correct": 16430
+          },
+          "attested_phrase": {
+            "words": 20747,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 16430,
+            "correct": 16430
+          }
+        },
+        "candidate_diagnostic": {
+          "singleton": {
+            "words": 20747,
+            "proposed": 57,
+            "fixed": 44,
+            "broken": 12,
+            "gain": 32,
+            "baseline": 16430,
+            "correct": 16462
+          },
+          "adjacent": {
+            "words": 20747,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 16430,
+            "correct": 16430
+          },
+          "attested_phrase": {
+            "words": 20747,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 16430,
+            "correct": 16430
+          }
+        }
+      },
+      "screened": {
+        "baseline": {
+          "words": 20485,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 16221,
+          "correct": 16221
+        },
+        "guarded": {
+          "singleton": {
+            "words": 20485,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 16221,
+            "correct": 16221
+          },
+          "adjacent": {
+            "words": 20485,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 16221,
+            "correct": 16221
+          },
+          "attested_phrase": {
+            "words": 20485,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 16221,
+            "correct": 16221
+          }
+        },
+        "candidate_diagnostic": {
+          "singleton": {
+            "words": 20485,
+            "proposed": 57,
+            "fixed": 44,
+            "broken": 12,
+            "gain": 32,
+            "baseline": 16221,
+            "correct": 16253
+          },
+          "adjacent": {
+            "words": 20485,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 16221,
+            "correct": 16221
+          },
+          "attested_phrase": {
+            "words": 20485,
+            "proposed": 0,
+            "fixed": 0,
+            "broken": 0,
+            "gain": 0,
+            "baseline": 16221,
+            "correct": 16221
+          }
+        }
+      },
+      "clitics": {
+        "all": {
+          "released": {
+            "gold": 20747,
+            "predicted": 20210,
+            "correct": 15209,
+            "boundaries": 19125,
+            "ignored": 0,
+            "boundary_f1": 0.9339062919647435,
+            "joint_f1": 0.7426813487315965
+          },
+          "singleton": {
+            "gold": 20747,
+            "predicted": 20210,
+            "correct": 15209,
+            "boundaries": 19125,
+            "ignored": 0,
+            "boundary_f1": 0.9339062919647435,
+            "joint_f1": 0.7426813487315965
+          },
+          "adjacent": {
+            "gold": 20747,
+            "predicted": 20210,
+            "correct": 15209,
+            "boundaries": 19125,
+            "ignored": 0,
+            "boundary_f1": 0.9339062919647435,
+            "joint_f1": 0.7426813487315965
+          },
+          "attested_phrase": {
+            "gold": 20747,
+            "predicted": 20210,
+            "correct": 15209,
+            "boundaries": 19125,
+            "ignored": 0,
+            "boundary_f1": 0.9339062919647435,
+            "joint_f1": 0.7426813487315965
+          }
+        },
+        "screened": {
+          "released": {
+            "gold": 20485,
+            "predicted": 19944,
+            "correct": 15008,
+            "boundaries": 18872,
+            "ignored": 0,
+            "boundary_f1": 0.9335872764599669,
+            "joint_f1": 0.7424373593212793
+          },
+          "singleton": {
+            "gold": 20485,
+            "predicted": 19944,
+            "correct": 15008,
+            "boundaries": 18872,
+            "ignored": 0,
+            "boundary_f1": 0.9335872764599669,
+            "joint_f1": 0.7424373593212793
+          },
+          "adjacent": {
+            "gold": 20485,
+            "predicted": 19944,
+            "correct": 15008,
+            "boundaries": 18872,
+            "ignored": 0,
+            "boundary_f1": 0.9335872764599669,
+            "joint_f1": 0.7424373593212793
+          },
+          "attested_phrase": {
+            "gold": 20485,
+            "predicted": 19944,
+            "correct": 15008,
+            "boundaries": 18872,
+            "ignored": 0,
+            "boundary_f1": 0.9335872764599669,
+            "joint_f1": 0.7424373593212793
+          }
+        }
+      }
+    }
+  },
+  "reviewed_iahlt": {
+    "coverage": {
+      "annotation_copies": 238,
+      "labelled_tokens": 2980,
+      "unusable_boundaries": 16,
+      "masked_tokens": 63,
+      "sentences": 141,
+      "documents": 5
+    },
+    "overlap": {
+      "entity_sentences": 0,
+      "entity_phrases": 1,
+      "pos_replay": {
+        "excluded": 7,
+        "sentence": 0,
+        "phrase": 7
+      },
+      "excluded": 7
+    },
+    "guarded": {
+      "singleton": {
+        "words": 2529,
+        "proposed": 0,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0,
+        "baseline": 1673,
+        "correct": 1673
+      },
+      "adjacent": {
+        "words": 2529,
+        "proposed": 0,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0,
+        "baseline": 1673,
+        "correct": 1673
+      },
+      "attested_phrase": {
+        "words": 2529,
+        "proposed": 0,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0,
+        "baseline": 1673,
+        "correct": 1673
+      }
+    },
+    "candidate_diagnostic": {
+      "singleton": {
+        "words": 2529,
+        "proposed": 2,
+        "fixed": 2,
+        "broken": 0,
+        "gain": 2,
+        "baseline": 1673,
+        "correct": 1675
+      },
+      "adjacent": {
+        "words": 2529,
+        "proposed": 0,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0,
+        "baseline": 1673,
+        "correct": 1673
+      },
+      "attested_phrase": {
+        "words": 2529,
+        "proposed": 0,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0,
+        "baseline": 1673,
+        "correct": 1673
+      }
+    }
+  }
+}

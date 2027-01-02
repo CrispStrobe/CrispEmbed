@@ -44,3 +44,80 @@ ByT5 Q8_0 retains 56 RMSNorm vectors and two learned relative-position bias tabl
 CANINE Q4_K keeps all decisions with final cosine 0.998010993 and maximum raw-logit error 2.434596. The eight width-96 hash embeddings are already stored at Q8_0 by the actual quantizer. Restoring the four final molecule-layer matrices to Q8_0 costs 3,538,944 bytes and improves the worst-stage cosine from 0.903384507 to 0.918685794 and raw-logit RMS error from 0.74257 to 0.60176. The maximum absolute error is 2.46490 after restoration. The F32 classifier head retains its exact payload in the audited variants.
 
 Q8_0 is the compact candidate supported by both development panels. Use independent folios and near-threshold controls before picking a default for CrispFolio.
+
+## Public GGUF release
+
+| Model | F16 bytes | Q8_0 bytes | Q8_0 final cosine | Q8_0 exact matches |
+| --- | ---: | ---: | ---: | ---: |
+| [ByT5 abbreviation expansion](https://huggingface.co/cstr/byt5-salamanca-abbr-GGUF/tree/bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573) | 1,165,855,968 | 619,531,488 | 0.9999547601 | 9/9 generated outputs |
+| [CANINE line-boundary classifier](https://huggingface.co/cstr/canine-salamanca-boundary-GGUF/tree/a621f799ee21871350a775666eac6e54e84235ae) | 238,300,800 | 126,879,360 | 0.999897599 | 52/52 source decisions |
+
+Both F16 builds matched all respective outputs and showed a final cosine
+of 1 at the report precision. The CANINE absolute logit errors reached
+0.0109310 in F16 and 0.780997 in Q8_0. The ByT5 teacher-logit errors reached
+0.037285 and 1.80813. Both ByT5 variants exceeded the strict absolute
+diagnostic on all nine cases while preserving the original output.
+The original model reproduced the older Dux expansion errors and passed
+the four added abbreviation and plain-text controls. The release qualifies
+the native execution on the development panels.
+
+The stock quantizer emitted standard GGUF file types. ByT5's new tensor
+names preserve both learned relative-bias tables and the RMSNorm vectors
+in F32. CANINE retains the F32 classifier head and arithmetic vectors.
+[Publisher](../tools/publish_salamanca.py) ·
+[Release and checksum receipts](../tests/results/salamanca-release/)
+
+## Graph optimization comparisons
+
+The ByT5 decoder already launches one GGML graph per token and keeps encoder
+states, self-attention K/V and cross-attention K/V on the backend. Its normal
+generation reads back one token ID. [Unlimited-OCR-2 fused decoding](https://github.com/CrispStrobe/CrispEmbed/commit/7ba691a6cf9db0b8baec6af6af91c938ef5dc9fa)
+yielded 1.13–1.32× on T4 and a change within measurement noise on CPU. ByT5
+already implements that launch consolidation. The [TeleOCR and MinerU
+shared implementation](https://github.com/CrispStrobe/CrispEmbed/blob/64193364c2d692b8874561c24a73e2b7cb96963c/src/qwen2vl_ocr.cpp#L4132)
+uses persistent decode graphs in 256-token buckets. Applying that to ByT5
+requires matching its F32 attention and learned relative-position bias.
+
+The [ByT5 cross-attention trial](https://github.com/CrispStrobe/CrispEmbed/blob/e2cb36a515ed6288aad6e411139066b45f8aaab4/docs/validation/byt5-salamanca/cross-layout/README.md)
+packs the reusable F32 cross-attention operands in the setup graph. At 512
+encoder tokens the baseline materializes 18 MiB of these operands per output
+token. That figure describes tensor sizes. The candidate matched all nine
+released Q8_0 inputs byte-for-byte across the two native graphs, including
+the intermediate tensors, generated IDs and decoded output. The synthetic
+boundary tests also passed for F32 and Q8_0 up to 512 encoder tokens.
+
+| Input | Decode after the first token, baseline / trial | Full CLI, baseline / trial |
+| --- | ---: | ---: |
+| 30 UTF-8 bytes | 584 / 571 ms | 1.960 / 1.937 s |
+| 136 UTF-8 bytes | 2,947 / 2,664 ms | 9.012 / 6.985 s |
+
+These are medians after warm-up over three alternating repetitions per
+arm, with two native CPU threads and the same released Q8_0 file. The
+136-byte input used 130 subsequent decode steps. Its decoder median fell
+9.6%. End-to-end times varied substantially between repetitions. The
+candidate remains on its own branch while the optimization awaits
+confirmation on more input lengths and backends. [Raw timing receipt](../tests/results/salamanca-release/byt5-graph-comparison.json)
+
+CANINE already packs QKV in 13 full-query blocks and both convolution
+kernels, evaluates only the final CLS query and reuses the allocated graph.
+[PP-OCRv6's grouped batch graph](ppocrv6_batch_graph.md) measured 54.9 ms
+against 118.6 ms for three same-width inputs on Metal, with scalar-identical
+results. The comparable CANINE experiment uses batches of 1, 2 and 4 and its
+existing fixed padding. Verify the raw logits and near-threshold decisions
+with the same corpus for every arm. CANINE's upsampling projection reads
+a neighborhood of activations, so shortening padding needs a separate parity
+test over the projection and logits.
+
+The hosted [CANINE batch trial](https://github.com/CrispStrobe/CrispEmbed/blob/5654d94669dec2058e7a96933715bfdc62fab4fa/docs/salamanca-canine-boundaries.md#fixed-shape-native-batches)
+retained every scalar logit and join decision for the F16 and Q8_0
+development panels. Batch two reduced median Q8_0 CPU CLI time by 5.7%.
+Batch four had a smaller median gain and greater variation.
+
+The [TeleOCR and MinerU quantizer sweeps](qwen2vl-q4k-recipes.md) first audited
+the actual stored types and then lowered one tensor group at a time from a
+passing base. This is directly applicable to Salamanca. In ByT5 a 3,968-wide
+FFN output cannot use Q4_K and falls back to Q4_0. A controlled IQ4_NL
+comparison on those rows is justified by MinerU's result with its narrow
+decoder. For CANINE, the smaller Q4_K layout retained the 52 decisions but
+lost fidelity in the final molecule block even with Q8_0 hash embeddings.
+A larger near-threshold panel is needed to evaluate a smaller release.

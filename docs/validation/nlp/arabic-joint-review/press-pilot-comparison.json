@@ -1,0 +1,20 @@
+{
+  "packet_sha256": "09b4e2081015905caf70716829a37d00520407176701ec7ee81f114de86d86a8",
+  "split": "train",
+  "provenance": "two model-assisted language reviews on ten selected train passages",
+  "source_reviewed": false,
+  "boundary_conflicts": 0,
+  "counts": {
+    "written_one_review": 73,
+    "components_one_review": 73,
+    "written_agreed": 116,
+    "components_agreed": 116,
+    "written_conflict": 1,
+    "components_conflict": 1
+  },
+  "review_hashes": [
+    "1320c84e0c926ea37b007a01c742491a6ed59fd71981e4272ffa6ac27c72c658",
+    "baccd11c7f0a28762fb8d86a7f8ede8f54cb5fb10b0e9a4ed14ed7ffe5d80d2c"
+  ],
+  "conflict": "NOUN versus PROPN for the common noun inside a conventional nickname"
+}

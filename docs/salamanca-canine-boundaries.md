@@ -134,3 +134,103 @@ Both native TSVs were byte-identical with and without taps.
 Independent editorial supervision and validation of another printed sample
 remain separate from native conversion fidelity.
 [Native stage, logit, and timing report](../tests/results/salamanca-canine/20270101/native/summary.json) · [Build and source identities](../tests/results/salamanca-canine/20270101/native/environment.json)
+
+## Public GGUF release
+
+The canonical [F16 and Q8_0 development GGUFs](https://huggingface.co/cstr/canine-salamanca-boundary-GGUF/tree/a621f799ee21871350a775666eac6e54e84235ae)
+reproduced all 52 original threshold decisions and the preceding parity
+measurements on a fresh portable Colab CPU build. Both published files
+passed SHA-256 readback from a private stage and from the public revision.
+[Release and checksum receipts](../tests/results/salamanca-release/)
+
+## Fixed-shape native batches
+
+The standalone CLI accepts `--batch-size 1` through `4`. Every
+pair keeps its own 128-position context and attention mask. The graph
+shares projection multiplies across rows and keeps independent batch
+axes in attention and the two convolution windows. It returns one scalar
+per pair in TSV order. A final short group runs at its actual size. The
+existing single-pair C++ call and CLI batch size one use the same path.
+
+```sh
+build-canine/crispembed-salamanca-canine canine-salamanca-boundary-Q8_0.gguf pairs.tsv --batch-size 4
+```
+
+[The benchmark driver](../tools/salamanca_canine_batch_bench.py) replays
+the pinned upstream activations with each precision and compares the
+original and batched raw logits and threshold decisions. It checks row
+order, short final groups, and the same inputs placed in different batch
+positions. Timings use untapped native graphs and a separate warm-up.
+
+On portable two-thread Colab CPU, each batch size matched all 52 raw
+scalar logits at the printed FP32 precision and preserved all 52
+upstream decisions in both F16 and Q8_0. The closest Q8_0 join score
+was 0.0002010 above the threshold in both paths. Each of the seven-pair
+tail and reorder controls retained every score and decision.
+
+| Q8_0, 52 pairs | Median CLI time | Median peak RSS |
+| --- | ---: | ---: |
+| Released scalar graph | 22.014 s | 128.1 MiB |
+| Candidate batch 1 | 22.234 s | 128.0 MiB |
+| Candidate batch 2 | 20.748 s | 132.8 MiB |
+| Candidate batch 4 | 21.794 s | 141.6 MiB |
+
+Batch two took 5.7% less time by median and finished faster than the
+released scalar graph in each of the three rotating rounds. Batch four
+varied from 19.99 to 26.76 seconds. The compact-padding trial below
+measures the effect of shortening those batches. [Colab CPU receipt](../tests/results/salamanca-canine/batch/colab-cpu.json)
+
+## Compact padding trial
+
+The standalone CLI accepts `--compact-padding` alongside the batch
+option. It keeps the token IDs and their original attention masks. Each
+batch uses the smallest graph that covers its longest input and the
+right-hand convolution context. With up to 58 visible positions the
+graph uses 64 positions. With 59 through 90 it uses 96. Larger frames
+use 128. The CLI's two 40-codepoint windows and framing tokens give at
+most 83 visible positions.
+
+The character projection sees two positions to the right of each output.
+At its last visible row it still needs the character at `visible + 1`
+and the molecule gathered there. The upsampler gathers
+`floor((visible + 1) / 4) + 1`, clamped to the last original molecule.
+The resulting bucket retains that molecule and its complete stride-four
+convolution input. Padded keys remain masked at every attention layer.
+
+Molecule attention keeps the original 32-key reduction. The shortened
+graph zero-pads its key and value tensors for that operation and masks
+the added positions. The earlier smaller reduction preserved the join
+decisions on the 71-pair panel and shifted Q8_0 logits by up to 0.070856.
+A four-pair trace isolated the first visible difference to
+`molecule.7` and the restored reduction width removed it on that probe.
+
+```sh
+build-canine/crispembed-salamanca-canine canine-salamanca-boundary-Q8_0.gguf pairs.tsv --batch-size 2 --compact-padding
+```
+
+[The benchmark driver](../tools/salamanca_canine_bucket_bench.py) reads
+the original 128-position reference and extracts the rows used to reach
+the classifier. It compares all 18 retained stages with
+`crispembed-diff` and independently checks the same rows against the
+untouched 128-position native graph. It times both configurations with
+the same binary, GGUF, inputs, and thread count.
+
+The corrected compact graph matched all 18 retained stages, 71 logits,
+and 71 join decisions byte-for-byte against fixed padding for both public
+precisions. The same 71 upstream decisions passed. The direct frame
+probe covered nine visible lengths from 5 through 128 and preserved all
+logits. Reordered input and short batches of sizes one and three passed.
+
+| Q8_0 on two Colab CPU threads, 52 pairs | Median CLI time |
+| --- | ---: |
+| Fixed padding, batch 1 | 17.705 s |
+| Fixed padding, batch 2 | 17.866 s |
+| Compact padding, batch 2 | 13.363 s |
+
+The compact configuration took 25.2% less time than fixed batch two.
+It was faster in each of three rotating rounds. The separate peak-RSS
+spot check measured 132.4 MiB fixed and 134.8 MiB compact. The upstream
+float32 reference used T4 with TF32 disabled. All native inference and
+timing used the portable CPU build.
+[Full receipt](../tests/results/salamanca-canine/buckets/colab-cpu.json) ·
+[First Q8_0 trial](../tests/results/salamanca-canine/buckets/q8-shortened-reduction.json)

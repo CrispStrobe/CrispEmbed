@@ -12,9 +12,6 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 from persian_source import sentences
-from prepare_ud import MANIFEST
-from report_refinement import digest, read
-from transfer_pos import SOURCES, inputs, keys, overlaps
 
 ARCHIVE = 'https://nlp.ilsp.gr/pgv/archives/ara.zip'
 ARCHIVE_SHA = 'b142369dc7169d370fc6a889978e1a65eea93b7a6326a1668d3fddae949c2744'
@@ -26,6 +23,15 @@ BLOCKED = re.compile(r'''["'“”‘’„‟‹›«»′<>{}\[\]]|https?://|w
 COMPOSITE_CREDIT = re.compile(r'[,;&/]|\band\b|\sو\s', re.IGNORECASE)
 LIMITS = {'train': 80, 'dev': 24, 'test': 24}
 UPOS = frozenset('ADJ ADP ADV AUX CCONJ DET INTJ NOUN NUM PART PRON PROPN PUNCT SCONJ SYM VERB X'.split())
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
 
 
 def order(value):
@@ -96,6 +102,9 @@ def budget(rows):
 
 
 def forbidden(data, source_name):
+    from prepare_ud import MANIFEST
+    from transfer_pos import SOURCES, inputs
+
     records = read(MANIFEST) | read(SOURCES)
     rows, _ = inputs({'splits': {'test': records[source_name]['splits']['test']}}, data)
     for row in rows:
@@ -114,6 +123,8 @@ def replay_words(stream):
 
 
 def scan(args):
+    from transfer_pos import keys, overlaps
+
     if digest(args.archive) != ARCHIVE_SHA or digest(args.replay) != REPLAY_SHA:
         raise ValueError('use the pinned source archive and Arabic replay')
     pool = budget(paragraphs(args.archive))
@@ -152,15 +163,19 @@ def validate(packet, review, *, require_source_review=True):
     """Use exact source words and byte cuts. Keep missing supervision masked."""
     rows = {r['id']: (part, r) for part, rows in packet['splits'].items() for r in rows}
     for uid, entry in review['passages'].items():
+        if uid not in rows:
+            raise ValueError(f'{uid}: unknown review passage')
         split, row = rows[uid]
+        if 'split' in review and split != review['split']:
+            raise ValueError(f'{uid}: review passage belongs to {split}')
         if require_source_review and entry['source_reviewed'] is not True:
             raise ValueError(f'{uid}: confirm the source passage before using annotations')
         text = row['text'].encode()
+        indices = {str(i) for i in range(len(row['tokens']))}
         for index, record in entry['tokens'].items():
-            index = int(index)
-            if not 0 <= index < len(row['tokens']):
-                raise ValueError(f'{uid}: invalid written token index')
-            word = row['tokens'][index]
+            if index not in indices:
+                raise ValueError(f'{uid}: invalid written token index {index}')
+            word = row['tokens'][int(index)]
             parts, pos = record['components'], record['pos']
             if pos is not None and pos not in UPOS:
                 raise ValueError(f'{uid}: invalid written POS')
@@ -169,12 +184,14 @@ def validate(packet, review, *, require_source_review=True):
             begin = word['start']
             for part in parts:
                 a, b = part['start'], part['end']
-                if a != begin or a >= b or b > word['end'] or text[a:b].decode() != part['form']:
+                if (type(a) is not int or type(b) is not int or a != begin or a >= b
+                        or b > word['end'] or text[a:b] != part['form'].encode()):
                     raise ValueError(f'{uid}: clitics must partition original bytes')
                 if part['pos'] is not None and part['pos'] not in UPOS:
                     raise ValueError(f'{uid}: invalid component POS')
                 begin = b
-            if begin != word['end'] or not 0 <= record['representative'] < len(parts):
+            representative = record['representative']
+            if begin != word['end'] or type(representative) is not int or not 0 <= representative < len(parts):
                 raise ValueError(f'{uid}: incomplete clitic annotation')
         yield split, row, entry['tokens']
 

@@ -1,0 +1,186 @@
+{
+  "release_source": "64193364c2d692b8874561c24a73e2b7cb96963c",
+  "trial_source": "e2cb36a515ed6288aad6e411139066b45f8aaab4",
+  "model_sha256": "70d5e82bf109de83ad60dae4547ce929fff09b054a1b42a401cc5f27ebc298d3",
+  "native_frozen_cases_byte_exact": 9,
+  "timings": {
+    "short": {
+      "input_bytes": 30,
+      "repeats": {
+        "base": [
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 866.513,
+            "cross_setup_ms": 28.3406,
+            "initial_step_ms": 18.3928,
+            "subsequent_steps_ms": 589.822,
+            "subsequent_steps": 31,
+            "cli_ms": 1959.5924410000407,
+            "cli_peak_rss_kib": 1215872
+          },
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 883.711,
+            "cross_setup_ms": 27.7367,
+            "initial_step_ms": 17.6959,
+            "subsequent_steps_ms": 566.405,
+            "subsequent_steps": 31,
+            "cli_ms": 4120.597075000205,
+            "cli_peak_rss_kib": 1215616
+          },
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 1411.07,
+            "cross_setup_ms": 28.1917,
+            "initial_step_ms": 17.2313,
+            "subsequent_steps_ms": 583.796,
+            "subsequent_steps": 31,
+            "cli_ms": 1949.1261089997352,
+            "cli_peak_rss_kib": 1215744
+          }
+        ],
+        "trial": [
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 2167.21,
+            "cross_setup_ms": 45.1338,
+            "initial_step_ms": 31.8347,
+            "subsequent_steps_ms": 1207.63,
+            "subsequent_steps": 31,
+            "cli_ms": 1941.290878000018,
+            "cli_peak_rss_kib": 1215872
+          },
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 850.832,
+            "cross_setup_ms": 27.6889,
+            "initial_step_ms": 16.8494,
+            "subsequent_steps_ms": 571.474,
+            "subsequent_steps": 31,
+            "cli_ms": 1936.605636999957,
+            "cli_peak_rss_kib": 1215616
+          },
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 863.964,
+            "cross_setup_ms": 30.258,
+            "initial_step_ms": 16.4542,
+            "subsequent_steps_ms": 537.791,
+            "subsequent_steps": 31,
+            "cli_ms": 1907.8907699999945,
+            "cli_peak_rss_kib": 1215616
+          }
+        ]
+      },
+      "median": {
+        "base": {
+          "graph_encoder_ms": 883.711,
+          "cross_setup_ms": 28.1917,
+          "initial_step_ms": 17.6959,
+          "subsequent_steps_ms": 583.796,
+          "subsequent_steps": 31,
+          "cli_ms": 1959.5924410000407,
+          "cli_peak_rss_kib": 1215744
+        },
+        "trial": {
+          "graph_encoder_ms": 863.964,
+          "cross_setup_ms": 30.258,
+          "initial_step_ms": 16.8494,
+          "subsequent_steps_ms": 571.474,
+          "subsequent_steps": 31,
+          "cli_ms": 1936.605636999957,
+          "cli_peak_rss_kib": 1215616
+        }
+      }
+    },
+    "long": {
+      "input_bytes": 136,
+      "repeats": {
+        "base": [
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 3822.18,
+            "cross_setup_ms": 118.302,
+            "initial_step_ms": 20.4465,
+            "subsequent_steps_ms": 2947.38,
+            "subsequent_steps": 130,
+            "cli_ms": 9012.126735000038,
+            "cli_peak_rss_kib": 1215744
+          },
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 5502.38,
+            "cross_setup_ms": 120.643,
+            "initial_step_ms": 19.8494,
+            "subsequent_steps_ms": 2890.33,
+            "subsequent_steps": 130,
+            "cli_ms": 9942.312904000573,
+            "cli_peak_rss_kib": 1215616
+          },
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 3867.8,
+            "cross_setup_ms": 183.893,
+            "initial_step_ms": 43.728,
+            "subsequent_steps_ms": 5288.32,
+            "subsequent_steps": 130,
+            "cli_ms": 7423.714675000156,
+            "cli_peak_rss_kib": 1215616
+          }
+        ],
+        "trial": [
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 5352.54,
+            "cross_setup_ms": 186.148,
+            "initial_step_ms": 37.5422,
+            "subsequent_steps_ms": 2664.3,
+            "subsequent_steps": 130,
+            "cli_ms": 6984.7360940002545,
+            "cli_peak_rss_kib": 1215744
+          },
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 3823.18,
+            "cross_setup_ms": 125.288,
+            "initial_step_ms": 17.415,
+            "subsequent_steps_ms": 5031.83,
+            "subsequent_steps": 130,
+            "cli_ms": 6913.993092000055,
+            "cli_peak_rss_kib": 1215616
+          },
+          {
+            "backend": "CPU",
+            "graph_encoder_ms": 4137.86,
+            "cross_setup_ms": 117.715,
+            "initial_step_ms": 17.6805,
+            "subsequent_steps_ms": 2569.36,
+            "subsequent_steps": 130,
+            "cli_ms": 9322.681576999457,
+            "cli_peak_rss_kib": 1215360
+          }
+        ]
+      },
+      "median": {
+        "base": {
+          "graph_encoder_ms": 3867.8,
+          "cross_setup_ms": 120.643,
+          "initial_step_ms": 20.4465,
+          "subsequent_steps_ms": 2947.38,
+          "subsequent_steps": 130,
+          "cli_ms": 9012.126735000038,
+          "cli_peak_rss_kib": 1215616
+        },
+        "trial": {
+          "graph_encoder_ms": 4137.86,
+          "cross_setup_ms": 125.288,
+          "initial_step_ms": 17.6805,
+          "subsequent_steps_ms": 2664.3,
+          "subsequent_steps": 130,
+          "cli_ms": 6984.7360940002545,
+          "cli_peak_rss_kib": 1215616
+        }
+      }
+    }
+  }
+}

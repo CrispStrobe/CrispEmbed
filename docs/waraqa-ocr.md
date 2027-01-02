@@ -536,13 +536,173 @@ Observations and limits:
   no language model and no hosted CI; it has no Arabic answer-key for Latin footnote
   lines. Qari 2B, `q4_0` and `iq4_nl` were not run on these 548 lines.
 
+## Quranic annotation mark benchmark (U+06D6..U+06ED, 2 January 2027)
+
+WARAQA-06 closes the mark-evidence gap with a bounded real-source re-check
+(negative) and a frozen **synthetic minimal-pair** benchmark; no real-scan
+marks panel was frozen. Receipts are in `tests/results/waraqa/20270101-marks/`
+(`manifest.json`, `panel-summary.json`, `real-source-search.json`,
+`cer-panel-{f16,q6_k,q8_0,q4_k,tesseract-ara}.json`) and the 100 PNGs are
+under `tests/data/waraqa-panel-marks/`. The builder/renderer is
+`tools/build_waraqa_marks_panel.py`; `tools/bench_waraqa_panel.py` now records
+mark-presence metrics and `by_variant` subsets. The panel is **synthetic** and
+must not be reported as real-scan provenance.
+
+### Bounded real-source re-check (negative)
+
+A fresh ar.wikisource.org CirrusSearch query on 2 January 2027
+(`insource:/[ۖ-ۭ]/`, namespace 104) returned 108 `Page:` pages: quality 1 = 35,
+quality 3 = 59, quality 4 = 14, i.e. 73 quality-3/4 pages across 27 books with
+1,463 wikitext U+06D6..U+06ED marks. (The WARAQA-05 census note recorded 38
+quality-3/4 pages and 1,178 rendered-GT marks; the fresh wikitext count is
+broader and includes low-mark prose pages. Both censuses find no line-pairable
+page.) The dense carriers are the 21 quality-3 pages of
+`المقدمة الآجرومية (1283 هـ).pdf`, the two quality-3 pages of
+`التوراة (مخطوطة 1353م).pdf`, and the transcribed tijan pages already rejected
+in the WARAQA-05 panel.
+
+Specimen geometry check (rendered GT lines from `action=parse`; projection
+bands from a probe on the 1280px page render):
+
+| Page | revid | quality | GT lines | GT U+06D6..U+06ED | projection bands | pairing gate |
+|---|---|---:|---:|---:|---:|---|
+| صفحة:التوراة (مخطوطة 1353م).pdf/415 | 606548 | 3 | 14 | 103 | 11 | count mismatch |
+| صفحة:التوراة (مخطوطة 1353م).pdf/424 | 606549 | 3 | 12 | 83 | 14 | count mismatch; GT line 7 is 202 chars and wraps two print lines |
+| صفحة:المقدمة الآجرومية (1283 هـ).pdf/12 | 608348 | 3 | 14 | 56 | 9 | count mismatch |
+| صفحة:المقدمة الآجرومية (1283 هـ).pdf/13 | 618963 | 3 | 14 | 63 | 12 | count mismatch |
+| صفحة:المقدمة الآجرومية (1283 هـ).pdf/14 | 608491 | 3 | 13 | 66 | 12 | count mismatch |
+
+The Ajurrumiyya print has marginal gloss/heading/short-line breaks that the
+proofread GT does not follow; the Torah pages include an unprinted proofread
+header notice and wrapped GT lines. All 246 rejected pages of the WARAQA-05
+render/crop pass remain recorded in `tests/results/waraqa/20270101-v2/manifest.json`;
+no page was selected by OCR accuracy.
+
+Quran editions and open datasets were also checked within the bounded search:
+Wikimedia Commons `File:Madinah Mushaf.pdf` is a public-domain **digital
+typeset** Mushaf (547 pages, no line-level GT, not a scan); `Sheople3/data-quran`
+is CC BY-NC-ND 4.0 (NC/ND excluded, text only); `hazemIII/Quran-OCR-data` is
+CC BY-ND 4.0 (ND excluded, extracted Madina-Mushaf lines, not an independently
+licensed scan); Tanzil Quran text is CC BY 3.0 with a "CHANGING IT IS NOT
+ALLOWED" term (no derivatives, text only); the Kaggle/EUDL candidates had no
+verified open scan+line-GT licence. Queries, candidates and reasons are in
+`real-source-search.json`. **Outcome: no clean bounded real-scanned line-for-line
+pairing exists in the checked sources; the real-scan U+06D6..U+06ED gate stays
+open.**
+
+### Synthetic minimal-pair panel
+
+`tests/results/waraqa/20270101-marks/manifest.json` freezes
+`synthetic-quranic-marks-minimal-pairs-v1`:
+
+- **GT provenance:** 50 clean base lines from the two frozen real-scan panels
+  (20 from `wikisource-arabic-print-3books-v1`: 5 riyad, 10 araa, 5 adab;
+  30 from `wikisource-arabic-print-extended-v2`: 8 rum, 9 mudh, 7 damaa,
+  6 tijan). Each base keeps its source manifest, page title, pageid, revid,
+  quality, source crop SHA-256 and CC-BY-SA-4.0 attribution; base texts contain
+  no U+06D6..U+06ED.
+- **Rows:** 100 PNGs = 50 `clean` pairs + 50 `marked` pairs, rendered with
+  Pillow 12.2.0 + Geeza Pro Regular 40 px through the raqm-less
+  `arabic_reshaper` (3.1.0, `delete_harakat=False`, `shift_harakat_position=False`)
+  + `python-bidi` path, white 255 / ink 0, padding 20, ink-crop margin 8.
+- **Insertion rule (deterministic):** four marks per marked line, ordered
+  sequence MARKS[(4*i + j) % 24] for base line i and slot j, where MARKS is
+  U+06D6..U+06ED ascending; the four target words are the Arabic-block runs at
+  `floor((j + 0.5) * n_words / 4)` (n_words >= 4); a mark is appended
+  immediately after the last Arabic character of the target run (before
+  punctuation/whitespace), never inside a word, so raqm-less letter joining is
+  unchanged. Total 200 insertions; each of the 24 marks occurs 8 or 9 times
+  (`coverage.marks_by_codepoint` records the exact per-mark counts). Clean and
+  marked lines differ only by those insertions.
+- **Glyph verification:** fixed-canvas Pillow pixel diff (`كتاب` vs
+  `كتاب`+mark) plus font cmap check: **all 24 marks drawable in Geeza Pro**
+  (pixel diff 19-1,439 px, 24/24 cmap present; `undrawable_marks = []`).
+  SF Arabic also has 24/24 cmap and pixel diff; `ArialHB.ttc` lacks all 24
+  codepoints in its cmap (24/24 undrawable there, fallback glyph not used), so
+  Geeza Pro is the chosen scoring font. No chosen mark is undrawable.
+- **Waraqa alphabet coverage:** the published F16 alphabet has 223 classes and
+  covers only 7 of the 24 marks: U+06DD, U+06DE, U+06DF, U+06E1, U+06E5,
+  U+06E6, U+06E9. The other 17 (U+06D6..U+06DC, U+06E0, U+06E2..U+06E4,
+  U+06E7, U+06E8, U+06EA..U+06ED) are absent from the model alphabet and
+  cannot be emitted; `manifest.json` and `panel-summary.json` record this
+  explicitly.
+
+### Results (2 January 2027, local CPU)
+
+Waraqa ran `build/test-waraqa <gguf> <crop> --bench` (4 threads, greedy CTC,
+model SHA-256 checked against the published files) and Tesseract-LSTM `ara`
+5.5.2 with `--psm 13` on the identical 100 PNGs. Headline `norm` is
+`nfkc_nomarks_nopunct`; `raw` keeps marks; clean/marked are the 50-line subsets.
+
+| Model | raw CER micro / macro | norm CER micro / macro | raw WER micro / macro | norm WER micro / macro | exact raw / norm | clean raw CER | marked raw CER | marks emitted / deleted | all-marks lines | mean ms/line |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Waraqa v1 F16 | 0.0526 / 0.0523 | 0.0138 / 0.0116 | 0.2624 / 0.2769 | 0.0400 / 0.0371 | 27 / 73 | 0.0175 (27 exact) | 0.0854 (0 exact) | 0/200 / 200/200 | 0/50 | 654 |
+| Waraqa v1 `q6_k` | 0.0524 / 0.0522 | 0.0138 / 0.0116 | 0.2624 / 0.2769 | 0.0400 / 0.0371 | 27 / 73 | 0.0175 (27) | 0.0851 (0) | 0/200 / 200/200 | 0/50 | 911 |
+| Waraqa v1 `q8_0` | 0.0524 / 0.0522 | 0.0138 / 0.0116 | 0.2624 / 0.2769 | 0.0400 / 0.0371 | 27 / 73 | 0.0175 (27) | 0.0851 (0) | 0/200 / 200/200 | 0/50 | 726 |
+| Waraqa v1 `q4_k` | 0.0535 / 0.0533 | 0.0138 / 0.0116 | 0.2642 / 0.2776 | 0.0400 / 0.0370 | 26 / 72 | 0.0182 (26) | 0.0866 (0) | 0/200 / 200/200 | 0/50 | 1356 |
+| Tesseract-LSTM `ara` | 0.0992 / 0.0980 | 0.0352 / 0.0361 | 0.3128 / 0.3434 | 0.1106 / 0.1160 | 19 / 35 | 0.0639 (19) | 0.1323 (0) | 0/200 / 200/200 | 0/50 | 232 |
+
+CER micro across every normalisation variant (keep-marks variants `raw`,
+`nfkc`, `nfkc_nopunct`; strip-marks variants `nfkc_nomarks*`):
+
+| Variant | F16 | `q6_k` | `q8_0` | `q4_k` | Tesseract `ara` |
+|---|---|---|---|---|---|
+| raw (keeps marks) | 0.0526 | 0.0524 | 0.0524 | 0.0535 | 0.0992 |
+| nfkc (keeps marks, removes Cf) | 0.0567 | 0.0565 | 0.0565 | 0.0576 | 0.1015 |
+| nfkc_nopunct (keeps marks) | 0.0556 | 0.0555 | 0.0555 | 0.0564 | 0.0983 |
+| nfkc_nomarks (strips marks) | 0.0220 | 0.0222 | 0.0222 | 0.0220 | 0.0423 |
+| nfkc_nomarks_nopunct (norm) | 0.0138 | 0.0138 | 0.0138 | 0.0138 | 0.0352 |
+| nfkc_nomarks_nopunct_nospace | 0.0141 | 0.0141 | 0.0141 | 0.0141 | 0.0405 |
+
+Mark-presence metrics (scope U+06D6..U+06ED on raw/NFC text; mark-sensitive
+alignment emits/deletes/substitutes reference marks; emitted = matched same
+codepoint, deleted = reference mark aligned to a gap, inserted = extra
+hypothesis mark):
+
+| Model | reference marks | hypothesis marks | matched | deleted | substituted | inserted | emitted fraction | deleted fraction | lines with all marks emitted |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Waraqa v1 F16 | 200 | 0 | 0 | 200 | 0 | 0 | 0.0000 | 1.0000 | 0/50 |
+| Waraqa v1 `q6_k` | 200 | 0 | 0 | 200 | 0 | 0 | 0.0000 | 1.0000 | 0/50 |
+| Waraqa v1 `q8_0` | 200 | 0 | 0 | 200 | 0 | 0 | 0.0000 | 1.0000 | 0/50 |
+| Waraqa v1 `q4_k` | 200 | 0 | 0 | 200 | 0 | 0 | 0.0000 | 1.0000 | 0/50 |
+| Tesseract-LSTM `ara` | 200 | 0 | 0 | 200 | 0 | 0 | 0.0000 | 1.0000 | 0/50 |
+
+Observations and limits:
+
+- On the synthetic minimal pairs the Waraqa recipes read the clean lines
+  essentially as well as the real-panel typography (`clean` raw CER 0.0175,
+  27/50 raw exact) but **drop every inserted mark**: marked raw CER rises to
+  0.0854-0.0866 and marked raw exact falls to 0/50, while strip-marks `norm`
+  CER stays at 0.0129 clean / 0.0147 marked (F16). The four Waraqa recipes
+  agree on the mark outcome (0/200 emitted, 200/200 deleted); Tesseract
+  behaves the same (0/200 emitted), and is much worse on the base text
+  (norm CER 0.0352 vs 0.0138).
+- The model alphabet has only 7/24 marks, so at most 7 codepoints could be
+  emitted at all; the 17 missing codepoints cannot be scored as model
+  recognition successes or failures. Per-mark inserted counts and alphabet
+  membership are in the manifest/summary; none of the 24 was emitted by any
+  engine on these renders.
+- This is a **synthetic font benchmark**, not a real-scan result: Geeza Pro 40
+  px with a raqm-less reshaper, 50 base lines, marks appended at word ends by a
+  deterministic rule rather than full Quranic orthography, and single-layout
+  greedy decoding without LM. It isolates mark retention from the base reading
+  but does not establish real-scan mark accuracy. The real-scan
+  U+06D6..U+06ED gate therefore remains open.
+- Timings are wall-clock observations including process start-up on a shared
+  MacBook; the `q4_k` and `q6_k` sweeps were contended (1,356/911 ms per line)
+  and are not a controlled speed comparison. Raw `nfkc` CER is above raw
+  because NFKC compatibility decomposition of ligatures (e.g. ﷺ) lengthens
+  some references while removing Cf marks; the strip-marks variants are the
+  reading-quality comparison.
+
 ## Open gates
 
-- No hosted CI run and no WASM/browser build yet. The F16/Q6_K/Q8_0 GGUFs are
-  published with pinned digests (plus `q4_k` at the later revision
-  `396c5268` above); the auto-download path was verified by readback from the
-  Hub and a local online smoke (`-m waraqa-v1`, `-m waraqa-v1-q6_k`,
-  `-m waraqa-v1-q8_0`) on 31 December 2026, not by a hosted CI consumer test.
+- No WASM/browser build yet. The F16/Q6_K/Q8_0 GGUFs are published with pinned
+  digests (plus `q4_k` at the later revision `396c5268` above). Hosted OCR
+  consumer smoke (regression.yml full-cpu, run 53208973428, step 'OCR registry auto-download consumer smoke') covers `waraqa-v1-q4_k`,
+  `waraqa-v1-q6_k` and `waraqa-v1-q8_0`; the default `waraqa-v1` F16 alias was
+  verified by the earlier local online smoke and Hub readback but is not yet in
+  the hosted consumer step.
 - The 185-line real-scan panel above measures Waraqa F16/`q6_k`/`q8_0` against
   Tesseract-LSTM `ara` and Qari-OCR 0.2.2.1 / v0.3 VL-2B; it is small. The
   4-bit gate measured `q4_k`/`q4_0`/`iq4_nl` on those lines (see above; `q4_k`
@@ -552,10 +712,15 @@ Observations and limits:
   `q6_k`, `q8_0`, `q4_k` and Tesseract-LSTM `ara` locally. Still open on that
   panel: small-high Quranic annotation marks U+06D6..U+06ED are absent (the census
   and rejection reasons are in its section; no quality-3/4 page pairs line for
-  line), Qari 2B and `q4_0`/`iq4_nl` were not run on it, and a named-book held-out
-  split is only book-disjoint between v1 and v2 (no training uses either panel).
-  Qari v0.1 and other Qwen2-VL prompts/recipes (e.g. max-token caps or repetition
-  penalty) were not measured.
+  line). WARAQA-06's bounded re-check again found no clean real line-for-line
+  mark pairing (`real-source-search.json`), so the real-scan mark gate stays
+  open; the synthetic minimal-pair panel measures mark retention on Geeza Pro
+  renders (0/200 marks emitted by every Waraqa recipe and Tesseract) but is not
+  a real-scan result. Qari 2B and `q4_0`/`iq4_nl` were not run on it, and a
+  named-book held-out split is only book-disjoint between v1 and v2 (no
+  training uses either panel). Qari v0.1, other Qwen2-VL prompts/recipes
+  (e.g. max-token caps or repetition penalty), and Qari on the marks panel
+  were not measured.
 - The upstream page helper (line cropping, gentle contrast normalization) is not
   part of this recognizer; callers supply the line crop (DBNet or BLLA). The
   panel uses a committed projection cropper, not the DBNet pipeline.

@@ -1,0 +1,72 @@
+{
+  "release_scope": "Portable CPU conversion parity on a development panel",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "build": {
+    "crispembed": "64193364c2d692b8874561c24a73e2b7cb96963c",
+    "ggml": "1954f130d2ba20a40cd026b321edb61603b67906",
+    "GGML_NATIVE": false,
+    "native_threads": 2
+  },
+  "source": {
+    "repo": "mpilhlt/byt5-salamanca-abbr",
+    "revision": "ee7a37cfcf3f7ef06e8de23e6e6a982c26319662",
+    "doi": "10.57967/hf/8641",
+    "license": "CC-BY-4.0",
+    "checkpoint_sha256": "61d95ff371e572c60429dcbf274f1262b1fcadaa566110e146f6e4ee35caa5b2",
+    "framework": {
+      "synthetic": false,
+      "max_new_tokens": 160,
+      "cases": 9,
+      "transformers": "5.5.0",
+      "torch": "2.14.1+cpu",
+      "device": "cpu",
+      "weights": {
+        "shared.weight": "3a3588242f4b455b518e98f940487973c6f9fe066e6a3b45ed4995cbf931f4b4",
+        "encoder.embed_tokens.weight": "a31c38c1c9434fcb73952eadc4c6ad57e46e0578d5eb1c3285e5d4b0f5935697",
+        "decoder.embed_tokens.weight": "41bafdff359563f6be357accb42b36ab96bc3f16153c2171adf47fa35207bffc",
+        "lm_head.weight": "08633a08c1293890fcb7fb68613a0e81099ec97eab4b0c1472b89d80b33b0bbd"
+      }
+    }
+  },
+  "variants": {
+    "f16": {
+      "name": "byt5-salamanca-abbr-F16.gguf",
+      "bytes": 1165855968,
+      "sha256": "a40d20eb3e8a26639db93031c3afcd87e5a6562b5df53bfbd2392adcaa2d4fa7",
+      "architecture": "byt5",
+      "tensor_audit": "audit/f16-tensors.json",
+      "conversion_parity": {
+        "cases": 9,
+        "exact": 9,
+        "final_cosine": 1,
+        "worst_stage": "encoder",
+        "worst_stage_cosine": 0.9999999404,
+        "max_final_abs": 0.03728485107,
+        "strict_absolute_failures": 9
+      }
+    },
+    "q8_0": {
+      "name": "byt5-salamanca-abbr-Q8_0.gguf",
+      "bytes": 619531488,
+      "sha256": "70d5e82bf109de83ad60dae4547ce929fff09b054a1b42a401cc5f27ebc298d3",
+      "architecture": "byt5",
+      "tensor_audit": "audit/q8_0-tensors.json",
+      "conversion_parity": {
+        "cases": 9,
+        "exact": 9,
+        "final_cosine": 0.9999547601,
+        "worst_stage": "encoder",
+        "worst_stage_cosine": 0.9997938275,
+        "max_final_abs": 1.808130264,
+        "strict_absolute_failures": 9
+      }
+    }
+  },
+  "panel_sha256": "5e9b0bc0ae1002c742f0e7f225dd905989999a688ab571702337d57ce82d5043",
+  "editorial_controls": {
+    "abbreviation_exact": 2,
+    "abbreviation_cases": 2,
+    "plain_text_exact": 2,
+    "plain_text_cases": 2
+  }
+}

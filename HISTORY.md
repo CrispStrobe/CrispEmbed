@@ -16,6 +16,126 @@ the UVDoc pixel grid by at most 1.32 px and detector boxes by 1.1 px while
 keeping the table count and link logits. Q5/Q4 recipes drift 10-31 px and are
 unpublished. See [the page-helpers guide](docs/heocr-page-helpers.md).
 
+## Waraqa Quranic annotation marks (U+06D6..U+06ED) — 2 January 2027
+
+- Bounded real-source re-check: ar.wikisource CirrusSearch `insource:/[ۖ-ۭ]/`
+  namespace 104 returned 108 `Page:` pages (quality 1/3/4 = 35/59/14), i.e. 73
+  quality-3/4 pages across 27 books with 1,463 wikitext marks. Inspected
+  specimen carriers (التوراة 415/424, الآجرومية 12-14) all fail the
+  line-for-line pairing gate (GT line count vs projection bands and wrapped
+  proofread GT lines). Commons `Madinah Mushaf.pdf` is a public-domain digital
+  typeset PDF without line GT; open Quran datasets checked were NC/ND
+  (`Sheople3/data-quran`), ND (`hazemIII/Quran-OCR-data`) or no-derivatives
+  (Tanzil), or lacked a verified open scan+line-GT licence. No real-scan marks
+  panel was frozen; the real-scan U+06D6..U+06ED gate remains open. Full
+  queries/reasons: `tests/results/waraqa/20270101-marks/real-source-search.json`.
+- Added the synthetic minimal-pair panel
+  `synthetic-quranic-marks-minimal-pairs-v1`: 50 clean base lines from the
+  frozen WARAQA-02/v2 panels rendered twice with Pillow/Geeza Pro (50 clean +
+  50 marked = 100 PNGs, 200 inserted marks), deterministic word-end insertion
+  of all 24 U+06D6..U+06ED marks (8-9 per mark), and fixed-canvas Pillow pixel
+  diff + cmap glyph verification (24/24 drawable in Geeza Pro and SF Arabic;
+  ArialHB cmap lacks all 24). Waraqa's alphabet covers 7/24 marks. Receipts in
+  `tests/results/waraqa/20270101-marks/` (`manifest.json`,
+  `panel-summary.json`, `cer-panel-{f16,q6_k,q8_0,q4_k,tesseract-ara}.json`),
+  crops in `tests/data/waraqa-panel-marks/`, builder/renderer
+  `tools/build_waraqa_marks_panel.py`, and mark-presence metrics plus
+  `by_variant` subsets in `tools/bench_waraqa_panel.py`.
+- Local CPU results on 100 lines: F16 raw/norm CER 0.0526/0.0138 (27/73 exact),
+  `q6_k` 0.0524/0.0138 (27/73), `q8_0` 0.0524/0.0138 (27/73), `q4_k`
+  0.0535/0.0138 (26/72), Tesseract-LSTM `ara` 0.0992/0.0352 (19/35). All 200
+  reference marks were emitted 0/200 (deleted 200/200) by every engine;
+  Waraqa marked raw CER 0.0851-0.0866 vs clean 0.0175-0.0182 (F16 0.0854 vs
+  0.0175) and marked raw exact 0/50. This is a synthetic font benchmark, not
+  real-scan provenance. Docs `docs/waraqa-ocr.md` marks section, PLAN
+  WARAQA-06 Done, `tests/test_waraqa.py` `WaraqaMarksPanel`.
+
+## Salamanca CANINE compact padding — 2 January 2027
+
+The standalone CANINE CLI has opt-in batching and compact padding.
+It uses 64- or 96-position graphs for supported short windows and
+retains a 128-position fallback. The first Q8_0 trial exposed
+0.070856 maximum logit drift. Restoring the original molecule
+attention reduction width preserved all 18 retained stages across
+71 F16 and Q8_0 cases. All decisions matched the pinned upstream.
+On the portable CPU Q8_0 panel, median batch-two time fell from
+17.866 to 13.363 seconds. The nine direct frame checks and reordered
+tail controls passed.
+[Usage](docs/salamanca-canine-boundaries.md#compact-padding-trial) ·
+[Receipt](tests/results/salamanca-canine/buckets/colab-cpu.json)
+
+## Salamanca CANINE fixed-shape batch trial — 2 January 2027
+
+The [native batch candidate](https://github.com/CrispStrobe/CrispEmbed/tree/5654d94669dec2058e7a96933715bfdc62fab4fa)
+accepts one through four independent 128-position inputs per GGML graph.
+On the released F16 and Q8_0 models, sizes one, two, and four matched
+all 52 scalar logits at the printed FP32 precision and preserved every
+upstream join decision. Reordered input and short final groups retained
+all seven control scores. On portable two-thread Colab CPU, median elapsed
+time for 52 Q8_0 pairs was 22.014 seconds for the released scalar and
+20.748 seconds for batch two. Batch four reached 21.794 seconds with
+more variation and a larger working set. The candidate remains opt-in
+on its trial branch. [Full parity and timing receipt](https://github.com/CrispStrobe/CrispEmbed/blob/5654d94669dec2058e7a96933715bfdc62fab4fa/tests/results/salamanca-canine/batch/colab-cpu.json)
+
+## Salamanca F16 and Q8_0 GGUF publication — 1 January 2027
+
+Published the [ByT5 abbreviation expander](https://huggingface.co/cstr/byt5-salamanca-abbr-GGUF/tree/bba4a9d1986f81b1b2adc12ccd17f11bc1ac2573)
+and [CANINE line-boundary classifier](https://huggingface.co/cstr/canine-salamanca-boundary-GGUF/tree/a621f799ee21871350a775666eac6e54e84235ae)
+under CC BY 4.0. Both precisions were rebuilt using the canonical converters
+and the stock quantizer on Colab CPU. ByT5 matched 9/9 generated outputs
+and CANINE matched 52/52 threshold decisions at both precisions. Final
+Q8_0 logit cosine was 0.999955 for ByT5 and 0.999898 for CANINE. Each
+artifact passed private and anonymous SHA-256 readback. The release
+retains the original model limitations and the independent editorial
+evaluation gate for use as a default.
+[Model comparisons](docs/salamanca-ggml-qualification.md) ·
+[Validation and publication receipts](tests/results/salamanca-release/)
+
+The separate [ByT5 cross-attention packing trial](https://github.com/CrispStrobe/CrispEmbed/tree/e2cb36a515ed6288aad6e411139066b45f8aaab4)
+matched nine released Q8_0 inputs byte-for-byte through the native taps
+and output. Its 136-byte input reduced median subsequent decode from
+2.947 to 2.664 seconds on Colab CPU. Short input changed from 0.584 to
+0.571 seconds. End-to-end times had enough spread to warrant further
+benchmarking before changing the release graph.
+[Timing and model identity](tests/results/salamanca-release/byt5-graph-comparison.json)
+
+## Arabic native proper-name classifier training
+
+Trained the PROPN classifier row with matched IAHLT and MASSIVE name
+contexts and the frozen distilled splitter. The fits recovered two and
+one PUD written tags against the frozen head. Both lost one PADT tag and
+retained the literal clitic gains. Two Kaggle CPU runs reproduced the
+fit, selected Q8 model hashes and held-out scores exactly.
+[Training and native checks](docs/validation/nlp/arabic-native-name-head/README.md)
+
+## Arabic adjacent-name guards and focused news review
+
+The singleton confidence probe gains 32 PUD tags and loses 190 PADT
+tags. The two adjacent-name profiles recover no held-out tags. All
+three profiles abstain after calibration and the literal component
+scores tie the release. A separate blind news packet supplies 96
+passages with attested name phrases for independent annotation.
+[Native results and source review packet](docs/validation/nlp/arabic-name-phrase-guard/README.md)
+
+## Arabic name transfer from MASSIVE
+
+The paired name fit adds 857 contextual positive examples to each arm.
+MASSIVE yields 27 new correct PUD candidates over the archived IAHLT
+proposal set, with one from resampling IAHLT. The guarded written POS
+and literal clitic scores tie the general release. All three native
+tests pass on Kaggle CPU.
+[Fit and held-out verification](docs/validation/nlp/arabic-massive-names/README.md)
+
+## Arabic news review in CrispFolio
+
+The review export opens all 128 passages in CrispFolio's treebank editor
+with the contributor partitions and source byte offsets. Colab CPU
+verified all 2,503 written tokens through the CLI and recovered written
+edits and a literal clitic annotation. Two model-assisted drafts agree on
+116 of 117 jointly labelled words. Human adjudication and source review
+are pending.
+[Review workflow and verification](docs/validation/nlp/arabic-joint-review/README.md#written-pos-review-in-crispfolio)
+
 ## Salamanca ByT5 expansion candidate — 1 January 2027
 
 The [ByT5 text probe](docs/byt5-salamanca.md) reuses the Pix2Struct decoder

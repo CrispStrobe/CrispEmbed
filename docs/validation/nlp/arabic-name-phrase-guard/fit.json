@@ -1,0 +1,1013 @@
+{
+  "pins": {
+    "model": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+    "replay": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "native": "44030f7346d6aca96b4a55ecc0b52c17623eff9a3f8769013df9770774d448e5",
+    "files": {
+      "train": "20f7df8133499c988bd4703b6574f684198138fc3d0482c0912fd8221f5d65ee",
+      "val": "fde6df7118c13d50cb147bb0552ae509a5894e40556dd5cfb2f0c2f9b144e2b0"
+    },
+    "baseline_fit": "7aab9de8222a98d035c87b7c4ce84782086734e1dc54428d3b4dfb3d175b344c",
+    "source": "39f70ecf4468d75dbdf8fc302e3870ac11e96c23c69b6b38d6ae8dce85d7daa7",
+    "scorer": "31289ab367773d736378d59b8654fe8329154f1f701dc30b90c8ac9aae06627e",
+    "previous": "56c518852d1e99948aecd170eaca590b8c33b086863e6090d09cbe83dbd1b827",
+    "previous_scorer": "f5b5b87874b8689e6a6a3736bf9d6f93d87f7775af08078c77ae425eebed198e",
+    "phrase_index": "5d62c3cdc9f8e2b9872b266e1a67f979ff70079160d6a5f9e2ba3b93fa84bd46"
+  },
+  "sources": {
+    "phrases": {
+      "iahlt": 9177,
+      "massive": 388,
+      "shared": 49,
+      "combined": 9516
+    },
+    "singleton": {
+      "utterances": 11514,
+      "sentence_candidates": 1148,
+      "screened_overlap": {
+        "entity_sentences": 0,
+        "entity_phrases": 0,
+        "pos_replay": {
+          "excluded": 0,
+          "sentence": 0,
+          "phrase": 0
+        },
+        "excluded": 0
+      },
+      "distinct_name_forms": 357,
+      "supported_name_forms": 128,
+      "sample_sentences": 854,
+      "positive_slots": 879
+    }
+  },
+  "cuts": [
+    0.2660392521346109,
+    0.5,
+    0.6285656129334078,
+    0.65,
+    0.75,
+    0.85,
+    0.9,
+    0.95,
+    0.975
+  ],
+  "entity": {
+    "singleton": [
+      {
+        "picked": 70,
+        "correct": 61,
+        "positives": 673,
+        "precision": 0.8714285714285714,
+        "recall": 0.09063893016344725
+      },
+      {
+        "picked": 66,
+        "correct": 61,
+        "positives": 673,
+        "precision": 0.9242424242424242,
+        "recall": 0.09063893016344725
+      },
+      {
+        "picked": 62,
+        "correct": 58,
+        "positives": 673,
+        "precision": 0.9354838709677419,
+        "recall": 0.0861812778603269
+      },
+      {
+        "picked": 62,
+        "correct": 58,
+        "positives": 673,
+        "precision": 0.9354838709677419,
+        "recall": 0.0861812778603269
+      },
+      {
+        "picked": 60,
+        "correct": 56,
+        "positives": 673,
+        "precision": 0.9333333333333333,
+        "recall": 0.08320950965824665
+      },
+      {
+        "picked": 54,
+        "correct": 52,
+        "positives": 673,
+        "precision": 0.9629629629629629,
+        "recall": 0.07726597325408618
+      },
+      {
+        "picked": 49,
+        "correct": 48,
+        "positives": 673,
+        "precision": 0.9795918367346939,
+        "recall": 0.0713224368499257
+      },
+      {
+        "picked": 39,
+        "correct": 39,
+        "positives": 673,
+        "precision": 1.0,
+        "recall": 0.05794947994056464
+      },
+      {
+        "picked": 28,
+        "correct": 28,
+        "positives": 673,
+        "precision": 1.0,
+        "recall": 0.041604754829123326
+      }
+    ],
+    "adjacent": [
+      {
+        "picked": 7,
+        "correct": 6,
+        "positives": 673,
+        "precision": 0.8571428571428571,
+        "recall": 0.008915304606240713
+      },
+      {
+        "picked": 6,
+        "correct": 6,
+        "positives": 673,
+        "precision": 1.0,
+        "recall": 0.008915304606240713
+      },
+      {
+        "picked": 6,
+        "correct": 6,
+        "positives": 673,
+        "precision": 1.0,
+        "recall": 0.008915304606240713
+      },
+      {
+        "picked": 6,
+        "correct": 6,
+        "positives": 673,
+        "precision": 1.0,
+        "recall": 0.008915304606240713
+      },
+      {
+        "picked": 6,
+        "correct": 6,
+        "positives": 673,
+        "precision": 1.0,
+        "recall": 0.008915304606240713
+      },
+      {
+        "picked": 5,
+        "correct": 5,
+        "positives": 673,
+        "precision": 1.0,
+        "recall": 0.007429420505200594
+      },
+      {
+        "picked": 4,
+        "correct": 4,
+        "positives": 673,
+        "precision": 1.0,
+        "recall": 0.005943536404160475
+      },
+      {
+        "picked": 4,
+        "correct": 4,
+        "positives": 673,
+        "precision": 1.0,
+        "recall": 0.005943536404160475
+      },
+      {
+        "picked": 3,
+        "correct": 3,
+        "positives": 673,
+        "precision": 1.0,
+        "recall": 0.004457652303120356
+      }
+    ],
+    "attested_phrase": [
+      {
+        "picked": 0,
+        "correct": 0,
+        "positives": 673,
+        "precision": null,
+        "recall": 0.0
+      },
+      {
+        "picked": 0,
+        "correct": 0,
+        "positives": 673,
+        "precision": null,
+        "recall": 0.0
+      },
+      {
+        "picked": 0,
+        "correct": 0,
+        "positives": 673,
+        "precision": null,
+        "recall": 0.0
+      },
+      {
+        "picked": 0,
+        "correct": 0,
+        "positives": 673,
+        "precision": null,
+        "recall": 0.0
+      },
+      {
+        "picked": 0,
+        "correct": 0,
+        "positives": 673,
+        "precision": null,
+        "recall": 0.0
+      },
+      {
+        "picked": 0,
+        "correct": 0,
+        "positives": 673,
+        "precision": null,
+        "recall": 0.0
+      },
+      {
+        "picked": 0,
+        "correct": 0,
+        "positives": 673,
+        "precision": null,
+        "recall": 0.0
+      },
+      {
+        "picked": 0,
+        "correct": 0,
+        "positives": 673,
+        "precision": null,
+        "recall": 0.0
+      },
+      {
+        "picked": 0,
+        "correct": 0,
+        "positives": 673,
+        "precision": null,
+        "recall": 0.0
+      }
+    ]
+  },
+  "written": {
+    "hindawi-hallberg-38039429": {
+      "singleton": [
+        {
+          "words": 8980,
+          "proposed": 55,
+          "fixed": 0,
+          "broken": 53,
+          "gain": -53,
+          "baseline": 8150,
+          "correct": 8097
+        },
+        {
+          "words": 8980,
+          "proposed": 46,
+          "fixed": 0,
+          "broken": 44,
+          "gain": -44,
+          "baseline": 8150,
+          "correct": 8106
+        },
+        {
+          "words": 8980,
+          "proposed": 42,
+          "fixed": 0,
+          "broken": 40,
+          "gain": -40,
+          "baseline": 8150,
+          "correct": 8110
+        },
+        {
+          "words": 8980,
+          "proposed": 41,
+          "fixed": 0,
+          "broken": 39,
+          "gain": -39,
+          "baseline": 8150,
+          "correct": 8111
+        },
+        {
+          "words": 8980,
+          "proposed": 35,
+          "fixed": 0,
+          "broken": 34,
+          "gain": -34,
+          "baseline": 8150,
+          "correct": 8116
+        },
+        {
+          "words": 8980,
+          "proposed": 29,
+          "fixed": 0,
+          "broken": 28,
+          "gain": -28,
+          "baseline": 8150,
+          "correct": 8122
+        },
+        {
+          "words": 8980,
+          "proposed": 25,
+          "fixed": 0,
+          "broken": 24,
+          "gain": -24,
+          "baseline": 8150,
+          "correct": 8126
+        },
+        {
+          "words": 8980,
+          "proposed": 15,
+          "fixed": 0,
+          "broken": 14,
+          "gain": -14,
+          "baseline": 8150,
+          "correct": 8136
+        },
+        {
+          "words": 8980,
+          "proposed": 9,
+          "fixed": 0,
+          "broken": 9,
+          "gain": -9,
+          "baseline": 8150,
+          "correct": 8141
+        }
+      ],
+      "adjacent": [
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        }
+      ],
+      "attested_phrase": [
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        },
+        {
+          "words": 8980,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8150,
+          "correct": 8150
+        }
+      ]
+    },
+    "hindawi-hallberg-97086179": {
+      "singleton": [
+        {
+          "words": 8965,
+          "proposed": 36,
+          "fixed": 0,
+          "broken": 33,
+          "gain": -33,
+          "baseline": 7789,
+          "correct": 7756
+        },
+        {
+          "words": 8965,
+          "proposed": 28,
+          "fixed": 0,
+          "broken": 26,
+          "gain": -26,
+          "baseline": 7789,
+          "correct": 7763
+        },
+        {
+          "words": 8965,
+          "proposed": 28,
+          "fixed": 0,
+          "broken": 26,
+          "gain": -26,
+          "baseline": 7789,
+          "correct": 7763
+        },
+        {
+          "words": 8965,
+          "proposed": 27,
+          "fixed": 0,
+          "broken": 25,
+          "gain": -25,
+          "baseline": 7789,
+          "correct": 7764
+        },
+        {
+          "words": 8965,
+          "proposed": 24,
+          "fixed": 0,
+          "broken": 22,
+          "gain": -22,
+          "baseline": 7789,
+          "correct": 7767
+        },
+        {
+          "words": 8965,
+          "proposed": 20,
+          "fixed": 0,
+          "broken": 18,
+          "gain": -18,
+          "baseline": 7789,
+          "correct": 7771
+        },
+        {
+          "words": 8965,
+          "proposed": 10,
+          "fixed": 0,
+          "broken": 9,
+          "gain": -9,
+          "baseline": 7789,
+          "correct": 7780
+        },
+        {
+          "words": 8965,
+          "proposed": 3,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 7789,
+          "correct": 7787
+        },
+        {
+          "words": 8965,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 7789,
+          "correct": 7787
+        }
+      ],
+      "adjacent": [
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        }
+      ],
+      "attested_phrase": [
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        },
+        {
+          "words": 8965,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 7789,
+          "correct": 7789
+        }
+      ]
+    },
+    "modern-replay": {
+      "singleton": [
+        {
+          "words": 8997,
+          "proposed": 63,
+          "fixed": 0,
+          "broken": 61,
+          "gain": -61,
+          "baseline": 8661,
+          "correct": 8600
+        },
+        {
+          "words": 8997,
+          "proposed": 60,
+          "fixed": 0,
+          "broken": 58,
+          "gain": -58,
+          "baseline": 8661,
+          "correct": 8603
+        },
+        {
+          "words": 8997,
+          "proposed": 56,
+          "fixed": 0,
+          "broken": 54,
+          "gain": -54,
+          "baseline": 8661,
+          "correct": 8607
+        },
+        {
+          "words": 8997,
+          "proposed": 56,
+          "fixed": 0,
+          "broken": 54,
+          "gain": -54,
+          "baseline": 8661,
+          "correct": 8607
+        },
+        {
+          "words": 8997,
+          "proposed": 53,
+          "fixed": 0,
+          "broken": 52,
+          "gain": -52,
+          "baseline": 8661,
+          "correct": 8609
+        },
+        {
+          "words": 8997,
+          "proposed": 47,
+          "fixed": 0,
+          "broken": 46,
+          "gain": -46,
+          "baseline": 8661,
+          "correct": 8615
+        },
+        {
+          "words": 8997,
+          "proposed": 40,
+          "fixed": 0,
+          "broken": 39,
+          "gain": -39,
+          "baseline": 8661,
+          "correct": 8622
+        },
+        {
+          "words": 8997,
+          "proposed": 27,
+          "fixed": 0,
+          "broken": 26,
+          "gain": -26,
+          "baseline": 8661,
+          "correct": 8635
+        },
+        {
+          "words": 8997,
+          "proposed": 20,
+          "fixed": 0,
+          "broken": 19,
+          "gain": -19,
+          "baseline": 8661,
+          "correct": 8642
+        }
+      ],
+      "adjacent": [
+        {
+          "words": 8997,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 8661,
+          "correct": 8659
+        },
+        {
+          "words": 8997,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 8661,
+          "correct": 8659
+        },
+        {
+          "words": 8997,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 8661,
+          "correct": 8659
+        },
+        {
+          "words": 8997,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 8661,
+          "correct": 8659
+        },
+        {
+          "words": 8997,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 8661,
+          "correct": 8659
+        },
+        {
+          "words": 8997,
+          "proposed": 1,
+          "fixed": 0,
+          "broken": 1,
+          "gain": -1,
+          "baseline": 8661,
+          "correct": 8660
+        },
+        {
+          "words": 8997,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8661,
+          "correct": 8661
+        },
+        {
+          "words": 8997,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8661,
+          "correct": 8661
+        },
+        {
+          "words": 8997,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8661,
+          "correct": 8661
+        }
+      ],
+      "attested_phrase": [
+        {
+          "words": 8997,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 8661,
+          "correct": 8659
+        },
+        {
+          "words": 8997,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 8661,
+          "correct": 8659
+        },
+        {
+          "words": 8997,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 8661,
+          "correct": 8659
+        },
+        {
+          "words": 8997,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 8661,
+          "correct": 8659
+        },
+        {
+          "words": 8997,
+          "proposed": 2,
+          "fixed": 0,
+          "broken": 2,
+          "gain": -2,
+          "baseline": 8661,
+          "correct": 8659
+        },
+        {
+          "words": 8997,
+          "proposed": 1,
+          "fixed": 0,
+          "broken": 1,
+          "gain": -1,
+          "baseline": 8661,
+          "correct": 8660
+        },
+        {
+          "words": 8997,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8661,
+          "correct": 8661
+        },
+        {
+          "words": 8997,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8661,
+          "correct": 8661
+        },
+        {
+          "words": 8997,
+          "proposed": 0,
+          "fixed": 0,
+          "broken": 0,
+          "gain": 0,
+          "baseline": 8661,
+          "correct": 8661
+        }
+      ]
+    }
+  },
+  "gates": {
+    "singleton": null,
+    "adjacent": null,
+    "attested_phrase": null
+  },
+  "minimum_entity_precision": 0.9,
+  "minimum_entity_proposals": 12
+}
