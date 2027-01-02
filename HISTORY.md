@@ -1,3 +1,19 @@
+## Compact Greek line recognizer C API — 2 January 2027
+
+Colab CPU run `folio-jan2-port` tested `34c1660b1` on the
+[pinned x1 replay](models/greek_compact.md). Each of four synthetic
+lines passed 20 checkpoints in F32, then another 20 after Q8_0 with
+protected convolutions and CTC head. All eight decodes matched PyTorch.
+A focused shared object built from the production recognizer and
+GGUF loader passed [24 grayscale, RGB and RGBA comparisons](models/greek_compact_abi.py)
+and rejected oversized lines and unsupported channel counts. Independent
+scans, full application checks and release review remain open.
+
+| File | SHA-256 |
+|---|---|
+| compact.gguf | `f4a66b11c71e06d9b13459af31d3062f53b9acf4cffbaeb5bf32ac6633869449` |
+| q8.gguf | `4d170f4a0a3727accc3b03199d805e78a241f87f917309191b6dacb8ae07efb6` |
+
 ## Historical OCR GGML replay — 2 January 2027
 
 [Reproduce the CPU run](models/historical_ocr.md) at `24e413301`

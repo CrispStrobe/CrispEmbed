@@ -52,3 +52,20 @@ and 7×7 kernels and CTC head at F32. The graph accepts the flattened
 convolution layout produced by crispembed-quantize. Only the attention
 and feed-forward matrices use Q8_0. Page segmentation and production
 language selection are outside this runner.
+
+## Shared library
+
+With the shared library enabled, include `greek_compact.h` and open one
+`greek_compact_ocr_context` per concurrent worker. Feed one segmented
+8-bit grayscale, RGB or RGBA crop to
+`greek_compact_ocr_recognize_raw_with_confidence`. The library resizes
+to 48 pixels high while preserving the aspect ratio. The 2048-pixel
+limit applies after resizing. A null result means failure. Copy the
+returned UTF-8 bytes before reusing or freeing the context. A confidence
+of −1 means the recognizer has no calibrated confidence score.
+
+After running the replay, test the exported ABI with both generated files.
+
+```bash
+python "$repo/models/greek_compact_abi.py" "$repo/build/libcrispembed.so" out
+```
