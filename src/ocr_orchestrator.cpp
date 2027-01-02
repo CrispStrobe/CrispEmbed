@@ -1870,6 +1870,65 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         stbi_image_free(rgb);
         return results;
     }
+    case engine::waraqa: {
+        // DBNet detection (model_a) + Waraqa v1 Arabic line recognition
+        // (model_b). Waraqa recognizes one cropped printed line; each detected
+        // region is cropped (RGB) and recognized in turn. This case was lost
+        // in the HeOCR engine-29 merge (it overwrote the block) while
+        // engine_name()/CLI kept engine 28 reachable, so --ocr-engine waraqa
+        // failed with "engine 28 not wired"; restored for the page pipeline.
+        if (!core_env::on("CRISPEMBED_WARAQA_OCR")) {
+            ctx->stage_error = "waraqa engine requires CRISPEMBED_WARAQA_OCR=1";
+            return {};
+        }
+        if (!ctx->waraqa_det) {
+            if (st.model_a.empty() || st.model_b.empty()) {
+                fprintf(stderr, "ocr_orchestrator: waraqa stage missing models (model_a=det, model_b=waraqa)\n");
+                return {};
+            }
+            if (!ocr_detect::load(&ctx->waraqa_det, st.model_a.c_str(), ctx->n_threads)) {
+                fprintf(stderr, "ocr_orchestrator: waraqa detection load failed\n");
+                ctx->waraqa_det = nullptr;
+                return {};
+            }
+        }
+        if (!ctx->waraqa) {
+            ctx->waraqa = waraqa_ocr_init(st.model_b.c_str(), ctx->n_threads);
+            if (!ctx->waraqa) {
+                fprintf(stderr, "ocr_orchestrator: waraqa load failed: %s\n", st.model_b.c_str());
+                return {};
+            }
+        }
+        auto boxes = ocr_detect::detect_file_ex(ctx->waraqa_det, path, geometry);
+        if (boxes.empty()) return {};
+        int w = 0, h = 0, c = 0;
+        unsigned char * rgb = stbi_load(path, &w, &h, &c, 3);
+        if (!rgb) return {};
+        std::vector<ocr_pipeline::ocr_result> results;
+        results.reserve(boxes.size());
+        const int pad = 2;
+        for (auto & b : boxes) {
+            int cw = 0, chh = 0;
+            auto crop = ocr_crop::extract(rgb, w, h, 3, (int)b.x, (int)b.y, (int)b.w, (int)b.h, pad, &cw, &chh);
+            if (crop.empty()) continue;
+            int len = 0;
+            const char * t = waraqa_ocr_recognize(ctx->waraqa, crop.data(), cw, chh, 3, &len);
+            if (!t || len <= 0) continue;
+            ocr_pipeline::ocr_result r;
+            r.box = b;
+            float conf = waraqa_ocr_last_confidence(ctx->waraqa);
+            int n_conf = 0;
+            const float * char_conf = waraqa_ocr_last_confidences(ctx->waraqa, &n_conf);
+            if (conf <= 0.0f) conf = b.score;
+            if (char_conf && n_conf > 0) r.char_conf.assign(char_conf, char_conf + n_conf);
+            r.confidence = conf;
+            r.rec_confidence = conf;
+            r.text = std::string(t, len);
+            if (!r.text.empty()) results.push_back(std::move(r));
+        }
+        stbi_image_free(rgb);
+        return results;
+    }
     case engine::heocr: {
         // DBNet detection (model_a) + HeOCR Hebrew line recognition
         // (model_b). HeOCR recognizes one cropped handwritten or printed line; each detected
@@ -1880,7 +1939,7 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         }
         if (!ctx->heocr_det) {
             if (st.model_a.empty() || st.model_b.empty()) {
-                fprintf(stderr, "ocr_orchestrator: heocr stage missing models (model_a=det, model_b=waraqa)\n");
+                fprintf(stderr, "ocr_orchestrator: heocr stage missing models (model_a=det, model_b=heocr)\n");
                 return {};
             }
             if (!ocr_detect::load(&ctx->heocr_det, st.model_a.c_str(), ctx->n_threads)) {

@@ -1,0 +1,6243 @@
+{
+ "label": "page-pipeline-eval-v1",
+ "created": "2027-01-02",
+ "description": "Bounded frozen page-level OCR evaluation set: 12 Arabic print pages from the frozen Waraqa v1/v2 Wikisource panels (6 books; every line has a frozen crop and line-panel receipt) and 12 Hebrew print pages from Hebrew Wikisource proofread pages (2 public-library scans; 3 pages carry the frozen line panel and its crops, 9 pages add page-level GT only). GT is the rendered proofread page transcription in reading order, filtered exactly like the line panels (Arabic: lines with >=5 Arabic letters; Hebrew: lines with >=5 Hebrew letters, footnote markers removed). No page images are committed: each page keeps its Wikimedia thumbnail URL, the SHA-256 of the bytes it must return, the size, the page revision id and licence.",
+ "dataset": "ar.wikisource.org / he.wikisource.org proofread Page: pages (ns=104, quality level >= 3) + scanned book files on Wikimedia Commons / Wikisource",
+ "revision": "frozen 2027-01-02 (per-page revid below; no page changed during the build)",
+ "split": "test (line panels' frozen held-out/dev split kept as-is; see per-page panel)",
+ "licence": "Page transcriptions: CC-BY-SA-4.0 (Arabic and Hebrew Wikisource). Arabic scans: public domain. Seligman Baer scan: public domain (Commons). Agadat scan: licence not stated on its file page; no renders or crops are redistributed, only URLs, hashes and the CC-BY-SA transcription.",
+ "attribution": "Text from ar.wikisource.org and he.wikisource.org (CC BY-SA 4.0); scans on Wikimedia Commons / Wikisource; per-page titles, revisions and licences below.",
+ "normalization": {
+  "ar": {
+   "raw": "NFC, whitespace collapsed, stripped (diacritics, Quranic marks, punctuation, digits kept)",
+   "norm": "NFKC, Unicode format characters removed, Arabic tashkeel U+064B..U+0652/U+0653..U+065F, U+0670, tatweel U+0640, Quranic annotation U+0610..U+061A, U+06D6..U+06ED, U+08D3..U+08FF and ornate brackets U+FD3E/U+FD3F removed, Unicode punctuation (P*) removed, whitespace collapsed, stripped",
+   "note": "identical to the Waraqa line-panel 'raw' and 'norm' variants (tools/bench_waraqa_panel.py)"
+  },
+  "he": {
+   "raw": "NFC, stripped (points, punctuation kept)",
+   "norm": "NFC, Hebrew points/cantillation U+0591..U+05BD/U+05BF/U+05C1/U+05C2/U+05C4/U+05C5/U+05C7 removed, Unicode punctuation (P*) removed, whitespace collapsed",
+   "note": "identical to the HeOCR CRNN line-panel 'raw' and 'norm' variants (tools/bench_heocr_crnn_panel.py)"
+  }
+ },
+ "models": [
+  {
+   "id": "dbnet-det",
+   "role": "detector",
+   "alias": "dbnet-det",
+   "engine": null,
+   "gate": null,
+   "description": "DBNet text detector (ResNet-18 + FPNC, ICDAR2015), Q8_0",
+   "licence": "apache-2.0",
+   "upstream": "MhLiao/DB (ICDAR2015)",
+   "gguf": "dbnet-ic15-q8_0.gguf",
+   "url": "https://huggingface.co/cstr/dbnet-ic15-GGUF/resolve/main/dbnet-ic15-q8_0.gguf",
+   "sha256": "163c3b3d1211fd47b4ea323e2e684287bdc75ae68f0ffea397ccfcdc29a74de2",
+   "hf_repo": "cstr/dbnet-ic15-GGUF",
+   "registry_ref": "main",
+   "hf_revision": "980de5fa2523c5b8257fca82f51a5b5de13c9716",
+   "hf_revision_note": "registry URL uses resolve/main; the revision and SHA-256 above were resolved and frozen on 2027-01-02"
+  },
+  {
+   "id": "waraqa-v1-f16",
+   "role": "recognizer",
+   "alias": "waraqa-v1-f16",
+   "engine": "waraqa",
+   "gate": "CRISPEMBED_WARAQA_OCR",
+   "description": "Waraqa v1 Arabic printed-line CTC recognizer, F16",
+   "licence": "apache-2.0",
+   "upstream": "ieasybooks-org/waraqa v1 (Apache-2.0)",
+   "gguf": "waraqa-v1-f16.gguf",
+   "url": "https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/4576dd702241ac12a2798625b6d1be7d503b165a/waraqa-v1-f16.gguf",
+   "sha256": "1b3fe9b757cadb7996ff38247fa87a16c5fac4dcf2d0a72159d4089c755821d2",
+   "hf_repo": "cstr/waraqa-v1-GGUF",
+   "registry_ref": "4576dd702241ac12a2798625b6d1be7d503b165a",
+   "hf_revision": "4576dd702241ac12a2798625b6d1be7d503b165a",
+   "hf_revision_note": "registry URL pins this revision"
+  },
+  {
+   "id": "heocr-handwriting-v1.4-f16",
+   "role": "recognizer",
+   "alias": "heocr-handwriting-v1.4-f16",
+   "engine": "heocr",
+   "gate": "CRISPEMBED_HEOCR_OCR",
+   "description": "HeOCR Hebrew handwriting line reader v1.4, F16",
+   "licence": "apache-2.0",
+   "upstream": "HeOCR/heocr-reader-handwriting v1.4 (Apache-2.0)",
+   "gguf": "heocr-handwriting-v1.4-f16.gguf",
+   "url": "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9/heocr-handwriting-v1.4-f16.gguf",
+   "sha256": "29309a8e72fa5467c3fd5719bc45730e78f14eebc58c726757fed24738188440",
+   "hf_repo": "cstr/heocr-handwriting-v1.4-GGUF",
+   "registry_ref": "b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9",
+   "hf_revision": "b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9",
+   "hf_revision_note": "registry URL pins this revision"
+  },
+  {
+   "id": "heocr-print-v1.1-f16",
+   "role": "recognizer",
+   "alias": "heocr-print-v1.1-f16",
+   "engine": "heocr-crnn",
+   "gate": "CRISPEMBED_HEOCR_CRNN_OCR",
+   "description": "HeOCR 48 px CRNN Hebrew print line reader print v1.1, F16",
+   "licence": "apache-2.0",
+   "upstream": "HeOCR/heocr-reader-print v1.1 (Apache-2.0)",
+   "gguf": "heocr-print-v1.1-f16.gguf",
+   "url": "https://huggingface.co/cstr/heocr-print-v1.1-GGUF/resolve/e1492d4e7881f4eb666a6552d0c2b5470f6a0dce/heocr-print-v1.1-f16.gguf",
+   "sha256": "6a5f07bacb9e3a2c71d8ae8b4fea2682c8b706ef12f8cea6c2ce122bd2809418",
+   "hf_repo": "cstr/heocr-print-v1.1-GGUF",
+   "registry_ref": "e1492d4e7881f4eb666a6552d0c2b5470f6a0dce",
+   "hf_revision": "e1492d4e7881f4eb666a6552d0c2b5470f6a0dce",
+   "hf_revision_note": "registry URL pins this revision"
+  },
+  {
+   "id": "uvdoc-f16",
+   "role": "helper",
+   "alias": "uvdoc",
+   "engine": null,
+   "gate": "CRISPEMBED_UVDOC",
+   "description": "UVDoc page flattening helper v1.0, F16",
+   "licence": "mit",
+   "upstream": "tanguymagne/UVDoc (MIT) via HeOCR/heocr-flatten-uvdoc v1.0",
+   "gguf": "heocr-flatten-uvdoc-v1.0-f16.gguf",
+   "url": "https://huggingface.co/cstr/heocr-flatten-uvdoc-v1.0-GGUF/resolve/687399ded7eb5808011386ef4d7a60d24adfeab0/heocr-flatten-uvdoc-v1.0-f16.gguf",
+   "sha256": "8c7afdb37d94befa3cddbc474451aef7cc5e7816e697189b5f183d78ffe8d979",
+   "hf_repo": "cstr/heocr-flatten-uvdoc-v1.0-GGUF",
+   "registry_ref": "687399ded7eb5808011386ef4d7a60d24adfeab0",
+   "hf_revision": "687399ded7eb5808011386ef4d7a60d24adfeab0",
+   "hf_revision_note": "registry URL pins this revision"
+  }
+ ],
+ "pipeline_commands": {
+  "build": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_METAL=OFF && cmake --build build --target crispembed -j",
+  "arabic_waraqa_json": "CRISPEMBED_WARAQA_OCR=1 build/crispembed --ocr-pipeline <page.png> --ocr-det <dbnet-det.gguf> --ocr-rec <waraqa-v1-f16.gguf> --ocr-engine waraqa --json",
+  "arabic_waraqa_hocr": "CRISPEMBED_WARAQA_OCR=1 build/crispembed --ocr-pipeline <page.png> --ocr-det <dbnet-det.gguf> --ocr-rec <waraqa-v1-f16.gguf> --ocr-engine waraqa --output-format hocr",
+  "hebrew_heocr_crnn_json": "CRISPEMBED_HEOCR_CRNN_OCR=1 build/crispembed --ocr-pipeline <page.png> --ocr-det <dbnet-det.gguf> --ocr-rec <heocr-print-v1.1-f16.gguf> --ocr-engine heocr-crnn --json",
+  "hebrew_heocr_crnn_hocr": "CRISPEMBED_HEOCR_CRNN_OCR=1 build/crispembed --ocr-pipeline <page.png> --ocr-det <dbnet-det.gguf> --ocr-rec <heocr-print-v1.1-f16.gguf> --ocr-engine heocr-crnn --output-format hocr",
+  "hebrew_heocr_v14_json": "CRISPEMBED_HEOCR_OCR=1 build/crispembed --ocr-pipeline <page.png> --ocr-det <dbnet-det.gguf> --ocr-rec <heocr-handwriting-v1.4-f16.gguf> --ocr-engine heocr --json",
+  "uvdoc_flatten": "CRISPEMBED_UVDOC=1 build/crispembed --flatten-page <uvdoc-f16.gguf> <page.png> > <page-flat.png>; then run the same OCR pipeline on <page-flat.png>"
+ },
+ "page_set": {
+  "arabic": {
+   "source_manifests": [
+    "tests/results/waraqa/20270101/manifest.json",
+    "tests/results/waraqa/20270101-v2/manifest.json"
+   ],
+   "selection": "12 pages fixed in tools/build_page_pipeline_manifest.py (ARABIC_PAGES)"
+  },
+  "hebrew": {
+   "source_manifest": "tests/results/heocr-crnn/20270101/panels/wikisource-he-print-80.json",
+   "extra_pages": "Seligman Baer 1901 pp. 9-15, Agadat Hamelekh Artush pp. 3, 5 (Hebrew Wikisource proofread pages, quality >= 3, GT at pinned revid)",
+   "sources": {
+    "seligman": {
+     "file": "Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf",
+     "host": "commons",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Seligman_Baer_-_Seder_Avodat_Yisroel_(1901_ed.).pdf",
+     "published": "Seligman Baer, Seder Avodat Yisroel (1901 edition); public-domain scan on Wikimedia Commons",
+     "book_title": "Seder Avodat Yisroel (1901)",
+     "file_licence": "Public domain",
+     "file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+     "file_timestamp": "2012-10-09T23:09:59Z"
+    },
+    "agadat": {
+     "file": "AgadatHamelekhArtush recognized.pdf",
+     "host": "he",
+     "file_page": "https://he.wikisource.org/wiki/File:AgadatHamelekhArtush_recognized.pdf",
+     "published": "Agadat Hamelekh Artush (Universitatsbibliothek Frankfurt scan, he.wikisource)",
+     "book_title": "Agadat Hamelekh Artush",
+     "file_licence": "not stated on the he.wikisource file page (crops/renders not redistributed)",
+     "file_sha1": "83c57f83d6aa324559c89ab40f39c7342659bd9d",
+     "file_timestamp": "2025-02-20T10:05:18Z"
+    }
+   }
+  },
+  "handwriting": "No handwriting page-level GT exists in the frozen receipts: the 100-line HeOCR panel (tests/results/heocr/20270101/) stores row ids but no page image/wikitext pairing. Page-level Hebrew evaluation therefore uses print pages; the handwriting reader v1.4 / mobile v1.0 are still run on them (documented as out-of-domain readers), and the handwriting line-panel numbers stay as recorded in docs/heocr-ocr.md."
+ },
+ "excluded_pages": [],
+ "counts": {
+  "pages": 24,
+  "ar_pages": 12,
+  "ar_lines": 248,
+  "ar_books": 6,
+  "he_pages": 12,
+  "he_lines": 399,
+  "he_books": 2,
+  "pages_with_line_crops": 13,
+  "pages_with_line_receipt": 15,
+  "excluded": 0
+ },
+ "pages": [
+  {
+   "id": "ar-v2-rum-p071",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v2",
+   "book": "rum",
+   "book_group": "modern",
+   "page_title": "صفحة:الروم في سياستهم وحضارتهم ودينهم وثقافتهم وصلاتهم بالعرب (1951) ج.1.pdf/71",
+   "page_number": 71,
+   "pageid": 212102,
+   "revid": 384504,
+   "rev_timestamp": "2021-12-11T10:16:43Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%D8%A7%D9%84%D8%B1%D9%88%D9%85_%D9%81%D9%8A_%D8%B3%D9%8A%D8%A7%D8%B3%D8%AA%D9%87%D9%85_%D9%88%D8%AD%D8%B6%D8%A7%D8%B1%D8%AA%D9%87%D9%85_%D9%88%D8%AF%D9%8A%D9%86%D9%87%D9%85_%D9%88%D8%AB%D9%82%D8%A7%D9%81%D8%AA%D9%87%D9%85_%D9%88%D8%B5%D9%84%D8%A7%D8%AA%D9%87%D9%85_%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_%281951%29_%D8%AC.1.pdf/page71-1280px-%D8%A7%D9%84%D8%B1%D9%88%D9%85_%D9%81%D9%8A_%D8%B3%D9%8A%D8%A7%D8%B3%D8%AA%D9%87%D9%85_%D9%88%D8%AD%D8%B6%D8%A7%D8%B1%D8%AA%D9%87%D9%85_%D9%88%D8%AF%D9%8A%D9%86%D9%87%D9%85_%D9%88%D8%AB%D9%82%D8%A7%D9%81%D8%AA%D9%87%D9%85_%D9%88%D8%B5%D9%84%D8%A7%D8%AA%D9%87%D9%85_%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_%281951%29_%D8%AC.1.pdf.jpg",
+   "render_size": [
+    1280,
+    2034
+   ],
+   "render_sha256": "b916c5b7af946cf213ec579a8656765e60782bb03f29d3ece4f60857d5583412",
+   "source_file_sha1": "7d6fa502569ed688c8002d8c25d73664a50c88b3",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+    "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel-v2",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "rum-p71-l00",
+     "text": "الذين سبقت الإشارة إليهم في فصل سابق.",
+     "crop_file": "rum-071-l00.png",
+     "crop_sha256": "9ececfab9ad0b44f887a88970f4253422b91006fcf80e5b88a72860600f8f844",
+     "crop_box": [
+      539,
+      65,
+      1203,
+      148
+     ]
+    },
+    {
+     "id": "rum-p71-l01",
+     "text": "الثقافة العامة : وكان قد طال عهد الإمبراطورية ودام ثلاثة قرون",
+     "crop_file": "rum-071-l01.png",
+     "crop_sha256": "7b58c606716f59b42efd78b76d89f8442ad6ffcf845216d9172b26424f85882d",
+     "crop_box": [
+      74,
+      148,
+      1145,
+      223
+     ]
+    },
+    {
+     "id": "rum-p71-l02",
+     "text": "متتالية وظل الناس في أطرافها يتكلمون لغاتهم الخاصة غير عابئين باللاتينية",
+     "crop_file": "rum-071-l02.png",
+     "crop_sha256": "9130f4854051afa72209e1eb295d121e2d97719cec51403b4e56201159368b86",
+     "crop_box": [
+      77,
+      223,
+      1203,
+      300
+     ]
+    },
+    {
+     "id": "rum-p71-l03",
+     "text": "أو اليونانية. فالقديس إيريناوس الذي كان يجيد اللاتينية واليونانية اضطر",
+     "crop_file": "rum-071-l03.png",
+     "crop_sha256": "47738bacac5c5a2d365d457deafacb3fbfe64c69709454d12f5140c34813c42e",
+     "crop_box": [
+      75,
+      300,
+      1203,
+      374
+     ]
+    },
+    {
+     "id": "rum-p71-l04",
+     "text": "أن يتعلم الغاليَّة للتفاهم مع سكان المنطقة التي كان يعمل فيها. وتكلم",
+     "crop_file": "rum-071-l04.png",
+     "crop_sha256": "676663fa17b2d56f55ca275183a0e9a8516b6202eb7c4a3e2b0a0a14f3580fb2",
+     "crop_box": [
+      74,
+      374,
+      1203,
+      450
+     ]
+    },
+    {
+     "id": "rum-p71-l05",
+     "text": "سكان الجزر البريطانية اللغة الكلتية كما تكلم المور في أفريقية لهجاتهم",
+     "crop_file": "rum-071-l05.png",
+     "crop_sha256": "57b8938ce0e1d6656ac1a4bd481df6682915edfb9b9aace840aa8afb4cd8066a",
+     "crop_box": [
+      74,
+      450,
+      1205,
+      524
+     ]
+    },
+    {
+     "id": "rum-p71-l06",
+     "text": "البربرية الخاصة. ولم يتكلم الفينيقية فيها سوى الطبقة العُليا من السكان",
+     "crop_file": "rum-071-l06.png",
+     "crop_sha256": "a10caf02195cbaa6b14d964e4ce92d8d8b6e10f8bbcdd3271ecc45441ce99c48",
+     "crop_box": [
+      75,
+      524,
+      1205,
+      598
+     ]
+    },
+    {
+     "id": "rum-p71-l07",
+     "text": "وسكان مالطة. وعلى الرغم من انتشار اللاتينية في إيليرية فإن سكان هذه",
+     "crop_file": "rum-071-l07.png",
+     "crop_sha256": "7b27102a3befa62119e5ac26d994298fcb7fb35b5adc4a6f492a673766f8a8be",
+     "crop_box": [
+      77,
+      598,
+      1205,
+      671
+     ]
+    },
+    {
+     "id": "rum-p71-l08",
+     "text": "المنطقة احتفظوا بلهجتِهِم الخاصة التي تطورتْ فيما بعد فأصبحتْ اللغةَ",
+     "crop_file": "rum-071-l08.png",
+     "crop_sha256": "46b931253ebf2bd4c393eaa8e2f65b9b1d093e742da005fa72da0afa633f732f",
+     "crop_box": [
+      77,
+      671,
+      1205,
+      745
+     ]
+    },
+    {
+     "id": "rum-p71-l09",
+     "text": "الألبانية. وظل الأقباط والآراميون والعرب والأرمن محتفظين بلغاتهم",
+     "crop_file": "rum-071-l09.png",
+     "crop_sha256": "1aeafb7af4d6eb3f29083c9b3c67b61dcbfebd6a1be2a28819a1c69cc9b960dc",
+     "crop_box": [
+      74,
+      745,
+      1205,
+      821
+     ]
+    },
+    {
+     "id": "rum-p71-l10",
+     "text": "الأصلية على الرغم من انتشار اليونانية واللاتينية في أوساطهم.",
+     "crop_file": "rum-071-l10.png",
+     "crop_sha256": "19910d1bb195012416abbdb773a6af1531d6268381c45a2965e0903fe3bf2443",
+     "crop_box": [
+      254,
+      821,
+      1203,
+      898
+     ]
+    },
+    {
+     "id": "rum-p71-l11",
+     "text": "ومعظم الذين تكلموا اليونانية واللاتينية كانوا لا يزالون في عصر",
+     "crop_file": "rum-071-l11.png",
+     "crop_sha256": "e6edd4be24085a4061e27b23cd55961bc280a8225c85e2bd326b0cf83d47c9a2",
+     "crop_box": [
+      75,
+      898,
+      1145,
+      974
+     ]
+    },
+    {
+     "id": "rum-p71-l12",
+     "text": "قسطنطين أميين لا تهزهم الفصحى. ولم يتعلم الفصحى من هاتين اللغتين",
+     "crop_file": "rum-071-l12.png",
+     "crop_sha256": "993f3176c0b209aae17647471d3947db9ea54a05835fa01fd4c0e777589f0bf5",
+     "crop_box": [
+      80,
+      974,
+      1205,
+      1049
+     ]
+    },
+    {
+     "id": "rum-p71-l13",
+     "text": "إلا عدد قليل من الناس. وعني هؤلاء عناية خاصة بقواعد اللغة وبعلم",
+     "crop_file": "rum-071-l13.png",
+     "crop_sha256": "f387af6c9f0e65a3221c5c2abb09f2f1d7e914613e7438e01ad6946e03e406bd",
+     "crop_box": [
+      77,
+      1049,
+      1205,
+      1123
+     ]
+    },
+    {
+     "id": "rum-p71-l14",
+     "text": "المعاني والبيان وبذلوا قصارى جهدهم في حقل الخطابة. وكانت جامعة",
+     "crop_file": "rum-071-l14.png",
+     "crop_sha256": "23e4f1d4660a86e1eab1a2f20027e7fc168d3174aa18da3120c6199486ebcdb9",
+     "crop_box": [
+      77,
+      1123,
+      1205,
+      1196
+     ]
+    },
+    {
+     "id": "rum-p71-l15",
+     "text": "أثينة لا تزال تعنى بالفلسفة، وكانت الفلسفة الرائجة الأفلاطونية الجديدة القائلة",
+     "crop_file": "rum-071-l15.png",
+     "crop_sha256": "b84c013ae048ab40ae9f66b81ee58d73e1ac409d2629255744ed813cb169c191",
+     "crop_box": [
+      74,
+      1196,
+      1205,
+      1270
+     ]
+    },
+    {
+     "id": "rum-p71-l16",
+     "text": "بوحدة الوجود، أي: أن الله والكون واحدٌ وأن الكون المادي منبثقٌ من",
+     "crop_file": "rum-071-l16.png",
+     "crop_sha256": "0d5acbd8c2321df120ecb2ba5a2970900efc1d4885f01146f9e8b229d269cc37",
+     "crop_box": [
+      74,
+      1270,
+      1205,
+      1345
+     ]
+    },
+    {
+     "id": "rum-p71-l17",
+     "text": "الله. وأول مَن قال بهذا النوع من التوحيد ووفق بينه وبين فلسفة أفلاطون",
+     "crop_file": "rum-071-l17.png",
+     "crop_sha256": "17c5cb326a9c6507ab4edb67b31ce3d4941d8f65f7b1938897b335322b26f764",
+     "crop_box": [
+      74,
+      1345,
+      1205,
+      1421
+     ]
+    },
+    {
+     "id": "rum-p71-l18",
+     "text": "نومانيوس[1] الفيلسوف، وهو فيلسوفٌ سوريٌّ أبصر النور في أبامية في",
+     "crop_file": "rum-071-l18.png",
+     "crop_sha256": "11352dfc0b3773ce0e04e628f63f9a56e10a58fa673ea6e0347fd30ad8bf9ee6",
+     "crop_box": [
+      77,
+      1421,
+      1207,
+      1495
+     ]
+    },
+    {
+     "id": "rum-p71-l19",
+     "text": "القرن الثاني بعد الميلاد وتلقى علومه الفلسفية في الإسكندرية ثم أقام في",
+     "crop_file": "rum-071-l19.png",
+     "crop_sha256": "846d56887a3ec21e9b5ecc1dbbd118325f3715425ff2139d934c1f55fa4e4a8a",
+     "crop_box": [
+      79,
+      1495,
+      1207,
+      1570
+     ]
+    },
+    {
+     "id": "rum-p71-l20",
+     "text": "أثينة مدة وعاد إلى أبامية يعلم ويرشد. ويرى رجال الاختصاص اليوم",
+     "crop_file": "rum-071-l20.png",
+     "crop_sha256": "b67dbfce3737da2967e0d89654d318d12968d50e3d62c2f92d66b6367c99d4d0",
+     "crop_box": [
+      77,
+      1570,
+      1205,
+      1655
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v2-rum-p077",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v2",
+   "book": "rum",
+   "book_group": "modern",
+   "page_title": "صفحة:الروم في سياستهم وحضارتهم ودينهم وثقافتهم وصلاتهم بالعرب (1951) ج.1.pdf/77",
+   "page_number": 77,
+   "pageid": 212110,
+   "revid": 384839,
+   "rev_timestamp": "2021-12-13T19:35:52Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%D8%A7%D9%84%D8%B1%D9%88%D9%85_%D9%81%D9%8A_%D8%B3%D9%8A%D8%A7%D8%B3%D8%AA%D9%87%D9%85_%D9%88%D8%AD%D8%B6%D8%A7%D8%B1%D8%AA%D9%87%D9%85_%D9%88%D8%AF%D9%8A%D9%86%D9%87%D9%85_%D9%88%D8%AB%D9%82%D8%A7%D9%81%D8%AA%D9%87%D9%85_%D9%88%D8%B5%D9%84%D8%A7%D8%AA%D9%87%D9%85_%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_%281951%29_%D8%AC.1.pdf/page77-1280px-%D8%A7%D9%84%D8%B1%D9%88%D9%85_%D9%81%D9%8A_%D8%B3%D9%8A%D8%A7%D8%B3%D8%AA%D9%87%D9%85_%D9%88%D8%AD%D8%B6%D8%A7%D8%B1%D8%AA%D9%87%D9%85_%D9%88%D8%AF%D9%8A%D9%86%D9%87%D9%85_%D9%88%D8%AB%D9%82%D8%A7%D9%81%D8%AA%D9%87%D9%85_%D9%88%D8%B5%D9%84%D8%A7%D8%AA%D9%87%D9%85_%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_%281951%29_%D8%AC.1.pdf.jpg",
+   "render_size": [
+    1280,
+    2034
+   ],
+   "render_sha256": "9dfa35a1e9ae1558fdac7f9745f47a2a8cf524fb51d52b744b1da447b670a278",
+   "source_file_sha1": "7d6fa502569ed688c8002d8c25d73664a50c88b3",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+    "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel-v2",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "rum-p77-l00",
+     "text": "أخفق مرة أخرى وارتد على أعقابه لدرء خطر الشينيين الذين تدفقوا",
+     "crop_file": "rum-077-l00.png",
+     "crop_sha256": "01662ed190f2eeaca7a063f3e84f888231d16983daa05beb05833d8a91c93353",
+     "crop_box": [
+      74,
+      67,
+      1206,
+      147
+     ]
+    },
+    {
+     "id": "rum-p77-l01",
+     "text": "على فارس من الشمال والشرق. وفي السنة ٣٥٥ جدد ملك أرمينية أرشاك",
+     "crop_file": "rum-077-l01.png",
+     "crop_sha256": "41ef80ebe1ef1ebe78f664997bc8b80609bf1c650e040453f6fcb74ce25351fd",
+     "crop_box": [
+      75,
+      147,
+      1207,
+      223
+     ]
+    },
+    {
+     "id": "rum-p77-l02",
+     "text": "الثالث (٣٥١–٣٦٧) التحالف الروماني الأرمني وتزوج من أوليمبياس",
+     "crop_file": "rum-077-l02.png",
+     "crop_sha256": "ebf722a280dc6b6471cce846bdda8789074fae609672d68f9a7ad5f17ef3ec47",
+     "crop_box": [
+      74,
+      223,
+      1207,
+      297
+     ]
+    },
+    {
+     "id": "rum-p77-l03",
+     "text": "خطيبة قسطنس السابقة. فأقضّ ذلك مضجع شابور الثاني ذي الأكتاف",
+     "crop_file": "rum-077-l03.png",
+     "crop_sha256": "ad24412859b27e8930c770a4cfd228a8ee3f2c5703d63f2bed99a7656fa1a511",
+     "crop_box": [
+      76,
+      297,
+      1207,
+      372
+     ]
+    },
+    {
+     "id": "rum-p77-l04",
+     "text": "واستفزه للحرب وخصوصًا لأن عامله في بابل كان قد جرّأَه بما بالغ له في",
+     "crop_file": "rum-077-l04.png",
+     "crop_sha256": "702d111aeb5a82352ac6fa4c2d6c6bc8d46ed76e374402773e7a039e9f88efe3",
+     "crop_box": [
+      74,
+      372,
+      1205,
+      448
+     ]
+    },
+    {
+     "id": "rum-p77-l05",
+     "text": "تصوير المشاكل التي كان يعانيها قسطنديوس الإمبراطور في الغرب. وعبر شابور",
+     "crop_file": "rum-077-l05.png",
+     "crop_sha256": "1db9be91695984d52ab69222ed67652501c0e3ca2b9be41350ca253af5b309d7",
+     "crop_box": [
+      73,
+      448,
+      1205,
+      523
+     ]
+    },
+    {
+     "id": "rum-p77-l06",
+     "text": "دجلة في جيش عظيم في السنة ٣٥٨ فتجاوز نصيبين هذه المرة ولم يحاصرها بل",
+     "crop_file": "rum-077-l06.png",
+     "crop_sha256": "329efe16e51b2845b76157d926c7d7e9d9e4a32d79258dee9a30ce0388202b93",
+     "crop_box": [
+      74,
+      523,
+      1205,
+      596
+     ]
+    },
+    {
+     "id": "rum-p77-l07",
+     "text": "زحف على آمد (ديار بكر) فأخذها عنوة بعد حصار دام شهرين. وكان",
+     "crop_file": "rum-077-l07.png",
+     "crop_sha256": "a4df538f7472024f5a81e5081f303ab1ba1ea40b2425d1d7ad874a44381c8b31",
+     "crop_box": [
+      74,
+      596,
+      1205,
+      669
+     ]
+    },
+    {
+     "id": "rum-p77-l08",
+     "text": "قسطنديوس لا يزال في سيرميوم في إيليرية يعالج بعض المشاكل الدينية",
+     "crop_file": "rum-077-l08.png",
+     "crop_sha256": "b4e88a4f8dc9fa52af2d84c3f7d058b25927c566bf06e402d4f6aee6e59a305e",
+     "crop_box": [
+      75,
+      669,
+      1205,
+      746
+     ]
+    },
+    {
+     "id": "rum-p77-l09",
+     "text": "المسيحية ولا سيما علاقة الآب بالابن فقام منها إلى القسطنطينية وبقي فيها",
+     "crop_file": "rum-077-l09.png",
+     "crop_sha256": "8e49e42c69b7dad7172f63c5b3a545d831f34d0fa2cb00338c77a2270b93218d",
+     "crop_box": [
+      74,
+      746,
+      1203,
+      819
+     ]
+    },
+    {
+     "id": "rum-p77-l10",
+     "text": "طوال شتاء السنة ٣٥٩-٣٦٠. وفي ربيع السنة ٣٦٠ نهض من القسطنطينية",
+     "crop_file": "rum-077-l10.png",
+     "crop_sha256": "ff4739ce75e5793e0fdb464f23c563f103a8854442d56c99d84b2bd43cf4a97e",
+     "crop_box": [
+      74,
+      819,
+      1205,
+      894
+     ]
+    },
+    {
+     "id": "rum-p77-l11",
+     "text": "لمجابهة الخطر الفارسي. ولدى وصوله إلى قبدوقية سمع بخيانة ابن عمه",
+     "crop_file": "rum-077-l11.png",
+     "crop_sha256": "e051db9ff15654ee47a93f6dbbfeb622c5d9192af64f40533143b0aa032f7021",
+     "crop_box": [
+      75,
+      894,
+      1205,
+      968
+     ]
+    },
+    {
+     "id": "rum-p77-l12",
+     "text": "يوليانوس فلم يكترث لها لأنه كان يجهل مواهب هذا الزميل الجديد. وكان",
+     "crop_file": "rum-077-l12.png",
+     "crop_sha256": "03eefd289eedce2451d2a135f1a8463589e8809882e8228998f83d505ab1497f",
+     "crop_box": [
+      74,
+      968,
+      1205,
+      1040
+     ]
+    },
+    {
+     "id": "rum-p77-l13",
+     "text": "شابور ذو الأكتاف قد استأنف الحرب فاحتل سنجار ثم اتجه منها إلى",
+     "crop_file": "rum-077-l13.png",
+     "crop_sha256": "891defbfdd2934d4c81be70317ee74653aa288d49130d0c242554ff7428a3cd1",
+     "crop_box": [
+      72,
+      1040,
+      1203,
+      1116
+     ]
+    },
+    {
+     "id": "rum-p77-l14",
+     "text": "بيت زبدي (جزيرة ابن عمر) على ضفة دجلة الغربية وحاصرها. فحاول",
+     "crop_file": "rum-077-l14.png",
+     "crop_sha256": "53f17e1aa16ae622842b2bf8ffe263a143a20da1d3c65cf2ec6823f80d215902",
+     "crop_box": [
+      74,
+      1116,
+      1203,
+      1191
+     ]
+    },
+    {
+     "id": "rum-p77-l15",
+     "text": "قسطنديوس أن يفك هذا الحصار فلم يفلح. وسقطت بيت زبدي في يد",
+     "crop_file": "rum-077-l15.png",
+     "crop_sha256": "c6ac1cbe40f694e8b6325eb027b0c76622059512269a9195a3ae059f54d5aacb",
+     "crop_box": [
+      74,
+      1191,
+      1203,
+      1267
+     ]
+    },
+    {
+     "id": "rum-p77-l16",
+     "text": "الفرس في خريف السنة ٣٦٠. وأقبل فصل الشتاء فتوقفت الأعمال الحربية",
+     "crop_file": "rum-077-l16.png",
+     "crop_sha256": "82e72fa5dde3628aa562aafb673cfd08124d002c440d923b96df5f69cba804e8",
+     "crop_box": [
+      74,
+      1267,
+      1205,
+      1339
+     ]
+    },
+    {
+     "id": "rum-p77-l17",
+     "text": "ولبث قسطنديوس في أنطاكية وفيها احتفل بزواجه الثاني بعد وفاة",
+     "crop_file": "rum-077-l17.png",
+     "crop_sha256": "ef6572edc31175dea92fc8520926ae68942434ca60f34b5a7879bf00816ca583",
+     "crop_box": [
+      73,
+      1339,
+      1203,
+      1418
+     ]
+    },
+    {
+     "id": "rum-p77-l18",
+     "text": "يوسيبية زوجته الأولى.",
+     "crop_file": "rum-077-l18.png",
+     "crop_sha256": "be75fe5fc062d5f63894de843e54f8d99f9eed8ac7b2a5861a2707d924ec2aaf",
+     "crop_box": [
+      833,
+      1418,
+      1203,
+      1491
+     ]
+    },
+    {
+     "id": "rum-p77-l19",
+     "text": "وكانت حاشية قسطنديوس لا تزال توغر صدره على ابن عمه يوليانوس",
+     "crop_file": "rum-077-l19.png",
+     "crop_sha256": "3702e253c17b958ac069a9a0f28e4b1d45478e088d93f2ba76f6929d57a8f3ed",
+     "crop_box": [
+      74,
+      1491,
+      1143,
+      1565
+     ]
+    },
+    {
+     "id": "rum-p77-l20",
+     "text": "بينما خطر الفرس في الشرق يتعاظم، فطلب الإمبراطور إلى ابن عمه القيصر",
+     "crop_file": "rum-077-l20.png",
+     "crop_sha256": "82d1f5c1ca3692f1258e69c21995a3923599657864c92367bf3ce6c422dba529",
+     "crop_box": [
+      73,
+      1565,
+      1202,
+      1642
+     ]
+    },
+    {
+     "id": "rum-p77-l21",
+     "text": "أن يوافيه بأحسن ما عنده من الجند للصمود في وجه الفرس. ويقال إن",
+     "crop_file": "rum-077-l21.png",
+     "crop_sha256": "30e337f3c1280ca2111620b2f4d8cf29e4da4ad7616ff4a290a58343cb5675ab",
+     "crop_box": [
+      74,
+      1642,
+      1200,
+      1714
+     ]
+    },
+    {
+     "id": "rum-p77-l22",
+     "text": "يوليانوس مال إلى تلبية الطلب ولكن جنوده تمردوا احتجاجا ونادوا به",
+     "crop_file": "rum-077-l22.png",
+     "crop_sha256": "76feb7094fd62a2ef9e02801538bb7d301ec46cace77fe207730bf8f93f093ea",
+     "crop_box": [
+      74,
+      1714,
+      1203,
+      1790
+     ]
+    },
+    {
+     "id": "rum-p77-l23",
+     "text": "إمبراطورا في باريز في السنة ٣٦٠. وكتب يوليانوس إلى قسطنديوس",
+     "crop_file": "rum-077-l23.png",
+     "crop_sha256": "545ca1cb3653370ac8c80bb0d1b29396b1611647bfa01b6b4748466c679fe7f5",
+     "crop_box": [
+      74,
+      1790,
+      1202,
+      1879
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v2-rum-p085",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v2",
+   "book": "rum",
+   "book_group": "modern",
+   "page_title": "صفحة:الروم في سياستهم وحضارتهم ودينهم وثقافتهم وصلاتهم بالعرب (1951) ج.1.pdf/85",
+   "page_number": 85,
+   "pageid": 212120,
+   "revid": 385251,
+   "rev_timestamp": "2021-12-15T19:50:44Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%D8%A7%D9%84%D8%B1%D9%88%D9%85_%D9%81%D9%8A_%D8%B3%D9%8A%D8%A7%D8%B3%D8%AA%D9%87%D9%85_%D9%88%D8%AD%D8%B6%D8%A7%D8%B1%D8%AA%D9%87%D9%85_%D9%88%D8%AF%D9%8A%D9%86%D9%87%D9%85_%D9%88%D8%AB%D9%82%D8%A7%D9%81%D8%AA%D9%87%D9%85_%D9%88%D8%B5%D9%84%D8%A7%D8%AA%D9%87%D9%85_%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_%281951%29_%D8%AC.1.pdf/page85-1280px-%D8%A7%D9%84%D8%B1%D9%88%D9%85_%D9%81%D9%8A_%D8%B3%D9%8A%D8%A7%D8%B3%D8%AA%D9%87%D9%85_%D9%88%D8%AD%D8%B6%D8%A7%D8%B1%D8%AA%D9%87%D9%85_%D9%88%D8%AF%D9%8A%D9%86%D9%87%D9%85_%D9%88%D8%AB%D9%82%D8%A7%D9%81%D8%AA%D9%87%D9%85_%D9%88%D8%B5%D9%84%D8%A7%D8%AA%D9%87%D9%85_%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_%281951%29_%D8%AC.1.pdf.jpg",
+   "render_size": [
+    1280,
+    2034
+   ],
+   "render_sha256": "9af900b8b9d1d93347a85c5ab4c5e04d243f5b0b858f6f47a74e8aac1ccc5a6c",
+   "source_file_sha1": "7d6fa502569ed688c8002d8c25d73664a50c88b3",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+    "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel-v2",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "rum-p85-l00",
+     "text": "الشر حين أخرج الإمبراطور بقايا شهيد أنطاكية القديس بابيلاس من قبره",
+     "crop_file": "rum-085-l00.png",
+     "crop_sha256": "75fcd372cd563ec2d62a2aae83ae16f34a91ebfd1acf86b01717ff81c6c94df5",
+     "crop_box": [
+      75,
+      67,
+      1207,
+      152
+     ]
+    },
+    {
+     "id": "rum-p85-l01",
+     "text": "في دفنة. فغضب المسيحيون لكرامتهم وأحرقوا في الثاني والعشرين من",
+     "crop_file": "rum-085-l01.png",
+     "crop_sha256": "5752c2e865b8dd44f0a11a484531abf5616a4138a374549ab6be3b9997a77ade",
+     "crop_box": [
+      75,
+      152,
+      1205,
+      225
+     ]
+    },
+    {
+     "id": "rum-p85-l02",
+     "text": "تشرين الأول هيكل أبولون. فأقفل الإمبراطور كنيسة أنطاكية",
+     "crop_file": "rum-085-l02.png",
+     "crop_sha256": "ca40ecc535e425f59daf4a2738dd2a8cf62bfc486fd3ae109c57ab207f2301ac",
+     "crop_box": [
+      77,
+      225,
+      1207,
+      298
+     ]
+    },
+    {
+     "id": "rum-p85-l03",
+     "text": "الكتدرائية وأمر بنهبها وتدنيسها. فكسَّر المسيحيون تماثيلَ الآلهة وأبى",
+     "crop_file": "rum-085-l03.png",
+     "crop_sha256": "4d3169ed2a42bba40ba4482eefd14cb82fbe4d218f15c3a2f68e7826777b9b56",
+     "crop_box": [
+      77,
+      298,
+      1207,
+      373
+     ]
+    },
+    {
+     "id": "rum-p85-l04",
+     "text": "الجند المسيحيون أن يَسيروا تحت لواء الإمبراطور الجاحد لمحاربة الفرس[1].",
+     "crop_file": "rum-085-l04.png",
+     "crop_sha256": "84972c8692f3aedb88a27ef3679b2eb41d0dfb7dc81fcb979a0fc00b8de45f8c",
+     "crop_box": [
+      79,
+      373,
+      1205,
+      447
+     ]
+    },
+    {
+     "id": "rum-p85-l05",
+     "text": "علم يوليانوس أن يسوع تنبأ بأن لا يبقى من الهيكل في أوروشليم",
+     "crop_file": "rum-085-l05.png",
+     "crop_sha256": "382a62810f5acb06a5b87d70c4b1b769c878aa76c37cc90b7fbe943c929a9648",
+     "crop_box": [
+      77,
+      447,
+      1147,
+      525
+     ]
+    },
+    {
+     "id": "rum-p85-l06",
+     "text": "حجر على حجر. فلكي يكذِّب الكتب اهتم لإعادة بناء الهيكل فأرسل",
+     "crop_file": "rum-085-l06.png",
+     "crop_sha256": "648ed9724696bba6d53983863bc94fc9536d44a11c781a7cf7f1d4b526d93cdf",
+     "crop_box": [
+      77,
+      525,
+      1205,
+      601
+     ]
+    },
+    {
+     "id": "rum-p85-l07",
+     "text": "إلى أوروشليم أحدَ أمنائه إليبيوس ليشرف على العمل. وتقاطر اليهود",
+     "crop_file": "rum-085-l07.png",
+     "crop_sha256": "1491f8ea2e14a527dc0582ce156033561ab04e0d225c2b472694e15701b6dea9",
+     "crop_box": [
+      74,
+      601,
+      1205,
+      671
+     ]
+    },
+    {
+     "id": "rum-p85-l08",
+     "text": "واجتمع عدد كبير منهم في مكان الهيكل. فجرفوا المكان وحفروا في",
+     "crop_file": "rum-085-l08.png",
+     "crop_sha256": "39d1f6d4ec6115e68fa7866b79c3b074735dc539e77f409af7dea9288d4ba955",
+     "crop_box": [
+      77,
+      671,
+      1205,
+      743
+     ]
+    },
+    {
+     "id": "rum-p85-l09",
+     "text": "الأرض كبارًا وصغارًا رجالًا ونساءً. ولَمَّا انتهَوا مِن هدم الأساسات",
+     "crop_file": "rum-085-l09.png",
+     "crop_sha256": "b3d7b21bd41a08185fe6c80608fd0d1b98ab2f4560be2e810266f864dcb8a200",
+     "crop_box": [
+      77,
+      743,
+      1205,
+      815
+     ]
+    },
+    {
+     "id": "rum-p85-l10",
+     "text": "القديمة وأوشكوا أنْ يضعوا الأساسات الجديدة حدثتْ زلزلةٌ هَدمت الأبنية",
+     "crop_file": "rum-085-l10.png",
+     "crop_sha256": "41f6b35cca02ab03c332b6349dcae83fdd55d43a9d4ea5b3b679909b96820387",
+     "crop_box": [
+      79,
+      815,
+      1207,
+      889
+     ]
+    },
+    {
+     "id": "rum-p85-l11",
+     "text": "المجاورة وقتلت بعض الفَعَلة وملأت الحفر ترابًا.",
+     "crop_file": "rum-085-l11.png",
+     "crop_sha256": "cd2180f11c7ad0e26ea820c56d41804e91e441de4a1a4dae7de485c496dacdb0",
+     "crop_box": [
+      466,
+      889,
+      1205,
+      963
+     ]
+    },
+    {
+     "id": "rum-p85-l12",
+     "text": "الحرب الفارسية: ولم يسعَ شابور ذو الأكتاف للحرب هذه المرة",
+     "crop_file": "rum-085-l12.png",
+     "crop_sha256": "51cc19c81fd9eec8bdc8b04640ff51336efd4cf198c935c570b7ce725632302b",
+     "crop_box": [
+      77,
+      963,
+      1145,
+      1041
+     ]
+    },
+    {
+     "id": "rum-p85-l13",
+     "text": "بل فاوض في سبيل السلم والوئام وبعث الرسل إلى أنطاكية. ولكن",
+     "crop_file": "rum-085-l13.png",
+     "crop_sha256": "fce3a383c37d2f8f5f20c05e01f42bafd57caf6ed3c19030281935f66cc3a54e",
+     "crop_box": [
+      77,
+      1041,
+      1205,
+      1114
+     ]
+    },
+    {
+     "id": "rum-p85-l14",
+     "text": "يوليانوس أبى أن يُصغي إليهم واكتفى بالقول: «قريبًا ترونني.» واسترضى",
+     "crop_file": "rum-085-l14.png",
+     "crop_sha256": "a6a553ae25b2494dc64a435348df494343be92a38e7f5fedbd8dc8cedd2904ed",
+     "crop_box": [
+      77,
+      1114,
+      1205,
+      1189
+     ]
+    },
+    {
+     "id": "rum-p85-l15",
+     "text": "اليهود في مملكته؛ طمعًا في أن يعاونه إخوانهم في فارس، وحالف ملك",
+     "crop_file": "rum-085-l15.png",
+     "crop_sha256": "0fb74d0049219c70f1c257e16c5b8aebb329508f2c8d0aab1d4b68cb04cee476",
+     "crop_box": [
+      77,
+      1189,
+      1205,
+      1264
+     ]
+    },
+    {
+     "id": "rum-p85-l16",
+     "text": "أرمينية على الرغم من نصرانيته. ونهض في ربيع السنة ٣٦٣ إلى الفُرات",
+     "crop_file": "rum-085-l16.png",
+     "crop_sha256": "137679e45ffbfe7d34b137a6060b82b5dfedeb449e3754db4693d5d71955062c",
+     "crop_box": [
+      79,
+      1264,
+      1205,
+      1338
+     ]
+    },
+    {
+     "id": "rum-p85-l17",
+     "text": "على رأس جيشٍ مؤلَّف من خمسة وستين ألفًا. وكان يود أن ينصب على",
+     "crop_file": "rum-085-l17.png",
+     "crop_sha256": "77cdd0158caa3d899251f2c6b23b3398ac04970b9f24d9df64f0ee8678404edc",
+     "crop_box": [
+      77,
+      1338,
+      1205,
+      1411
+     ]
+    },
+    {
+     "id": "rum-p85-l18",
+     "text": "عرش فارس هورمزد أخا شابور وكان هذا لا يزال داخل الحدود الرومانية",
+     "crop_file": "rum-085-l18.png",
+     "crop_sha256": "0e0e2bc3a38e193bd846b7508626846c099502fb11cbff263e877d648e30b4a8",
+     "crop_box": [
+      79,
+      1411,
+      1205,
+      1485
+     ]
+    },
+    {
+     "id": "rum-p85-l19",
+     "text": "منذ السنة ٣٢٤. وقطع يوليانوس الفرات على جسر من القوارب. ولدى",
+     "crop_file": "rum-085-l19.png",
+     "crop_sha256": "1eca21c8b4ea9b7ea6170323f03c195b607a44ef7652544c85e2d6bce67f436a",
+     "crop_box": [
+      79,
+      1485,
+      1205,
+      1560
+     ]
+    },
+    {
+     "id": "rum-p85-l20",
+     "text": "وصوله إلى الخابور أفرز ستة عشر ألفًا بقيادة بروكوبيوس أحد أنسبائه",
+     "crop_file": "rum-085-l20.png",
+     "crop_sha256": "31f7f480b490aa86cf9ca084baf6c09985722bf3233f92a5009220416b6e49e2",
+     "crop_box": [
+      80,
+      1560,
+      1205,
+      1633
+     ]
+    },
+    {
+     "id": "rum-p85-l21",
+     "text": "ليتجه بهم شرقًا عن طريق نصيبين ويتصل بالأرمن الزاحفين شطر الجنوب.",
+     "crop_file": "rum-085-l21.png",
+     "crop_sha256": "cee35bf7b8e61cfcb9b39ff35b2d62f1309e8b6e95243494a62d1e3113cd4a33",
+     "crop_box": [
+      85,
+      1633,
+      1205,
+      1719
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v2-mudh-p015",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v2",
+   "book": "mudh",
+   "book_group": "modern",
+   "page_title": "صفحة:مذكراتي عن الثورة العربية الكبرى.pdf/15",
+   "page_number": 15,
+   "pageid": 212926,
+   "revid": 560943,
+   "rev_timestamp": "2025-09-16T11:13:29Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA%D9%8A_%D8%B9%D9%86_%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89.pdf/page15-1280px-%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA%D9%8A_%D8%B9%D9%86_%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89.pdf.jpg",
+   "render_size": [
+    1280,
+    1871
+   ],
+   "render_sha256": "8c16976dc3615f93736bfda6252a82364f1a035a56dfba8082ff59bbaf958231",
+   "source_file_sha1": "cdbac8468801d7a099cb2995ae6b95cea34effb8",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+    "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel-v2",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "mudh-p15-l00",
+     "text": "فرد عربي، مهما تكن صفته، و مهما تكن نزعته . أما هو عربي ؟؟",
+     "crop_file": "mudh-015-l00.png",
+     "crop_sha256": "7e0c840f1749f03f52c67b7cdf41b4bbd15c21ea0d5a261996d5a2c618140214",
+     "crop_box": [
+      236,
+      199,
+      1235,
+      263
+     ]
+    },
+    {
+     "id": "mudh-p15-l01",
+     "text": "ان في ذلك لكفاية وغنى.",
+     "crop_file": "mudh-015-l01.png",
+     "crop_sha256": "13181e686f190da9b7ee3ba3f7aeaab9ecdc3b338ac62e130ce20aee43ab3bcb",
+     "crop_box": [
+      733,
+      263,
+      1080,
+      322
+     ]
+    },
+    {
+     "id": "mudh-p15-l02",
+     "text": "إلا أن جمعية الاخاء العربي ما لبثت أن انحلت بعد وقوع حادثة",
+     "crop_file": "mudh-015-l02.png",
+     "crop_sha256": "493b729c07e0d4214842c1f555475091c4f90de292076e1f5b5d49ecd70f117f",
+     "crop_box": [
+      237,
+      322,
+      1235,
+      385
+     ]
+    },
+    {
+     "id": "mudh-p15-l03",
+     "text": "٣١ آذار ١٩٠٩ الشهيرة وملخصها أن أفراد الجيش التركي المرابط في",
+     "crop_file": "mudh-015-l03.png",
+     "crop_sha256": "0a1a59da551e2537da8f3a130a548a3a251fb18233d56a4224b2102ce8c61ca6",
+     "crop_box": [
+      235,
+      385,
+      1078,
+      442
+     ]
+    },
+    {
+     "id": "mudh-p15-l04",
+     "text": "الاستانة لم يكونوا متشبعين بالافكار الحرة التقدمية كزملائهم أفراد",
+     "crop_file": "mudh-015-l04.png",
+     "crop_sha256": "6d0dd2ba3329db1f304b7791697cd647bb31fe5f0771371e7ec38a49794e34e7",
+     "crop_box": [
+      235,
+      442,
+      1079,
+      501
+     ]
+    },
+    {
+     "id": "mudh-p15-l05",
+     "text": "الجيش المرابط في , الروملي[1] الذين كانوا على اتصال دائم مع الغرب وجيوش",
+     "crop_file": "mudh-015-l05.png",
+     "crop_sha256": "c218772adbb527b538aeadce090e34c645cf2e7ca57a716f6eb28d9b03ed9f13",
+     "crop_box": [
+      236,
+      501,
+      1080,
+      562
+     ]
+    },
+    {
+     "id": "mudh-p15-l06",
+     "text": "الدول البلقانية المتشبعة بالروح القومية والافكار الحرة. لذلك فانهم",
+     "crop_file": "mudh-015-l06.png",
+     "crop_sha256": "2a7eea3c35982cc9afbfd904c0fd5614a479199cecaa75affcd02dedcb2b96d6",
+     "crop_box": [
+      236,
+      562,
+      1079,
+      619
+     ]
+    },
+    {
+     "id": "mudh-p15-l07",
+     "text": "قد قاموا بعصيان مسلح بعد أن نحوا ضباطهم وطالبوا بإعادة سلطة الخليفة",
+     "crop_file": "mudh-015-l07.png",
+     "crop_sha256": "bd46a2de81ec4a11bedd4de94cde921f48851bdd667503079e768d44b21b61c2",
+     "crop_box": [
+      237,
+      619,
+      1080,
+      679
+     ]
+    },
+    {
+     "id": "mudh-p15-l08",
+     "text": "وعدم الاعتراف بالوضع الذي تم بعد اعلان الدستور، الأمر الذي",
+     "crop_file": "mudh-015-l08.png",
+     "crop_sha256": "aca5894e4dfd692d09110697a98e18e23aa77a2980b536ed09b667ac5875ce09",
+     "crop_box": [
+      235,
+      679,
+      1081,
+      739
+     ]
+    },
+    {
+     "id": "mudh-p15-l09",
+     "text": "اضطر الجيش المرابط في « الروملي » بقيادة محمود شوکت باشا العراقي",
+     "crop_file": "mudh-015-l09.png",
+     "crop_sha256": "e905521188adf92f4440ea35702e2c1b8d078f8e7c52cb1af35a84fbdd92f2da",
+     "crop_box": [
+      236,
+      739,
+      1080,
+      798
+     ]
+    },
+    {
+     "id": "mudh-p15-l10",
+     "text": "الأصل إلى الزحف على استانبول و محاصرة العصاة والتغلب عليهم ثم خلع",
+     "crop_file": "mudh-015-l10.png",
+     "crop_sha256": "a90405f20eb65cacf38c3c8d83a45d55c343ddc049f1f1eb72481155c8ccd2f1",
+     "crop_box": [
+      235,
+      798,
+      1079,
+      856
+     ]
+    },
+    {
+     "id": "mudh-p15-l11",
+     "text": "عبد الحميد واعادة الوضع إلى ما كان عليه قبل هذا العصيان.",
+     "crop_file": "mudh-015-l11.png",
+     "crop_sha256": "b4d28492a4e1f7219ce425eb3b3513cdb5efaf6468ec015ce662242643257767",
+     "crop_box": [
+      327,
+      856,
+      1077,
+      916
+     ]
+    },
+    {
+     "id": "mudh-p15-l12",
+     "text": "واتهم عبد الحميد بالمؤامرة وتهيئة هذا العصيان لصالحه الخاص كي",
+     "crop_file": "mudh-015-l12.png",
+     "crop_sha256": "a7f42679dc1b94ff950ec4cfd04bc53afe109c6d393bb447bd67f354b533ffde",
+     "crop_box": [
+      235,
+      916,
+      1026,
+      975
+     ]
+    },
+    {
+     "id": "mudh-p15-l13",
+     "text": "يعيد سلطته الفردية التي أضاعها باعلان الدستور سنة ١٩٠٨. إلا أن",
+     "crop_file": "mudh-015-l13.png",
+     "crop_sha256": "73318fe243c7f9bf43e098195139e34295a6c2d2636e7a3b4cec42d9bffcf96d",
+     "crop_box": [
+      235,
+      975,
+      1080,
+      1032
+     ]
+    },
+    {
+     "id": "mudh-p15-l14",
+     "text": "الواقع يدل على أن عبد الحميد لم يكن يفكر بما نسب اليه، وهو الذي",
+     "crop_file": "mudh-015-l14.png",
+     "crop_sha256": "bab19c7a068555ef7c9a5ec0a1ca21851642ef950f956f674739a4367b8d5ad8",
+     "crop_box": [
+      234,
+      1032,
+      1079,
+      1093
+     ]
+    },
+    {
+     "id": "mudh-p15-l15",
+     "text": "يعرف بأن الدستور اعلن بناء على حركة قام بها الجيش المرابط في",
+     "crop_file": "mudh-015-l15.png",
+     "crop_sha256": "15396c4860d6e339f97e73e9305b76bb21ef619bfa4e2b28a1af492715f8890c",
+     "crop_box": [
+      234,
+      1093,
+      1081,
+      1150
+     ]
+    },
+    {
+     "id": "mudh-p15-l16",
+     "text": "الروملي وان هذا الجيش هو النخبة الممتازة من الجيش العثماني. فمن",
+     "crop_file": "mudh-015-l16.png",
+     "crop_sha256": "4e6bed25ac2147c2e3106bd6c91db62a9dee8bb77f5c209176bf5b500971797c",
+     "crop_box": [
+      234,
+      1150,
+      1079,
+      1208
+     ]
+    },
+    {
+     "id": "mudh-p15-l17",
+     "text": "الطبيعي أن لا يخاطر عبد الحميد ويحرك القوة العسكرية المرابطة في",
+     "crop_file": "mudh-015-l17.png",
+     "crop_sha256": "d7fbc31feb40fae7c3d3351d913f5d63d76e44ff9b65a9b9df2aa22710228f01",
+     "crop_box": [
+      234,
+      1208,
+      1079,
+      1269
+     ]
+    },
+    {
+     "id": "mudh-p15-l18",
+     "text": "استنبول لتقدم على ما أقدمت عليه مع وجود الفارق الكبير بينها وبين",
+     "crop_file": "mudh-015-l18.png",
+     "crop_sha256": "665ae0e4f642a7b7bceff6dfa0567df84766d48cb57a09c1401fa0247cb7c839",
+     "crop_box": [
+      234,
+      1269,
+      1079,
+      1331
+     ]
+    },
+    {
+     "id": "mudh-p15-l19",
+     "text": "قوى الروملي . إلا أنه قد يكون داخله الفرح لما وقع، مع الملاحظة",
+     "crop_file": "mudh-015-l19.png",
+     "crop_sha256": "6e1923d0e314d2e0d064715f6d62d5fce34a600efc211633f18d15acc6103453",
+     "crop_box": [
+      235,
+      1331,
+      1079,
+      1394
+     ]
+    },
+    {
+     "id": "mudh-p15-l20",
+     "text": "بأن ذلك ربما أودى بحياته . وقد سبب بالفعل خلعه عن العرش",
+     "crop_file": "mudh-015-l20.png",
+     "crop_sha256": "ddd66f104bb4ed3db5eea349cc6bfb5ae0795c971a21113d6843fd51c1498d33",
+     "crop_box": [
+      235,
+      1394,
+      1076,
+      1448
+     ]
+    },
+    {
+     "id": "mudh-p15-l21",
+     "text": "فالدافع الحقيقي الاحادثة اذن هو أن أفراد جيش الاستانة كانوا متشبعين",
+     "crop_file": "mudh-015-l21.png",
+     "crop_sha256": "254c025b14ec9a250ca7c9a0a8afa336e0225aa3ba0434a1d330d4cb993d6588",
+     "crop_box": [
+      233,
+      1448,
+      1080,
+      1510
+     ]
+    },
+    {
+     "id": "mudh-p15-l22",
+     "text": "↑ الروملي في الولايات العثمانية التي كانت في أوربا.",
+     "crop_file": "mudh-015-l22.png",
+     "crop_sha256": "f1d85a8eaccf319f7a4435923c97152b69688a622717cd6700fc28609df3f4e3",
+     "crop_box": [
+      532,
+      1510,
+      1097,
+      1562
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v2-mudh-p046",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v2",
+   "book": "mudh",
+   "book_group": "modern",
+   "page_title": "صفحة:مذكراتي عن الثورة العربية الكبرى.pdf/46",
+   "page_number": 46,
+   "pageid": 213577,
+   "revid": 562239,
+   "rev_timestamp": "2025-09-16T14:44:31Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA%D9%8A_%D8%B9%D9%86_%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89.pdf/page46-1280px-%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA%D9%8A_%D8%B9%D9%86_%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89.pdf.jpg",
+   "render_size": [
+    1280,
+    1833
+   ],
+   "render_sha256": "84923e9861f827b227e9e9609b957cfa11e1d46c5bfc2cccac8da07c5dfedcc6",
+   "source_file_sha1": "cdbac8468801d7a099cb2995ae6b95cea34effb8",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+    "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel-v2",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "mudh-p46-l00",
+     "text": "حربه ياسين باشا الهاشمي وهو من خيرة الضباط العرب النابهين،",
+     "crop_file": "mudh-046-l00.png",
+     "crop_sha256": "aeb46cd6c94cbc5ae45ec72fc178df5a7d24f7aaac57c191d9ae8578313cd370",
+     "crop_box": [
+      202,
+      200,
+      1234,
+      268
+     ]
+    },
+    {
+     "id": "mudh-p46-l01",
+     "text": "فقررت الجمعية الاتصال به ودرس اتجاهاته توطئة لادخاله في عداد أعضائها",
+     "crop_file": "mudh-046-l01.png",
+     "crop_sha256": "3d4fd9e843baf77f9726b2107aab0a6cf76d5b56d530ec579754a404168dfe33",
+     "crop_box": [
+      202,
+      268,
+      1234,
+      328
+     ]
+    },
+    {
+     "id": "mudh-p46-l02",
+     "text": "وكلفت بذلك السيد عبد الغني العريسي. وقد تمكن السيد العريسي من",
+     "crop_file": "mudh-046-l02.png",
+     "crop_sha256": "ba73ba73ed38a7a53d9f87ef82e8dd27ab6f6c0af8d4b8cf3eac4b3866811f6f",
+     "crop_box": [
+      197,
+      328,
+      1234,
+      390
+     ]
+    },
+    {
+     "id": "mudh-p46-l03",
+     "text": "الاتصال بضابط من ضباط أركان حربه، وهو مجيد بك وعقد معه",
+     "crop_file": "mudh-046-l03.png",
+     "crop_sha256": "eecc729854607e454f5b68c4aa99e65b0f454c6482d030ed8bddb8e1c2c8a167",
+     "crop_box": [
+      198,
+      390,
+      1234,
+      448
+     ]
+    },
+    {
+     "id": "mudh-p46-l04",
+     "text": "أواصر الصداقة فكان هذا الضابط واسطة الاتصال ياسين باشا.",
+     "crop_file": "mudh-046-l04.png",
+     "crop_sha256": "c06beed8914bf1dcaeb0ec91b607f9e4999e988c0957aa112ea4e2bfb52c0e0a",
+     "crop_box": [
+      196,
+      448,
+      1234,
+      508
+     ]
+    },
+    {
+     "id": "mudh-p46-l05",
+     "text": "وعلى الاثر قررت الجمعية قبوله عضوا فيها وقد حلفتُه اليمبن مع عبد",
+     "crop_file": "mudh-046-l05.png",
+     "crop_sha256": "ac1adc550a7568caa0f5e15944197d8564cd63306847d0f285a8ee11b119c14f",
+     "crop_box": [
+      193,
+      508,
+      1234,
+      570
+     ]
+    },
+    {
+     "id": "mudh-p46-l06",
+     "text": "الغني العريسي وجعلناه همزة الوصل بين جمعية الفتاة وجمعية العهد التي",
+     "crop_file": "mudh-046-l06.png",
+     "crop_sha256": "0d870ee3fb6e910faf2bebdbce4ac11f89fdda13f137a7cc4b3eb7b829df95b7",
+     "crop_box": [
+      57,
+      570,
+      1234,
+      630
+     ]
+    },
+    {
+     "id": "mudh-p46-l07",
+     "text": "كان ينتسب اليها معظم ضباط العرب القوميين، وعقب ذلك انضم رضا",
+     "crop_file": "mudh-046-l07.png",
+     "crop_sha256": "4c7cb37ad0e6e8702b65b33bfeba00e7361c5f5c5fd195ae495ab20afa8c19ce",
+     "crop_box": [
+      192,
+      630,
+      1234,
+      688
+     ]
+    },
+    {
+     "id": "mudh-p46-l08",
+     "text": "باشا الركابي للجمعية فتوسعت بذلك أعمالها ممتدة، حتى لقد دخل",
+     "crop_file": "mudh-046-l08.png",
+     "crop_sha256": "e3c908e57839d5847f1144c5cf08e68d41613eafeb46c65557a8631f327f930d",
+     "crop_box": [
+      188,
+      688,
+      1234,
+      747
+     ]
+    },
+    {
+     "id": "mudh-p46-l09",
+     "text": "في عداد أعضائها نسیب بك الأطرش ونواف الشعلان نظرا لسمعتهما",
+     "crop_file": "mudh-046-l09.png",
+     "crop_sha256": "eb6c9923d87028158408cbe26bdff12d2accc1138ee04b2b9d1b42fd296b23b3",
+     "crop_box": [
+      188,
+      747,
+      1234,
+      806
+     ]
+    },
+    {
+     "id": "mudh-p46-l10",
+     "text": "الوطنية الطيبة والاستعانة بقوى البر عند الاقتضاء، وقد أبلغت الجمعية",
+     "crop_file": "mudh-046-l10.png",
+     "crop_sha256": "c62e72fe5f074ef3dee3b4c95a00134b1605abd03c0494e0731159393155c1d4",
+     "crop_box": [
+      47,
+      806,
+      1234,
+      869
+     ]
+    },
+    {
+     "id": "mudh-p46-l11",
+     "text": "الركابي والأمير طاهر الجزائري أن يتقدما إلى فائز الغصين بالسفر لمضارب",
+     "crop_file": "mudh-046-l11.png",
+     "crop_sha256": "3e3446da382f85fd1a5eebf0b952ea006d8dfbfb5af7ce79c0c242836f8ebae2",
+     "crop_box": [
+      183,
+      869,
+      1234,
+      931
+     ]
+    },
+    {
+     "id": "mudh-p46-l12",
+     "text": "الشعلان والعودة بالأمير نواف لدمشق. فلي فائز الغصين الطلب وسافر",
+     "crop_file": "mudh-046-l12.png",
+     "crop_sha256": "a823a9e5bb0c303e2e004f2f0debbfb1932eb94b70c5f8de1485a6e3f04a7c11",
+     "crop_box": [
+      181,
+      931,
+      1234,
+      990
+     ]
+    },
+    {
+     "id": "mudh-p46-l13",
+     "text": "الى مارب الشعلان قرب تدمر وقوبل مقابلة حسنة، وعلى اثر دلك",
+     "crop_file": "mudh-046-l13.png",
+     "crop_sha256": "8c29cc5fa1b5595064730cf24d3fc892e3216506ec4a00b694d199a14a740a07",
+     "crop_box": [
+      180,
+      990,
+      1234,
+      1046
+     ]
+    },
+    {
+     "id": "mudh-p46-l14",
+     "text": "وشى الواشون بسفره الى تدمر، فما كان السلطات التركية إلا أن",
+     "crop_file": "mudh-046-l14.png",
+     "crop_sha256": "68798c0b40322675766d30e9c96ed8fceddadae6d6c1c56a83a90bd44b18cf7d",
+     "crop_box": [
+      178,
+      1046,
+      1234,
+      1108
+     ]
+    },
+    {
+     "id": "mudh-p46-l15",
+     "text": "أعتقلته بعد عودته في ٢٣ تموز سنة ١٩١٥ وسيق الى عاليه ومنها نفي",
+     "crop_file": "mudh-046-l15.png",
+     "crop_sha256": "caa127e38b41565419874614dcce8f29bc3b892b40917853801918f018fdd33c",
+     "crop_box": [
+      177,
+      1108,
+      1234,
+      1164
+     ]
+    },
+    {
+     "id": "mudh-p46-l16",
+     "text": "الى ديار بكر. ولقد قدمت له الجمعية مبلغا من المال ليستعين به بواسطة",
+     "crop_file": "mudh-046-l16.png",
+     "crop_sha256": "89c758f324b16f4ccd7e1896a74a61da1bcde13d315a2d13484f337dc3c3ad96",
+     "crop_box": [
+      176,
+      1164,
+      1234,
+      1227
+     ]
+    },
+    {
+     "id": "mudh-p46-l17",
+     "text": "أحد أعضائها القدامى السيد رشيد الحسامي، وذلك عند مقابلتهما في",
+     "crop_file": "mudh-046-l17.png",
+     "crop_sha256": "0c18794b99e9159695ed2ec117f537d50188dc5ecbdbd076c95b34105f3768fd",
+     "crop_box": [
+      173,
+      1227,
+      1234,
+      1284
+     ]
+    },
+    {
+     "id": "mudh-p46-l18",
+     "text": "القطار أثناء السفر من بعلبك إلى حلب. إلا انه تمكن من النجاة بنفسه",
+     "crop_file": "mudh-046-l18.png",
+     "crop_sha256": "8932438fead72f3bc297706d3a70c085072324a497f7f25e919d5170d50054bf",
+     "crop_box": [
+      174,
+      1284,
+      1234,
+      1346
+     ]
+    },
+    {
+     "id": "mudh-p46-l19",
+     "text": "من ديار بكر فقصد إلى البصرة سيرا على الاقدام و منها سافر إلى الحجاز",
+     "crop_file": "mudh-046-l19.png",
+     "crop_sha256": "a0bc3994d964df3d9c1b799cfc3340919a50019c3e9eb56a96e2af01c02e100e",
+     "crop_box": [
+      172,
+      1346,
+      1234,
+      1406
+     ]
+    },
+    {
+     "id": "mudh-p46-l20",
+     "text": "حيث عين سكرتيرًا خاصًا لسمو الأمير فيصل، وقد اجتمعت الهيئة",
+     "crop_file": "mudh-046-l20.png",
+     "crop_sha256": "3095cbd399733e5da75e2be544785d8c67ddf05cdcbcf45d5b355a52ca1c54df",
+     "crop_box": [
+      34,
+      1406,
+      1229,
+      1465
+     ]
+    },
+    {
+     "id": "mudh-p46-l21",
+     "text": "الادارية للفتاة عقب توقیف فائز الغصين ورأت أن الخطر اصبح يهدد",
+     "crop_file": "mudh-046-l21.png",
+     "crop_sha256": "cc6cefd86ae15f385d1b7ce733cb70aa906f1d6df8134241beaa6ff1963cf65f",
+     "crop_box": [
+      166,
+      1465,
+      979,
+      1536
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v2-mudh-p056",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v2",
+   "book": "mudh",
+   "book_group": "modern",
+   "page_title": "صفحة:مذكراتي عن الثورة العربية الكبرى.pdf/56",
+   "page_number": 56,
+   "pageid": 213602,
+   "revid": 561791,
+   "rev_timestamp": "2025-09-16T13:29:50Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA%D9%8A_%D8%B9%D9%86_%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89.pdf/page56-1280px-%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA%D9%8A_%D8%B9%D9%86_%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89.pdf.jpg",
+   "render_size": [
+    1280,
+    1808
+   ],
+   "render_sha256": "88f2a220344a99918b86a23eccf3695c450513e631cd391b4b2dc93aaa00aec3",
+   "source_file_sha1": "cdbac8468801d7a099cb2995ae6b95cea34effb8",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+    "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel-v2",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "mudh-p56-l00",
+     "text": "الجيش العثماني إلى جهات أخرى. فأرسل جميع ضباط الخدمة المقصورة",
+     "crop_file": "mudh-056-l00.png",
+     "crop_sha256": "50544433dff5b2e4dd67550a404c61c1b3b1fe6b6fde5438d06a4b19b37c8ece",
+     "crop_box": [
+      221,
+      248,
+      1223,
+      324
+     ]
+    },
+    {
+     "id": "mudh-p56-l01",
+     "text": "من خريجي المدارس العالية إلى جهة جناق قلعة، و فيلق الموصل الى",
+     "crop_file": "mudh-056-l01.png",
+     "crop_sha256": "f341b5fd51bcd288ced45e20ea9455bb4c7d398ee4daef8e69b4815a36cdfd9a",
+     "crop_box": [
+      46,
+      324,
+      1223,
+      387
+     ]
+    },
+    {
+     "id": "mudh-p56-l02",
+     "text": "القفقاس، وياسين باشا الهاشمي الى جهة الكاربات، فلم يعد بإمكاننا",
+     "crop_file": "mudh-056-l02.png",
+     "crop_sha256": "15d9a32614a0cc2b95987c63b931a45625f46411f39db2c815a21561f12b46a9",
+     "crop_box": [
+      219,
+      387,
+      1223,
+      445
+     ]
+    },
+    {
+     "id": "mudh-p56-l03",
+     "text": "القيام بأي عمل يذكر بعد تشتيت قوانا بسبب ما عثر عليه من المنشورات",
+     "crop_file": "mudh-056-l03.png",
+     "crop_sha256": "ec21572b7e29dac4dc60030f0e96ba17ee63be923b49e6c1623684a1884ea00e",
+     "crop_box": [
+      213,
+      445,
+      1223,
+      503
+     ]
+    },
+    {
+     "id": "mudh-p56-l04",
+     "text": "الصادرة عن حقي العظم باسم الجمعية الثورية العربية، وعدم احتیاط",
+     "crop_file": "mudh-056-l04.png",
+     "crop_sha256": "c99c017da09c2cc98db635446287c6d51b8053753cd50efaee3e9842efbc1bff",
+     "crop_box": [
+      212,
+      503,
+      1223,
+      571
+     ]
+    },
+    {
+     "id": "mudh-p56-l05",
+     "text": "عبد الكريم الخليل.",
+     "crop_file": "mudh-056-l05.png",
+     "crop_sha256": "f9f9065eb4acca8ad2969a09938111b5c4c25b3f867d16c1208a32a20dbc2deb",
+     "crop_box": [
+      752,
+      572,
+      1223,
+      628
+     ]
+    },
+    {
+     "id": "mudh-p56-l06",
+     "text": "ولما كان اسمي قد تردد كثيرا على ألسنة بعض الموقوفين في عاليه",
+     "crop_file": "mudh-056-l06.png",
+     "crop_sha256": "ad01ad4dbc10d5eee145d01af6482fd017e56a8683b12feba3a771318009da77",
+     "crop_box": [
+      208,
+      628,
+      1223,
+      694
+     ]
+    },
+    {
+     "id": "mudh-p56-l07",
+     "text": "من غير أن يذكر أحد حقيقة أعمال جمعيتنا، فقد قرر استدعاني",
+     "crop_file": "mudh-056-l07.png",
+     "crop_sha256": "730bbd62e3cda84d22896b8979c68d325de7673ee86466e0b4072b37c37ea64f",
+     "crop_box": [
+      204,
+      694,
+      1223,
+      752
+     ]
+    },
+    {
+     "id": "mudh-p56-l08",
+     "text": "رئيس الهيئة التحقيقية بديوان حرب عاليه، فاوقفت يوم الاثنين في ٣",
+     "crop_file": "mudh-056-l08.png",
+     "crop_sha256": "d82b547782a55d3eb34a71eebe3a0d434334c10341f6f151bd3243b20e24056d",
+     "crop_box": [
+      201,
+      752,
+      1223,
+      812
+     ]
+    },
+    {
+     "id": "mudh-p56-l09",
+     "text": "كانون الثاني ١٩١٦ وكان ذلك من قبل قائد درك المرکز طاهر افندي",
+     "crop_file": "mudh-056-l09.png",
+     "crop_sha256": "2aa6cd2d25e2b7577b48501a20ebb93086e0148d04dddb1a55dde240d9c35b0f",
+     "crop_box": [
+      41,
+      812,
+      1223,
+      870
+     ]
+    },
+    {
+     "id": "mudh-p56-l10",
+     "text": "واودعت غرفة ضابط الدرك في سراي دمشق يومين كاملين. ولما جاء",
+     "crop_file": "mudh-056-l10.png",
+     "crop_sha256": "6a2d7ada48f7846d0146e5458b1cac6598cc79ae73071049ca4133886b260bb7",
+     "crop_box": [
+      198,
+      870,
+      1223,
+      928
+     ]
+    },
+    {
+     "id": "mudh-p56-l11",
+     "text": "والدي يزورني عامله القائد المذكور معاملة فظة، قاسية. فأثر ذلك",
+     "crop_file": "mudh-056-l11.png",
+     "crop_sha256": "c882456eddce53a045aa837659110b854f5e68f95498cce526be9237a4badd4c",
+     "crop_box": [
+      194,
+      928,
+      1223,
+      991
+     ]
+    },
+    {
+     "id": "mudh-p56-l12",
+     "text": "فيه كثير، وكان من أمراء الجيش القدماء، فوقع عن سلم السراي،",
+     "crop_file": "mudh-056-l12.png",
+     "crop_sha256": "b92c131005dd07396812f0822f83855dc0d448644749f25654a644efa650ea89",
+     "crop_box": [
+      193,
+      991,
+      1223,
+      1049
+     ]
+    },
+    {
+     "id": "mudh-p56-l13",
+     "text": "وكان هذا الحادث سببا في مرضه ثم انتقاله لدار البقاء بتاريخ ١٥شباط",
+     "crop_file": "mudh-056-l13.png",
+     "crop_sha256": "a783677b1f49c7e55ea098121258ffdfe68163c9d5f24113535cafb38490fc5e",
+     "crop_box": [
+      190,
+      1049,
+      1223,
+      1107
+     ]
+    },
+    {
+     "id": "mudh-p56-l14",
+     "text": "سنة ١٩١٦ وانا في سجن عاليه. وقد أبلغت وفاته بعد حين بواسطة",
+     "crop_file": "mudh-056-l14.png",
+     "crop_sha256": "c5fa6fde676768c83ea4791aae410aada88c2e0991b19026365e9c690070eebd",
+     "crop_box": [
+      189,
+      1107,
+      1223,
+      1171
+     ]
+    },
+    {
+     "id": "mudh-p56-l15",
+     "text": "جميل الألثي رفيقي في السجن.",
+     "crop_file": "mudh-056-l15.png",
+     "crop_sha256": "42b83df94be2e079342828f4dd6c5614b6a592dcf3f1c155884a58d99e026f41",
+     "crop_box": [
+      607,
+      1171,
+      1223,
+      1239
+     ]
+    },
+    {
+     "id": "mudh-p56-l16",
+     "text": "ولما كنت رتبة يوزباشي في الجيش فقد نقلت الى عاليه بعد يومين",
+     "crop_file": "mudh-056-l16.png",
+     "crop_sha256": "d31d76e659b5b32aa225bb66688e029ea0d5579355d6472aa648ced62b1a26d8",
+     "crop_box": [
+      182,
+      1239,
+      1223,
+      1302
+     ]
+    },
+    {
+     "id": "mudh-p56-l17",
+     "text": "مصون الكرامة. وأودعت الغرفة المجاورة لغرفتي شفيق باك المؤيد",
+     "crop_file": "mudh-056-l17.png",
+     "crop_sha256": "24c7d556c3238ded4cd0e0b752bdd9debbaa34e4baf3fd65f577ad4c57089592",
+     "crop_box": [
+      179,
+      1302,
+      1221,
+      1360
+     ]
+    },
+    {
+     "id": "mudh-p56-l18",
+     "text": "وسليم بك الجزائري، و كان الأول قد أرسل لحيته ووقف أوقاته على",
+     "crop_file": "mudh-056-l18.png",
+     "crop_sha256": "a463152427607e5594029a6272e02f072684813cda0173716882ddc066f0f67a",
+     "crop_box": [
+      177,
+      1360,
+      1223,
+      1426
+     ]
+    },
+    {
+     "id": "mudh-p56-l19",
+     "text": "تلاوة القرآن وحفظه، والثاني وهو النحيف جسما لا يفتأ يوقد الفحم",
+     "crop_file": "mudh-056-l19.png",
+     "crop_sha256": "52cdf836a66e3e4a9b09e40228d6321d816f127db8875eb7615d4f18325b68a1",
+     "crop_box": [
+      174,
+      1426,
+      1222,
+      1490
+     ]
+    },
+    {
+     "id": "mudh-p56-l20",
+     "text": "في مدفأة من طين اتقاء للبرد القارس. وقد أبلغت لدن وصولي إلى",
+     "crop_file": "mudh-056-l20.png",
+     "crop_sha256": "a5d0366d2b4a4ea5b9aad6717abf0daba2408081e811e137e70592ef6c96f0e7",
+     "crop_box": [
+      36,
+      1490,
+      1209,
+      1561
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v2-damaa-p021",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v2",
+   "book": "damaa",
+   "book_group": "modern",
+   "page_title": "صفحة:دمعة وابتسامة (1914) - جبران خليل جبران.pdf/21",
+   "page_number": 21,
+   "pageid": 229009,
+   "revid": 607073,
+   "rev_timestamp": "2026-03-30T12:11:02Z",
+   "quality": 4,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%D8%AF%D9%85%D8%B9%D8%A9_%D9%88%D8%A7%D8%A8%D8%AA%D8%B3%D8%A7%D9%85%D8%A9_%281914%29_-_%D8%AC%D8%A8%D8%B1%D8%A7%D9%86_%D8%AE%D9%84%D9%8A%D9%84_%D8%AC%D8%A8%D8%B1%D8%A7%D9%86.pdf/page21-1280px-%D8%AF%D9%85%D8%B9%D8%A9_%D9%88%D8%A7%D8%A8%D8%AA%D8%B3%D8%A7%D9%85%D8%A9_%281914%29_-_%D8%AC%D8%A8%D8%B1%D8%A7%D9%86_%D8%AE%D9%84%D9%8A%D9%84_%D8%AC%D8%A8%D8%B1%D8%A7%D9%86.pdf.jpg",
+   "render_size": [
+    1280,
+    2153
+   ],
+   "render_sha256": "de9f35a33475de8ce800b445442d72f4711e7b19815c8adbfadd84c89e1845b1",
+   "source_file_sha1": "04731b7471d50c3b9e89222cbe824fbdca18c8b3",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+    "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel-v2",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "damaa-p21-l00",
+     "text": "حياة الحب",
+     "crop_file": "damaa-021-l00.png",
+     "crop_sha256": "09d3cd105ceef199238f34aebaa9f0d6bc66a4791b7a1a72b5ed1d50ad3b7d08",
+     "crop_box": [
+      423,
+      600,
+      810,
+      695
+     ]
+    },
+    {
+     "id": "damaa-p21-l01",
+     "text": "– الربيع –",
+     "crop_file": "damaa-021-l01.png",
+     "crop_sha256": "424935ef9984255d520ee229da70e2f01e6df91ac1721e9380f59a98684d85c3",
+     "crop_box": [
+      942,
+      767,
+      1119,
+      864
+     ]
+    },
+    {
+     "id": "damaa-p21-l02",
+     "text": "هلمي يا محبوبتي نمشِ بين الطلول، فقد ذابت الثلوج،",
+     "crop_file": "damaa-021-l02.png",
+     "crop_sha256": "7bac81c81d79b4b465a64ed0899599d84a88307d2fd11fab59c5ac7b9df0f93d",
+     "crop_box": [
+      263,
+      864,
+      1031,
+      955
+     ]
+    },
+    {
+     "id": "damaa-p21-l03",
+     "text": "وهبت الحياة من مراقدها وتمايلت في الاودية والمنحدرات.",
+     "crop_file": "damaa-021-l03.png",
+     "crop_sha256": "520096446cfafdd1afae3588041461351605e85d22ae6de4da7a5a3a58d96124",
+     "crop_box": [
+      273,
+      955,
+      1119,
+      1038
+     ]
+    },
+    {
+     "id": "damaa-p21-l04",
+     "text": "سيري معي لنتتبع اثار اقدام الربيع في الحقل البعيد. تعالي",
+     "crop_file": "damaa-021-l04.png",
+     "crop_sha256": "7d0442565f1a67d76edfe9d0656337c4ef4036081808a3da23a7bb56d69c1238",
+     "crop_box": [
+      261,
+      1038,
+      1119,
+      1134
+     ]
+    },
+    {
+     "id": "damaa-p21-l05",
+     "text": "لنصعد الى أعالي الربى ونتأَمل في تموجات اخضرار السهول",
+     "crop_file": "damaa-021-l05.png",
+     "crop_sha256": "aa531b59901dd26d1c8c7166038d4effaf16e5e66149e5ca0ea0795e94c1ac5b",
+     "crop_box": [
+      261,
+      1134,
+      1117,
+      1217
+     ]
+    },
+    {
+     "id": "damaa-p21-l06",
+     "text": "حولها.",
+     "crop_file": "damaa-021-l06.png",
+     "crop_sha256": "5aa2aa7715ed8a0878ea55008109b5880a8d737fbf266845f8a09f19979558b4",
+     "crop_box": [
+      1002,
+      1217,
+      1118,
+      1296
+     ]
+    },
+    {
+     "id": "damaa-p21-l07",
+     "text": "ها قد نشر فجر الربيع ثوباً طواه ليل الشتاء فاكتست",
+     "crop_file": "damaa-021-l07.png",
+     "crop_sha256": "73586409fc87a2d111545cf8b66a6a1ddfe3367eb8fdfb0efe68900b3ecf1660",
+     "crop_box": [
+      267,
+      1296,
+      1033,
+      1393
+     ]
+    },
+    {
+     "id": "damaa-p21-l08",
+     "text": "بهِ أشجار الخوخ والتفاح فظهرت كالعرائس في ليلة القدر،",
+     "crop_file": "damaa-021-l08.png",
+     "crop_sha256": "4ef28c09787e165fc4c7ec8f3189b249570ae40b2ba45f115499afa85305412b",
+     "crop_box": [
+      266,
+      1393,
+      1119,
+      1479
+     ]
+    },
+    {
+     "id": "damaa-p21-l09",
+     "text": "واستيقظت الكروم وتعانقت قضبانها كمعاشر العشاق،",
+     "crop_file": "damaa-021-l09.png",
+     "crop_sha256": "9292644891fab48bd81e78f4534ca508deafc2ff8a50444cd22b0550e963d11a",
+     "crop_box": [
+      263,
+      1479,
+      1123,
+      1566
+     ]
+    },
+    {
+     "id": "damaa-p21-l10",
+     "text": "وجرت الجداول راقصة بين الصخور مرددة اغنية الفرح،",
+     "crop_file": "damaa-021-l10.png",
+     "crop_sha256": "8c9481fba7dfbd25b090b91782827f7c03c8decaa82d8cbdf7242810bc324430",
+     "crop_box": [
+      263,
+      1566,
+      1166,
+      1669
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v2-damaa-p047",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v2",
+   "book": "damaa",
+   "book_group": "modern",
+   "page_title": "صفحة:دمعة وابتسامة (1914) - جبران خليل جبران.pdf/47",
+   "page_number": 47,
+   "pageid": 236283,
+   "revid": 586275,
+   "rev_timestamp": "2025-09-28T19:49:30Z",
+   "quality": 4,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%D8%AF%D9%85%D8%B9%D8%A9_%D9%88%D8%A7%D8%A8%D8%AA%D8%B3%D8%A7%D9%85%D8%A9_%281914%29_-_%D8%AC%D8%A8%D8%B1%D8%A7%D9%86_%D8%AE%D9%84%D9%8A%D9%84_%D8%AC%D8%A8%D8%B1%D8%A7%D9%86.pdf/page47-1280px-%D8%AF%D9%85%D8%B9%D8%A9_%D9%88%D8%A7%D8%A8%D8%AA%D8%B3%D8%A7%D9%85%D8%A9_%281914%29_-_%D8%AC%D8%A8%D8%B1%D8%A7%D9%86_%D8%AE%D9%84%D9%8A%D9%84_%D8%AC%D8%A8%D8%B1%D8%A7%D9%86.pdf.jpg",
+   "render_size": [
+    1280,
+    2153
+   ],
+   "render_sha256": "16eeebf64b23c05cec9cfb5427e7c4652ee8dcac6870125d7529142e62b843f9",
+   "source_file_sha1": "04731b7471d50c3b9e89222cbe824fbdca18c8b3",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+    "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel-v2",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "damaa-p47-l00",
+     "text": "ابتسامة ودمعة",
+     "crop_file": "damaa-047-l00.png",
+     "crop_sha256": "93a65fcee5cbdf5d2c544f51e8632715f761f0e6e6f1a7eccf4522d32d9a14af",
+     "crop_box": [
+      602,
+      483,
+      896,
+      581
+     ]
+    },
+    {
+     "id": "damaa-p47-l01",
+     "text": "لمت الشمس اذيالها عن تلك الحدائق الناضرة وطلع",
+     "crop_file": "damaa-047-l01.png",
+     "crop_sha256": "030415091bb07dab3dac620e14cc992939cfabb47f46ad409a18f770cf4fe095",
+     "crop_box": [
+      316,
+      655,
+      1088,
+      744
+     ]
+    },
+    {
+     "id": "damaa-p47-l02",
+     "text": "القمر من وراء الافق وسكب عليها نوراً لطيفاً وانا جالس",
+     "crop_file": "damaa-047-l02.png",
+     "crop_sha256": "0ae38db245d9acf0434645e080cc833467127d6e7582d2b73824fb5c71506dd1",
+     "crop_box": [
+      318,
+      744,
+      1171,
+      834
+     ]
+    },
+    {
+     "id": "damaa-p47-l03",
+     "text": "هنالك تحت الاشجار اتأمل في انقلاب الجو ّ من حالة الى حالة",
+     "crop_file": "damaa-047-l03.png",
+     "crop_sha256": "01355e50f12369caa7ff3d74164ec6e4c3a3ac82a4338470b46eb502e4ea3e8a",
+     "crop_box": [
+      318,
+      834,
+      1172,
+      920
+     ]
+    },
+    {
+     "id": "damaa-p47-l04",
+     "text": "وانظر من خلال الاغصان الى النجوم المنثورة كالدراهم عَلًى",
+     "crop_file": "damaa-047-l04.png",
+     "crop_sha256": "7d7379fd8c471dba2d74910bc93013dec76034af3569b17748ccce2a6fca371d",
+     "crop_box": [
+      316,
+      920,
+      1173,
+      1016
+     ]
+    },
+    {
+     "id": "damaa-p47-l05",
+     "text": "بساط ازرق واسمع من بعيد خرير جداول الوادي",
+     "crop_file": "damaa-047-l05.png",
+     "crop_sha256": "7c5dcfc0db9f2e224e0b9bd8d6054b03898f775d8413f2d83030c834012e62a4",
+     "crop_box": [
+      436,
+      1016,
+      1169,
+      1103
+     ]
+    },
+    {
+     "id": "damaa-p47-l06",
+     "text": "ولما استأمنت الطيور بين القضبان المورقة واغمضت",
+     "crop_file": "damaa-047-l06.png",
+     "crop_sha256": "c4ec1cd0bd8f0e297ecf4b2bb38504eb0b02b8152a5dc5bda19897448b5bab79",
+     "crop_box": [
+      318,
+      1103,
+      1089,
+      1183
+     ]
+    },
+    {
+     "id": "damaa-p47-l07",
+     "text": "الازهار عيونها وسادت السكينة سمعت وقع اقدام خفيفة",
+     "crop_file": "damaa-047-l07.png",
+     "crop_sha256": "ae5f66fcd97e65c351f40a58c6a0e7d7f3854365fd7c0fa97acce78dfbd887fc",
+     "crop_box": [
+      316,
+      1183,
+      1169,
+      1279
+     ]
+    },
+    {
+     "id": "damaa-p47-l08",
+     "text": "عَلًى الاعشاب فحولت نظري واذا بفتى وفتاة يقتربان مني.",
+     "crop_file": "damaa-047-l08.png",
+     "crop_sha256": "6c1359f1e148625928c82db84491e895278d197e13132de4560b5ce7e07a1b9d",
+     "crop_box": [
+      317,
+      1279,
+      1169,
+      1365
+     ]
+    },
+    {
+     "id": "damaa-p47-l09",
+     "text": "ثم جلسا تحت شجرة غضة وانا اراهما ولا ارى .",
+     "crop_file": "damaa-047-l09.png",
+     "crop_sha256": "9e7e7dda7648b1d173ce84f4c4205cb601d00d1c6e8ba3adca6b8cfc4c23de12",
+     "crop_box": [
+      492,
+      1365,
+      1170,
+      1446
+     ]
+    },
+    {
+     "id": "damaa-p47-l10",
+     "text": "وبعيد ان تلفت الفتى الى كل ناحية سمعتهُ يقول – :",
+     "crop_file": "damaa-047-l10.png",
+     "crop_sha256": "811d258be5af19ce9d068a811fcc4f841cee30f89743e2c701230892928d2438",
+     "crop_box": [
+      318,
+      1446,
+      1280,
+      1536
+     ]
+    },
+    {
+     "id": "damaa-p47-l11",
+     "text": "« اجلسي بجانبي ياحبيبتي واسمعيني ، ابتسمي لان ابتسامتك",
+     "crop_file": "damaa-047-l11.png",
+     "crop_sha256": "6ae5aad27a137c97defd10b19380c426530e63444746f04e6844da6fb3f1f563",
+     "crop_box": [
+      318,
+      1536,
+      1280,
+      1641
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v2-tijan-p060",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v2",
+   "book": "tijan",
+   "book_group": "classical",
+   "page_title": "صفحة:التيجان في ملوك حمير.pdf/60",
+   "page_number": 60,
+   "pageid": 227336,
+   "revid": 517852,
+   "rev_timestamp": "2025-01-20T06:48:18Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/%D8%A7%D9%84%D8%AA%D9%8A%D8%AC%D8%A7%D9%86_%D9%81%D9%8A_%D9%85%D9%84%D9%88%D9%83_%D8%AD%D9%85%D9%8A%D8%B1.pdf/page60-1280px-%D8%A7%D9%84%D8%AA%D9%8A%D8%AC%D8%A7%D9%86_%D9%81%D9%8A_%D9%85%D9%84%D9%88%D9%83_%D8%AD%D9%85%D9%8A%D8%B1.pdf.jpg",
+   "render_size": [
+    1280,
+    1811
+   ],
+   "render_sha256": "2434f5a89f7ac9206c0331eee1480e126497abaa4eaf94d62ab2a3d782fa1fba",
+   "source_file_sha1": "0c7f20a852eb2db48ffba69fc558eed3c95f4132",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+    "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel-v2",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "tijan-p60-l00",
+     "text": "كتاب التيجان",
+     "crop_file": "tijan-060-l00.png",
+     "crop_sha256": "a3c7a82a9eee5f1e9d489883ef94c602e950a3be889e47b811f41fc4aed1a9c5",
+     "crop_box": [
+      269,
+      147,
+      986,
+      217
+     ]
+    },
+    {
+     "id": "tijan-p60-l01",
+     "text": "ابن حمير وولی بعده ابنه يعفر بن سكسك نابذه باران العداوة وراجعه",
+     "crop_file": "tijan-060-l01.png",
+     "crop_sha256": "81d0657f4cb398988b93a605302a6664c8ed813e85fc1cfd35aaee953c9b00b4",
+     "crop_box": [
+      221,
+      217,
+      1026,
+      283
+     ]
+    },
+    {
+     "id": "tijan-p60-l02",
+     "text": "واخذ الهنيبق والاحقاف وكان يعفر رجلا سقيما ولم يكن يغزو فانتقص",
+     "crop_file": "tijan-060-l02.png",
+     "crop_sha256": "2bb1887aad5e3aa54e47cf4e24b3787557ae2d287d7012fad5bc230221e95486",
+     "crop_box": [
+      221,
+      283,
+      1027,
+      351
+     ]
+    },
+    {
+     "id": "tijan-p60-l03",
+     "text": "ملكه وعظم ملك باران بن عوف بن حمير ثم مات فولى الأمر بعده ابنه",
+     "crop_file": "tijan-060-l03.png",
+     "crop_sha256": "440ff344195d10837b70d9bcfa00ced4c92d8cf85422d71f72dbaea4e2645681",
+     "crop_box": [
+      222,
+      351,
+      1028,
+      417
+     ]
+    },
+    {
+     "id": "tijan-p60-l04",
+     "text": "عامر ذورياش فزحف إلى غمدان واخذه واخذ صنعاء وما والاها فغيب",
+     "crop_file": "tijan-060-l04.png",
+     "crop_sha256": "e3c8fc1e1f6a5dc399a40236b84df42ff9b72c49e1cf9227a07687ed864cb29d",
+     "crop_box": [
+      222,
+      417,
+      1030,
+      480
+     ]
+    },
+    {
+     "id": "tijan-p60-l05",
+     "text": "نفسه النعمان بن يعفر بن سكسك في مغارة في جبل عنفر ومعه امه نائلة",
+     "crop_file": "tijan-060-l05.png",
+     "crop_sha256": "ac862ba832639a0fc7173a91db37aa2e195339c56dbf9a896ec152767e223751",
+     "crop_box": [
+      223,
+      480,
+      1028,
+      547
+     ]
+    },
+    {
+     "id": "tijan-p60-l06",
+     "text": "بنة مالك بن الحاف بن قضاعة بن مالك بن حمير *",
+     "crop_file": "tijan-060-l06.png",
+     "crop_sha256": "3da66f0d98a296301c565bab061ff47c84f1fab9a817702a94ce2908ea6db2e6",
+     "crop_box": [
+      475,
+      547,
+      1029,
+      615
+     ]
+    },
+    {
+     "id": "tijan-p60-l07",
+     "text": "عامر ذو ریاش",
+     "crop_file": "tijan-060-l07.png",
+     "crop_sha256": "5b330d4607ae9b441ab1abe7cb63c62479852c67589825313425cb7e73078e7d",
+     "crop_box": [
+      479,
+      615,
+      764,
+      675
+     ]
+    },
+    {
+     "id": "tijan-p60-l08",
+     "text": "اول الأذواء ولم يكن تبعا",
+     "crop_file": "tijan-060-l08.png",
+     "crop_sha256": "dc791857ef0ae3c7315119623c949d81616b317ce18edb4c58b174a0a0dc649e",
+     "crop_box": [
+      467,
+      675,
+      780,
+      744
+     ]
+    },
+    {
+     "id": "tijan-p60-l09",
+     "text": "وهب فطلب عامر ذو رياش النعمان بن يعفر فلم يقدر عليه ولم يجد له",
+     "crop_file": "tijan-060-l09.png",
+     "crop_sha256": "6cd9fb56fc31829a4df865a7c0a09e98ab460c9cedbb0ee0c9486f1a7a2efd3d",
+     "crop_box": [
+      222,
+      744,
+      1033,
+      812
+     ]
+    },
+    {
+     "id": "tijan-p60-l10",
+     "text": "فجمع كل منجم كان بارض اليمن وكل عائف وزاجر فقال لهم ما الذي",
+     "crop_file": "tijan-060-l10.png",
+     "crop_sha256": "8ab692f3d2df6abe108ef568dca36b6cc075993c6bdf5106e541174fb2304d21",
+     "crop_box": [
+      222,
+      812,
+      1033,
+      880
+     ]
+    },
+    {
+     "id": "tijan-p60-l11",
+     "text": "طلبت وقد فرقهم فجعل اهل النجم ناحية واهل العيافة ناحية واهل",
+     "crop_file": "tijan-060-l11.png",
+     "crop_sha256": "6bf75dbf07c404bb9fbd8dc769fa9dbf83836f374519ba5cf7506be129ebfe5e",
+     "crop_box": [
+      222,
+      880,
+      1034,
+      944
+     ]
+    },
+    {
+     "id": "tijan-p60-l12",
+     "text": "الزجر ناحية فنظروا فلم يجدوا شيئا غاب عنهم أمره الى ان قام اليه عائف",
+     "crop_file": "tijan-060-l12.png",
+     "crop_sha256": "14da0dad6b8d5884c17576f8ca1fddbd8e201311952bb861a7ff403587a6836b",
+     "crop_box": [
+      223,
+      944,
+      1033,
+      1005
+     ]
+    },
+    {
+     "id": "tijan-p60-l13",
+     "text": "فقال له ايها الملك ان الذي تسأل عنه امرأة وصبي قال له الملك لله درك",
+     "crop_file": "tijan-060-l13.png",
+     "crop_sha256": "d7dfa8a41f4e16f5f379f441f7822c370d7cf5c0413f4c34679a8bdfb5ab7484",
+     "crop_box": [
+      223,
+      1005,
+      1039,
+      1068
+     ]
+    },
+    {
+     "id": "tijan-p60-l14",
+     "text": "من اين قلت ذلك قال له العائف أما ترى الجنازة التي مروا علي بها سألتهم",
+     "crop_file": "tijan-060-l14.png",
+     "crop_sha256": "a6292552c873ed4f5985d7a3bf24321bd1baa448fec6f3d1e5974272f2f7c384",
+     "crop_box": [
+      223,
+      1068,
+      1038,
+      1139
+     ]
+    },
+    {
+     "id": "tijan-p60-l15",
+     "text": "عنها فقيل انها رجل فنظرت فاذا يده على صدره كأنه يقول انا رجل",
+     "crop_file": "tijan-060-l15.png",
+     "crop_sha256": "bc14efea497cb3632cbcc7a31c0d4c969e96fb6d1196819e2d5939f391c831ff",
+     "crop_box": [
+      224,
+      1139,
+      1037,
+      1202
+     ]
+    },
+    {
+     "id": "tijan-p60-l16",
+     "text": "والذي تسأل عنه صبي وامرأة ثم رجع الى مكانه فنظر الى صبي[١]",
+     "crop_file": "tijan-060-l16.png",
+     "crop_sha256": "6cb6f3ac9a94ec1ee74abb9bbaa114cf8887aefe43392e07aadec0f77c55821a",
+     "crop_box": [
+      224,
+      1202,
+      1037,
+      1269
+     ]
+    },
+    {
+     "id": "tijan-p60-l17",
+     "text": "يقفو اثر الميت والجنازة باكيا فرجع الى الملك فقال انه صبي باك حقق ذلك",
+     "crop_file": "tijan-060-l17.png",
+     "crop_sha256": "684f6a7869aa3c1f53f9c01f284b41dad5fba84796708b22a529b3ec4c6ed308",
+     "crop_box": [
+      226,
+      1269,
+      1039,
+      1336
+     ]
+    },
+    {
+     "id": "tijan-p60-l18",
+     "text": "العلم ثم رجع فنظر إلى الصبي يتبع الجنازة حتى ادخلت مغارة ودخل الصبي",
+     "crop_file": "tijan-060-l18.png",
+     "crop_sha256": "ea903f1364cd3e24cd33c09323a88cf4fef57a602e0abe7cd32d2dafd54b13ca",
+     "crop_box": [
+      227,
+      1336,
+      1042,
+      1402
+     ]
+    },
+    {
+     "id": "tijan-p60-l19",
+     "text": "في اثرها فرجع إلى الملك فقال له ان الذي تسأل عنه صبي حي غيب في مغارة",
+     "crop_file": "tijan-060-l19.png",
+     "crop_sha256": "84e5cc402e409879bb3a81fe57d633fcef63a5f321aee5dbf9a306634d32847c",
+     "crop_box": [
+      225,
+      1402,
+      1040,
+      1466
+     ]
+    },
+    {
+     "id": "tijan-p60-l20",
+     "text": "في هذا الجبل فامر العساكر فطافت بالجبل يتجسسون المغارات في الجبل",
+     "crop_file": "tijan-060-l20.png",
+     "crop_sha256": "f0ae6119216280c904cf3008afa8035cf6f1051fa9511731d40165047bb1a8a9",
+     "crop_box": [
+      225,
+      1466,
+      1041,
+      1529
+     ]
+    },
+    {
+     "id": "tijan-p60-l21",
+     "text": "ويقفون الآثار حتى دخلوا المغارة التي فيها النعمان وامه فاخذوهما واتوا بهما",
+     "crop_file": "tijan-060-l21.png",
+     "crop_sha256": "a368b5bd1261edf4c0641116b0a5a2d56bfe5a066cffafaa1a7ee5fd4de5b74d",
+     "crop_box": [
+      213,
+      1529,
+      1063,
+      1605
+     ]
+    },
+    {
+     "id": "tijan-p60-l22",
+     "text": "↑ في الاصل الى اثر الميت*",
+     "crop_file": "tijan-060-l22.png",
+     "crop_sha256": "402a78e73d81b0e5e227d4a4b62bc7352a2f31f159be644af6fe48eadc590a03",
+     "crop_box": [
+      741,
+      1615,
+      1062,
+      1681
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v2-tijan-p069",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v2",
+   "book": "tijan",
+   "book_group": "classical",
+   "page_title": "صفحة:التيجان في ملوك حمير.pdf/69",
+   "page_number": 69,
+   "pageid": 227397,
+   "revid": 518146,
+   "rev_timestamp": "2025-01-22T21:11:01Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/%D8%A7%D9%84%D8%AA%D9%8A%D8%AC%D8%A7%D9%86_%D9%81%D9%8A_%D9%85%D9%84%D9%88%D9%83_%D8%AD%D9%85%D9%8A%D8%B1.pdf/page69-1280px-%D8%A7%D9%84%D8%AA%D9%8A%D8%AC%D8%A7%D9%86_%D9%81%D9%8A_%D9%85%D9%84%D9%88%D9%83_%D8%AD%D9%85%D9%8A%D8%B1.pdf.jpg",
+   "render_size": [
+    1280,
+    1811
+   ],
+   "render_sha256": "e7f0388a0bdc811b0eab097e78f8d066f4971b6a0fc35e22db912fb0d0519334",
+   "source_file_sha1": "0c7f20a852eb2db48ffba69fc558eed3c95f4132",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101-v2/manifest.json",
+    "receipt": "tests/results/waraqa/20270101-v2/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel-v2",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "tijan-p69-l00",
+     "text": "كتاب التيجان",
+     "crop_file": "tijan-069-l00.png",
+     "crop_sha256": "403c9202a52d8c64cdfd6a054577d58bcb10b6216be9c6409f0fdeae20cb3941",
+     "crop_box": [
+      289,
+      148,
+      1007,
+      215
+     ]
+    },
+    {
+     "id": "tijan-p69-l01",
+     "text": "اذ برز إليه تنين أحمر العينين فاتح فاه فلما رآه الهمسيع رجع هارباً",
+     "crop_file": "tijan-069-l01.png",
+     "crop_sha256": "40da315c2084f1b390845d76a51c1796785d589b557d309914d5457268e9362a",
+     "crop_box": [
+      239,
+      217,
+      1053,
+      295
+     ]
+    },
+    {
+     "id": "tijan-p69-l02",
+     "text": "إلى خلفه فسكن حس التيني فوقف العادي وقال في نفسه قدر رآني",
+     "crop_file": "tijan-069-l02.png",
+     "crop_sha256": "680f28a0695253d9c6000b044a8b208dad1d7e1ecf19a53af6ffb0b4e4be2774",
+     "crop_box": [
+      238,
+      295,
+      1050,
+      356
+     ]
+    },
+    {
+     "id": "tijan-p69-l03",
+     "text": "ولو كان حيواناً لم يدعني وما هو إلا طلسم فرجع له ثانية حتى ظهر له فسار",
+     "crop_file": "tijan-069-l03.png",
+     "crop_sha256": "856e6ce7e69e7bed6dbfbceb94c37b520bbd53585a74547f6e43b9355c572b70",
+     "crop_box": [
+      239,
+      356,
+      1053,
+      425
+     ]
+    },
+    {
+     "id": "tijan-p69-l04",
+     "text": "نحوه فسمع له دوياً عظيماً فهرب فأقبل يسمع الدوى فإذا هو في رجوع",
+     "crop_file": "tijan-069-l04.png",
+     "crop_sha256": "00be9a5607bb4a30ac244d56cb386038fd0e37b9cbc659371fc3f48a92b228f8",
+     "crop_box": [
+      238,
+      425,
+      1050,
+      494
+     ]
+    },
+    {
+     "id": "tijan-p69-l05",
+     "text": "التنين كما قاله في إدباره فعلم إنه طلسم فأخذ حذره من صدمته وأقبل يمشي",
+     "crop_file": "tijan-069-l05.png",
+     "crop_sha256": "2d250f20d6524f947445e335e472682ab481ead4425e5b262e96c1f243f5b432",
+     "crop_box": [
+      239,
+      494,
+      1049,
+      554
+     ]
+    },
+    {
+     "id": "tijan-p69-l06",
+     "text": "قليلاً قليلا ويخفف وطأ قدميه حتى وضع قدمه في موضع فتحرك التنين",
+     "crop_file": "tijan-069-l06.png",
+     "crop_sha256": "42778d4a8e046d6a56c2cfacf33f54d11cee273feba7ef28b2af32c41d16684c",
+     "crop_box": [
+      238,
+      554,
+      1047,
+      623
+     ]
+    },
+    {
+     "id": "tijan-p69-l07",
+     "text": "ودوى فأخذ قدوماً كان معه فحفر على الموضع حتى ظهرت له سلاسل على",
+     "crop_file": "tijan-069-l07.png",
+     "crop_sha256": "f081689eec732dc5f3a36f6841f7e9dbd6020bf370b9aadc4d91d8e7ef7fac6d",
+     "crop_box": [
+      236,
+      623,
+      1043,
+      687
+     ]
+    },
+    {
+     "id": "tijan-p69-l08",
+     "text": "بكرات فأجنه الليل فأسرع الخروج من الكهف وجمع حطباً من الغيضة",
+     "crop_file": "tijan-069-l08.png",
+     "crop_sha256": "a63ba522088afcd4ece9e1ff39163ba644c55829241898c24139e07e3c2ca065",
+     "crop_box": [
+      237,
+      687,
+      1042,
+      756
+     ]
+    },
+    {
+     "id": "tijan-p69-l09",
+     "text": "وأضرمها ناراً وبات عند بابا الكهف فلما غشيه ظلام الليل سمع بكاء",
+     "crop_file": "tijan-069-l09.png",
+     "crop_sha256": "f74fdf67a04bc062eae7ae50e05f26e047edff5063dbaf50186c06e19b77ee04",
+     "crop_box": [
+      235,
+      756,
+      1043,
+      817
+     ]
+    },
+    {
+     "id": "tijan-p69-l10",
+     "text": "وحنيناً داخل الكهف فلم يزل ينظر ويرتقب وينظر حتى نظر إلى نار عظيمة",
+     "crop_file": "tijan-069-l10.png",
+     "crop_sha256": "3ac0e824a5b421be25d9e03ff9028f480f3ceea5c591f3936bc2d88946d76512",
+     "crop_box": [
+      235,
+      817,
+      1042,
+      884
+     ]
+    },
+    {
+     "id": "tijan-p69-l11",
+     "text": "خارجة إليه من داخل الكهف فلما رآها لم يبرح من موضعه حتى غشيته",
+     "crop_file": "tijan-069-l11.png",
+     "crop_sha256": "a6be23e4266ce44cbc445a9d8739e301863428b2a3c9462a2d3c26c3d5ddb55e",
+     "crop_box": [
+      234,
+      884,
+      1039,
+      949
+     ]
+    },
+    {
+     "id": "tijan-p69-l12",
+     "text": "فصبر لها فلم تؤلم فيه شيئاً ثم أتته أخرى ثانية أكبر من الأولى فصبر لها",
+     "crop_file": "tijan-069-l12.png",
+     "crop_sha256": "ff3f45d5e7dc8b036db93dcd30fe1fd926d8f9667f97041e462834652623370b",
+     "crop_box": [
+      233,
+      949,
+      1040,
+      1016
+     ]
+    },
+    {
+     "id": "tijan-p69-l13",
+     "text": "كذلك فلما مالت عنه أخذ مقياس النيران التي أضرمها وأقبل يضرب بها",
+     "crop_file": "tijan-069-l13.png",
+     "crop_sha256": "e2ca0cc6c172a91504859f81cc3611a5f82ab423ef83ea5b650a099fa352ae9c",
+     "crop_box": [
+      231,
+      1016,
+      1039,
+      1079
+     ]
+    },
+    {
+     "id": "tijan-p69-l14",
+     "text": "حيطان الكهف يميناً وشمالاً حتى سمع نداء من داخل الكهف يهتف يا هميسع",
+     "crop_file": "tijan-069-l14.png",
+     "crop_sha256": "fb665872295e152a329213b23360f99ce9d04ac3fa5f18dd53e7259cbc2656d0",
+     "crop_box": [
+      230,
+      1079,
+      1037,
+      1147
+     ]
+    },
+    {
+     "id": "tijan-p69-l15",
+     "text": "لا حاجة لنا في دخولك. فأقام حتى أصبح فدخل باب الكهف إلى أن وصل",
+     "crop_file": "tijan-069-l15.png",
+     "crop_sha256": "66aee529e9804be328dd5152c5c351eb76c30f2f9a79af5073f9a86c28f52a52",
+     "crop_box": [
+      230,
+      1147,
+      1035,
+      1212
+     ]
+    },
+    {
+     "id": "tijan-p69-l16",
+     "text": "إلى الباب الذي رأى فيه التنين ثم حفر على بقية حد التنين حتى قلعه",
+     "crop_file": "tijan-069-l16.png",
+     "crop_sha256": "dc6e07ebf56711f94a3dacf9c2a5e6dd9c3466b5501ff8f43eb5c7dcec093fa6",
+     "crop_box": [
+      230,
+      1212,
+      1036,
+      1277
+     ]
+    },
+    {
+     "id": "tijan-p69-l17",
+     "text": "وسقط التنين فسار إليه فقلع عينيه فإذا هما ياقوتتان حمراوان لا قيمة لهما",
+     "crop_file": "tijan-069-l17.png",
+     "crop_sha256": "807d6f7b04b5ef92bd7bf022d71ef8f2593d6d0b85e9d3799f9c2791fcb0e5ef",
+     "crop_box": [
+      230,
+      1277,
+      1034,
+      1344
+     ]
+    },
+    {
+     "id": "tijan-p69-l18",
+     "text": "وسار حتى انتهى إلى بابا هو أعظم هولا وأشد وحشة فلما هم أن يفتحه",
+     "crop_file": "tijan-069-l18.png",
+     "crop_sha256": "95fed18a9ac2f884b6665f9ecb10118bbb199aaab5ba66bf381347f3c207cc63",
+     "crop_box": [
+      231,
+      1344,
+      1034,
+      1408
+     ]
+    },
+    {
+     "id": "tijan-p69-l19",
+     "text": "سمع دوياً عظيماً وبدا له أسد عظيم فرجع أيضاً إلى خلفه فرجع عنه الأسد",
+     "crop_file": "tijan-069-l19.png",
+     "crop_sha256": "d27d94b6552782c3ae8ee4062ce6dd9ea0eab25962e8338f78d9629935e659fc",
+     "crop_box": [
+      230,
+      1408,
+      1033,
+      1476
+     ]
+    },
+    {
+     "id": "tijan-p69-l20",
+     "text": "بدوي عظيم فحفر على موضع حركته كما صنع بالتنين حتى أبطل حركته",
+     "crop_file": "tijan-069-l20.png",
+     "crop_sha256": "82d92c3e44638718f275ff34f3a7d7a0bca87d64bf15c5a4c8ba7ac8038fe87d",
+     "crop_box": [
+      228,
+      1476,
+      1033,
+      1539
+     ]
+    },
+    {
+     "id": "tijan-p69-l21",
+     "text": "وقلع عينيه فإذا هما ياقوتتان حمراوان لا قيمة لهما ثم دخل الباب فإذا",
+     "crop_file": "tijan-069-l21.png",
+     "crop_sha256": "48973fbc4123915b032316eb7afc0749d7ca1fd01cbf3ecafcfd07fc70655dc6",
+     "crop_box": [
+      229,
+      1539,
+      1024,
+      1612
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v1-riyad-p034",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v1",
+   "book": "riyad",
+   "book_group": null,
+   "page_title": "صفحة:رياض الصالحين (دار الريان).pdf/34",
+   "page_number": 34,
+   "pageid": 304891,
+   "revid": 611550,
+   "rev_timestamp": "2026-07-10T21:05:38Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/رياض_الصالحين_(دار_الريان).pdf/page34-1280px-%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D9%86_%28%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1805
+   ],
+   "render_sha256": "3df00eac0f99fc599c2b4c6bb7bb1666963bb26fa8fb57fa0bdd47f346929ee2",
+   "source_file_sha1": "53c1f71f3be4b1bce5fc2529746a13ec7c032328",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101/manifest.json",
+    "receipt": "tests/results/waraqa/20270101/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "riyad-p34-l00",
+     "text": "رمَضَانَ، وَتَحُجَّ الْبَيْتَ إِنِ اسْتَطَعْتَ إِلَيْهِ سَبِيلًا. قالَ صَدَقْتَ فَعَجِبْنَا لَهُ يَسْأَلُهُ",
+     "crop_file": "riyad-034-l00.png",
+     "crop_sha256": "ed719131e13bebfb2ad3f2d8623679194f465662f6f5a14b7d2128d6b88f9a8c",
+     "crop_box": [
+      197,
+      207,
+      1083,
+      261
+     ]
+    },
+    {
+     "id": "riyad-p34-l01",
+     "text": "وَيُصَدِّقُهُ! قالَ: فَأَخْبِرْنِي عَن الإِيمَانِ. قَالَ: أَنْ تُؤْمِنَ بِاللَّهِ وَمَلائِكَتِهِ وَكُتُبِهِ،",
+     "crop_file": "riyad-034-l01.png",
+     "crop_sha256": "53f21c557ee7417b4c71a6f64d0ef6997ce6756f61a542ed073663fe3e0e2d25",
+     "crop_box": [
+      201,
+      261,
+      1083,
+      316
+     ]
+    },
+    {
+     "id": "riyad-p34-l02",
+     "text": "وَرُسُلِهِ، والْيَوْمِ الآخِرِ، وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ. قَالَ: صَدَقْتَ. قَالَ: فَأَخبرني",
+     "crop_file": "riyad-034-l02.png",
+     "crop_sha256": "df924158e92f928157dd1ae5bb994560e4b5d57dbad148f6876dc31bc56140b9",
+     "crop_box": [
+      197,
+      316,
+      1083,
+      369
+     ]
+    },
+    {
+     "id": "riyad-p34-l03",
+     "text": "عَنِ الإِحْسَانِ. قَالَ: أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ ؛ فإنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ . قَالَ",
+     "crop_file": "riyad-034-l03.png",
+     "crop_sha256": "14de201e97ec816c4f65a441f7b8919602d4e7f63109b73077fc68a15aeaa975",
+     "crop_box": [
+      195,
+      369,
+      1082,
+      421
+     ]
+    },
+    {
+     "id": "riyad-p34-l04",
+     "text": "أَخْبِرْنِي عَنِ السَّاعَةِ. قَال: مَا المُسْؤُولُ عَنْهَا بِأَعْلَمَ مِن السَّائِلِ. قالَ: فَأَخْبِرْنِي",
+     "crop_file": "riyad-034-l04.png",
+     "crop_sha256": "6a2e21fbc7fb93cdaceb4e35c48ba500c77a58c6fd6fc22b2ca8cb5550fb54b1",
+     "crop_box": [
+      197,
+      421,
+      1082,
+      475
+     ]
+    },
+    {
+     "id": "riyad-p34-l05",
+     "text": "عَنْ أَمَارَاتِهَا. قالَ: أَنْ تَلِدَ الأمةُ رَبَّتَهَا، وَأَنْ تَرَى الحُفَاةَ الْعُرَاةَ الْعَالَةَ رِعَاءَ",
+     "crop_file": "riyad-034-l05.png",
+     "crop_sha256": "8dc7f4439187a0bb04259db14c0333f4726c6a76d3ce4212c6fba6bbfdd5de3a",
+     "crop_box": [
+      196,
+      475,
+      1081,
+      527
+     ]
+    },
+    {
+     "id": "riyad-p34-l06",
+     "text": "الشَّاءِ يَتَطَاولُونَ فِي الْبُنْيَانِ . ثُمَّ انْطَلَقَ، فَلَبَثْتُ مَلِيّاً، ثُمَّ قَالَ: يَا عُمَرُ أَتَدْرِي",
+     "crop_file": "riyad-034-l06.png",
+     "crop_sha256": "e33fe4a940a028d2d9233b467dec8888bd8bf69ca743674e29faae35be07fd98",
+     "crop_box": [
+      197,
+      527,
+      1080,
+      580
+     ]
+    },
+    {
+     "id": "riyad-p34-l07",
+     "text": "مَنِ السَّائلُ؟ قلتُ: الله ورسولُهُ أَعْلَمُ. قال: فإنَّه جِبْرِيلُ أَتَاكُمْ يُعَلِّمُكُمْ أَمْرَ",
+     "crop_file": "riyad-034-l07.png",
+     "crop_sha256": "523dd0b0647006e20a049c4944f085007120c1df89734fadacb97a1c20c79a96",
+     "crop_box": [
+      195,
+      580,
+      1081,
+      642
+     ]
+    },
+    {
+     "id": "riyad-p34-l08",
+     "text": "دِينِكُمْ» رواه مسلم.",
+     "crop_file": "riyad-034-l08.png",
+     "crop_sha256": "72e5ef6e8302a7323d6e88e826d4f42c2fbe5e2040cc1c9c30c55538bcf2efaa",
+     "crop_box": [
+      864,
+      642,
+      1081,
+      695
+     ]
+    },
+    {
+     "id": "riyad-p34-l09",
+     "text": "وَمَعْنى: «تَلِدُ الأمَةُ رَبَّتهَا» أَيْ: سَيِّدَتهَا؛ ومعناهُ أَنْ تَكْثُرَ السَّرارِي حَتَّى تَلَدَ",
+     "crop_file": "riyad-034-l09.png",
+     "crop_sha256": "dc8bd2755191d4cc80efc3da3d5488c7a7fe594b6b60848d5a42851879fe9bee",
+     "crop_box": [
+      195,
+      703,
+      1011,
+      757
+     ]
+    },
+    {
+     "id": "riyad-p34-l10",
+     "text": "الأمَةُ السُّرِّيَّةُ بنتاً لِسَيِّدِهَا، وَبَنْتُ السَّيِّدِ في مَعْنَى السَّيِّدِ، وَقِيلَ غَيْرُ ذلِك.",
+     "crop_file": "riyad-034-l10.png",
+     "crop_sha256": "e2680cd6c950a63b981acdf39f12a59a071a3505ca3463a2650c4394a8af37c9",
+     "crop_box": [
+      201,
+      757,
+      1079,
+      811
+     ]
+    },
+    {
+     "id": "riyad-p34-l11",
+     "text": "وَالْعَالَةُ: الْفُقَرَاءُ. وقولُهُ «مَلِيّاً» أي: زَمَناً طويلاً، وَكَانَ ذلك ثَلاثاً.",
+     "crop_file": "riyad-034-l11.png",
+     "crop_sha256": "bd86712af5427cf8abb8ed8e89f2a7ab8094b89b57f279307da1d0742ad66c8e",
+     "crop_box": [
+      360,
+      811,
+      1080,
+      876
+     ]
+    },
+    {
+     "id": "riyad-p34-l12",
+     "text": "٦١ - الثاني: عَنْ أبي ذر جُنْدَبِ بْنِ جُنَادَةَ، وَأبي عَبْدِ الرَّحْمَنِ مُعَاذِ بْنِ جَبَل،",
+     "crop_file": "riyad-034-l12.png",
+     "crop_sha256": "0313b16b9081e58d3acc18258fcc7083d090acc58c6ca9259b9d5518326496b0",
+     "crop_box": [
+      201,
+      887,
+      1072,
+      946
+     ]
+    },
+    {
+     "id": "riyad-p34-l13",
+     "text": "الله عنهما، عَنْ رسول الله ﷺ قال: «اتَّقِ اللهَ حَيْثُمَا كُنْتَ وَأَتبع",
+     "crop_file": "riyad-034-l13.png",
+     "crop_sha256": "7f79ca3ec61901291dd2ce2d01c379f39092c41f5e5358e1d6e8773d95ab3be0",
+     "crop_box": [
+      196,
+      946,
+      1081,
+      996
+     ]
+    },
+    {
+     "id": "riyad-p34-l14",
+     "text": "السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ» رواه الترمذي وقال: حديث حسن.",
+     "crop_file": "riyad-034-l14.png",
+     "crop_sha256": "6f775497474b94b036bc7ed29ed9bcb2a6d019a95fddf1c74e4121d5a984e8ad",
+     "crop_box": [
+      195,
+      996,
+      1079,
+      1061
+     ]
+    },
+    {
+     "id": "riyad-p34-l15",
+     "text": "٦٢ - الثَّالث: عَن ابْنِ عَبَّاس ، رضي الله عنهما، قال: كُنْتُ خَلْفَ النبي،",
+     "crop_file": "riyad-034-l15.png",
+     "crop_sha256": "43dded8d09eabc507743920f13721c607e269f6fe0540670bdb33a17bd87a57e",
+     "crop_box": [
+      203,
+      1135,
+      1080,
+      1189
+     ]
+    },
+    {
+     "id": "riyad-p34-l16",
+     "text": "يَوْماً فَقَالَ: «يَاغُلامُ إِنِّي أُعَلِّمُكَ كَلِمَاتٍ: احفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ",
+     "crop_file": "riyad-034-l16.png",
+     "crop_sha256": "6ecc168ae11372898be4da612b2fe242f936b62c3034a0764456fa3aa66ae493",
+     "crop_box": [
+      199,
+      1189,
+      1083,
+      1242
+     ]
+    },
+    {
+     "id": "riyad-p34-l17",
+     "text": "تَجِدْهُ تُجَاهَكَ، إِذَا سَأَلْتَ فَاسْئلِ اللَّهِ، وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ وَاعْلَمْ: أَنَّ",
+     "crop_file": "riyad-034-l17.png",
+     "crop_sha256": "2b0cca75770545786bb22d04cb596af2b6b62ac75d971b41490e40709575f0ef",
+     "crop_box": [
+      199,
+      1242,
+      1084,
+      1294
+     ]
+    },
+    {
+     "id": "riyad-p34-l18",
+     "text": "الأُمَّةَ لَوِ اجْتَمَعَتْ عَلَى أَنْ يَنْفَعُوكَ بِشَيْءٍ، لَمْ يَنْفَعُوكَ إِلَّا بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ لَكَ،",
+     "crop_file": "riyad-034-l18.png",
+     "crop_sha256": "e431a6dc50143f00008817b3902497ddde6ce7e68e291d3548682a090109c0fb",
+     "crop_box": [
+      203,
+      1294,
+      1082,
+      1349
+     ]
+    },
+    {
+     "id": "riyad-p34-l19",
+     "text": "وَإِنَّ اجْتَمَعُوا عَلَى أَنْ يَضُرُّوكَ بِشَيْءٍ لَمْ يَضُرُّوكَ إِلَّا بِشَيْءٍ قَد كَتَبَهُ اللَّهُ عَلَيْكَ؛",
+     "crop_file": "riyad-034-l19.png",
+     "crop_sha256": "696a88847a40bad40f5f4e4cdcd757186ae85f62de06a1da4f67d261df5d61bf",
+     "crop_box": [
+      203,
+      1349,
+      1084,
+      1404
+     ]
+    },
+    {
+     "id": "riyad-p34-l20",
+     "text": "رُفِعَتِ الأَقْلامُ، وَجَفَّتِ الصُّحُفُ» رواه الترمذي وَقَالَ: حديث حسن صحيح.",
+     "crop_file": "riyad-034-l20.png",
+     "crop_sha256": "2dbfa6920d57efe31fc7e003b6d562a8ba54ee27d3e4a8b27468b95a3893f615",
+     "crop_box": [
+      237,
+      1404,
+      1084,
+      1465
+     ]
+    },
+    {
+     "id": "riyad-p34-l21",
+     "text": "وفي رواية غير الترمذي: «احْفَظ اللهِ تَجِدْهُ أَمَامَكَ، تَعَرَّفْ إلى اللهِ في",
+     "crop_file": "riyad-034-l21.png",
+     "crop_sha256": "a0fd4d4d323e6185e58c88be1e89f58fed7d700e6df2330ee0504d82b8d7cf2e",
+     "crop_box": [
+      200,
+      1472,
+      1014,
+      1539
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar-v1-araa-p101",
+   "lang": "ar",
+   "panel": "waraqa-20270101-v1",
+   "book": "araa",
+   "book_group": null,
+   "page_title": "صفحة:الآراء والمعتقدات (1926) - غوستاف لوبون.pdf/101",
+   "page_number": 101,
+   "pageid": 236440,
+   "revid": 566980,
+   "rev_timestamp": "2025-09-17T03:59:48Z",
+   "quality": 3,
+   "render_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/الآراء_والمعتقدات_(1926)_-_غوستاف_لوبون.pdf/page101-1280px-%D8%A7%D9%84%D8%A2%D8%B1%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%82%D8%AF%D8%A7%D8%AA_%281926%29_-_%D8%BA%D9%88%D8%B3%D8%AA%D8%A7%D9%81_%D9%84%D9%88%D8%A8%D9%88%D9%86.pdf.jpg",
+   "render_size": [
+    1280,
+    1656
+   ],
+   "render_sha256": "f34929c368c1c4ba1c289daa8c2fb4f125daef88e6d97580c9146264a1fdceab",
+   "source_file_sha1": "a147b5133a9f5c55b9010b11b880289169ac8214",
+   "licence": "Page transcription CC-BY-SA-4.0 (Arabic Wikisource); scan public domain",
+   "recommended_pipeline": "arabic_waraqa",
+   "line_panel": {
+    "manifest": "tests/results/waraqa/20270101/manifest.json",
+    "receipt": "tests/results/waraqa/20270101/cer-panel-f16.json",
+    "recognizer": "waraqa-v1-f16",
+    "crops_root": "tests/data/waraqa-panel",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "araa-p101-l00",
+     "text": "رعايتهم ؟ وكيف نأمل أن نرى في هؤلاء الموظفين خضوعا تاما والحكومة تنظر الى",
+     "crop_file": "araa-101-l00.png",
+     "crop_sha256": "8af36a31b89ee1ff590b9f63e6bc21969cd7217d35eba5315195364ddf617992",
+     "crop_box": [
+      200,
+      206,
+      1089,
+      262
+     ]
+    },
+    {
+     "id": "araa-p101-l01",
+     "text": "جميع مساوئهم بعين الاعضاء حاسبة حساب كثير من النواب المشاغبين ؟ ثم قالت",
+     "crop_file": "araa-101-l01.png",
+     "crop_sha256": "e5370d2f66a868456311f980d2b31b75f6adf32c5f22432bd98973eac3113584",
+     "crop_box": [
+      199,
+      262,
+      1084,
+      315
+     ]
+    },
+    {
+     "id": "araa-p101-l02",
+     "text": "تلك الجريدة مستنتجة : ننتظر من الدولة التي تخبط في ادارة خطوطها الحديدية خبط",
+     "crop_file": "araa-101-l02.png",
+     "crop_sha256": "b03562ba2cf4d4d305c47027097e9f0ccd10f5484afb1c958fa8311326070a1c",
+     "crop_box": [
+      202,
+      315,
+      1090,
+      366
+     ]
+    },
+    {
+     "id": "araa-p101-l03",
+     "text": "عشواء أن تسلك محجة الصواب فتترك الشركات حرة في ادارة خطوطها غير ملزمة",
+     "crop_file": "araa-101-l03.png",
+     "crop_sha256": "60928cb6cfb84ce1470cdc3144330f9b7ae99695afb6b77ea59612abc7ea6fc4",
+     "crop_box": [
+      200,
+      366,
+      1088,
+      417
+     ]
+    },
+    {
+     "id": "araa-p101-l04",
+     "text": "إياها أموراً ممقوتة شاهدت هي بنفسها ماذا تجر هذه الامور وراءها من النتائج المضرة.»",
+     "crop_file": "araa-101-l04.png",
+     "crop_sha256": "5c93be3ecb91c9bfe7a1ef7050913c21a94b4ee75511814adbe0655a896aa1e9",
+     "crop_box": [
+      202,
+      417,
+      1091,
+      471
+     ]
+    },
+    {
+     "id": "araa-p101-l05",
+     "text": "ولكن هذا الأمل لاغ ، فالدولة – أي النواب المسيرون للدولة - ما فتئت تجور",
+     "crop_file": "araa-101-l05.png",
+     "crop_sha256": "2606bf66bdeb455d21dbe3e1a4184b82eda1037671cd4fb26c92063986c5d248",
+     "crop_box": [
+      212,
+      471,
+      1029,
+      524
+     ]
+    },
+    {
+     "id": "araa-p101-l06",
+     "text": "علي الشركات وتحملها ما لا تطيق وتحث على عدم النظام وعلى زيادة مطاليب موظفيها",
+     "crop_file": "araa-101-l06.png",
+     "crop_sha256": "878f339e6ea23f3c92afa2aaa12743864b7c74aa373b127340244ba551c5c17c",
+     "crop_box": [
+      202,
+      524,
+      1086,
+      577
+     ]
+    },
+    {
+     "id": "araa-p101-l07",
+     "text": "غير أن مقادير الأمور التي هي فوق الخطب أنت بدرس تجريبى جديد لا ريب في",
+     "crop_file": "araa-101-l07.png",
+     "crop_sha256": "35a3cfd6383d55b21a4e67c4ee2596daf128e8464bfabcd031741de9766741de",
+     "crop_box": [
+      202,
+      577,
+      1089,
+      627
+     ]
+    },
+    {
+     "id": "araa-p101-l08",
+     "text": "أنه. سيصبح مفهوما : فقد ذكرت منذ بضع سنين في مقالة نشرتها في احدى المجلات",
+     "crop_file": "araa-101-l08.png",
+     "crop_sha256": "eaaacf8e4b2ea274fe7443a9d088206b3bd8b4074387fb95715f318317462df9",
+     "crop_box": [
+      200,
+      627,
+      1088,
+      679
+     ]
+    },
+    {
+     "id": "araa-p101-l09",
+     "text": "أن من نتائج مداخلة الحكومة الجائر في أمور الشركات هو هبوط قيم أسهم هذه",
+     "crop_file": "araa-101-l09.png",
+     "crop_sha256": "a954ecaadf5f10b24f96ce77e97f638ad7be8a237ca98997c9198f800f39d7b4",
+     "crop_box": [
+      202,
+      679,
+      1088,
+      733
+     ]
+    },
+    {
+     "id": "araa-p101-l10",
+     "text": "الشركات أي نزول أثمان عنصر ثابت من عناصر ثروة البلاد العامة ، وما لبث هذا",
+     "crop_file": "araa-101-l10.png",
+     "crop_sha256": "688eb606910bbdffa827b2080a32d9a1fdbbddaa248d9e4e81299a4c298fa311",
+     "crop_box": [
+      200,
+      733,
+      1087,
+      784
+     ]
+    },
+    {
+     "id": "araa-p101-l11",
+     "text": "التنبؤ أن تحقق بسرعة ، إذ إنه أصاب أكثر الأسهم سقوط عظيم حتى أنه بلغ ١٧",
+     "crop_file": "araa-101-l11.png",
+     "crop_sha256": "af8e95040790e2992e7d15d5fc9f1392495b83d81aed3a984216ecca46a79999",
+     "crop_box": [
+      208,
+      786,
+      1087,
+      842
+     ]
+    },
+    {
+     "id": "araa-p101-l12",
+     "text": "في المئة في شركة ( ليون ) ، فبعد أن كان سعر سهم هذه الشركة في المصفق",
+     "crop_file": "araa-101-l12.png",
+     "crop_sha256": "f582cc26395cb64022d24a803a9939276c4b73636a7f07b880150657324f5efb",
+     "crop_box": [
+      202,
+      842,
+      1087,
+      894
+     ]
+    },
+    {
+     "id": "araa-p101-l13",
+     "text": "٣٨٥را فرنكا في شهر شباط سنة ١٩٠٩ صار ١٥ر١ فرنكا في شهر شباط سنة",
+     "crop_file": "araa-101-l13.png",
+     "crop_sha256": "7d9da8338785f3553941b09ccb1ca7ff80a592d440452ae0061e3d385ae1abc9",
+     "crop_box": [
+      201,
+      894,
+      1083,
+      944
+     ]
+    },
+    {
+     "id": "araa-p101-l14",
+     "text": "١٩١١ ، ولكي يكون هذا الدرس التجريبي ذا تأثير مفيد يجب أن يستمر الهبوط",
+     "crop_file": "araa-101-l14.png",
+     "crop_sha256": "5745e681d11b2474e482355114f8738def7d37470c8ea3a7f5bad106b60aa7ba",
+     "crop_box": [
+      198,
+      944,
+      1080,
+      1000
+     ]
+    },
+    {
+     "id": "araa-p101-l15",
+     "text": "أكثر من ذي قبل.",
+     "crop_file": "araa-101-l15.png",
+     "crop_sha256": "6cd1375f0d56211e73b8a3e79b6a5a7ac23ce745c7581106170dfb2b3bda0345",
+     "crop_box": [
+      854,
+      1000,
+      1085,
+      1049
+     ]
+    },
+    {
+     "id": "araa-p101-l16",
+     "text": "وتؤدي العلل الواحدة الى نتائج واحدة ، ولذلك لا نعجب مصادفتنا في",
+     "crop_file": "araa-101-l16.png",
+     "crop_sha256": "a4e046812549307dbc6a3fe0883c4ee1c5f5e3e2e7a01730c508c2e1d3199e06",
+     "crop_box": [
+      197,
+      1049,
+      1024,
+      1102
+     ]
+    },
+    {
+     "id": "araa-p101-l17",
+     "text": "اسطولنا الحربي فوضى كالتي في خطوط الدولة الحديدية ، واليك تقرير مقرر ميزانية",
+     "crop_file": "araa-101-l17.png",
+     "crop_sha256": "9cf4f479e8300ce5dab96a3df8066e910737370ca2233467261ceca84c676731",
+     "crop_box": [
+      197,
+      1102,
+      1083,
+      1154
+     ]
+    },
+    {
+     "id": "araa-p101-l18",
+     "text": "البحرية الذي نتخذه دليلا كافيًا على صحة قولنا :",
+     "crop_file": "araa-101-l18.png",
+     "crop_sha256": "4ce9806e0dbd37854bf43a2a0623b8bb3cb00ecec6dfbabc1c5fbc99a555d4c8",
+     "crop_box": [
+      554,
+      1154,
+      1084,
+      1206
+     ]
+    },
+    {
+     "id": "araa-p101-l19",
+     "text": "« ولقد أنفقت المانيا منـذ سنة ١٨٩١ حتى سنة ١٩٠٦ على بحريتها ٢١٥٠٨",
+     "crop_file": "araa-101-l19.png",
+     "crop_sha256": "1237d1021c093aa5f2f6f41c32189a31b3d7902c5e251add654f744711b7d56a",
+     "crop_box": [
+      196,
+      1206,
+      1021,
+      1257
+     ]
+    },
+    {
+     "id": "araa-p101-l20",
+     "text": "ملايين وأنفقت فرنسا ٣٫٨٠٩ ملايين ، ومع أن الفرق ٣٠٠ر١ مليون فان المانيا",
+     "crop_file": "araa-101-l20.png",
+     "crop_sha256": "98a77bd26fed4dcb372d93a301bd9c2edad1e4a07644fe848ff73ee8f7ae5371",
+     "crop_box": [
+      194,
+      1257,
+      1081,
+      1308
+     ]
+    },
+    {
+     "id": "araa-p101-l21",
+     "text": "استطاعت أن تبنى لها أسطولاً أقوى من أسطول فرنسا. فهذه الارقام تكفى لانتقاد",
+     "crop_file": "araa-101-l21.png",
+     "crop_sha256": "30050f4fc85d67fd8bd57b32cf24232238be7ec8cf6ec98c045a3535254e4201",
+     "crop_box": [
+      192,
+      1308,
+      1080,
+      1362
+     ]
+    },
+    {
+     "id": "araa-p101-l22",
+     "text": "إدارتنا ، ولا يزال الرأي العام غير مبال بذلك، فيجب لتحريكه واثارة مجلس النواب",
+     "crop_file": "araa-101-l22.png",
+     "crop_sha256": "c379c65acbae6aea0ff03be522cb712e41e2ef7882e1f2226b9d6b306ca3b7c5",
+     "crop_box": [
+      190,
+      1362,
+      1080,
+      1413
+     ]
+    },
+    {
+     "id": "araa-p101-l23",
+     "text": "وقوع كوارث هائلة وحدوث نكبات عظيمة وسفك دماء كثيرة لا إلقاء خطب وتلاوة",
+     "crop_file": "araa-101-l23.png",
+     "crop_sha256": "f9914c8cddcad090fc1a732dac5e0cf01f9d5e050c7560d7557b7dd9e375fc0e",
+     "crop_box": [
+      190,
+      1413,
+      1081,
+      1467
+     ]
+    },
+    {
+     "id": "araa-p101-l24",
+     "text": "بيانات. ها إن المدرعتين (فارفاده) و ( لوتان ) تغرقان بعد غرق المدرعات (سوللی)",
+     "crop_file": "araa-101-l24.png",
+     "crop_sha256": "881a9613b03db418bd2bec7ad11b46040e25ca8bea4033786c3d76c5ff103b66",
+     "crop_box": [
+      185,
+      1467,
+      1077,
+      1528
+     ]
+    }
+   ]
+  },
+  {
+   "id": "he-seligman-p005",
+   "lang": "he",
+   "panel": "heocr-crnn-wikisource-he-20270101",
+   "book": "seligman",
+   "book_title": "Seder Avodat Yisroel (1901)",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/5",
+   "page_number": 5,
+   "pageid": 492166,
+   "revid": 2848532,
+   "rev_timestamp": "2024-04-05T10:00:48Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf/page5-1280px-Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1932
+   ],
+   "render_sha256": "17086c96aa829094c50259692e044bb9c35452616e4c26eed93ba70a5bcfc0e5",
+   "source_file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan public domain (Commons)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": "tests/results/heocr-crnn/20270101/panels/wikisource-he-print-80.json",
+    "receipt": "tests/results/heocr-crnn/20270101/cer-panel-heldout-print.json",
+    "recognizer": "heocr-print-v1.1-f16",
+    "crops_root": "tests/data/heocr-crnn-panel/wikisource-he",
+    "crops_available": true,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "seligman-p5-l00",
+     "text": "גם לקט הצבי, אשר לפני העברים הביא, וסדר הקינות, המה לאות, כי הוא איש",
+     "crop_file": "seligman-p005-l00.png",
+     "crop_sha256": "341c10bec9096d653861abe1d5f25a618a2c7f78691e8ac679bf9213bee3b1ea",
+     "crop_box": [
+      13,
+      185,
+      1223,
+      226
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l01",
+     "text": "תבונות, וידיו אמונות, והנה עתה גם על סדר התפלה ידו הדה. ויעמוס על שכמו זאת",
+     "crop_file": "seligman-p005-l01.png",
+     "crop_sha256": "d8794cfffa0dd2dc7e5be9f7cdfec12aefa18715314b5e29db7ff8a6adf0e0ee",
+     "crop_box": [
+      12,
+      217,
+      1226,
+      268
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l02",
+     "text": "העבודה, להישיר לשון עלגים, ולהשבית סיגים, ולבו עָר, ברוח משפט וברוח בָעַר, על",
+     "crop_file": "seligman-p005-l02.png",
+     "crop_sha256": "bfc4a4431fb46611a22a05369bf2dbef88350163e20cf8440e4d5794f9de73b2",
+     "crop_box": [
+      12,
+      259,
+      1226,
+      310
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l03",
+     "text": "כל הנותר בשגיון, מבעלי לשון והגיון, חכמי לב אשר קדמוהו, כי רב מאוד מעשהו,",
+     "crop_file": "seligman-p005-l03.png",
+     "crop_sha256": "2e30a7ff1098d8c151903ff45323138a1de1bfcb1a1a37ad41f8c92c211faa82",
+     "crop_box": [
+      12,
+      301,
+      1233,
+      352
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l04",
+     "text": "לשום דבר דבור על אפניו, ככל הלכותיו ועניניו, הסר משם כל נקוד, אשר בכבלי הלשון",
+     "crop_file": "seligman-p005-l04.png",
+     "crop_sha256": "d7c6f100fce1c5fca1c6dd73806479a07208d7fe0f172c1816ae8642a71ba647",
+     "crop_box": [
+      10,
+      343,
+      1237,
+      394
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l05",
+     "text": "איננו עקוד, ובכל זאת לא ישען על תכמתו, על שכלו ועל תבונתו, לשנות נוסחא",
+     "crop_file": "seligman-p005-l05.png",
+     "crop_sha256": "2185700ed368a2b9f9809b85790a3ec73fb66c0a667066f6f359b265080dc364",
+     "crop_box": [
+      10,
+      385,
+      1239,
+      436
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l06",
+     "text": "או מלה, בכל סדר התפלה, מדאגה פן ישלח ידו בקדושים, במטבע אשר טבעו חכמי",
+     "crop_file": "seligman-p005-l06.png",
+     "crop_sha256": "1e3d28e00be8b99428f6a606105a8c04d420326d3a3830285e5958b88da3388b",
+     "crop_box": [
+      10,
+      426,
+      1239,
+      477
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l07",
+     "text": "חרשים, לכן לא ישפוט למראה עיניו, וכאשר ידמו רעיוניו, עד ימצא כרבריו הנכוחים",
+     "crop_file": "seligman-p005-l07.png",
+     "crop_sha256": "fbf1e2ad14636d498573948ab74705eb73a737d8265e3c60fd7da7019fcb5d88",
+     "crop_box": [
+      9,
+      468,
+      1240,
+      519
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l08",
+     "text": "והטובים, הנם בכתובים, או בדפוסים מדויקים, והמה עתיקים, ונם שגדולי עולם",
+     "crop_file": "seligman-p005-l08.png",
+     "crop_sha256": "d5f22910e3368c4e4dff28bd67cd2348a7631b89a94028a695415de2bd85a62d",
+     "crop_box": [
+      10,
+      510,
+      1241,
+      561
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l09",
+     "text": "אשר קדמוהו, אחזו בענין ההוא, ולא הרפוהו, אז יאמר מצאתי לי אונים, ויתדים",
+     "crop_file": "seligman-p005-l09.png",
+     "crop_sha256": "de0b3922e28d5ade7d184f3fed548a24b2a6e0ad98115ead47904b377ccaa8ad",
+     "crop_box": [
+      9,
+      553,
+      1234,
+      604
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l10",
+     "text": "נאמנים, לדובב שפתי ישנים, גם בעקבות אבודרהם זצ״ל ידרך, ומנהגים שונים יערך,",
+     "crop_file": "seligman-p005-l10.png",
+     "crop_sha256": "51ec1f666868ad3d90de8a9f736e9961003dd8ad51919cc28c642c7550259f1a",
+     "crop_box": [
+      9,
+      594,
+      1231,
+      645
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l11",
+     "text": "ופרושים נכונים, דברים כנים, ויבאר כל חמורה, בשפה ברורה, וכראותי כי טוב פעלו,",
+     "crop_file": "seligman-p005-l11.png",
+     "crop_sha256": "342f86223286f225254d1add836aa10ac8310212a6d143dcd6a236725c986658",
+     "crop_box": [
+      9,
+      636,
+      1232,
+      683
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l12",
+     "text": "אמרתי נוצר תאנה יאכל פרי עמלו, יישר כחו וחילו אף ידי תכון עמו, נגדה נא",
+     "crop_file": "seligman-p005-l12.png",
+     "crop_sha256": "e4caa3bf4a0125ec9fb48045f492a4b42c6872187e4296bb6ed5179005b3e4d2",
+     "crop_box": [
+      9,
+      687,
+      1077,
+      728
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l13",
+     "text": "לכל עמו, כי טוב טעמו, כבוד מלאכתו אספרה, ותהלתה אבשרה, כי בסדורו המסלה",
+     "crop_file": "seligman-p005-l13.png",
+     "crop_sha256": "5ced91c455a6d88b2b89697bffa40e6ca99f37b1ed3fb3b29f2ca765e5e5a3b9",
+     "crop_box": [
+      8,
+      720,
+      1205,
+      771
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l14",
+     "text": "סקלה, והמתפללים מתוכו לא ישימו תְהִלה לתָהלה, מדרכי שפה נכונה לא ימוטו,",
+     "crop_file": "seligman-p005-l14.png",
+     "crop_sha256": "e8f26f2f3be0341ea650bce06c4589dc016060541fe5fed7c40eacdc983c1da9",
+     "crop_box": [
+      9,
+      761,
+      1216,
+      812
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l15",
+     "text": "וממוקשי לשון ימלטו, דבריהם יורצו, כאשר לקדוש ישראל יעריצו, ותפלתם",
+     "crop_file": "seligman-p005-l15.png",
+     "crop_sha256": "53047033dc3d174a74a9c2910c68d6128dd710e60d4b0134e40de3bfc8124870",
+     "crop_box": [
+      9,
+      804,
+      1214,
+      855
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l16",
+     "text": "תקובל ברצון, כזבחי בקר וצאן, וכחלב כרים, עד כי נכון יהיה בית ה' בראש כל",
+     "crop_file": "seligman-p005-l16.png",
+     "crop_sha256": "34fc9cee2fe1dd8bb3f93d90aefb188fe5c66b48289fbac751a607a1f463a8d8",
+     "crop_box": [
+      9,
+      845,
+      1221,
+      896
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l17",
+     "text": "ההרים, בבי״א.",
+     "crop_file": "seligman-p005-l17.png",
+     "crop_sha256": "44655559861c8924de737f2b46e3cee6079a202d131f8ad6b449f211bd609464",
+     "crop_box": [
+      26,
+      885,
+      1212,
+      936
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l18",
+     "text": "כ״ד הכותב לכבוד ה׳ ולכבוד דורשיו והחותם פה קאלמאר יום עש״ק פ׳ בראשית תרכ״ד לפ״ק.",
+     "crop_file": "seligman-p005-l18.png",
+     "crop_sha256": "10ad0d1df235356a4f5fb80e2fc846ced51f69e30cca2c8da83ecc830bfe6a85",
+     "crop_box": [
+      54,
+      949,
+      1208,
+      1000
+     ],
+     "crop_committed": true
+    },
+    {
+     "id": "seligman-p5-l19",
+     "text": "הק׳ שלמה זאב בן כ״ה ראובן משה קליין זצ\"ל רדקס״ט דג״ע רהיין ואגפי.",
+     "crop_file": "seligman-p005-l19.png",
+     "crop_sha256": "b528d5b231958cf0795a9bc7f503a38dec22055c68467d1e6c6926e39eb1cc0b",
+     "crop_box": [
+      10,
+      1001,
+      1204,
+      1052
+     ],
+     "crop_committed": true
+    }
+   ]
+  },
+  {
+   "id": "he-seligman-p009",
+   "lang": "he",
+   "panel": "he-wikisource-pages-extra",
+   "book": "seligman",
+   "book_title": "Seder Avodat Yisroel (1901)",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/9",
+   "page_number": 9,
+   "pageid": 1716077,
+   "revid": 2848554,
+   "rev_timestamp": "2024-04-05T10:44:39Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf/page9-1280px-Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1934
+   ],
+   "render_sha256": "97412f6aa767ac9ae021af46e841a9a18e99d9778e772febab890a5e78b6af1e",
+   "render_source": "local render cache (/Volumes/PortableSSD/mac-offload/work/page-eval-scratch/pages/commons-Seligman_Baer_Seder_-p9.jpg); verified by --verify-renders",
+   "source_file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan public domain (Commons)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": null,
+    "receipt": null,
+    "recognizer": null,
+    "crops_root": null,
+    "crops_available": false,
+    "line_gt": "not cropped: this page was added for page-level evaluation only; full-page GT from the proofread wikitext at the pinned revision"
+   },
+   "gt_lines": [
+    {
+     "id": "seligman-p9-l00",
+     "text": "הדף הזה עבר הגהה"
+    },
+    {
+     "id": "seligman-p9-l01",
+     "text": "וספרי הגאונים ודרשתי בפוסקים ראשונים ואחרונים וכל מה שנכתב עד היום על"
+    },
+    {
+     "id": "seligman-p9-l02",
+     "text": "תהלוכי התפלות והיה בכחי להשיגו לא הסבותי את עיני ממנו. ודליתי ככה כל אמרי"
+    },
+    {
+     "id": "seligman-p9-l03",
+     "text": "שפר ממבואי התפלות ומוצאיהן ואת כולם נחתי לאוצר המלאכה לקרבם בבאורי ולחברם"
+    },
+    {
+     "id": "seligman-p9-l04",
+     "text": "חד להיות לאהל אחד. ועבדתי במלאכה הזאת ימים רבים וחזרתי עליה כמה וכמה"
+    },
+    {
+     "id": "seligman-p9-l05",
+     "text": "פעמים ולא נרפיתי ואחור לא נסוגותי מלשער ולפלס ולשקול את הכל בכף מאזני הבחינה"
+    },
+    {
+     "id": "seligman-p9-l06",
+     "text": "עד כי העמדתיו על איתן תכונתו. וקראתי את שם הסדור הזה עבודת ישראל ע\"פ"
+    },
+    {
+     "id": "seligman-p9-l07",
+     "text": "מה שאמרו חז״ל ולעבדו בכל לבבכם, איזו היא עבודה שבלב, הוי אומר זו תפלה (ראש"
+    },
+    {
+     "id": "seligman-p9-l08",
+     "text": "מס׳ תענית), והתפלה היא במקום קרבן ונשלמה פרים שפתינו, וכאשר עבודת מזבח"
+    },
+    {
+     "id": "seligman-p9-l09",
+     "text": "קרויה עבודה כך החפלה קרויה עבודה (ספרי פ׳ עקב י״א, י״ג) ותהי לרצון תמיד עבודת"
+    },
+    {
+     "id": "seligman-p9-l10",
+     "text": "ישראל. ואת באורי לתפלה כניתיו בשם יבין לשון, להיותו מכון ללשון התפלות לבונן את"
+    },
+    {
+     "id": "seligman-p9-l11",
+     "text": "סגנוניהן ולתמוך את נקודיהן ולגלות את מקוריהן ולהביא משען ומסער לכל נוסחאותיהן"
+    },
+    {
+     "id": "seligman-p9-l12",
+     "text": "ולסלול המסלה לכל מלה ומלה *)."
+    },
+    {
+     "id": "seligman-p9-l13",
+     "text": "ועתה אתה הקורא אם תמצא כה וכה בסדור זה תבה או נקוד כנגד הרגל קריאתך"
+    },
+    {
+     "id": "seligman-p9-l14",
+     "text": "אל נא תבהל את פיך לקרוא עלי תועה תועה, אבל הביטה וראה נא בשולי העמוד למטה"
+    },
+    {
+     "id": "seligman-p9-l15",
+     "text": "והבין בבאור אמדי ונוח תנוח דעתך. אמנם המקנאים הרגילים לערער על כל חדש"
+    },
+    {
+     "id": "seligman-p9-l16",
+     "text": "שיראו בליי שום עליו עין בוחנת אם יטענו עלי במאמר „אל תשנו ממנהג אבותיכם”,"
+    },
+    {
+     "id": "seligman-p9-l17",
+     "text": "ואם יאמרו „מי הוא זה שיעיז פניו לשלוח יד בלשון התפלה לתקן ולחדש ולעשות את"
+    },
+    {
+     "id": "seligman-p9-l18",
+     "text": "עצמו כדיין מכריע”, ואם יאמרו „הלא התפלות בידינו מזוקקות די והותר ומה איפוא זה"
+    },
+    {
+     "id": "seligman-p9-l19",
+     "text": "שיחדש” - אשיבם דבר כי לא באתי לחדש מאומה רק לבאר ולתקן ודי והותר נשאר לי"
+    },
+    {
+     "id": "seligman-p9-l20",
+     "text": "לבאר ולתקן, תדע, כי היידנהיים בבל מה שטהר וזקק את התפלה הוא בעצמו לא הונחה"
+    },
+    {
+     "id": "seligman-p9-l21",
+     "text": "דעתו בסדרו והיה בחפצו להוציא עוד סדור חדש מחוקן בכל וכל ואף כבר קרא לו שמו"
+    },
+    {
+     "id": "seligman-p9-l22",
+     "text": "בטרם הולדו „הלכה ברורה”, אך הזמן לא אבה לו להוציא את מחשבתו לפועל, ואני"
+    },
+    {
+     "id": "seligman-p9-l23",
+     "text": "את כל כתביו במזמתו זו הגיעו לידי ומה שמצאתי בהם נאה למחברתי ארגתיו ביריעותיה."
+    },
+    {
+     "id": "seligman-p9-l24",
+     "text": "וגם אם שניתי כה וכה נוסחא או נקוד הן באמת איננו שינוי ואיננו לחדש אבל היא"
+    },
+    {
+     "id": "seligman-p9-l25",
+     "text": "היא הקריאה הנאמנה שהשיבותי על עמדה להחזיר העטרה לישנה. ואם מפני זאת"
+    },
+    {
+     "id": "seligman-p9-l26",
+     "text": "הוצרכתי במקומות להשיג על דברי זולתי ולומר על מחבר מן המחגרים שטעה, לא עשיתי"
+    },
+    {
+     "id": "seligman-p9-l27",
+     "text": "כן להתגדל על אחרים ולעשות את עצמי דיין מכריע, גם לא עלה בדעתי לנגוע בזה"
+    },
+    {
+     "id": "seligman-p9-l28",
+     "text": "בכבוד החכמים בעצמם והם כבודם במקומו מונח וחלילה לי מהתפאר בקלון אחדים, אך"
+    },
+    {
+     "id": "seligman-p9-l29",
+     "text": "כל רצוני לבקש האמת ולהודיעה, והאמת אהובה יותר מכל והיא היא כל מגמתי ולא"
+    },
+    {
+     "id": "seligman-p9-l30",
+     "text": "נחלת כבוד והון, ואת אשר חנני החונן דעת וידעתי נגד מביני מדע הצעתי והם ישפטו"
+    },
+    {
+     "id": "seligman-p9-l31",
+     "text": "*) ואגלה פה את אזני הקורא כי ביאורי יבין לשון לא הוכן מעקרו כי אם על גופי תפלה לבדה, באשר מחשבתי בתפלה לא היתה אלא על תקון ובאור התפלה, ואחרי כן בקרוב השלמת הדפסתה המדפיס גטר להגדיל עוד את תועלת הסדור בהוסיפו לו גם את הסליחות לתענית ואת היוצרות לשבתות ובקש ממני להניף ידי גם על אלה לטהרן ולבארן ועשיתי כרצונו, אך לא הרחבתי בהן לדרוש ולהעמיק בשרשי הדברים ודקדוקם כמו בגופי התפלה, ורק את הצריך להבנת הלשון ולישוב הנוסחאות אותו כתבתי ובמעט מלין."
+    }
+   ]
+  },
+  {
+   "id": "he-seligman-p010",
+   "lang": "he",
+   "panel": "he-wikisource-pages-extra",
+   "book": "seligman",
+   "book_title": "Seder Avodat Yisroel (1901)",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/10",
+   "page_number": 10,
+   "pageid": 1716078,
+   "revid": 2848566,
+   "rev_timestamp": "2024-04-05T11:17:19Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf/page10-1280px-Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1932
+   ],
+   "render_sha256": "5a2853d1ca12226b855d74c2959d09660846cb5960c43d02d278bb039d281dad",
+   "render_source": "local render cache (/Volumes/PortableSSD/mac-offload/work/page-eval-scratch/pages/commons-Seligman_Baer_Seder_-p10.jpg); verified by --verify-renders",
+   "source_file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan public domain (Commons)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": null,
+    "receipt": null,
+    "recognizer": null,
+    "crops_root": null,
+    "crops_available": false,
+    "line_gt": "not cropped: this page was added for page-level evaluation only; full-page GT from the proofread wikitext at the pinned revision"
+   },
+   "gt_lines": [
+    {
+     "id": "seligman-p10-l00",
+     "text": "הדף הזה עבר הגהה"
+    },
+    {
+     "id": "seligman-p10-l01",
+     "text": "ולא אבוש*). ועדי במרומים כי אין דבר גדול וקטן שהעליתי בסדורי טרם עינתי עליו"
+    },
+    {
+     "id": "seligman-p10-l02",
+     "text": "בעיון היטב ומצאתיו מוסכם בדקדוק הלשון ומוכח ומותמך בסדורים קדמונים, ואף בזאת"
+    },
+    {
+     "id": "seligman-p10-l03",
+     "text": "לא סמכתי על דעת עצמי כי אם שאלתי את פי חכמים חשובים ויעצתי עם משכילים"
+    },
+    {
+     "id": "seligman-p10-l04",
+     "text": "אהובים והם היו בעוזרי. ובפרט סעדוני שני חכמים גדולים האחד ראש החוקרים"
+    },
+    {
+     "id": "seligman-p10-l05",
+     "text": "מוהר״ר יום טוב ליפמן צונץ נר״ו אשר העמידני על נכון לא לבד ע״י ספריו המשובחים"
+    },
+    {
+     "id": "seligman-p10-l06",
+     "text": "כי גם ע״י תשובותיו היקרות שהשיבני על כמה דברים ששאלתי עליהם את פיהו, והשני"
+    },
+    {
+     "id": "seligman-p10-l07",
+     "text": "גדול הדור מוהר״ר שלמה קליין נר״ו והוא בחן ובדק את כל דברי באורי וגם העניקני"
+    },
+    {
+     "id": "seligman-p10-l08",
+     "text": "פירושים נחמדים ציצים ופרחים ושתלתים בערוגת באורי**). ואתן פה את תודות לבי"
+    },
+    {
+     "id": "seligman-p10-l09",
+     "text": "לאלופי הגדולים על רוב טובם שגמלוני."
+    },
+    {
+     "id": "seligman-p10-l10",
+     "text": "ובכן אבוא להקים את דברי אשר הבטחתי בבאורי על נוסח ספירת העמר"
+    },
+    {
+     "id": "seligman-p10-l11",
+     "text": "(דף 362) ואביא פה התשובה להרה״ג ר׳ משה טוביה מזונטהיים ר״ע שהיה יושב על"
+    },
+    {
+     "id": "seligman-p10-l12",
+     "text": "כס הוראה בהאנויא, ואלה דבריו:"
+    },
+    {
+     "id": "seligman-p10-l13",
+     "text": "„בס״ד. כתב הגאון מוה״ר יעב״ץ בסדור שלו לומר היום שבעה ימים לעמר שהם שבוע אחד ומו׳"
+    },
+    {
+     "id": "seligman-p10-l14",
+     "text": "להסמיך הימים לעמר והוא המוסכם מכל הדוקנים[1] וכן ע״פ האר״י וכו' ע״ש. ובענ״ד אמינא לחזק דבריו"
+    },
+    {
+     "id": "seligman-p10-l15",
+     "text": "ביתד שלא תמוט. דעת הרמב״ם בפ׳ ז׳ מהלכות תמידין ומוספין דספירה בזמן הזה דאוריתא, וכן היא דעת"
+    },
+    {
+     "id": "seligman-p10-l16",
+     "text": "הר״ן סוף סובה במה שאמר שם ד״ה והלכתא מיתב יתבינן וכו׳ דכיון דידעינן בקביעא דירחא הרי חייב"
+    },
+    {
+     "id": "seligman-p10-l17",
+     "text": "בספירת העמר מדאוריתא וכו׳ ע״ש, ולא כן דעת רוב הפוסקים ה״ה התוספות מנחות דף ס״ו דה״ זכר"
+    },
+    {
+     "id": "seligman-p10-l18",
+     "text": "למקדש והרא\"ש סוף פ׳ ע״פ, והר״ן סוף פ׳ ע״פ בפירוש כתב ז״ל ורוב מפרשים מסכימים דספירת העמר"
+    },
+    {
+     "id": "seligman-p10-l19",
+     "text": "עכשו דליכא הבאה ולא קרבן אינה אלא מדרבנן בעלמא זכר למקדש וכו׳ (וצ״ע דנראה סתירה מדבריו"
+    },
+    {
+     "id": "seligman-p10-l20",
+     "text": "הנ״ל למה שכחב סוף סוכה) והובא גם ביתה יוסף[2] ס׳ תפ״ט, ומצאתי דעת שלישית מכרעת, רבינו ירוחם"
+    },
+    {
+     "id": "seligman-p10-l21",
+     "text": "מה שכחב דף מ״ד, והביאו גם באלי׳ זוטא ובאלי׳ רבא, וז״ל קשה למה אין מברכין ב׳ ברכות א׳ לימים"
+    },
+    {
+     "id": "seligman-p10-l22",
+     "text": "וא׳ לשבועות שהרי ב׳ מצוות הן, ועוד למה אומרים שהם שבוע אחד היה לנו לומר והיום שבוע אחד, ונ״ל"
+    },
+    {
+     "id": "seligman-p10-l23",
+     "text": "משום דכתיב שבעה שבועות וכו׳ נמצא שלא נכתבה ספירת השבועות כי אם גבי עומר, אבל ספירת הימים לא"
+    },
+    {
+     "id": "seligman-p10-l24",
+     "text": "כתיב גבי עומר, נמצא דימים הוא מן התורה אפילו בזמן הזה, אבל ספירת השבועות בזמן הזה דליכא"
+    },
+    {
+     "id": "seligman-p10-l25",
+     "text": "עומר אינה אלא זכר למקדש ובדבר שאינו אלא זכר למקדש בלבד אין מברכין מידי דהוה אכריכא"
+    },
+    {
+     "id": "seligman-p10-l26",
+     "text": "וכו׳ ע״ש, נמצא שהוא מחלק בין ספירת הימים שהם דאוריית׳ אפילו בזה״ז, ולא כן ספירת השבועות. ובזה"
+    },
+    {
+     "id": "seligman-p10-l27",
+     "text": "*) הן! החוקרים המבינים המאמינים כי יבקרו את סדורי אשמח במשפטם משפט אמת, בידעי כי"
+    },
+    {
+     "id": "seligman-p10-l28",
+     "text": "גם אם ימצאו ששכחתי דבר או נואלתי בדבר אשר יעשו אתי במאמר החכם „לא תושת חטאת על מי"
+    },
+    {
+     "id": "seligman-p10-l29",
+     "text": "שהביא קצת מן הדברים הנכונים באשר לא הגיע עד תכליתם\", אבל האנשים הקנתרנים המתחסדים"
+    },
+    {
+     "id": "seligman-p10-l30",
+     "text": "בחלקלקות פיהם ורק אין בקרבם הרואים כל נגעים חוץ מנגעי עצמם המתברכים למשוך עון בחבלי שוא"
+    },
+    {
+     "id": "seligman-p10-l31",
+     "text": "ולפסול במומם ובמשחתם וכל דרכם כסל למו רק לחרף ולהכלים ולהכות נקי בלשון רשע, אין לי חפץ"
+    },
+    {
+     "id": "seligman-p10-l32",
+     "text": "באהבתם וגם שנאתם כאין נגדי, ואומר עליהם כמו לצרעה לא מדובשם ולא מעוקצם."
+    },
+    {
+     "id": "seligman-p10-l33",
+     "text": "**) ארמוז פה על קצת מן הפירושים שנתנם לי הרב נר״ו: פירוש על מה ישענו (דף 44),"
+    },
+    {
+     "id": "seligman-p10-l34",
+     "text": "כשעמד עליהם המן (דף 102), ואינו גוף (דף 154), לקראת שבח לבו (דף 181). ועל ברכת"
+    },
+    {
+     "id": "seligman-p10-l35",
+     "text": "למלשינים גלה לי את דעתו בזה״ל: הנה בנוסח ולמלשינים כבר נגעו בה ידי המגיהים למען הציל בני"
+    },
+    {
+     "id": "seligman-p10-l36",
+     "text": "ישראל מחרבות פי דוברי שקר לכן נלפענ\"ד דליכא למיחש מידי בהחליף זדים בזדון וישמוט מלכות עכ״ל,"
+    },
+    {
+     "id": "seligman-p10-l37",
+     "text": "ועל אודות ברכה אחרונה של עגלה כתב אלי וז״ל: לפענ״ד דבריו צדקו מאד בענין נוסח ברכת העגלה"
+    },
+    {
+     "id": "seligman-p10-l38",
+     "text": "ובפרט כי ברבים עמו ב״י וגאוני עולם וגם מפי׳ הכלבו נראה כדבריו שפי׳ שנפרע לנו ע״י דוד והמשלם"
+    },
+    {
+     "id": "seligman-p10-l39",
+     "text": "ע״י מרדכי ואסתר וא״כ המשלם מאוחר מן הנפרע. אכן יען כי מהחתימה נראה שגם נוסחתנו יש לה שרש"
+    },
+    {
+     "id": "seligman-p10-l40",
+     "text": "בקדש וכבר נתפשטה וגם המקובלים כתבו טעם על השתנות נוסחא זאת מנוסחת אמת ואמונה נ״ל שיעשה"
+    },
+    {
+     "id": "seligman-p10-l41",
+     "text": "הטוב והישר אם ידפוס שתי נוסחאות ואז כל העם על מקומו יבא בשלום עכ״ל ואני כעצתו כן עשיתי."
+    }
+   ]
+  },
+  {
+   "id": "he-seligman-p011",
+   "lang": "he",
+   "panel": "he-wikisource-pages-extra",
+   "book": "seligman",
+   "book_title": "Seder Avodat Yisroel (1901)",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/11",
+   "page_number": 11,
+   "pageid": 1716080,
+   "revid": 2848589,
+   "rev_timestamp": "2024-04-05T12:50:44Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf/page11-1280px-Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1930
+   ],
+   "render_sha256": "f68fcf821b9979cf46157578e853e7a21bb4b32eec20f33f692fc8c547a05c5a",
+   "render_source": "local render cache (/Volumes/PortableSSD/mac-offload/work/page-eval-scratch/pages/commons-Seligman_Baer_Seder_-p11.jpg); verified by --verify-renders",
+   "source_file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan public domain (Commons)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": null,
+    "receipt": null,
+    "recognizer": null,
+    "crops_root": null,
+    "crops_available": false,
+    "line_gt": "not cropped: this page was added for page-level evaluation only; full-page GT from the proofread wikitext at the pinned revision"
+   },
+   "gt_lines": [
+    {
+     "id": "seligman-p11-l00",
+     "text": "הדף הזה עבר הגהה"
+    },
+    {
+     "id": "seligman-p11-l01",
+     "text": "יש לומר הלכה כדברי המכריע דטוב ויפה לסמוך תבת לעומר לפני היפים שהם דאוריתא. וגם נחזי אנן"
+    },
+    {
+     "id": "seligman-p11-l02",
+     "text": "לדמותו להא דאמרינן לענין אמן דבונה ירושלם ברבות דף מ״ה דהרי זה משובח ואביי עני ליה בקלא וכו׳,"
+    },
+    {
+     "id": "seligman-p11-l03",
+     "text": "ואע״ג דר״א עני ליה בלחישה ולדידן דליכא פועלים אפילו אביי וכמ״ש התוס׳ על כל פנים עני ליה אמן"
+    },
+    {
+     "id": "seligman-p11-l04",
+     "text": "להפסיק בין ברכה דאורייתא לדרבנן ודעת הב״ח א״ח ס׳ קפ״ז דעכשו שאין הפועלים הולכים למלאכתם"
+    },
+    {
+     "id": "seligman-p11-l05",
+     "text": "ליכא למיחש שיזלזלו וכו׳, כן נמי יש לומר בנדון דידן להפסיק בתבת לעומר בין מנין הימים למה שאומרים"
+    },
+    {
+     "id": "seligman-p11-l06",
+     "text": "אח\"כ כדי לידע שהוא דאוריית׳, כן נראה בענ״ד להסכים, דעת הגלוי והחחום” וכו׳, עד כאן לשון התשובה."
+    },
+    {
+     "id": "seligman-p11-l07",
+     "text": "עוד אערוך פה את החרוזים האחרונים של הושענא אמן ישעך אשר העירותי עליהם בדף 380."
+    },
+    {
+     "id": "seligman-p11-l08",
+     "text": "ואלה הם:"
+    },
+    {
+     "id": "seligman-p11-l09",
+     "text": "אֲבִי עד חש לתארך\\קומי אורי כי בא אורך\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l10",
+     "text": "לחזק לב נמהרין\\בא מדלג על ההרים\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l11",
+     "text": "עורי עורי לבשי עזך\\והושיעי כל מעזך\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l12",
+     "text": "זרעך יוָדע בהודי\\והחזיקו בכנף איש יהודי\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l13",
+     "text": "רחבה ונסבה למעלה למעלה\\כי ישב בה שוכן מעלה\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l14",
+     "text": "ברוח שפתיו ימית רֶשַע\\בימיו יהודה תִוַָשע\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l15",
+     "text": "יטפו ההרים עסיס\\בשמחת שוש אשיש\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l16",
+     "text": "רבבות ואלפים בהקבץ\\ונפוצות יהודה יקבץ\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l17",
+     "text": "בבנין היכל ליַפּות\\חזקו ידים רפות\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l18",
+     "text": "ינון לפני שמש שמו\\הוא דוד בעצמו\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l19",
+     "text": "קול דודי בא תגידי\\כסאו כשמש נגדי\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l20",
+     "text": "להקים בית האולם\\מעתה ועד עולם\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l21",
+     "text": "יום הייתם מחכים לו\\נגילה ונשמחה בו\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l22",
+     "text": "רוח והצלה דת והוד\\כי לשמך תן כבוד\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l23",
+     "text": "חיים נמצא והנחה\\כהיום הזה בשמחה\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l24",
+     "text": "זבד טוב לאנוחים\\כהיום הזה ששים ושמחים\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l25",
+     "text": "קדוש העלנו ובלב נתחדש\\בבנין בית המקדש\\מבשר ואומר"
+    },
+    {
+     "id": "seligman-p11-l26",
+     "text": "שדי ברכנו ונחיה, וכלכם ברוכים תהיו, ואמרו לי ברוך תהיה מבשר ואומר."
+    },
+    {
+     "id": "seligman-p11-l27",
+     "text": "ככתוב מגדול ישועות מלכו וכו׳."
+    },
+    {
+     "id": "seligman-p11-l28",
+     "text": "גם יש לי לסדר פה מקצת הוספות להתמים על ידן את דברי באורי יבין לשון, ואלה הן:"
+    },
+    {
+     "id": "seligman-p11-l29",
+     "text": "בדף 75 שורה 10 מלמטה אחרי „שבברכה.” יש להוסיף: „ונוסחת הספרדים ארוכה היא"
+    },
+    {
+     "id": "seligman-p11-l30",
+     "text": "מנסחתנו וכה לשונה: „בא״י מלך גדול ומהלל בתשבחות, אל ההודאות"
+    },
+    {
+     "id": "seligman-p11-l31",
+     "text": "אדון הנפלאות, בורא כל הנשמות, רבון כל המעשים, הבוחר בשירי"
+    },
+    {
+     "id": "seligman-p11-l32",
+     "text": "זמרה, מלן (יחיד) חי העולמים אמן” - והנה חתום בה אברהם,"
+    },
+    {
+     "id": "seligman-p11-l33",
+     "text": "ואפשר כי הוא רמז לשם מסדרו, או לזכור זכות אברהם אבינו.”"
+    },
+    {
+     "id": "seligman-p11-l34",
+     "text": "בדף 90 שורה 13 מלמטה אחרי „עשנה כ״א.” יש להוסיף: „וכן גם בנדה דף ל״א ודעה"
+    },
+    {
+     "id": "seligman-p11-l35",
+     "text": "ובינה והשכל.”"
+    }
+   ]
+  },
+  {
+   "id": "he-seligman-p012",
+   "lang": "he",
+   "panel": "he-wikisource-pages-extra",
+   "book": "seligman",
+   "book_title": "Seder Avodat Yisroel (1901)",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/12",
+   "page_number": 12,
+   "pageid": 1716082,
+   "revid": 2848617,
+   "rev_timestamp": "2024-04-05T13:32:17Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf/page12-1280px-Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1930
+   ],
+   "render_sha256": "a3864c897455ff3f297fe19facb6882fdedaac69d63dfa662af2055607da5a8b",
+   "render_source": "local render cache (/Volumes/PortableSSD/mac-offload/work/page-eval-scratch/pages/commons-Seligman_Baer_Seder_-p12.jpg); verified by --verify-renders",
+   "source_file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan public domain (Commons)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": null,
+    "receipt": null,
+    "recognizer": null,
+    "crops_root": null,
+    "crops_available": false,
+    "line_gt": "not cropped: this page was added for page-level evaluation only; full-page GT from the proofread wikitext at the pinned revision"
+   },
+   "gt_lines": [
+    {
+     "id": "seligman-p12-l00",
+     "text": "הדף הזה עבר הגהה"
+    },
+    {
+     "id": "seligman-p12-l01",
+     "text": "בדף 92 שורה 2 מלמעלה אחרי „בלשונה” יש להוסיף: „וכתב בעל ראשית חכמה בשער"
+    },
+    {
+     "id": "seligman-p12-l02",
+     "text": "תשובה פ׳ ה׳ שיש לכוין בברכת רפאנו על תחלואי הנפש.”"
+    },
+    {
+     "id": "seligman-p12-l03",
+     "text": "בדף 101 שורה 3 מלמעלה אחרי „קע״ז” יש להוסיף: „וכן בתרגום שיר ו׳, ז׳.”"
+    },
+    {
+     "id": "seligman-p12-l04",
+     "text": "בדף 101 שורה 8 מלמטה אחרי „פעולים” יש להוסיף: „אמנם דברי מע״א בעצמם גם הם"
+    },
+    {
+     "id": "seligman-p12-l05",
+     "text": "נכונים, ויתכן ג״כ הלשון להעבירם חקי בלי מי״ם כמו שיתכן לומר מן"
+    },
+    {
+     "id": "seligman-p12-l06",
+     "text": "לעבור בריתו (דברים י״ז, ב׳) להעביר (את פלוני) בריתו, וכן באמת"
+    },
+    {
+     "id": "seligman-p12-l07",
+     "text": "כתב בעל ארחות חיים הלכות חנכה ס׳ כ״ב שהקריאה הנכונה לשכחם"
+    },
+    {
+     "id": "seligman-p12-l08",
+     "text": "תורתך ולהעבירם חקי רצונך כלומר שעמדו עלינו להשכיחנו התורה"
+    },
+    {
+     "id": "seligman-p12-l09",
+     "text": "ולהעביר אותנו את החקים.”"
+    },
+    {
+     "id": "seligman-p12-l10",
+     "text": "בדף 111 שורה 5 מלמטה אחרי „למבין” יש להוסיף: „ובסדור של הר׳ הירץ טריויש כל"
+    },
+    {
+     "id": "seligman-p12-l11",
+     "text": "החרוז א״ט בקום וכו׳ לא נמצא וגם בפירושו שם איננו מזכירו, רק"
+    },
+    {
+     "id": "seligman-p12-l12",
+     "text": "כתב ז״ל כל חדר א״ט ברוב הספרים (למנהג אשכנז) הם ל״ז לזכור"
+    },
+    {
+     "id": "seligman-p12-l13",
+     "text": "קדתו של יצחק שהיה בן ל״ז על העקדה עכ״ל והוא רק מכוון"
+    },
+    {
+     "id": "seligman-p12-l14",
+     "text": "בהשמטת חרוז זה.”"
+    },
+    {
+     "id": "seligman-p12-l15",
+     "text": "בדף 116 שורה 9 מלמטה אחרי „על שמאלו” יש להוסיף: „ובמנהגי הר׳ יחזקיה (כי״י)"
+    },
+    {
+     "id": "seligman-p12-l16",
+     "text": "מביא הטעם בשם רב האיי גאון, דתנינן תמן (פסחים ק״ח) הסיבת"
+    },
+    {
+     "id": "seligman-p12-l17",
+     "text": "שמאל הסיבה שמה וזו הסיבת בני חורין ומלכים, ובאותו צד שהוא מראה"
+    },
+    {
+     "id": "seligman-p12-l18",
+     "text": "להיות בן חורין צריך להכנע לפני הקב״ה.”"
+    },
+    {
+     "id": "seligman-p12-l19",
+     "text": "בדף 130 סוף שורה 16 מלמטה יש להוסיף: „וכן הוא בליקוטי פרדס בפירוש קדיש דף ז׳.”"
+    },
+    {
+     "id": "seligman-p12-l20",
+     "text": "בדף 131 שורה 12 מלמטה אחרי „אבודרהם” יש להוסיף: „וכן בסידור מנהג אביגניון.”"
+    },
+    {
+     "id": "seligman-p12-l21",
+     "text": "בדף 131 שורה 7 מלמטה אחרי „ושבח” יש להוסיף: „והנה מה להעיר עוד כי מה שברוב"
+    },
+    {
+     "id": "seligman-p12-l22",
+     "text": "המחזורים מנהג אשכנז נמצא כן גם בסדר עבודה של מוסף י״כ בפיסקא"
+    },
+    {
+     "id": "seligman-p12-l23",
+     "text": "והכהנים והעם „היו כורעים ומשתחוים ומודים ונופלים על פניהם”,"
+    },
+    {
+     "id": "seligman-p12-l24",
+     "text": "שהיא טעות, ושם תבת ומודים יותרת היא ולא נמצאה במשנה ולא"
+    },
+    {
+     "id": "seligman-p12-l25",
+     "text": "בגמרא לא בבבלי ולא בירושלמי וכן בסמ״ג עשין ר״ט וגם בכל מחזורי"
+    },
+    {
+     "id": "seligman-p12-l26",
+     "text": "כ״י איננה, אבל נתחדשה טעות זאת מתוך מחזור שאלוניקי משנת ש״ט"
+    },
+    {
+     "id": "seligman-p12-l27",
+     "text": "שהעמיד שם המדפיס ומודים בהגררו אחרי שגרת הלשון של עלינו לשבח.”"
+    },
+    {
+     "id": "seligman-p12-l28",
+     "text": "בדף 132 שורה 10 מלמטה יש להוסיף: „ובכל ס״י פסוק זה איננו, ובק״ק וורמיישא גם אין"
+    },
+    {
+     "id": "seligman-p12-l29",
+     "text": "אומרים פסוק ה׳ ימלוך אלא מסיימים עם עד תמלוך בכבוד. וראה"
+    },
+    {
+     "id": "seligman-p12-l30",
+     "text": "יוסיף אומץ ס׳ נ״ט.”"
+    },
+    {
+     "id": "seligman-p12-l31",
+     "text": "בדף 154 שורה 10 מלמטה אחרי „דבר הוא” יש להוסיף: „ובימים האלה הובא לדפוס את"
+    },
+    {
+     "id": "seligman-p12-l32",
+     "text": "ספר הודאת בעל דין לדון דוד נשיא, והוא מזכיר החרוז הנו אדון וכו׳"
+    },
+    {
+     "id": "seligman-p12-l33",
+     "text": "בנוסחא זו הנו אדון עולם, וְכל נוצר יוֹדֶה” גדולתו ומלכותו, תיבת"
+    },
+    {
+     "id": "seligman-p12-l34",
+     "text": "וכל בוי״ו ותבת יודה בדל״ת ל׳ הודאה, ונוסחא נכונה היא זאת"
+    },
+    {
+     "id": "seligman-p12-l35",
+     "text": "מוסכמת כולה עם העקר הה׳ של י״ג העקרים אשר השם ית׳ לו לבדו"
+    },
+    {
+     "id": "seligman-p12-l36",
+     "text": "ראויה העבודה והתפלה.”"
+    }
+   ]
+  },
+  {
+   "id": "he-seligman-p013",
+   "lang": "he",
+   "panel": "he-wikisource-pages-extra",
+   "book": "seligman",
+   "book_title": "Seder Avodat Yisroel (1901)",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/13",
+   "page_number": 13,
+   "pageid": 1716083,
+   "revid": 2848641,
+   "rev_timestamp": "2024-04-05T15:29:52Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf/page13-1280px-Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1930
+   ],
+   "render_sha256": "4f7af557b0f8d309229c516ac48c554223ac06c8922e2b9c58eb6c2c742ea2a5",
+   "render_source": "local render cache (/Volumes/PortableSSD/mac-offload/work/page-eval-scratch/pages/commons-Seligman_Baer_Seder_-p13.jpg); verified by --verify-renders",
+   "source_file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan public domain (Commons)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": null,
+    "receipt": null,
+    "recognizer": null,
+    "crops_root": null,
+    "crops_available": false,
+    "line_gt": "not cropped: this page was added for page-level evaluation only; full-page GT from the proofread wikitext at the pinned revision"
+   },
+   "gt_lines": [
+    {
+     "id": "seligman-p13-l00",
+     "text": "הדף הזה עבר הגהה"
+    },
+    {
+     "id": "seligman-p13-l01",
+     "text": "בדף 169 שורה 5 מלמעלה קודם „המלך בכבודו” יש להוסיף: „כי המלכות וכו׳, לקוח"
+    },
+    {
+     "id": "seligman-p13-l02",
+     "text": "מנוסחת עלינו לשבח.”"
+    },
+    {
+     "id": "seligman-p13-l03",
+     "text": "בדף 169 שורה 9 מלמעלה אחרי „בסמן ט׳” יש להוסיף: „תמיד ימלוך, בעל ארחות חיים"
+    },
+    {
+     "id": "seligman-p13-l04",
+     "text": "(בדף מ״ג) כתב וז״ל המולך בכבודו עלינו לעולם ועד ועל"
+    },
+    {
+     "id": "seligman-p13-l05",
+     "text": "כל מעשיו, והחותם תמיד ימלוך עלינו טועה כי לא מצינו נוסח"
+    },
+    {
+     "id": "seligman-p13-l06",
+     "text": "חתימה בזאת באחת מן הברכות, כי כל החתימות הם דרך הודאה"
+    },
+    {
+     "id": "seligman-p13-l07",
+     "text": "לשם ית׳, וזאת תהיה דרך תפלה עכ\"ל.”"
+    },
+    {
+     "id": "seligman-p13-l08",
+     "text": "בדף 178 סוף שורה 10 מלמעלה יש להוסיף: „ועתה הגיעו לידי לקוטים שהעתיקם לו הר׳ אהרן"
+    },
+    {
+     "id": "seligman-p13-l09",
+     "text": "פֿולד זצ״ל מק״ק פֿפֿד״מ מתוך ספר מנהנים כ״י של ק״ק ווירמיישא"
+    },
+    {
+     "id": "seligman-p13-l10",
+     "text": "ומצאתי כי שם כתוב ברור וז״ל היום ו׳ כ״ז סיון שצ״א מתחילין פה"
+    },
+    {
+     "id": "seligman-p13-l11",
+     "text": "ק״ק ווירמיישא קבלת שבת והולכין לבה״כ שעה אחת קודם קריאה"
+    },
+    {
+     "id": "seligman-p13-l12",
+     "text": "לבה״כ ומקבלין הכלה עכ״ל.”"
+    },
+    {
+     "id": "seligman-p13-l13",
+     "text": "בדף 188 שורה 5 מלמטה אחרי \"כל ישראל” יש להוסיף: „וכן בעל ארחות חיים (דף ס״א,"
+    },
+    {
+     "id": "seligman-p13-l14",
+     "text": "ב׳) כתב כי כן הלכתא לומר וינוחו בה ישראל מקדשי שמך.”"
+    },
+    {
+     "id": "seligman-p13-l15",
+     "text": "בדף 194 שורה 19 מלמטה אחרי „כל ישראל” יש להוסיף: „[והרב בכור שור פירש דהכי קאמר"
+    },
+    {
+     "id": "seligman-p13-l16",
+     "text": "אם עשרתם וערבתם הדליקו את הנר, ואם לאו אל תדליקן עדיין עד"
+    },
+    {
+     "id": "seligman-p13-l17",
+     "text": "עישור ועירוב.]”"
+    },
+    {
+     "id": "seligman-p13-l18",
+     "text": "בדף 212 סוף שורה 3 מלמטה יש להוסיף: „ולמנהג ווירמיישא אומרים שרפים ואופני הקדש.”"
+    },
+    {
+     "id": "seligman-p13-l19",
+     "text": "בדף 219 סוף שורה אחרונה יש להוסיף: „וכן במדרש של עשרת הדברות דבור ד׳, יום השביעי בחר"
+    },
+    {
+     "id": "seligman-p13-l20",
+     "text": "בו הקב״ה וקדשו לשמו וחמדת ימים קראו כי בו חיבר שמים וארץ וברכו"
+    },
+    {
+     "id": "seligman-p13-l21",
+     "text": "והנחילו לעמו ישראל.”"
+    },
+    {
+     "id": "seligman-p13-l22",
+     "text": "בדף 233 שורה 2 מלמעלה אחרי „ותתק״ו” יש להוסיף: „וכן כתוב ברור בס׳ מנהגים כ״י של"
+    },
+    {
+     "id": "seligman-p13-l23",
+     "text": "ק״ק ווירמיישא וז״ל אב הרחמים נתיסד בשעת גזרת תתנ״ו ולא נודע"
+    },
+    {
+     "id": "seligman-p13-l24",
+     "text": "מי חברו כי נמצא מיוסד על השלחן שקורין עליו התורה.”"
+    },
+    {
+     "id": "seligman-p13-l25",
+     "text": "בדף 263 שורה אחרונה יש להוסיף: „וכבר השיב עליהם יעב״ץ במו״ק חלק ב׳. וראה גם"
+    },
+    {
+     "id": "seligman-p13-l26",
+     "text": "בס׳ מנהגי פיורדא דף ג״.”"
+    },
+    {
+     "id": "seligman-p13-l27",
+     "text": "בדף 265 שורה 14 מלמעלה אחרי „בשבת במנחה” יש להוסיף: „וכן כתוב בס׳ חסידים ס׳ שנ״ו.”"
+    },
+    {
+     "id": "seligman-p13-l28",
+     "text": "בדף 272 שורה 2 מלמעלה אחרי „פ׳ ד׳” יש להוסיף: „ובשער יחוד המעשה פ׳ ה׳ גם"
+    },
+    {
+     "id": "seligman-p13-l29",
+     "text": "בהקדמת ספרו וכן נוסחת תנחומא פ׳ כי תצא.”"
+    },
+    {
+     "id": "seligman-p13-l30",
+     "text": "בדף 272 שורה 7 מלמטה אחרי „עכ״ל” יש להוסיף: „וראה עוד בפירוש הרשב״ץ גם בפירוש"
+    },
+    {
+     "id": "seligman-p13-l31",
+     "text": "רש״י לשבת דף קל״ט.”"
+    },
+    {
+     "id": "seligman-p13-l32",
+     "text": "בדף 281 שורה 6 מלמעלה אחרי „דנגעים” יש להוסיף: „גם ביומא דף י״ט, ב׳.”"
+    },
+    {
+     "id": "seligman-p13-l33",
+     "text": "בדף 288 שורה 5 מלמעלה אחרי „(י״ט)” יש להוסיף: „תלויה בדבר, הרע״ב גורס"
+    },
+    {
+     "id": "seligman-p13-l34",
+     "text": "תלויה בדבר בטל, בטל דבר וכו׳.”"
+    }
+   ]
+  },
+  {
+   "id": "he-seligman-p014",
+   "lang": "he",
+   "panel": "he-wikisource-pages-extra",
+   "book": "seligman",
+   "book_title": "Seder Avodat Yisroel (1901)",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/14",
+   "page_number": 14,
+   "pageid": 1716084,
+   "revid": 2848633,
+   "rev_timestamp": "2024-04-05T14:36:12Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf/page14-1280px-Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1930
+   ],
+   "render_sha256": "d6ed14087b7d18015dc9e203d5490731386302aeec5bef9c42ca8e640d30af29",
+   "render_source": "local render cache (/Volumes/PortableSSD/mac-offload/work/page-eval-scratch/pages/commons-Seligman_Baer_Seder_-p14.jpg); verified by --verify-renders",
+   "source_file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan public domain (Commons)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": null,
+    "receipt": null,
+    "recognizer": null,
+    "crops_root": null,
+    "crops_available": false,
+    "line_gt": "not cropped: this page was added for page-level evaluation only; full-page GT from the proofread wikitext at the pinned revision"
+   },
+   "gt_lines": [
+    {
+     "id": "seligman-p14-l00",
+     "text": "הדף הזה עבר הגהה"
+    },
+    {
+     "id": "seligman-p14-l01",
+     "text": "בדף 314 שורה 3 מלמעלה אחרי „תפלותיהם” יש להוסיף: „אבל היא הוספה ישנה ומזכירה"
+    },
+    {
+     "id": "seligman-p14-l02",
+     "text": "כבר בעל ארחות חיים הלכות הבדלה אף כי נוסחתו משונה למאד"
+    },
+    {
+     "id": "seligman-p14-l03",
+     "text": "מנוסח שאר המחברים”."
+    },
+    {
+     "id": "seligman-p14-l04",
+     "text": "בדף 369 ראש שורה 2 מלמטה יש להוסיף: „אום נצורה, ההושענא הזאת אחזו בה הספרדים אך"
+    },
+    {
+     "id": "seligman-p14-l05",
+     "text": "שנוה בלשונה הרבה.”"
+    },
+    {
+     "id": "seligman-p14-l06",
+     "text": "בדף 371 סוף שורה 2 מלמעלה אחרי „מנחת שי” יש להוסיף: „כהושעת שומרי וכו׳, חרוז זה"
+    },
+    {
+     "id": "seligman-p14-l07",
+     "text": "לא נמצא במחזוד רומא גם לא בסדור רפ״ז גם ברוב קהלות פולין"
+    },
+    {
+     "id": "seligman-p14-l08",
+     "text": "אין אומרים אותו, וראיתי בלקוטים שהעתיקם לו הר׳ אהרן פֿולד זצ״ל"
+    },
+    {
+     "id": "seligman-p14-l09",
+     "text": "מתוך ס׳ מנהנים כ״י של ק״ק ווירמיישא כי החרוז הזה הוא הסוף"
+    },
+    {
+     "id": "seligman-p14-l10",
+     "text": "מפיוט הושענא אחד שיסד ר׳ שמואל הגאון משפירא ובשביל כבודו"
+    },
+    {
+     "id": "seligman-p14-l11",
+     "text": "של הגאון ההוא נהגו בכל מושבות אשכנז לומר החרוז הזה כל ימי התג"
+    },
+    {
+     "id": "seligman-p14-l12",
+     "text": "אחרי ההושענות של הקליר וגדי שלא לבטל לגמרי פיוט של אותו הגאון.”"
+    },
+    {
+     "id": "seligman-p14-l13",
+     "text": "בדף 388 שורה 6 מלמטה אחרי „רפ״ז” יש להוסיף: ”וכן גורס הבחיי בכד הקמח שער ר״ה.”"
+    },
+    {
+     "id": "seligman-p14-l14",
+     "text": "בדף 403 סוף שורה 5 מלמטה יש להוסיף: \"אכן מי שיאמר וְדִבְרוֹת הדל״ת בחיר״ק והבי״ת רפויה"
+    },
+    {
+     "id": "seligman-p14-l15",
+     "text": "גם הוא נכון, כי דִבְרָה בבי״ת רפויה הוא משקל הנמצא במקרא, אשים"
+    },
+    {
+     "id": "seligman-p14-l16",
+     "text": "דִבְרתי (איוב ה׳ ח׳) על דִבְרת (תהלים ק״י, ד׳), ובאמת נקוד ככה"
+    },
+    {
+     "id": "seligman-p14-l17",
+     "text": "בסדור רפ״ז ודִברות קדשך בבית רפויה עם קו רפה עליה.”"
+    },
+    {
+     "id": "seligman-p14-l18",
+     "text": "בדף 554 שורה 5 מלחטה אחרי „הרמב״ם” יש לקרוא: „ונוסח מנהג אביגניון משונה מהן"
+    },
+    {
+     "id": "seligman-p14-l19",
+     "text": "ונוסח מנהג שינגילי” וכו׳."
+    },
+    {
+     "id": "seligman-p14-l20",
+     "text": "אלה הדברים אשר ראיתים מן הצורך להקדימם לסדורי. והאל הטוב והמטיב אשר"
+    },
+    {
+     "id": "seligman-p14-l21",
+     "text": "הגדיל חסדו עלי והיה בעזרי עד כה, אליו נשאתי את נפשי ובו בטחתי כי כן ידו תמיד"
+    },
+    {
+     "id": "seligman-p14-l22",
+     "text": "חהי לעזרני, חבל צרה לפלטני, ויחייני ויקיימני, ובדרך אמת ינחני למען שמו, אמן."
+    },
+    {
+     "id": "seligman-p14-l23",
+     "text": "ביבריך על נהר רהיין יום א׳ ז׳ תשרי תרכ״ח לפ״ק."
+    },
+    {
+     "id": "seligman-p14-l24",
+     "text": "יצחק בן אריה יוסף דוב."
+    }
+   ]
+  },
+  {
+   "id": "he-seligman-p015",
+   "lang": "he",
+   "panel": "he-wikisource-pages-extra",
+   "book": "seligman",
+   "book_title": "Seder Avodat Yisroel (1901)",
+   "page_title": "עמוד:Seligman Baer - Seder Avodat Yisroel (1901 ed.).pdf/15",
+   "page_number": 15,
+   "pageid": 1716089,
+   "revid": 2848644,
+   "rev_timestamp": "2024-04-05T15:36:16Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf/page15-1280px-Seligman_Baer_-_Seder_Avodat_Yisroel_%281901_ed.%29.pdf.jpg",
+   "render_size": [
+    1280,
+    1930
+   ],
+   "render_sha256": "37a8ace86f43ee281e1c9bd7689bfd6ba98c009766927cc2223b2d11b81c90e4",
+   "render_source": "local render cache (/Volumes/PortableSSD/mac-offload/work/page-eval-scratch/pages/commons-Seligman_Baer_Seder_-p15.jpg); verified by --verify-renders",
+   "source_file_sha1": "dd89e0e83d2931d2335cea57c3591fa97ef111ac",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan public domain (Commons)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": null,
+    "receipt": null,
+    "recognizer": null,
+    "crops_root": null,
+    "crops_available": false,
+    "line_gt": "not cropped: this page was added for page-level evaluation only; full-page GT from the proofread wikitext at the pinned revision"
+   },
+   "gt_lines": [
+    {
+     "id": "seligman-p15-l00",
+     "text": "הדף הזה עבר הגהה"
+    },
+    {
+     "id": "seligman-p15-l01",
+     "text": "תוכן עניינים"
+    },
+    {
+     "id": "seligman-p15-l02",
+     "text": "1 באור ראשי תבות."
+    },
+    {
+     "id": "seligman-p15-l03",
+     "text": "באור ראשי תבות."
+    },
+    {
+     "id": "seligman-p15-l04",
+     "text": "אדה״ר, אדם הראשון. אה״ע, אבן העזר. א״ז, אור דרוע, אליה זוטא. א״ח, ארח חיים. א״כ, אם"
+    },
+    {
+     "id": "seligman-p15-l05",
+     "text": "כן. א״מ, אבינו מלכנו. אע״כ, אשר על כן. אע״פ, אף על פי."
+    },
+    {
+     "id": "seligman-p15-l06",
+     "text": "ב״ב, בבא בתרא. בה״ג, בהלכות גדולות. בה״מ, בית המקדש. בהמ\"ז, ברכת המזון. בזה״ל, בזו"
+    },
+    {
+     "id": "seligman-p15-l07",
+     "text": "הלשון. ב״י, בית יוסף. בי״ד, ביורה דעה. בהכ״נ, בית הכנסת. בל״א, בלשון אשכנזי. בס׳, בספר. בסדור. בסמן. בס״א, בספרים אחרים. בס״י, בספרים ישנים. בז״ק, בזקף קטן. בע״ה, בעל עמק המלך. בפה״ג, בורא פרי הגפן. ב״ק, בבא קמא. ב״ר, בראשית רבה. בשו״ת, בשאלות ותשובות."
+    },
+    {
+     "id": "seligman-p15-l08",
+     "text": "ג״כ, גם כן."
+    },
+    {
+     "id": "seligman-p15-l09",
+     "text": "ד״ה, דברי הימים. דבור המתחיל. ד״י, דפוסים ישנים. ד״מ, דרכי משה. דר״א, דרבי אלעזר. דר״נ, דרבי נתן. ד״ת, דין תורה."
+    },
+    {
+     "id": "seligman-p15-l10",
+     "text": "הי״ו, השם יחייהו וישמרהו. הי״ט, היום טוב. הראב\"ע, הר׳ אברהם בן עזרא. הרא״ב, הר׳ אליה"
+    },
+    {
+     "id": "seligman-p15-l11",
+     "text": "בחור. הרא״ש, הרב אשר. הר״ד, הרב דוד. הרי״א, הרב יצחק אברבנאל. הריטב״א, הרב יום טוב"
+    },
+    {
+     "id": "seligman-p15-l12",
+     "text": "בר אברהם. הריצ״ם, הרב יעקב צבי מעקלבורג. הר״ם, הרב מאיר. הרב משה. הרמ״א, הרב משה איסרלש. הרמב״ם, הרב משה בן מימון. הרמ״ק, הרב משה קורדובירו. הר״ן, הרב נסים. הרע״ב, הרב עובדיה ברטנורא."
+    },
+    {
+     "id": "seligman-p15-l13",
+     "text": "ואח״כ, ואחרי כן. וז״ל, וזה לשונו. וי״א, ויש אומרים. ויי״צ, ויעתר יצחק. וע״ד, ועל דרך. וע״כ, ועל כן."
+    },
+    {
+     "id": "seligman-p15-l14",
+     "text": "ז״ל, זכרונו (זכרונם) לברכה."
+    },
+    {
+     "id": "seligman-p15-l15",
+     "text": "ה\"ז חם ושלום חל״ל, חבטינו זכדזנם לגדכה, ח', חפד יו״ד. חיל״א, חיים יוסף דוד מאלאי."
+    },
+    {
+     "id": "seligman-p15-l16",
+     "text": "ט״ז, טורי זהב."
+    },
+    {
+     "id": "seligman-p15-l17",
+     "text": "יהב״י, יקותיאל הנקדן בר יהודה. י״ט, יום טוב. י״כ, יום כפור. יעב״ץ, יעקב בן צבי."
+    },
+    {
+     "id": "seligman-p15-l18",
+     "text": "כה״ג, כהן גדול. כ״י, כתב (כתבי) יד. כי״י, כתב יד ישן. כנה״ג, כנסת הגדולה. כצ״ל, כן צריך להיות."
+    },
+    {
+     "id": "seligman-p15-l19",
+     "text": "ל׳, לשון. לה״ק, לשון הקודש. לעה״ב, לעולם הבא. לע״ל, לעתיד לבוא."
+    },
+    {
+     "id": "seligman-p15-l20",
+     "text": "מג״א, מגן מברהם. מהרי״ל, מורנו הרב יעקב לוי. מהר״ש, מורנו הרב שאול. מהרש״א, מורנו הרב שמואל אידלס. מהרש״ס, מורנו הרב שבתי סופר. מו״ק, מור וקציעה. מט״מ, מטה משה. מ״י, מטה יהודה. מל׳, מלשון. מ״מ, מכל מקום. מטה משה. מס׳, מסכת. מ״ש, מוצאי שבת. מנחת שי."
+    },
+    {
+     "id": "seligman-p15-l21",
+     "text": "נ״א, נוסחא אחרת."
+    },
+    {
+     "id": "seligman-p15-l22",
+     "text": "ס׳, סמן. ס״י, ספרים ישנים. ס״מ, ספרים מדויקים. סמ״ג, ספר מצות גדול. סמ״ק, ספר מצות קטן."
+    },
+    {
+     "id": "seligman-p15-l23",
+     "text": "ע״א, עמוד א׳. ע\"ב, עמוד ב׳. עד״ה, על דרך הכתוב. ע״ז, עבודה זרה. עט״ז, עטרת זקנים."
+    },
+    {
+     "id": "seligman-p15-l24",
+     "text": "ע״י, על ידי. ע״כ, על כן. עכ״ל, עד עד כאן לשונו. עמ״י, עזרי מעם ה. ע״ס, על סדר. ע״פ, על"
+    },
+    {
+     "id": "seligman-p15-l25",
+     "text": "פי. ע״ש, על שם. עיין שם. ערב שבת. עש״ה, על שם הכתוב."
+    },
+    {
+     "id": "seligman-p15-l26",
+     "text": "פ׳, פרק. פרשה."
+    },
+    {
+     "id": "seligman-p15-l27",
+     "text": "צ״ל, צריך לומר. צריך להיות."
+    },
+    {
+     "id": "seligman-p15-l28",
+     "text": "קה״ת, קריאת התורה. ק״ק, קהלה קדושה. ק״ש, קריאת שמע."
+    },
+    {
+     "id": "seligman-p15-l29",
+     "text": "ר״א, ר׳ אלעזר. ר׳ אייזיק. ראב״ד, ר׳ אברהם בן דאוד. רד״ק, ר׳ דוד קמחי. ר״ה, ראש השנה."
+    },
+    {
+     "id": "seligman-p15-l30",
+     "text": "רוו״ה, ר׳ וואלף היידנהיים. ר״ז, ר׳ זלמן. רז״ה, ר׳ זלמן הענא. רז״ג, ר׳ זלמן גייגר. רז״ל, רבותינו"
+    },
+    {
+     "id": "seligman-p15-l31",
+     "text": "זכרונם לברכה. ר״ח, ראש חדש. רי״ס, ר׳ יצחק סטנאב. רי״ף, ר׳ יצחק פאסי. ר״ל, רוצה (רצוני) לומר. רמ״ע, ר׳ מנחם עזריה. ר״ע, ר׳ עקיבה. ר׳ עובדיה. ר׳ עזריאל. רשב״א, ר׳ שלמה בן אדרת. רשב״ץ, ר׳ שמעון בן צמח. רש״ל, ר׳ שלמה לוריא."
+    },
+    {
+     "id": "seligman-p15-l32",
+     "text": "של״ה, שני לוחות הברית. שנ׳, שנאמר. ש\"ע, שלחן ערוך. שמיני עצרת. ש״ש, שם שמים. ש״ת, שערי תפלה."
+    },
+    {
+     "id": "seligman-p15-l33",
+     "text": "ת״א, תרגום אונקלוס. תי״ט, תוספות יום טוב. ת״ל, תלמוד לומר. תשב״ץ, תשובות שמעון בר צדוק."
+    },
+    {
+     "id": "seligman-p15-l34",
+     "text": "וזאת ההודעה לבודקים אחרי דברי, כי ספר הטור הנזכר בבאורי הוא הנדפס בפראג בשנת ש, וס׳"
+    },
+    {
+     "id": "seligman-p15-l35",
+     "text": "הרקח הוא דפוס פאנו משנת רס״ה, וס׳ של״ה הוא דפוס פֿירטה שנת תקכ״ד, וס׳ קצור של״ה הוא דפוס"
+    },
+    {
+     "id": "seligman-p15-l36",
+     "text": "אמשטרדם שנת תס״ז. וס' נחלת שבעה הוא דפוס פֿירטה שנח תצ״ט. וס׳ הזהר הוא דפוס לובלין שנת"
+    },
+    {
+     "id": "seligman-p15-l37",
+     "text": "שפ״ג. וס׳ זהר חדש הוא דפוס אמשטרדם שנת תס״א. וס׳ נגיד ומצוה הוא דפוס אמשטרדם שנת תע״ב. וס׳ סמ״ק שסמכתי עליו איננו הנדפס אלא כי״י על קלף משנת ע״ב אשר השם חנני בו."
+    }
+   ]
+  },
+  {
+   "id": "he-agadat-p001",
+   "lang": "he",
+   "panel": "heocr-crnn-wikisource-he-20270101",
+   "book": "agadat",
+   "book_title": "Agadat Hamelekh Artush",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/1",
+   "page_number": 1,
+   "pageid": 1725284,
+   "revid": 2914973,
+   "rev_timestamp": "2025-04-03T11:22:21Z",
+   "quality": 4,
+   "render_url": "https://thumb.wikimedia.org/wikisource/he/thumb/2/2f/AgadatHamelekhArtush_recognized.pdf/page1-960px-AgadatHamelekhArtush_recognized.pdf.jpg",
+   "render_size": [
+    960,
+    1343
+   ],
+   "render_sha256": "74da7c8f120b59ad8c8662d585e7c12be146d5237b3f4dbaeebe21fa079855d2",
+   "source_file_sha1": "83c57f83d6aa324559c89ab40f39c7342659bd9d",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan licence not stated (no render redistributed)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": "tests/results/heocr-crnn/20270101/panels/wikisource-he-print-80.json",
+    "receipt": "tests/results/heocr-crnn/20270101/cer-panel-heldout-print.json",
+    "recognizer": "heocr-print-v1.1-f16",
+    "crops_root": "tests/data/heocr-crnn-panel/wikisource-he",
+    "crops_available": false,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "agadat-p1-l00",
+     "text": "זה ספר השמד[1] הטבלה העגולה של המלך ארטוש ואני העתקתיו",
+     "crop_file": "agadat-p001-l00.png",
+     "crop_sha256": "f739c682f0f42e21bd2d9de40e9a903907845f6e29c32d89aca500b45df61596",
+     "crop_box": [
+      320,
+      479,
+      863,
+      507
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l01",
+     "text": "בשנת ט\"ל לפרט מלשון לעז אל לשון עברי. ובהעתיקי אותו דילגתי",
+     "crop_file": "agadat-p001-l01.png",
+     "crop_sha256": "a5f6a792c12333a8bff7b26b5713efc6c4ce18bf2850e6a797200a082af4c2cf",
+     "crop_box": [
+      320,
+      501,
+      828,
+      534
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l02",
+     "text": "קצת דברים שהיו בספר שהועתק זה ממנו. ועשיתי כן בעבור שאותם",
+     "crop_file": "agadat-p001-l02.png",
+     "crop_sha256": "2a89c8c3186604286c67e99e4a0b6c2964c35bf3ed8e5921453cc62a15a64154",
+     "crop_box": [
+      320,
+      527,
+      861,
+      560
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l03",
+     "text": "העניינים הם רק דברי שאילות ותשובות איש לרעהו או קינות או דברי",
+     "crop_file": "agadat-p001-l03.png",
+     "crop_sha256": "68dc88972669bf48b3044b976feb6bd1e253ad9761def36e3c674e0f5653a231",
+     "crop_box": [
+      321,
+      554,
+      860,
+      587
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l04",
+     "text": "גדרות באו במקרה ואינם מעצם הסיפור ולכן דילגתים. והם דברים מעטים",
+     "crop_file": "agadat-p001-l04.png",
+     "crop_sha256": "9ac70d03b70a2f1946b7a1288e675f7d15dbfcdfea3cbe8babe7bdd04f64edc2",
+     "crop_box": [
+      321,
+      580,
+      861,
+      613
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l05",
+     "text": "שלא יעלו בין כולם לסכום ג׳ דפין קטנים. והשתדלתי בהעתקת אלה",
+     "crop_file": "agadat-p001-l05.png",
+     "crop_sha256": "95e11b38741ea9d951d633a696a535c044697f059fe0d0e3588f760cca1d4683",
+     "crop_box": [
+      321,
+      607,
+      861,
+      640
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l06",
+     "text": "השיחות לשתי סיבות גדולות .הראשונה היתה על דרך שמירת בריאות",
+     "crop_file": "agadat-p001-l06.png",
+     "crop_sha256": "e51fb3a76c146c05a2f55db58915fa1857bf227e5215510bb5e548007ae16511",
+     "crop_box": [
+      322,
+      633,
+      860,
+      666
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l07",
+     "text": "גופי. כי בעוונותי רבו צרותיי ועצמו אנחותי והנני שקוע בנבכי ים",
+     "crop_file": "agadat-p001-l07.png",
+     "crop_sha256": "a90c20900d10ede912b854edf81ba665a44bc4ec946ecd05ed72a7a59fac8378",
+     "crop_box": [
+      321,
+      659,
+      862,
+      692
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l08",
+     "text": "המחשבות יושב ותוהא עומד ומשתומם על קורותיי ימים ולילות ויראתי",
+     "crop_file": "agadat-p001-l08.png",
+     "crop_sha256": "40ebf939f19bc4899d9eb80229f1771eba090d31a0b5c69f26b6d76e86d218d9",
+     "crop_box": [
+      322,
+      686,
+      862,
+      719
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l09",
+     "text": "פן אפול בחולי השחורה שהוא חולי השטות אשר טוב ממנו המות. ולכן",
+     "crop_file": "agadat-p001-l09.png",
+     "crop_sha256": "9dc4f3b38c67a9096d38f4ea5a1a0d303dea6e2808c913b3187d48fbf1820a30",
+     "crop_box": [
+      321,
+      713,
+      861,
+      746
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l10",
+     "text": "העתקתי לעצמי אלה השיחות כדי להעביר בהם זמני הרע בקצת העתים",
+     "crop_file": "agadat-p001-l10.png",
+     "crop_sha256": "f7761d6ebcb52e03695e817b3bdd7de196c4afc6d644c4d5762ce52f1bbad144",
+     "crop_box": [
+      322,
+      739,
+      861,
+      772
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l11",
+     "text": "ולהפיס דעתי ולהפיג צערי. ואין לשום משכיל שירניו עלי בזה כי",
+     "crop_file": "agadat-p001-l11.png",
+     "crop_sha256": "7b3a581ed136d95c5f2aee4e29b8210cdb007235d09444bf16d589c7a978334f",
+     "crop_box": [
+      323,
+      766,
+      863,
+      799
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l12",
+     "text": "הנה ראינו לקצת מרבותינו ע\"ה כמו רבן יוחנן בן זכאי שלא מנע עצמו",
+     "crop_file": "agadat-p001-l12.png",
+     "crop_sha256": "e34d144a4b8e075614f54eb5018313ace089caa45e166105598b5cc74bbe9932",
+     "crop_box": [
+      322,
+      792,
+      862,
+      825
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l13",
+     "text": "מידיעת משלי שועלים ומשלי כובסים ושיחות דקלים. וזה בעבור שיניע",
+     "crop_file": "agadat-p001-l13.png",
+     "crop_sha256": "87212aab894834676e68b76a127ea864976edc2de53e179bbf5a2ec4a8de813e",
+     "crop_box": [
+      296,
+      819,
+      863,
+      852
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l14",
+     "text": "לאדם מידיעת אותם הסיפורים שום הפגה ושום הנחה אל נפש העמלה",
+     "crop_file": "agadat-p001-l14.png",
+     "crop_sha256": "26df61dab5d48a6e4218663fd7c73d2ac68baeef5011c9337f581a25ed038c59",
+     "crop_box": [
+      322,
+      845,
+      862,
+      876
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l15",
+     "text": "בעיסקי תורה או בעיסקי דרך ארץ. וכן אמר הנביא ועתה קחו לי מנגן",
+     "crop_file": "agadat-p001-l15.png",
+     "crop_sha256": "3705f7faf54e49c884b8bf590266c545159a0b386aff46ffe3aa08b7113d4065",
+     "crop_box": [
+      322,
+      871,
+      862,
+      904
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l16",
+     "text": "וכו'. ורבותינו ע\"ה דרשו בזה מה שידעת.. ועוד כי איפשר ללמוד מהם",
+     "crop_file": "agadat-p001-l16.png",
+     "crop_sha256": "e475481e91a5074a4c98b1e40008b9bc5e330a366d4c23ddd7550470dbd96011",
+     "crop_box": [
+      323,
+      898,
+      862,
+      929
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l17",
+     "text": "חכמה ומוסר בהנהגת האדם את עצמו ואת זולתו. ולכן אינם שיחות",
+     "crop_file": "agadat-p001-l17.png",
+     "crop_sha256": "17c8ec256606735a7437205a81d6182fa0fdb46c69ce497256130cf475ff07f7",
+     "crop_box": [
+      322,
+      924,
+      862,
+      957
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l18",
+     "text": "בטלות ולא שיחות חולין. והראיה על זה שאם היו שיחות חולין לא",
+     "crop_file": "agadat-p001-l18.png",
+     "crop_sha256": "15f12255e0c5a2d64a07b9182150027f886de9d2be7debd85eb62c5a6587f269",
+     "crop_box": [
+      323,
+      951,
+      863,
+      984
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l19",
+     "text": "למדם רבן יוחנן בן זכאי בשכבר העידו אמרו עליו על רבן יוחנן בן זכאי שמימיו לא שח שיחת",
+     "crop_file": "agadat-p001-l19.png",
+     "crop_sha256": "cf4b997ce29a5c6702a525700c3f3b4faa69e4908038e80988e25aab8241bdc6",
+     "crop_box": [
+      322,
+      978,
+      862,
+      1009
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l20",
+     "text": "חולין. אם כן משמ' משמע מיכאן שאותם אינם שיחות חולין. ואלה הסיפורים",
+     "crop_file": "agadat-p001-l20.png",
+     "crop_sha256": "eb058e5b5582ec0f471b2d68172088a0572630427d45a6d33c60d1cc53587e35",
+     "crop_box": [
+      323,
+      1004,
+      863,
+      1037
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l21",
+     "text": "שלזה הספר שהעתקתי אינם פחותים ממשלי כובסים אדרבה הם",
+     "crop_file": "agadat-p001-l21.png",
+     "crop_sha256": "ddd3bd804f235df6ddbcbc89faf5e1e11416363fea3bea42aa733641ccca16d6",
+     "crop_box": [
+      323,
+      1030,
+      861,
+      1063
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l22",
+     "text": "מעולים ונכבדים מהם עד מאד.. עוד מצאנו שהיו מדברים לפני כהן גדול בלילי",
+     "crop_file": "agadat-p001-l22.png",
+     "crop_sha256": "1d929f05bcfc6c52b060caf38ba1fe0d8452cfbe05e8f478b40b8ac326add688",
+     "crop_box": [
+      323,
+      1057,
+      863,
+      1089
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p1-l23",
+     "text": "יום הכיפורים שיחות מלכים קדמונים כדי שלא יישן ויעביר בהם את",
+     "crop_file": "agadat-p001-l23.png",
+     "crop_sha256": "029f2b3d293fb376ec26cc850fb567b0c83df4d61d6450e02c0c08e461b6f560",
+     "crop_box": [
+      323,
+      1083,
+      863,
+      1116
+     ],
+     "crop_committed": false
+    }
+   ]
+  },
+  {
+   "id": "he-agadat-p004",
+   "lang": "he",
+   "panel": "heocr-crnn-wikisource-he-20270101",
+   "book": "agadat",
+   "book_title": "Agadat Hamelekh Artush",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/4",
+   "page_number": 4,
+   "pageid": 1725289,
+   "revid": 2914974,
+   "rev_timestamp": "2025-04-03T11:22:25Z",
+   "quality": 4,
+   "render_url": "https://thumb.wikimedia.org/wikisource/he/thumb/2/2f/AgadatHamelekhArtush_recognized.pdf/page4-960px-AgadatHamelekhArtush_recognized.pdf.jpg",
+   "render_size": [
+    960,
+    1354
+   ],
+   "render_sha256": "b121fb4a58f5edba3adea58be2aaad275f59bc3c623039dcfc9e1bc2de340a52",
+   "source_file_sha1": "83c57f83d6aa324559c89ab40f39c7342659bd9d",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan licence not stated (no render redistributed)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": "tests/results/heocr-crnn/20270101/panels/wikisource-he-print-80.json",
+    "receipt": "tests/results/heocr-crnn/20270101/cer-panel-heldout-print.json",
+    "recognizer": "heocr-print-v1.1-f16",
+    "crops_root": "tests/data/heocr-crnn-panel/wikisource-he",
+    "crops_available": false,
+    "line_gt": "panel rows (same line texts scored by the line-panel receipt)"
+   },
+   "gt_lines": [
+    {
+     "id": "agadat-p4-l00",
+     "text": "במטה אז נהרג הדוכוס בחיל. ולכן איני יודעת מה היה לי וממי אנכי",
+     "crop_file": "agadat-p004-l00.png",
+     "crop_sha256": "66740256a2594f1015bd4411662ad7bffcee60d3204a473cfafa00ce17649940",
+     "crop_box": [
+      65,
+      153,
+      752,
+      186
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l01",
+     "text": "הרה. והמלך עצר בעצמו ולא רצה להגיד אליה שהוא היה הבא אליה.",
+     "crop_file": "agadat-p004-l01.png",
+     "crop_sha256": "59988761f3119f1c236289478462f168a1060ce4af142de38c6d82be3a8ebb1a",
+     "crop_box": [
+      59,
+      180,
+      752,
+      213
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l02",
+     "text": "ויאמר אליה הואיל שאין את יודעת ממי את הרה כשתלדי ינתן הילד",
+     "crop_file": "agadat-p004-l02.png",
+     "crop_sha256": "da86432f8bfadb97d14fd229892127e9ef60cff449b6ef001810c3ac101e6c25",
+     "crop_box": [
+      58,
+      208,
+      753,
+      241
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l03",
+     "text": "אל מרלין שהוא יודע בחכמת השדים ויקרא שמו ארטושין כלומ' שנולד",
+     "crop_file": "agadat-p004-l03.png",
+     "crop_sha256": "4897e456f047986f31093e109b562aca52f746db0bc03dfec7e2a6743dc561cd",
+     "crop_box": [
+      62,
+      235,
+      753,
+      268
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l04",
+     "text": "בכח ארטי. וזה אמר המלך בעבור כי מרלין השביעו כשהביאו אל",
+     "crop_file": "agadat-p004-l04.png",
+     "crop_sha256": "b3c7cfd4428574cd3febc266968e678fdd4b47db84b5b2743bbd11e40db063fb",
+     "crop_box": [
+      64,
+      262,
+      752,
+      295
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l05",
+     "text": "חדר הדוכסית שאם היא תתעבר מאותה ביאה שיתן לו את הילד",
+     "crop_file": "agadat-p004-l05.png",
+     "crop_sha256": "d85ddf275fcade69b368bafd49a1afd1337d080ee87dc092461e01b46c5af6c2",
+     "crop_box": [
+      65,
+      290,
+      752,
+      323
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l06",
+     "text": "היולד שיהיה שלו ויעשה ממנו כרצונו וכן נשבע לו וכן קיים לו",
+     "crop_file": "agadat-p004-l06.png",
+     "crop_sha256": "696b7616a1e4de67da532315d35cbe1324d2af2049d2e4dad5531db5cd6bd0f4",
+     "crop_box": [
+      66,
+      317,
+      753,
+      350
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l07",
+     "text": "כאשר תראה קרוב לסוף הספר. ובכן נולד ממנה ארטושין הוא היה",
+     "crop_file": "agadat-p004-l07.png",
+     "crop_sha256": "03dc4991b63c5b1faa89161cb0b5eeada9569a588f3d41679b291047ea263a5b",
+     "crop_box": [
+      66,
+      344,
+      752,
+      377
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l08",
+     "text": "המלך הגדול שנקרא ארטוש. נמצא אם כן שכל אותם ד' הפרשים",
+     "crop_file": "agadat-p004-l08.png",
+     "crop_sha256": "cdec9a31ecaa11f74278ee74b6e35519ad7c529d1d5819c3d7fc341059ee7cb8",
+     "crop_box": [
+      66,
+      372,
+      753,
+      405
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l09",
+     "text": "האחים הנזכרים לעיל שהיו בני הבת הגדולה של הדוכסית איזרנא מן",
+     "crop_file": "agadat-p004-l09.png",
+     "crop_sha256": "556ce7483c5d1f627d28e40435675c43aa2109d2b72f1842f81af9eee7aa4d89",
+     "crop_box": [
+      65,
+      399,
+      753,
+      432
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l10",
+     "text": "המלך לוט נכדים של המלך ארטוש מצד האם כלומ' בני אחותו מצד",
+     "crop_file": "agadat-p004-l10.png",
+     "crop_sha256": "eceb26c4679fba777c7f8783e6363c07fe7e3f0165b554d46d3f9f4c2c075045",
+     "crop_box": [
+      65,
+      426,
+      753,
+      459
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l11",
+     "text": "האם. גם מסיר איבן היה נכדו בזה העניין. ומורגנא היתה אחותו מצד",
+     "crop_file": "agadat-p004-l11.png",
+     "crop_sha256": "66fa25822eb08c58e47d4c25496d85091d7b445c868534d35697c9a8c9da8640",
+     "crop_box": [
+      65,
+      453,
+      753,
+      486
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l12",
+     "text": "האם. אבל מורדניט הרשע המסור עמד בחזקת נכדו שנים רבות וכן",
+     "crop_file": "agadat-p004-l12.png",
+     "crop_sha256": "966dad80eb9ee79a441babcb8bc3b21324b9b791b387a887463e3fb78ee49fa9",
+     "crop_box": [
+      65,
+      480,
+      753,
+      513
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l13",
+     "text": "היה המלך עצמו אומר עליו אמנם באחרית נודע שהיה בנו ממזר",
+     "crop_file": "agadat-p004-l13.png",
+     "crop_sha256": "d0ddef066a23a911052972ea62b92c0f7c3d70fc52e7c928a3a3afd2e413dac6",
+     "crop_box": [
+      64,
+      508,
+      753,
+      541
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l14",
+     "text": "כאשר תראה כתוב בספר ההשמד..",
+     "crop_file": "agadat-p004-l14.png",
+     "crop_sha256": "971f78af2b6d61494421f7c306656c2cf0e85e86e466e4daad8e7d39dd8dcdf8",
+     "crop_box": [
+      63,
+      535,
+      682,
+      568
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l15",
+     "text": "ויהי כאשר שב גודש אל החצר בעיר קמלוט מארץ רחוקה כמו מירושלם",
+     "crop_file": "agadat-p004-l15.png",
+     "crop_sha256": "ccfc3394433f10a6029a4b68f58ab188021efbe2447b72e6edebd59e39255880",
+     "crop_box": [
+      63,
+      562,
+      752,
+      595
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l16",
+     "text": "נתקבל בחצר המלך בכבוד גדול ובצהלה רבה. וכאשר סיפר פטירת",
+     "crop_file": "agadat-p004-l16.png",
+     "crop_sha256": "b375898bef0c3d90a203c63b9a4272967bc1b715fbf9754bfd59a2d8a2ad18de",
+     "crop_box": [
+      59,
+      590,
+      710,
+      623
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l17",
+     "text": "גלאץ ומיתת פרנציבל נתעצבו מאד כל בני החצר. אז צוה המלך ארטוש",
+     "crop_file": "agadat-p004-l17.png",
+     "crop_sha256": "95098126e9c1783c770a11e36b30ba599aac6462c88a349b5023907eec15b8cf",
+     "crop_box": [
+      63,
+      617,
+      752,
+      650
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l18",
+     "text": "שכל הקורות אשר חלו על הפרשים שהלכו אל חיפוש התמחוי יכתבו",
+     "crop_file": "agadat-p004-l18.png",
+     "crop_sha256": "96776c9ef35393403d7c30926f68428259954a6541e325fd027c10260c83e989",
+     "crop_box": [
+      62,
+      644,
+      752,
+      677
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l19",
+     "text": "ויושמו בספר למזכרת ויעש ואותו הוא הסיפור של הספר התמחוי",
+     "crop_file": "agadat-p004-l19.png",
+     "crop_sha256": "840c0515624dd8470f53c361cd7393e69f6d6fb1c682793174c20391d707d811",
+     "crop_box": [
+      63,
+      672,
+      752,
+      705
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l20",
+     "text": "נקרא ליברו די לא קשטא דיל סנגראאל[1]..",
+     "crop_file": "agadat-p004-l20.png",
+     "crop_sha256": "b2d6defce24315d4337abb8173a07f2cfb94ff78b6553beee11ee0a5c8884de2",
+     "crop_box": [
+      63,
+      699,
+      643,
+      732
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l21",
+     "text": "אחר זה אמר המלך אל פקידיו תנו לב לדעת כמה נפקדו מפרשי",
+     "crop_file": "agadat-p004-l21.png",
+     "crop_sha256": "4cacaa331b049e0b3f02b5dd9c141ef11602d87a5d6d5f9352745e9a822423c8",
+     "crop_box": [
+      63,
+      726,
+      752,
+      759
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l22",
+     "text": "הטבלא בזה החיפוש וימצאו שנפקדו מהם מ\"ב שמתו במלחמת",
+     "crop_file": "agadat-p004-l22.png",
+     "crop_sha256": "3f3c5b59fafa26595e8cbb5104cd8a25ecffba0ba5bf1ba1ee855de767875560",
+     "crop_box": [
+      63,
+      754,
+      879,
+      787
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l23",
+     "text": "החיפוש בגבורת כלי זיין ופרשות. וישבע המלך ארטוש את מסיר גלוון",
+     "crop_file": "agadat-p004-l23.png",
+     "crop_sha256": "ac7f5c4460f55868394aff845fd9aa5de2d41176e16f4ad6c5d004778b25739a",
+     "crop_box": [
+      63,
+      781,
+      879,
+      814
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l24",
+     "text": "נכדו שיאמר אליו באמת כמה הרג בחרבו ויאמר מסיר גלוון בשבועתו",
+     "crop_file": "agadat-p004-l24.png",
+     "crop_sha256": "5d313fdf7987e517c50f427d069701f853d30bed2a7338a3a2d1a07103d1bfff",
+     "crop_box": [
+      62,
+      808,
+      751,
+      841
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l25",
+     "text": "כי הרג מהם בידו י\"ח פרשים טובים וישאלהו המלך אם היה בכלל",
+     "crop_file": "agadat-p004-l25.png",
+     "crop_sha256": "f8800005cf2bbd3e15fcd087bad6ffabdd1b903382d4e21ad3a3a7691fba91c4",
+     "crop_box": [
+      62,
+      836,
+      751,
+      869
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l26",
+     "text": "הי\"ח מלך בנו ממאגוץ. ויאמר כן היה ועליו דוה לב וידווה כל הימים",
+     "crop_file": "agadat-p004-l26.png",
+     "crop_sha256": "a3a25c8dd2f28c9e671b07929dcd278bbbce156927ca85f92bd6f078d0e82ce6",
+     "crop_box": [
+      62,
+      863,
+      752,
+      896
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l27",
+     "text": "אמנם לא הכרתיו במלחמה. ענה המלך וכן אנכי דוה ונעצב עליו עד",
+     "crop_file": "agadat-p004-l27.png",
+     "crop_sha256": "5c787664c3d2b0bdb2a51aaeffcb4c8c9d1e1d22cc7b55bc056b393e8de2d388",
+     "crop_box": [
+      62,
+      890,
+      752,
+      923
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l28",
+     "text": "מאד כי היה חבירי ואוהבי נאמני.. וכאשר ידע המלך כמה חסרו מפרשי",
+     "crop_file": "agadat-p004-l28.png",
+     "crop_sha256": "e6cf06298d4ce7e970cd04f07536ad9fe23651fac3631923cbcde0805d04c326",
+     "crop_box": [
+      62,
+      918,
+      751,
+      951
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l29",
+     "text": "הטבלא במלחמת התמחוי ציוה לבחור אחרים תחתיהם במספרם כדי",
+     "crop_file": "agadat-p004-l29.png",
+     "crop_sha256": "351132cd03e4090d8003ac27a34cd79b1a838fca94b5fddcf79ae4bf0abb401d",
+     "crop_box": [
+      60,
+      945,
+      751,
+      978
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l30",
+     "text": "להשלים מספר הטבלא. ויבחרו מ\"ב פרשים טובים וגיבורים אמנם היו",
+     "crop_file": "agadat-p004-l30.png",
+     "crop_sha256": "e66653033430fd4603bc9da4e7d2d5fcd7f05be5bdf69a1fdc5f53720434268d",
+     "crop_box": [
+      61,
+      972,
+      751,
+      1005
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l31",
+     "text": "בחורים לא ניסו עצמם עדיין הטב ולא למדו דרכי מלחמת שדה כמספיקא.",
+     "crop_file": "agadat-p004-l31.png",
+     "crop_sha256": "59ee6c9c7d1d8d62f768a3977305afe1bb6ca208e635d2a068ceeb9eab45373b",
+     "crop_box": [
+      60,
+      999,
+      751,
+      1032
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l32",
+     "text": "ויצו לעשות סיבוב אחד באחו של עיר ווינצשטרי ליום נועד למען למד",
+     "crop_file": "agadat-p004-l32.png",
+     "crop_sha256": "69acf0e84fb444fbda24db3d7df514cc275e22992ccf942f6d25d38cc54904c5",
+     "crop_box": [
+      60,
+      1027,
+      751,
+      1060
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l33",
+     "text": "דרכי מלחמה וגבורות פרשות אל אלו הפרשים החדשים ויקרב יום",
+     "crop_file": "agadat-p004-l33.png",
+     "crop_sha256": "52c9fca5619b6d9c7ec852b3be69c96c4852e570656859f4b47a187ce88ec367",
+     "crop_box": [
+      60,
+      1054,
+      750,
+      1087
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l34",
+     "text": "המלחמה. ועתה נתחיל לדבר מאודות הפרש הנעלה מסיר לנצולוט",
+     "crop_file": "agadat-p004-l34.png",
+     "crop_sha256": "8a573b6015c9b5682cbca0fa854d0a66ae1bbbf82828371e93191ed47ee93d88",
+     "crop_box": [
+      60,
+      1081,
+      751,
+      1114
+     ],
+     "crop_committed": false
+    },
+    {
+     "id": "agadat-p4-l35",
+     "text": "דללק בן מלך בנו דבנואוקי. יש לדעת כי כאשר הלכו הפרשים של",
+     "crop_file": "agadat-p004-l35.png",
+     "crop_sha256": "bb4b160c740a14597e449c34542adf2404c128753932671bd891a726dcc51b8e",
+     "crop_box": [
+      195,
+      1109,
+      751,
+      1142
+     ],
+     "crop_committed": false
+    }
+   ]
+  },
+  {
+   "id": "he-agadat-p003",
+   "lang": "he",
+   "panel": "he-wikisource-pages-extra",
+   "book": "agadat",
+   "book_title": "Agadat Hamelekh Artush",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/3",
+   "page_number": 3,
+   "pageid": 1725286,
+   "revid": 2905277,
+   "rev_timestamp": "2025-02-24T14:32:34Z",
+   "quality": 4,
+   "render_url": "https://thumb.wikimedia.org/wikisource/he/thumb/2/2f/AgadatHamelekhArtush_recognized.pdf/page3-960px-AgadatHamelekhArtush_recognized.pdf.jpg",
+   "render_size": [
+    960,
+    1354
+   ],
+   "render_sha256": "31b1deb7da908bd09553247a2304d8e76d444e495b24508af0a3c33e1475ae5a",
+   "render_source": "local render cache (/Volumes/PortableSSD/mac-offload/work/page-eval-scratch/pages/he-AgadatHamelekhArtush-p3.jpg); verified by --verify-renders",
+   "source_file_sha1": "83c57f83d6aa324559c89ab40f39c7342659bd9d",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan licence not stated (no render redistributed)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": null,
+    "receipt": null,
+    "recognizer": null,
+    "crops_root": null,
+    "crops_available": false,
+    "line_gt": "not cropped: this page was added for page-level evaluation only; full-page GT from the proofread wikitext at the pinned revision"
+   },
+   "gt_lines": [
+    {
+     "id": "agadat-p3-l00",
+     "text": "הדף הזה מאומת"
+    },
+    {
+     "id": "agadat-p3-l01",
+     "text": "המצור על כל הקריה שהיה בה הדוכוס ונלחם בה ימים רבים ולא"
+    },
+    {
+     "id": "agadat-p3-l02",
+     "text": "שוה לו, ויקרא את מרלין ויאמר לו אנא אחי עזרני בחכמתך אך הפעם"
+    },
+    {
+     "id": "agadat-p3-l03",
+     "text": "ותן עצה איך אוכל להוועד עם הדוכסית איזרנא כי אנכי מת על חשקה"
+    },
+    {
+     "id": "agadat-p3-l04",
+     "text": "אם לא תהי לי, ויאמר מרלין אני אעשה כן שאתן לך צורת פני הדוכוס"
+    },
+    {
+     "id": "agadat-p3-l05",
+     "text": "וגדנית כל גופו בעניין שהדוכסית תחשוב שאתה הוא הדוכוס בעלה"
+    },
+    {
+     "id": "agadat-p3-l06",
+     "text": "ואני אבוא עמך ואתן אלי צורת פל' הפרש חבירו ובכן נרכוב בלילה"
+    },
+    {
+     "id": "agadat-p3-l07",
+     "text": "שנינו ונקרא אל שער הקריה אשר שם הדוכסית ויפתח לנו ונבוא בהיכל"
+    },
+    {
+     "id": "agadat-p3-l08",
+     "text": "ואתה תכנס בחדר ותשתעשע עמה כרצונך ואחר כן תקום ונצא ונשוב"
+    },
+    {
+     "id": "agadat-p3-l09",
+     "text": "אל החיל וישגחו לו המלך וכן עשה מרלין בחכמתו ויבא אליה ותהר"
+    },
+    {
+     "id": "agadat-p3-l10",
+     "text": "לו, ויקם מן המטה וירכבו שניהם ויצאו מן הקריה, ובצאתם והנה בא"
+    },
+    {
+     "id": "agadat-p3-l11",
+     "text": "רץ אחד אל הדוכסית לאמר איך נהרג הדוכוס בעלה במלחמה בלילה"
+    },
+    {
+     "id": "agadat-p3-l12",
+     "text": "ההוא, וכן היה האמת כי הדוכוס שמע שהמלך אוטיר פנדרגון מת בתוך"
+    },
+    {
+     "id": "agadat-p3-l13",
+     "text": "החיל ובכן יצא חוץ מן הקריה להלחם בחיל באותו הלילה לרוע מזלו"
+    },
+    {
+     "id": "agadat-p3-l14",
+     "text": "ונהרג במלחמה, ובשוב המלך אל החיל מצא הדוכוס מת מושכב והקריה"
+    },
+    {
+     "id": "agadat-p3-l15",
+     "text": "נלכדה וישמח. והדוכסית נתאבלה על בעלה והיה לבה יוצא מן הפלא"
+    },
+    {
+     "id": "agadat-p3-l16",
+     "text": "הנדול ואומרת איך אפשר זה והלא הדוכס היה עמי במטה באותה"
+    },
+    {
+     "id": "agadat-p3-l17",
+     "text": "שעה שאומרין שנהרג שם בחיל כי הרץ בא אלי אל החדר ובצאתו"
+    },
+    {
+     "id": "agadat-p3-l18",
+     "text": "מן הקריה לא הרחיק [מלה לא ברורה] כמטחוי קשת אם כן איך אפשר שנהרג"
+    },
+    {
+     "id": "agadat-p3-l19",
+     "text": "שם, ואם נהרג א\"כ אותו שבא אלי לא היה הדוכוס, בזו המחשבה"
+    },
+    {
+     "id": "agadat-p3-l20",
+     "text": "היתה מס[כמה אותיות לא ברורות]למת ובוכה ולא היתה להשיג אמיתת זה העניין, אז"
+    },
+    {
+     "id": "agadat-p3-l21",
+     "text": "נפרד המלך מן הקריה ויבוא אל קרית הדוכסית ויצר עליה, סוף דבר"
+    },
+    {
+     "id": "agadat-p3-l22",
+     "text": "הוצרכה לתת לו הקריה והיו מליצים רבים בינו לבינה והדברים ארוכים,"
+    },
+    {
+     "id": "agadat-p3-l23",
+     "text": "באחרית ניתנה העצה שהמלך אוטיר פנדרגון לכבודו ולמען הפיס רצון"
+    },
+    {
+     "id": "agadat-p3-l24",
+     "text": "הדוכסית ורצון שרי הדוכוס ורצון כל עם ארצו ישא את הדוכסית"
+    },
+    {
+     "id": "agadat-p3-l25",
+     "text": "לאשה, וישא את ד' בנותיה לד' מלכים או רוזנים, וכשמוע המלך את"
+    },
+    {
+     "id": "agadat-p3-l26",
+     "text": "העצה הזו שניתנה מאת שריו וחכמיו שמח עד מאד וכן עשה, את"
+    },
+    {
+     "id": "agadat-p3-l27",
+     "text": "הדוכסיח נשא הוא ואחת מבנותיה הגדולה השיא אל מלך לוט מאורקניאה"
+    },
+    {
+     "id": "agadat-p3-l28",
+     "text": "והיו לו ממנה ד' בנים שם האחר הגדול היה מסיר גלוון, והשני גדריאט,"
+    },
+    {
+     "id": "agadat-p3-l29",
+     "text": "השלישי אנרבן, הרביעי גווידן, השנית השיא אל מלך אוראנש והוליד"
+    },
+    {
+     "id": "agadat-p3-l30",
+     "text": "ממנה מסיר איבן, השלישית השיא אל הדוכוס מקיירנצא הרביעית לא"
+    },
+    {
+     "id": "agadat-p3-l31",
+     "text": "רצתה לינשא לאיש אבל למדה חכמת השדים והיא היתה מורגנא:"
+    },
+    {
+     "id": "agadat-p3-l32",
+     "text": "ויהי בלילה אחד והמלך היה משתעשע עם הדוכסית במטה ונתן יד"
+    },
+    {
+     "id": "agadat-p3-l33",
+     "text": "על כרסה ויאמר לה הנה את הרה הידעת ממי את הרה השיבה"
+    },
+    {
+     "id": "agadat-p3-l34",
+     "text": "לא ידעתי כי מן הדוכוס לא הריתי הפעם כי בהשתגבו בקריה לא"
+    },
+    {
+     "id": "agadat-p3-l35",
+     "text": "הניחני הרה, ובלילה שבא אלי איש אחד בצורתו בתבניתו לא ידעתי"
+    },
+    {
+     "id": "agadat-p3-l36",
+     "text": "מי היה כי בודאי לא היה הדוכוס כי בשעה שאותו הפרש היה עמי"
+    }
+   ]
+  },
+  {
+   "id": "he-agadat-p005",
+   "lang": "he",
+   "panel": "he-wikisource-pages-extra",
+   "book": "agadat",
+   "book_title": "Agadat Hamelekh Artush",
+   "page_title": "עמוד:AgadatHamelekhArtush recognized.pdf/5",
+   "page_number": 5,
+   "pageid": 1725316,
+   "revid": 3095798,
+   "rev_timestamp": "2026-10-24T10:36:44Z",
+   "quality": 3,
+   "render_url": "https://thumb.wikimedia.org/wikisource/he/thumb/2/2f/AgadatHamelekhArtush_recognized.pdf/page5-960px-AgadatHamelekhArtush_recognized.pdf.jpg",
+   "render_size": [
+    960,
+    1351
+   ],
+   "render_sha256": "f75a9c76ea542407d10e2ca6b62d44365817ae9d195184b53ea304c615f9b57c",
+   "render_source": "local render cache (/Volumes/PortableSSD/mac-offload/work/page-eval-scratch/pages/he-AgadatHamelekhArtush-p5.jpg); verified by --verify-renders",
+   "source_file_sha1": "83c57f83d6aa324559c89ab40f39c7342659bd9d",
+   "licence": "Page transcription CC-BY-SA-4.0 (Hebrew Wikisource); scan licence not stated (no render redistributed)",
+   "recommended_pipeline": "hebrew_heocr_crnn",
+   "line_panel": {
+    "manifest": null,
+    "receipt": null,
+    "recognizer": null,
+    "crops_root": null,
+    "crops_available": false,
+    "line_gt": "not cropped: this page was added for page-level evaluation only; full-page GT from the proofread wikitext at the pinned revision"
+   },
+   "gt_lines": [
+    {
+     "id": "agadat-p5-l00",
+     "text": "הדף הזה עבר הגהה"
+    },
+    {
+     "id": "agadat-p5-l01",
+     "text": "הטבלא אל מלחמת חיפוש התמחוי ומסיר לנץ בראשם טרם לכתו במלחמה"
+    },
+    {
+     "id": "agadat-p5-l02",
+     "text": "הלך אל גלח אחד עצור בעצרה אחת שהיה המוודה שלו ויתודה ממנו"
+    },
+    {
+     "id": "agadat-p5-l03",
+     "text": "על חטאתיו וגם על מה שהיה נואף אל המלכה זנברא וילך אל החיפוש"
+    },
+    {
+     "id": "agadat-p5-l04",
+     "text": "ובשובו מן החיפוש הלך עוד אל המוודה להוודות על חטא הרציחה"
+    },
+    {
+     "id": "agadat-p5-l05",
+     "text": "אשר עשה במלחמת החיפוש ויצוהו המוודה לעשות תשובה בצום ובתחינות"
+    },
+    {
+     "id": "agadat-p5-l06",
+     "text": "כך וכך ימים ובכן נעצר שם עמו ימים רבים לעשות את תשובתו, ואיש"
+    },
+    {
+     "id": "agadat-p5-l07",
+     "text": "לא ידע בימים ההם אנה פנה כי נסתרה דרכו מכל חביריו ופרשי"
+    },
+    {
+     "id": "agadat-p5-l08",
+     "text": "החצר ושנייו בירז וליאונל ואחיו אשטור והמלך היו משתמומים (כך) עד מאד"
+    },
+    {
+     "id": "agadat-p5-l09",
+     "text": "מפרידתו, ויהי כאשר תמו ימי תשובתו והוא יצא מן העזרה וילחץ"
+    },
+    {
+     "id": "agadat-p5-l10",
+     "text": "וירכב על סוסו ובא לחצר המלך, וכאשר הגיע אל החצר היה היום"
+    },
+    {
+     "id": "agadat-p5-l11",
+     "text": "יום בשורה אל המלך וכל הפרשים וכל בני החצר וכל אנשי עיר קמלוט"
+    },
+    {
+     "id": "agadat-p5-l12",
+     "text": "צהלו ושמחו ויעשו יום טוב גדול אמנם המלכה זנברא אשת המלך"
+    },
+    {
+     "id": "agadat-p5-l13",
+     "text": "שמחה בביאתו יותר מכלם אלף פעמים בי כל ימי העלמו בעצרה היו"
+    },
+    {
+     "id": "agadat-p5-l14",
+     "text": "ימיה ימי אבל ובכי נסתר וחלתה, ואין לתמוה בזה כי עזה כמות"
+    },
+    {
+     "id": "agadat-p5-l15",
+     "text": "אהבה אשר אהבתהו מן היום אשר התייחדה עמו בפיתויי מסיר גאלוט"
+    },
+    {
+     "id": "agadat-p5-l16",
+     "text": "כאשר יאמר סיפור אחר, ומסיר לנץ גם הוא החל לשוב אל חשקו"
+    },
+    {
+     "id": "agadat-p5-l17",
+     "text": "ולחשוק בה כמלפנים ויותר אלף פעמים, ואם מאז היה מנשק בה"
+    },
+    {
+     "id": "agadat-p5-l18",
+     "text": "בחכמה ומכסה פשעיו עתה החל לפרסם את חשקו יותר מידאי בעניין"
+    },
+    {
+     "id": "agadat-p5-l19",
+     "text": "רע והיא גם כן מצידה עד שכל בני ההצר בכלל ואגרדן בפרט היו"
+    },
+    {
+     "id": "agadat-p5-l20",
+     "text": "מרגישין בדבר כשהיא היתה מהדרת ומקשטת עצמה בכל עוז מרוב חיבתו"
+    },
+    {
+     "id": "agadat-p5-l21",
+     "text": "עד שהיתה מסכנת כל רואיה מרוב הפלגת יופיה והתחיל העם להרנין"
+    },
+    {
+     "id": "agadat-p5-l22",
+     "text": "על שניהם לאמר כי היו נאחזים לז בלז בחבלי אהבה עזה וחשק"
+    },
+    {
+     "id": "agadat-p5-l23",
+     "text": "סכלי, וזה החשק הרע היה סיבת השמד הטבלה ומיתת מלך ארטוש"
+    },
+    {
+     "id": "agadat-p5-l24",
+     "text": "ואבדן כל המלכות כאשר תראה לפנים:"
+    },
+    {
+     "id": "agadat-p5-l25",
+     "text": "ויהי כאשר אגרבן אח מסיר גלוון הרגיש בדבר שמח מאד כי היה"
+    },
+    {
+     "id": "agadat-p5-l26",
+     "text": "אויב אל מסיר לנץ ויאמר בלבו עתה מצאתי הנקודה להנקם מלנץ:"
+    },
+    {
+     "id": "agadat-p5-l27",
+     "text": "אז נאספו פרשים רבים מכל צד אל החצר כדי ללכת אל הסיבוב"
+    },
+    {
+     "id": "agadat-p5-l28",
+     "text": "שלווינצשטרי ולנץ היה מעלים מאד את הליכתו שם בעבור שלא היה"
+    },
+    {
+     "id": "agadat-p5-l29",
+     "text": "רוצה שהפרשים האכסנאים אשר באו אל הסיבוב ימנעו מהי?ים במערכה"
+    },
+    {
+     "id": "agadat-p5-l30",
+     "text": "מפחדתם פן יפגע גם הוא מחמת היותם יריאים מהפלגת גבורתו, ועוד"
+    },
+    {
+     "id": "agadat-p5-l31",
+     "text": "כרי שיוכל להיות מאי זה צד שירצה ולכן הסתיר מכל איש את"
+    },
+    {
+     "id": "agadat-p5-l32",
+     "text": "הליכתו ועשה את עצמו חולה בדבריו ואמר אל כל חביריו שלא היה"
+    },
+    {
+     "id": "agadat-p5-l33",
+     "text": "בו כח לבוא אל הסיבוב אמנם ציוה את בורז וליאונל שנייו ואת"
+    },
+    {
+     "id": "agadat-p5-l34",
+     "text": "אשטור אחיו שילכו הם אל הסיבוב עם כל חברתו והם היו ממאנים"
+    },
+    {
+     "id": "agadat-p5-l35",
+     "text": "ללכת בלעדיו, סוף דבר הפציר בם וציום שילכו עם המלך וכן עשו:"
+    },
+    {
+     "id": "agadat-p5-l36",
+     "text": "ויהי כראות אגרבן את בורז וליאונל ואשטור וכל חברת לנץ מכינים"
+    }
+   ]
+  }
+ ],
+ "render_verification": {
+  "checked": 24,
+  "failed": 0,
+  "failures": []
+ }
+}
